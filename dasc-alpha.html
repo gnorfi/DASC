@@ -1627,6 +1627,112 @@ const RESCUED = [KEY, TASKS_KEY].filter((k) => {
   try { const r = localStorage.getItem(k); if (r) JSON.parse(r); return false; }
   catch (e) { try { if (!localStorage.getItem(k + '.defekt')) localStorage.setItem(k + '.defekt', localStorage.getItem(k)); } catch (e2) {} return true; }
 });
+/* ---------- Einführung: Beispiele aus dem Alltag, die gleichzeitig zeigen, wie DASC gedacht ist ----------
+   Beim allerersten Start (nichts gespeichert) stehen sie einfach drin. Alles trägt feste Kennungen (tut…, ltut_…, grp_tut_…, stut_…, ttut…),
+   damit „Einführung entfernen“ nur diese Beispiele löscht – eigene Aufgaben und Listen mit eigenen Aufgaben bleiben immer stehen. */
+const TUT_KEY = 'dasc.tutorial.v1';
+const isTutId = (id) => /^(tut|ltut_|grp_tut_|stut_|ttut)/.test(String(id || ''));
+function tutorialParts() {
+  const now = Date.now(), t0 = new Date();
+  const ds = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const wd = (n) => { const d = new Date(t0); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) k++; } return ds(d); };   // n Werktage weiter
+  const L = { hh: 'ltut_haus', ek: 'ltut_einkauf', pap: 'ltut_papier', mob: 'ltut_mobil', fam: 'ltut_familie', frei: 'ltut_freizeit' };
+  const G = { home: 'grp_tut_zuhause', org: 'grp_tut_orga' };
+  const lists = [
+    { id: L.hh, name: 'Haushalt', group: G.home }, { id: L.ek, name: 'Einkaufen', group: G.home },
+    { id: L.pap, name: 'Papierkram & Termine', group: G.org }, { id: L.mob, name: 'Auto & Fahrrad', group: G.org },
+    { id: L.fam, name: 'Familie & Freunde' }, { id: L.frei, name: 'Freizeit & Urlaub' },
+    { id: 'stut_wichtig', name: 'Wichtig', smart: { mode: 'and', conds: [{ field: 'prio', op: 'p1', value: '' }], show: 'open', limit: 0 } }
+  ];
+  const groups = [{ id: G.home, name: 'Zuhause' }, { id: G.org, name: 'Organisatorisches' }];
+  const order = [G.home, L.hh, L.ek, G.org, L.pap, L.mob, L.fam, L.frei, 'stut_wichtig'];
+  const groupDate = { [L.hh]: true, [L.ek]: true, [L.pap]: true, [L.mob]: true, [L.fam]: true };   // „Freizeit & Urlaub“ ist mit Überschriften gegliedert
+  const sort = { [L.hh]: 'prio', [L.ek]: 'prio', [L.pap]: 'prio', [L.mob]: 'prio', [L.fam]: 'prio', stut_wichtig: 'prio' };
+  const texts = [
+    { id: 'ttut1', name: 'Adresse', entries: [{ id: 'ttut1a', label: '', value: 'Musterstraße 12, 12345 Musterstadt' }] },
+    { id: 'ttut2', name: 'E-Mail', entries: [{ id: 'ttut2a', label: 'Privat', value: 'vorname.nachname@beispiel.de' }] },
+    { id: 'ttut3', name: 'Kundennummer Strom', entries: [{ id: 'ttut3a', label: '', value: '4711 0815' }] }
+  ];
+  let n = 0;
+  const cl = (items) => items.map((x) => ({ id: 'tutc' + (n++), title: x.replace(/^\+/, ''), done: x.startsWith('+') }));
+  const T = (list, prio, title, x = {}) => {
+    const i = n++, age = x.age || 0;
+    const t = { id: 'tut' + i, title, notes: x.notes || '', checklist: cl(x.cl || []), done: false, open: !!x.open, mode: 'rich',
+      created: now - (age + 1) * 864e5 - i * 6e4, updated: now - age * 864e5 - i * 6e4, list, ...(prio ? { prio } : {}) };
+    if (x.today) { t.today = true; t.todayRank = i; }
+    if (x.when) t.when = wd(x.when);
+    if (x.pin) { t.pinned = true; t.pinnedRank = i; }
+    if (x.bl !== undefined) { t.backlog = true; t.backlogRank = x.bl; t.blSince = now - (x.bl + 2) * 864e5; }
+    if (x.wait) { t.waitFor = x.wait; t.waitSince = now - x.waitDays * 864e5; }
+    return t;
+  };
+  const H = (list, title) => ({ id: 'tut' + (n++), head: true, title, notes: '', checklist: [], done: false, open: false, mode: 'rich', created: now, updated: now, list });
+  const D = (list, title, daysAgo) => ({ id: 'tut' + (n++), title, notes: '', checklist: [], done: true, doneAt: now - daysAgo * 864e5, open: false, mode: 'rich', created: now - (daysAgo + 4) * 864e5, updated: now - daysAgo * 864e5, list });
+  const tasks = [
+    // Inbox: hier landet alles zuerst
+    T('inbox', 0, '👋 Willkommen bei DASC – lies mich zuerst', { open: true, notes: [
+      'DASC hilft dir, den Kopf frei zu bekommen: Alles, was dir einfällt, schreibst du sofort auf – und gibst ihm später in Ruhe einen Platz.',
+      '', '## So einfach geht es', '',
+      '1. **Erfassen:** Neues landet zuerst hier in der **Inbox** (Taste N).',
+      '2. **Einsortieren:** Jede Aufgabe kommt in eine **Liste** für ihr Thema – Haushalt, Papierkram, Urlaub …',
+      '3. **Priorisieren:** **1** wichtig, **2** normal, **3** kann warten.',
+      '4. **Einplanen:** ein **Datum**, wenn es einen festen Tag gibt – sonst ein Platz im **Backlog** für „als Nächstes“.',
+      '5. **Erledigen:** in **Heute**.',
+      '', 'Ziel ist eine leere Inbox. Die Beispiele links zeigen dir, wie das aussieht – probier ruhig alles aus.',
+      '', 'Fertig? *Einstellungen › Daten & Sicherung › Einführung entfernen* löscht nur diese Beispiele. Mehr zum Ablauf steht unter *Einstellungen › So arbeitest du*.'].join('\n'),
+      cl: ['+Diese Aufgabe öffnen', 'Links durch Inbox, Heute, Geplant und Backlog klicken', '„Fotobuch“ auf die Liste „Freizeit & Urlaub“ ziehen', 'Eine eigene Aufgabe mit N anlegen', 'Den Planungsmodus öffnen (Strg+Umschalt+P)'] }),
+    T('inbox', 0, 'Fotobuch vom Sommerurlaub gestalten', { notes: 'Noch nicht einsortiert. Zieh mich links auf „Freizeit & Urlaub“ – oder markiere mich und drücke Q: Der Schnellplaner fragt Liste, Priorität und Wann nacheinander ab.' }),
+    T('inbox', 0, 'Rauchmelder testen', { notes: 'Tipp: Unter der Inbox steht „Planen“. Damit gehst du alle neuen Aufgaben nacheinander durch, bis die Inbox leer ist.' }),
+    T('inbox', 0, 'Geschenkidee für Lisa: Kochkurs'),
+    // Heute
+    T(L.fam, 1, 'Oma zum Geburtstag anrufen', { today: true, notes: 'Die Ziffer im Kästchen ist die Priorität: 1 wichtig, 2 normal, 3 kann warten. Ändern: Aufgabe markieren und 1, 2 oder 3 drücken (0 entfernt sie).' }),
+    T(L.ek, 2, 'Wocheneinkauf', { today: true, notes: 'Checklisten passen gut für Einkaufslisten: Abhaken, was im Wagen liegt.', cl: ['+Spülmittel', 'Milch', 'Brot', 'Äpfel', 'Kaffee', 'Nudeln'] }),
+    T(L.hh, 3, 'Wäsche waschen', { today: true }),
+    // Angepinnt: immer im Blick
+    T(L.pap, 0, 'Wichtige Nummern und Fristen', { pin: true, notes: 'Angepinntes steht in „Heute“ immer oben – gut für Dinge, die du oft brauchst.\n\n- Hausarztpraxis: 01234 56789\n- Handyvertrag: kündbar bis zum 15. des Monats\n- Müllabfuhr: gelbe Tonne alle zwei Wochen' }),
+    // Geplant: fester Tag
+    T(L.pap, 1, 'Zahnarzt: Kontrolltermin 10:30 Uhr', { when: 2, notes: 'Mit Datum steht eine Aufgabe unter „Geplant“ und rutscht am Tag selbst von allein nach „Heute“.' }),
+    T(L.hh, 3, 'Gelbe Tonne rausstellen', { when: 3 }),
+    T(L.mob, 2, 'Winterreifen aufziehen lassen', { when: 4 }),
+    T(L.fam, 2, 'Geburtstagsfeier bei Tom', { when: 7, cl: ['Geschenk besorgen', 'Kuchen backen'] }),
+    T(L.pap, 1, 'Handyvertrag kündigen – Frist!', { when: 10 }),
+    // Backlog: kein fester Tag, aber als Nächstes dran
+    T(L.pap, 1, 'Steuererklärung: Belege sammeln', { bl: 0, notes: 'Der Backlog ist deine Warteschlange für „als Nächstes“ – für alles ohne festen Tag. Halte ihn kurz: Ist „Heute“ leer, holt Alt+Umschalt+B die nächste Aufgabe von hier.', cl: ['+Lohnsteuerbescheinigung', 'Spendenquittungen', 'Handwerkerrechnungen'] }),
+    T(L.mob, 2, 'Fahrradschlauch flicken', { bl: 1 }),
+    T(L.hh, 3, 'Keller ausmisten', { bl: 2 }),
+    // Warten auf: liegt gerade bei jemand anderem
+    T(L.pap, 2, 'Rückerstattung vom Online-Shop', { wait: 'Online-Shop', waitDays: 5, notes: '„Warten auf“ ist für alles, was gerade bei jemand anderem liegt. Die Tage zählen mit – so siehst du, wann Nachhaken fällig ist.' }),
+    T(L.hh, 3, 'Angebot für die neue Küchenarmatur', { wait: 'Handwerker', waitDays: 9 }),
+    // Ungeplant: bewusst geparkt – zwei davon lange nicht angefasst (kommen im Planungsmodus unter ⑤ Durchsehen wieder hoch)
+    T(L.hh, 3, 'Fenster putzen', { age: 45 }),
+    T(L.mob, 2, 'Ölstand prüfen', { age: 40 }),
+    T(L.ek, 3, 'Neue Laufschuhe aussuchen'),
+    T(L.fam, 3, 'Fotos für Oma ausdrucken'),
+    H(L.frei, 'Sommerurlaub'),
+    T(L.frei, 1, 'Reisepass: Gültigkeit prüfen'),
+    T(L.frei, 2, 'Ferienwohnungen vergleichen', { notes: 'Diese Liste ist mit Überschriften gegliedert („Sommerurlaub“, „Irgendwann“). Neue Überschrift: Rechtsklick auf den Listentitel › „Überschrift hinzufügen“.' }),
+    H(L.frei, 'Irgendwann'),
+    T(L.frei, 3, 'Kletterkurs ausprobieren', { age: 50 }),
+    T(L.frei, 0, 'Neues Brettspiel für den Spieleabend'),
+    // Logbuch: Erledigtes
+    D(L.hh, 'Altkleider weggebracht', 1), D(L.pap, 'Zählerstand Strom gemeldet', 2), D(L.fam, 'Paket für Ben abgeschickt', 4)
+  ];
+  return { lists, groups, order, groupDate, sort, texts, tasks };
+}
+// Allererster Start: nichts gespeichert (auch keine alten Notizen, keine geparkten Beispieldaten) → Einführung als Startbestand.
+// Nur im Hauptfenster und nicht in automatisierten Testläufen (navigator.webdriver).
+(() => {
+  try {
+    if (location.search || navigator.webdriver) return;
+    if (![KEY, TASKS_KEY, NOTES_KEY, TODOS_KEY, 'dscboard.demo.v1', TUT_KEY].every((k) => localStorage.getItem(k) === null)) return;
+    const p = tutorialParts(), pal = structuredClone(DEFAULTS);
+    Object.assign(pal, { customLists: p.lists, listGroups: p.groups, groupOrder: [...DEFAULTS.groupOrder, ...p.order], groupDate: p.groupDate, sort: p.sort, texts: p.texts, dgDefault: true });
+    localStorage.setItem(TASKS_KEY, JSON.stringify(p.tasks));
+    localStorage.setItem(KEY, JSON.stringify(pal));
+    localStorage.setItem(TUT_KEY, JSON.stringify({ at: Date.now() }));
+    localStorage.setItem('dasc.nav.view', 'inbox');
+  } catch (e) {}
+})();
 let data = load();
 let tasks = loadTasks();
 // bestehende Backlog-Aufgaben ohne „seit“: ab jetzt gezählt (der frühere Zeitpunkt ist nicht bekannt)
@@ -8704,67 +8810,14 @@ function paintDemo() {
   document.body.classList.toggle('demo', on && !taskWinId && !isMiniWin);
 }
 function demoData() {
-  const pal = load();
-  const now = Date.now(), t0 = new Date();
-  const wd = (n) => { let d = new Date(t0), k = 0; while (k < n) { d = addDays(d, 1); if (d.getDay() !== 0 && d.getDay() !== 6) k++; } return dstr(d); };   // n Arbeitstage weiter
-  const L = { web: 'ldm_web', sea: 'ldm_sea', li: 'ldm_li', yt: 'ldm_yt', blog: 'ldm_blog', ci: 'ldm_ci' };
-  pal.customLists = [
-    { id: L.web, name: 'Website' }, { id: L.sea, name: 'SEA' }, { id: L.li, name: 'LinkedIn' }, { id: L.yt, name: 'YouTube' },
-    { id: L.blog, name: 'Blog & SEO' }, { id: L.ci, name: 'CI & Vorlagen' },
-    { id: 'sdm_unpl', name: 'Ungeplant', smart: { mode: 'and', conds: [{ field: 'due', op: 'none', value: '' }], show: 'open', limit: 0 } },
-    { id: 'sdm_p1', name: 'Priorität 1', smart: { mode: 'and', conds: [{ field: 'prio', op: 'p1', value: '' }], show: 'open', limit: 0 } }
-  ];
-  pal.listGroups = [];
-  pal.groupOrder = ['inbox', 'pinned', 'today', 'planned', 'backlog', 'wait', '__all', ...pal.customLists.map((c) => c.id)]; pal.allPlaced = true;
-  pal.sort = Object.fromEntries([...Object.values(L), 'sdm_unpl', 'sdm_p1'].map((g) => [g, 'prio']));
-  pal.groupDate = {};
-  pal.collapsed = Object.fromEntries(Object.entries(pal.collapsed || {}).filter(([k]) => !/^[gG]_/.test(k)));
-  pal.collapsed.tasks = false; pal.collapsed.g_sdm_p1 = true;
-  if (pal.plan) pal.plan = { ...pal.plan, hidden: { pinned: true, today: true, sdm_p1: true } };
-  else pal.plan = { hidden: { pinned: true, today: true, sdm_p1: true } };
-  let n = 0;
-  const cl = (items) => items.map((x) => ({ id: 'dmc' + (n++), title: x.replace(/^\+/, ''), done: x.startsWith('+') }));
-  const T = (list, prio, when, title, extra = {}) => {
-    const i = n++;
-    const t = { id: 'dm' + i, title, notes: extra.notes || '', checklist: cl(extra.cl || []), done: false, open: false, mode: 'rich', created: now - i * 36e5, updated: now - i * 6e5, list, ...(prio ? { prio } : {}) };
-    if (when === 0) { t.today = true; t.todayRank = i; } else if (when > 0) t.when = wd(when);
-    if (extra.pin) { t.pinned = true; t.pinnedRank = i; }
-    if (extra.bl !== undefined) { t.backlog = true; t.backlogRank = extra.bl; }
-    return t;
-  };
-  const D = (list, title, daysAgo) => ({ id: 'dm' + (n++), title, notes: '', checklist: [], done: true, doneAt: now - daysAgo * 864e5, open: false, mode: 'rich', created: now - (daysAgo + 3) * 864e5, updated: now - daysAgo * 864e5, list });
-  const tasks = [
-    T('inbox', 0, null, 'Idee: Kundenstimmen als Kurzvideo'),
-    T('inbox', 0, null, 'Rückfrage der Agentur zu den Bildrechten', { notes: 'Betrifft die drei Motive der Startseite.' }),
-    T('inbox', 0, null, 'Newsletter-Werkzeuge vergleichen', { bl: 5 }),
-    T(L.web, 1, 0, 'Landingpage Agentic CRM: Texte final abstimmen', { notes: 'Ziel: Seite steht vor dem Start der Kampagne.\n\n- Tonalität wie im Blog\n- Nutzen vor Funktion', cl: ['+Formular testen', 'Hero-Text', 'Nutzenversprechen', 'Playbook-Download verlinken'] }),
-    T(L.web, 1, 1, 'Kontaktformular: Fehler beim Pflichtfeld beheben'),
-    T(L.web, 2, 3, 'Favicon-Varianten vorbereiten', { cl: ['y-Monogramm', 'w-Monogramm', 'Test bei 16 px'] }),
-    T(L.web, 2, null, 'Team-Seite aktualisieren', { bl: 1 }),
-    T(L.web, 3, null, 'Alte Weiterleitungen prüfen'),
-    T(L.sea, 1, 2, 'Kampagne Agentic CRM: Anzeigentexte schreiben', { cl: ['3 Überschriften', '2 Beschreibungen', 'Sitelinks'] }),
-    T(L.sea, 1, 2, 'Keyword-Set Agentic CRM prüfen'),
-    T(L.sea, 2, 2, 'Conversion-Tracking für den Playbook-Download einrichten'),
-    T(L.sea, 2, null, 'UTM-Parameter für die neue Kampagne anlegen', { bl: 0 }),
-    T(L.sea, 3, null, 'Ausschließende Keywords Q4 durchgehen'),
-    T(L.li, 1, 0, 'Beitrag zum neuen Blogartikel'),
-    T(L.li, 2, 5, 'Redaktionsplan Dezember'),
-    T(L.li, 2, 5, 'Karussell: 5 Fragen vor dem CRM-Projekt'),
-    T(L.li, 3, null, 'Unternehmensseite: Titelbild tauschen'),
-    T(L.yt, 1, 1, 'Aufnahmetermin Folge 13 abstimmen'),
-    T(L.yt, 2, 4, 'Thumbnail Folge 12 erstellen'),
-    T(L.yt, 2, 4, 'Folge 12: Kapitelmarken und Beschreibung'),
-    T(L.yt, 3, null, 'Intro kürzen', { bl: 3 }),
-    { id: 'dm' + (n++), head: true, hv: 'backlog', backlogRank: 4, title: 'Irgendwann', notes: '', checklist: [], done: false, open: false, mode: 'rich', created: now, updated: now, list: 'inbox' },
-    T(L.blog, 1, 1, 'Artikel: Gute Kundenprozesse beginnen im Vertrieb', { pin: true, notes: '## Gliederung\n\n1. Einstieg mit Projekterfahrung\n2. These\n3. Drei Beispiele\n4. Ausblick', cl: ['+Thema abgestimmt', 'Rohfassung', 'Teaser', 'Bild auswählen'] }),
-    T(L.blog, 2, null, 'Meta-Beschreibungen der zehn wichtigsten Seiten überarbeiten', { bl: 2 }),
-    T(L.blog, 3, null, 'Interne Verlinkung prüfen'),
-    T(L.ci, 2, 6, 'E-Mail-Signatur: Anleitung für den Rollout schreiben'),
-    T(L.ci, 2, null, 'Word-Vorlage: Fußzeile prüfen'),
-    T(L.ci, 3, null, 'PowerPoint-Vorlage: Folie „Agenda“ ergänzen'),
-    D(L.sea, 'Budget November prüfen', 1), D(L.li, 'Beitrag: Rückblick aufs Webinar', 2), D(L.blog, 'Bilder im Blog komprimieren', 3), D(L.ci, 'Signatur-Generator testen', 5)
-  ];
-  return { app: 'dasc-alpha', version: 4, demo: true, palette: pal, tasks, trash: [] };
+  const pal = load(), p = tutorialParts();
+  pal.customLists = p.lists; pal.listGroups = p.groups;
+  pal.groupOrder = ['inbox', 'pinned', 'today', 'planned', 'backlog', 'wait', ...p.order];
+  pal.groupDate = p.groupDate; pal.sort = p.sort; pal.dgDefault = true;
+  pal.collapsed = Object.fromEntries(Object.entries(pal.collapsed || {}).filter(([k]) => !/^[gGN]_/.test(k)));
+  pal.collapsed.tasks = false;
+  pal.plan = { ...(pal.plan || {}), hidden: { pinned: true, today: true, stut_wichtig: true } };
+  return { app: 'dasc-alpha', version: 4, demo: true, palette: pal, tasks: p.tasks, trash: [] };
 }
 async function demoLoad() {
   if (demoOn()) {
@@ -8810,6 +8863,48 @@ async function demoEnd() {
   return true;
 }
 document.getElementById('demoend').addEventListener('click', () => { demoEnd(); });
+/* Einführung nachträglich entfernen bzw. wieder hinzufügen – beides lässt eigene Aufgaben und Listen unberührt */
+const tutorialPresent = () => tasks.some((t) => isTutId(t.id)) || archive.some((t) => isTutId(t.id));   // behaltene Listen mit eigenen Aufgaben zählen nicht
+async function tutorialRemove() {
+  if (demoOn()) return false;
+  if (!confirm('Einführung entfernen?\n\nGelöscht werden nur die Beispielaufgaben und -listen der Einführung. Listen, in die du eigene Aufgaben gelegt hast, bleiben stehen – samt deiner Aufgaben.')) return false;
+  if (!archLoaded) await archReload();
+  flushTasks(); recordUndo('op');
+  const mine = (lid) => tasks.some((t) => !isTutId(t.id) && t.list === lid) || archive.some((t) => !isTutId(t.id) && t.list === lid);
+  const drop = tasks.filter((t) => isTutId(t.id)), dropA = archive.filter((t) => isTutId(t.id));
+  drop.forEach((t) => deletedIds.add(t.id));
+  tasks = tasks.filter((t) => !isTutId(t.id));
+  if (dropA.length) { archive = archive.filter((t) => !isTutId(t.id)); archDel(dropA.map((t) => t.id)).then(archNotify).catch(() => {}); }
+  const keepL = new Set((data.customLists || []).filter((c) => !isTutId(c.id) || mine(c.id)).map((c) => c.id));
+  data.customLists = data.customLists.filter((c) => keepL.has(c.id));
+  data.listGroups = (data.listGroups || []).filter((g) => !isTutId(g.id) || data.customLists.some((c) => c.group === g.id));
+  const live = new Set([...data.customLists.map((c) => c.id), ...data.listGroups.map((g) => g.id)]);
+  data.groupOrder = data.groupOrder.filter((g) => !isTutId(g) || live.has(g));
+  ['groupDate', 'sort'].forEach((k) => { if (data[k]) Object.keys(data[k]).forEach((g) => { if (isTutId(g) && !live.has(g)) delete data[k][g]; }); });
+  data.texts = (data.texts || []).filter((x) => !isTutId(x.id));
+  tasksRestructured(); save();
+  try { const v = localStorage.getItem('dasc.nav.view'); if (isTutId(v) && !live.has(v)) localStorage.setItem('dasc.nav.view', 'inbox'); } catch (e) {}
+  render(); flash(`Einführung entfernt (${drop.length + dropA.length} Beispielaufgaben)`, 3000);
+  return true;
+}
+async function tutorialAdd() {
+  if (demoOn() || tutorialPresent()) return false;
+  if (!archLoaded) await archReload();
+  flushTasks(); recordUndo('op');
+  const p = tutorialParts();
+  const hasL = new Set(data.customLists.map((c) => c.id)), hasG = new Set((data.listGroups || []).map((g) => g.id)), hasO = new Set(data.groupOrder);
+  data.customLists.push(...p.lists.filter((c) => !hasL.has(c.id))); data.listGroups = [...(data.listGroups || []), ...p.groups.filter((g) => !hasG.has(g.id))];
+  data.groupOrder = [...data.groupOrder, ...p.order.filter((g) => !hasO.has(g))];
+  p.tasks = p.tasks.filter((t) => !tasks.some((x) => x.id === t.id) && !archive.some((x) => x.id === t.id));
+  data.groupDate = Object.assign(data.groupDate || {}, p.groupDate); data.sort = Object.assign(data.sort || {}, p.sort);
+  const open = p.tasks.filter((t) => !t.done), done = p.tasks.filter((t) => t.done);
+  open.forEach((t) => { t.open = false; tasks.push(t); dirtyTasks.add(t.id); });
+  if (done.length) { archive.push(...done); archSorted(); archPut(done).then(archNotify).catch(() => {}); }
+  tasksRestructured(); save(); render();
+  flash('Einführung hinzugefügt – deine eigenen Daten sind unverändert', 3000);
+  return true;
+}
+
 window.addEventListener('storage', (e) => {
   if (e.key !== DEMO_KEY) return;
   undoStack.length = 0; redoStack.length = 0;   // Rückgängig darf nie Aufgaben über den Tausch hinweg zurückholen
@@ -9580,6 +9675,8 @@ const FEATURES = [
     '<kbd>Strg</kbd>+<kbd>L</kbd> springt – wie die Adresszeile im Browser – ans Ende des Aufgabentitels: in der geöffneten Aufgabe, im eigenen Fenster oder (markierte Aufgabe) öffnet sie dafür; danach direkt <kbd>/</kbd> tippen',
     'Ein Schrägstrich mitten im Wort (z. B. „YT/ Thumbnail“ oder eine Internetadresse) löst nichts aus',
     'Smarte Liste „Ungeplant“ (alles ohne Datum, nach Priorität): im Planungsmodus über das Augen-Symbol mit einem Klick anlegen',
+    'Einführung beim ersten Start: Ist DASC noch leer, stehen Beispiele aus dem Alltag drin (Haushalt, Einkaufen, Papierkram, Urlaub …) – mit Erklärungen in den Notizen und „Willkommen bei DASC“ in der Inbox; bei vorhandenen Daten nie',
+    'Einstellungen › Daten &amp; Sicherung › Einführung: entfernen löscht nur die Beispiele (Listen mit eigenen Aufgaben bleiben), hinzufügen ergänzt sie wieder, ohne etwas zu ersetzen',
     'Beispieldaten zum Ausprobieren unter Einstellungen → Daten &amp; Sicherung: Die eigenen Daten werden geparkt und zusätzlich gesichert, „Beispieldaten entfernen“ stellt sie exakt wieder her']],
   ['Seitenleiste (wie in Things)', ['Links die Ansichten: Inbox, Angepinnt, Heute, Backlog, Geplant, Ungeplant, Warten auf und Logbuch; darunter Listengruppen und Listen; unten „Planen“, Timer und Palette, Neue Liste, Backup und Einstellungen – rechts steht immer genau eine Ansicht, Titel und Trennzeilen in der Farbe der Liste',
     'Anzahl offener Aufgaben an jedem Eintrag; <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>8</kbd> wechselt zu Inbox, Angepinnt, Heute, Backlog, Geplant, Ungeplant, Warten auf und Logbuch',
@@ -10014,24 +10111,25 @@ function renderSettings() {
   const lb = +localStorage.getItem(LAST_BACKUP_KEY) || 0;
   const k = (x) => `<kbd>${x}</kbd>`;
   const GUIDE = [
-    ['Die Idee', `<p>Alles, was dir einfällt, landet zuerst in der <b>Inbox</b> – schnell und ohne nachzudenken. Danach bekommt jede Aufgabe ihren Platz: eine <b>Liste</b> für das Thema, eine <b>Priorität</b> für die Wichtigkeit und ein <b>Datum</b> oder einen Platz im <b>Backlog</b> für das Wann.</p>
-      <p>Der <b>Planungsmodus</b> zieht sich wie ein roter Faden durch: Er führt Schritt für Schritt durch genau diese Fragen, bis nichts mehr lose herumliegt.</p>`],
-    ['1 · Erfassen', `<p>Neue Aufgabe mit ${k('N')} oder über das Eingabefeld – in der Inbox muss sie noch nicht sortiert sein. Wer schon weiß, wohin sie gehört, tippt es gleich mit (z. B. /yt, /1, /morgen).</p>
+    ['Die Idee', `<p>Ob Haushalt, Papierkram oder Urlaubsplanung: DASC nimmt dir das Merken ab. Alles, was dir einfällt, landet zuerst in der <b>Inbox</b> – schnell und ohne nachzudenken. Danach bekommt jede Aufgabe ihren Platz: eine <b>Liste</b> für das Thema, eine <b>Priorität</b> für die Wichtigkeit und ein <b>Datum</b> oder einen Platz im <b>Backlog</b> für das Wann.</p>
+      <p>Der <b>Planungsmodus</b> zieht sich wie ein roter Faden durch: Er führt Schritt für Schritt durch genau diese Fragen, bis nichts mehr lose herumliegt.</p>
+      <p>Die Beispiele der <b>Einführung</b> (Wocheneinkauf, Zahnarzttermin, Steuerbelege …) zeigen das an Alltagsaufgaben. Entfernen lassen sie sich unter Daten &amp; Sicherung › Einführung – deine eigenen Aufgaben bleiben dabei stehen.</p>`],
+    ['1 · Erfassen', `<p>Neue Aufgabe mit ${k('N')} oder über das Eingabefeld – in der Inbox muss sie noch nicht sortiert sein. Wer schon weiß, wohin sie gehört, tippt es gleich mit (z. B. /haushalt, /1, /morgen).</p>
       <p><b>Ziel: Die Inbox ist leer.</b> Solange etwas drinliegt, steht die Zahl auf gelbem Grund. Die Inbox ist ein Eingangskorb, kein Aufbewahrungsort.</p>`],
-    ['2 · Einsortieren', `<p>Jede Aufgabe kommt in die <b>Liste ihres Themas</b> (z. B. SEA, LinkedIn, Website). Verwandte Listen fasst eine <b>Listengruppe</b> zusammen. Die Liste sagt <i>worum</i> es geht – nicht wie wichtig oder wann.</p>
+    ['2 · Einsortieren', `<p>Jede Aufgabe kommt in die <b>Liste ihres Themas</b> (z. B. Haushalt, Einkaufen, Papierkram &amp; Termine). Verwandte Listen fasst eine <b>Listengruppe</b> zusammen, etwa „Zuhause“ mit Haushalt und Einkaufen. Die Liste sagt <i>worum</i> es geht – nicht wie wichtig oder wann.</p>
       <p>Ziehen auf eine Liste in der Seitenleiste, Rechtsklick › „Verschieben …“ oder in der Inbox „Planen“ (Schnellplaner: Liste › Priorität › Wann).</p>`],
-    ['3 · Priorisieren', `<ul class="flist"><li><b>1 – hoch:</b> wichtig, hat Folgen, wenn es liegen bleibt</li><li><b>2 – mittel:</b> soll erledigt werden, aber nicht um jeden Preis sofort</li><li><b>3 – kann warten:</b> nett zu haben, wenn Luft ist</li></ul>
+    ['3 · Priorisieren', `<ul class="flist"><li><b>1 – hoch:</b> wichtig, hat Folgen, wenn es liegen bleibt (Kündigungsfrist, Reisepass prüfen)</li><li><b>2 – mittel:</b> soll erledigt werden, aber nicht um jeden Preis sofort (Winterreifen, Wocheneinkauf)</li><li><b>3 – kann warten:</b> nett zu haben, wenn Luft ist (Keller ausmisten, Fenster putzen)</li></ul>
       <p>Setzen mit ${k('1')} ${k('2')} ${k('3')} auf markierten Aufgaben, ${k('0')} entfernt sie. Möglichst jede Aufgabe bekommt eine Priorität – dann sortieren sich Backlog und „Ungeplant“ fast von selbst.</p>`],
-    ['4 · Einplanen: Datum oder Backlog', `<p><b>Datum</b>, wenn es einen festen Tag gibt (Termin, Frist, Zusage). Die Aufgabe steht dann unter „Geplant“ und erscheint am Tag selbst in „Heute“.</p>
-      <p><b>Backlog</b>, wenn es keinen festen Tag gibt, die Aufgabe aber als Nächstes drankommen soll – eine einzige Reihenfolge über alle Listen hinweg. Hineinlegen mit ${k('Alt')}+${k('B')}; neue Aufgaben sortieren sich nach Priorität ein.</p>
+    ['4 · Einplanen: Datum oder Backlog', `<p><b>Datum</b>, wenn es einen festen Tag gibt (Zahnarzttermin, Geburtstagsfeier, Kündigungsfrist). Die Aufgabe steht dann unter „Geplant“ und erscheint am Tag selbst in „Heute“.</p>
+      <p><b>Backlog</b>, wenn es keinen festen Tag gibt, die Aufgabe aber als Nächstes drankommen soll (Steuerbelege sammeln, Fahrradschlauch flicken) – eine einzige Reihenfolge über alle Listen hinweg. Hineinlegen mit ${k('Alt')}+${k('B')}; neue Aufgaben sortieren sich nach Priorität ein.</p>
       <p><b>Der Backlog bleibt kurz.</b> Er ist die Warteschlange für die nächsten Tage, keine zweite Ablage. Wird er zu lang, färbt sich die Zahl gelb (Grenze unter Allgemein › Verhalten): Zeit, Unwichtiges zurück in die Themenliste zu legen.</p>
-      <p>Alles andere bleibt ohne Datum in seiner Liste („Ungeplant“) – bewusst geparkt, nicht vergessen. Wartest du auf jemanden, gehört die Aufgabe nach <b>Warten auf</b>.</p>`],
+      <p>Alles andere bleibt ohne Datum in seiner Liste („Ungeplant“) – bewusst geparkt, nicht vergessen. Wartest du auf jemanden – etwa auf die Rückerstattung vom Online-Shop –, gehört die Aufgabe nach <b>Warten auf</b>.</p>`],
     ['5 · Abarbeiten', `<p>Gearbeitet wird in <b>Heute</b>: oben die Aufgaben für heute, darunter Angepinntes und der Backlog. Ist „Heute“ leer, holt ${k('Alt')}+${k('Umschalt')}+${k('B')} die nächste Aufgabe aus dem Backlog – oder ziehe sie nach oben.</p>
-      <p>Angepinnt ist für das, was dauerhaft im Blick bleiben soll, nicht für die Tagesplanung.</p>`],
+      <p>Angepinnt ist für das, was dauerhaft im Blick bleiben soll – wichtige Nummern und Fristen zum Beispiel –, nicht für die Tagesplanung.</p>`],
     ['6 · Der rote Faden: Planen', `<p>Der Planungsmodus geht dieselben Fragen der Reihe nach durch – zu öffnen über „Planen“ in der Seitenleiste oder ${k('Strg')}+${k('Umschalt')}+${k('P')}:</p>
       <ul class="flist"><li><b>① Einsortieren</b> – Inbox leeren</li><li><b>② Priorisieren</b> – alles ohne Priorität einstufen</li><li><b>③ Einplanen</b> – Datum, Backlog oder bewusst ungeplant lassen</li><li><b>④ Überblick</b> – Listen links, Geplant und Backlog rechts zum Nachjustieren</li><li><b>⑤ Durchsehen</b> – was lange niemand angefasst hat</li></ul>
       <p>Das <b>Durchsehen</b> holt Aufgaben aus den Themenlisten zurück, die seit einigen Wochen weder geändert noch bestätigt wurden (Rhythmus unter Allgemein › Verhalten). Pro Aufgabe eine kurze Entscheidung: passt so mit ${k('Enter')}, in den Backlog, auf heute oder löschen. So bleibt auch Geparktes auf dem Schirm, ohne dass du je alles auf einmal lesen musst.</p>`],
-    ['Ein sinnvoller Rhythmus', `<ul class="flist"><li><b>Morgens kurz:</b> Inbox leeren, „Heute“ zusammenstellen, bei Bedarf aus dem Backlog nachziehen</li><li><b>Tagsüber:</b> nur erfassen und abarbeiten – Einsortieren hat Zeit bis zur nächsten Planung</li><li><b>Einmal pro Woche:</b> Planungsmodus von ① bis ⑤ durchgehen, Backlog kürzen, Durchsehen erledigen</li><li><b>Faustregel:</b> Jede offene Aufgabe hat eine Liste, eine Priorität und entweder ein Datum, einen Backlog-Platz oder ist bewusst geparkt</li></ul>`]
+    ['Ein sinnvoller Rhythmus', `<ul class="flist"><li><b>Morgens kurz:</b> Inbox leeren, „Heute“ zusammenstellen, bei Bedarf aus dem Backlog nachziehen</li><li><b>Tagsüber:</b> nur erfassen und abarbeiten – Einsortieren hat Zeit bis zur nächsten Planung</li><li><b>Einmal pro Woche</b> (z. B. sonntags)<b>:</b> Planungsmodus von ① bis ⑤ durchgehen, Backlog kürzen, Durchsehen erledigen</li><li><b>Faustregel:</b> Jede offene Aufgabe hat eine Liste, eine Priorität und entweder ein Datum, einen Backlog-Platz oder ist bewusst geparkt</li></ul>`]
   ];
   const SECTIONS = {
     general: { label: 'Allgemein', icon: I.gear, desc: 'Aufbau des Hauptfensters und Verhalten der Aufgaben.',
@@ -10085,10 +10183,15 @@ function renderSettings() {
       return list.map((x) => { let n = 0; try { n = JSON.parse(x.data).filter((t) => !t.done).length; } catch (e) {}
         return `<div class="row snaprow"><span><b>${new Date(x.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</b> · ${x.kind === 'daily' ? 'Tagesstand' : x.kind === 'manual' ? 'vor Wiederherstellung' : 'automatisch'} · ${n} offene Aufgabe${n === 1 ? '' : 'n'}</span><button class="btn" data-snap="${x.at}">Wiederherstellen</button></div>`; }).join('');
     })()}</div>`)
+        + (demoOn() ? '' : card('Einführung', tutorialPresent()
+          ? `<p class="hint cardhint">Die Beispiele aus dem Alltag (Haushalt, Papierkram, Urlaub …) zeigen, wie DASC gedacht ist. Wenn du sie nicht mehr brauchst: Entfernt werden nur die Beispiele – Listen, in die du eigene Aufgaben gelegt hast, bleiben stehen.</p>
+      <div class="btnrow"><button class="btn" data-act="tutRemove">Einführung entfernen …</button></div>`
+          : `<p class="hint cardhint">Die Beispiele aus dem Alltag zeigen, wie DASC gedacht ist. Sie kommen zu deinen Daten dazu – nichts wird ersetzt – und lassen sich hier jederzeit wieder entfernen.</p>
+      <div class="btnrow"><button class="btn" data-act="tutAdd">Einführung hinzufügen</button></div>`))
         + card('Beispieldaten', (() => { const d = readJson(DEMO_KEY); return d
           ? `<p class="hint cardhint"><b>Beispieldaten sind aktiv.</b> Deine eigenen Daten sind seit ${new Date(d.since).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} geparkt${d.open !== undefined ? ` (${d.open} offene, ${d.done} erledigte Aufgaben)` : ''}. Sicherungen und Wiederherstellungspunkte pausieren solange.</p>
       <div class="btnrow"><button class="btn primary" data-act="demoEnd">Beispieldaten entfernen und meine Daten wiederherstellen</button><button class="btn" data-act="demoLoad">Beispieldaten neu laden</button></div>`
-          : `<p class="hint cardhint">Zum Ausprobieren: Marketing-Aufgaben mit Themenlisten, Prioritäten und Terminen. Deine eigenen Daten werden dabei nicht gelöscht, sondern geparkt und zusätzlich gesichert – „Beispieldaten entfernen“ stellt sie exakt wieder her.</p>
+          : `<p class="hint cardhint">Zum Ausprobieren oder Vorführen: nur die Beispiele aus dem Alltag, ohne deine Daten. Deine eigenen Daten werden dabei nicht gelöscht, sondern geparkt und zusätzlich gesichert – „Beispieldaten entfernen“ stellt sie exakt wieder her.</p>
       <div class="btnrow"><button class="btn" data-act="demoLoad">Beispieldaten laden …</button></div>`; })())
         + card('Speicherort', `<p class="hint cardhint">Alle Inhalte liegen lokal im Speicher von Microsoft Edge auf diesem Rechner. DASC sendet keine Daten ins Internet. Wer in Edge die Browserdaten löscht, löscht auch die Inhalte von DASC – dann hilft eine Sicherung.</p>
     <p class="hint cardhint" data-persist="${persistState}">Dauerhafter Speicher: ${{
@@ -10097,7 +10200,7 @@ function renderSettings() {
       unsupported: '<b>in diesem Browser nicht verfügbar</b>.',
       unknown: 'wird geprüft …' }[persistState]}</p>
     <p class="hint" style="margin:0">Wichtig: Unter <kbd>edge://settings/clearBrowsingDataOnClose</kbd> darf „Cookies und andere Websitedaten“ nicht eingeschaltet sein – sonst löscht Edge DASC bei jedem Schließen.</p>`, ' quiet') },
-    guide: { label: 'So arbeitest du', icon: I.book, desc: 'Das Konzept hinter DASC – ein schlichter Ablauf, der sich bewährt.',
+    guide: { label: 'So arbeitest du', icon: I.book, desc: 'Das Konzept hinter DASC – ein schlichter Ablauf für Alltag und Beruf.',
       body: GUIDE.map(([t, html]) => card(t, `<div class="guide">${html}</div>`)).join('') },
     keys: { label: 'Tastenkürzel', icon: I.keyboard, desc: 'Alles, was sich per Tastatur erledigen lässt.',
       body: keysHtml() },
@@ -10327,6 +10430,8 @@ app.addEventListener('click', async (e) => {
   if (act === 'offDel') { const x = offList().find((y) => y.id === b.dataset.id); offDel(b.dataset.id); render(); if (x) flash(`Entfernt: ${x.label || 'Frei'}`); return; }
   if (act === 'compWin') return openCompanion();
   if (act === 'demoLoad') { await demoLoad(); return; }
+  if (act === 'tutRemove') { await tutorialRemove(); return; }
+  if (act === 'tutAdd') { await tutorialAdd(); return; }
   if (act === 'demoEnd') { await demoEnd(); return; }
   if (act === 'export' && demoOn()) { flash('Beispieldaten aktiv – Sicherungen pausieren', 3000); return; }
   if (act === 'export') { (async () => { if (!archLoaded) await archReload(); download(JSON.stringify(exportObj(), null, 2), `dasc-alpha-backup_${stamp()}.json`); markBackup(); })(); return; }
