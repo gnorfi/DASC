@@ -396,8 +396,6 @@ section[hidden]{display:none}
 .nav-it .nl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-it .nc{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;flex-shrink:0}
 .nav-it .nab{display:none}
-/* Zahl in der Pille optisch mittig: Text auf Versalhöhe beschneiden (Segoe UI sitzt sonst zu tief) */
-@supports (text-box: trim-both cap alphabetic){ .nav-it .nc.over,.tgroup .gcount.over{text-box:trim-both cap alphabetic} }
 .nav-it .nc.over{font-variant-numeric:tabular-nums;color:#1A1A1A;font-weight:700;background:var(--c-inbox);border-radius:999px;padding:0 6px;line-height:1;display:inline-flex;align-items:center;justify-content:center;height:18px;min-width:18px;box-sizing:border-box}
 .navm .tgroup .gmore{margin-left:auto;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;color:var(--muted);opacity:0;transition:opacity .12s}
 .navm .tgroup .gmore svg{width:15px;height:15px}
@@ -443,7 +441,12 @@ section[hidden]{display:none}
 .dnavfoot .icon.boxed svg{width:17px;height:17px}
 .dnavfoot .nav-it.bkb.boxed.due::after{left:20px;top:5px}
 .dnavdock .sec > .secbar .sechead{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none}
-.dnavdock .sec > .secbar{padding:8px 2px 5px}
+.dnavdock .sec > .secbar{padding:7px 2px 5px}
+/* jeder Bereich als eigener Kasten – wie die Listen einer Listengruppe */
+.dnavdock{padding:6px 8px 6px}
+.dnavdock .sec{background:color-mix(in srgb, var(--ink) 4.5%, transparent);border:1px solid color-mix(in srgb, var(--ink) 7%, transparent);border-radius:10px;padding:0 8px 6px;margin:0 0 6px}
+.dnavdock .sec:last-child{margin-bottom:0}
+.dnavdock .sec > .secbar{padding-left:0;padding-right:0}
 .rail .dnavnew{display:flex;justify-content:center;padding:4px 0}
 .rail .dnavnew .nav-it{width:30px;height:28px;justify-content:center;padding:0}
 .rail .dnavnew .nav-it .nl{display:none}
@@ -479,6 +482,69 @@ body.nresizing *{cursor:col-resize!important}
 .navttl .navhead .gcount{color:var(--muted)!important}
 .navttl .navmore{color:var(--muted)}
 .navm .gblock .dsep{color:var(--muted)}
+.abs{display:flex;flex-direction:column;gap:4px;padding:2px 0}
+.absline{display:flex;align-items:baseline;gap:6px}
+.absbig{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.absbig.neg,.abstile.neg b{color:var(--c-list)}
+.absline span{font-size:12px;color:var(--muted)}
+.absbar{display:flex;height:6px;border-radius:999px;overflow:hidden;background:color-mix(in srgb, var(--muted) 22%, transparent)}
+.absbar i{display:block;height:100%}
+.absbar .tk{background:var(--c-std)}
+.absbar .pl{background:color-mix(in srgb, var(--c-std) 45%, transparent)}
+.abssub{font-size:11.5px;color:var(--muted)}
+.abswin .secbody{padding:4px 18px 18px;overflow:auto}
+.absyr{display:flex;align-items:center;gap:6px;margin:6px 0 12px}
+.absyr b{font-size:20px;font-weight:700;min-width:120px;text-align:center}
+.absnow{margin-left:6px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;font:inherit;font-size:11.5px;padding:2px 9px;cursor:pointer}
+.abstiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.abstile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb, var(--ink) 4.5%, transparent);border:1px solid color-mix(in srgb, var(--ink) 7%, transparent)}
+.abstile span{font-size:12px;color:var(--muted)}
+.abstile b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.abstile small{font-size:11px;color:var(--muted)}
+.abstile.ok b{color:var(--c-std)}
+.abscfg,.absform{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:14px 0 4px}
+.abscfg label,.absform label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.abscfg input,.absform input,.absform select,.absrow select{height:30px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:0 8px}
+.abscfg input[inputmode]{width:90px}
+.absdate{width:96px;font-variant-numeric:tabular-nums}
+.poffform .absdate,.offadd .absdate{height:28px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:0 8px}
+.absdate.bad{border-color:var(--c-list)!important}
+.absform input[data-absf="label"]{flex:1;min-width:140px}
+.absgrp{margin-top:16px}
+.absgrp h3{font-size:15px;font-weight:700;margin:0 0 4px}
+.absrow{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid color-mix(in srgb, var(--line) 60%, transparent);font-size:13px}
+.absrow .abslab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.absrow .absd{color:var(--muted);font-size:12px;white-space:nowrap}
+.absrow .absn{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:62px;text-align:right}
+.absrow.auto .nbtn{opacity:.5}
+.absrow .absd{min-width:132px;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+.absrow .abskind{min-width:70px;font-size:12px;font-weight:600}
+.absrow.k-vac .abskind{color:var(--c-std)}
+.absrow.k-half .abskind{color:color-mix(in srgb, var(--c-std) 70%, var(--muted))}
+.absrow.k-sick .abskind{color:var(--c-list)}
+.absrow.hol{color:var(--muted);font-size:12.5px;cursor:default}
+.absrow.hol .abskind{color:var(--muted);font-weight:500}
+.absrow.fut .absd::after{content:"";}
+.absrow .nbtn.ph{visibility:hidden}
+.absrest{font-style:normal;margin-left:8px;font-size:11px;color:var(--c-std);border:1px solid color-mix(in srgb, var(--c-std) 45%, transparent);border-radius:999px;padding:0 6px}
+.absrow .absd{min-width:168px}
+.absdup{font-style:normal;margin-left:8px;font-size:11px;color:var(--c-inbox);border:1px solid color-mix(in srgb, var(--c-inbox) 50%, transparent);border-radius:999px;padding:0 6px}
+.absrow em.absauto{font-style:normal;margin-left:6px}
+.absmon{margin:2px 0 10px}
+.absmon h4{display:flex;align-items:baseline;gap:10px;margin:12px 0 2px;font-size:14px;font-weight:700}
+.absmon h4 span{font-size:12px;font-weight:500;color:var(--muted)}
+.absmon.empty h4{color:var(--muted);font-weight:600;margin:6px 0 0}
+.absmon.now h4::after{content:"aktuell";font-size:10.5px;font-weight:600;color:var(--c-std);border:1px solid color-mix(in srgb, var(--c-std) 45%, transparent);border-radius:999px;padding:0 6px}
+.absrow .absauto{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px}
+.absrow.off{opacity:.55}
+.absrow[data-absrow]{cursor:pointer;border-radius:6px}
+.absrow[data-absrow]:hover{background:color-mix(in srgb, var(--ink) 5%, transparent)}
+.absrow.edit{background:color-mix(in srgb, var(--accent) 14%, transparent)}
+.absrow .nbtn{opacity:.5;flex-shrink:0}
+.absform.editing{padding:8px;margin-left:-8px;margin-right:-8px;border-radius:10px;background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.absrow select{height:26px;font-size:12px;padding:0 4px}
+.absempty{font-size:12.5px;color:var(--muted);margin:4px 0}
+.absnote{margin-top:16px}
 .tlacc{display:flex;align-items:center;gap:5px;margin-top:4px;padding:2px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;cursor:pointer}
 .tlacc:hover{color:var(--ink)} .tlacc svg{width:11px;height:11px} .tlacc b.neg{color:#E5484D} .tlacc b.pos{color:var(--ink)}
 /* Zeiterfassung im eigenen Fenster: links der Tag, rechts die Übersicht */
@@ -655,6 +721,13 @@ body.nresizing *{cursor:col-resize!important}
 .navm .gblock.gblock .sh:hover .shchev{opacity:1;color:var(--ink)}
 .navm .gblock.gblock .sh .shn{font-size:14px;font-weight:500;color:var(--muted);margin-left:8px;opacity:1}
 .navm .gblock.gblock .sh.shut{padding-bottom:2px}
+/* Anzahl auf der Grundlinie des Titels (mittig ausgerichtet wirkt die kleinere Zahl hochgestellt) */
+.navm .gblock.gblock :is(.dsep,.psec).sh{align-items:baseline}
+.navm .gblock.gblock .sh > .shchev{align-self:center}
+.navttl .navhead{align-items:baseline}
+.navttl .navhead > svg,.navttl .navhead > .gsort,.navttl .navhead > .gcount.over{align-self:center}
+.navm .gblock > .tgroup{align-items:baseline}
+.navm .gblock > .tgroup > svg,.navm .gblock > .tgroup > .gmore,.navm .gblock > .tgroup > .gcount.over,.navm .gblock > .tgroup > button{align-self:center}
 .navm .gblock.gblock .sh > .shlab,.navm .gblock.gblock .sh > .shchev{margin-left:0}
 .navm .gblock.gblock .sh > .shlab{font-weight:inherit;color:inherit}
 .navm .gblock.gblock .psec.sh{--shx:24px} .navm .gblock.gblock .dsep.sh{--shx:24px}
@@ -1037,6 +1110,7 @@ body.presizing *{cursor:col-resize!important}
 .pday.poff{background:color-mix(in srgb, var(--c-list) 15%, var(--surface));border-color:color-mix(in srgb, var(--c-list) 40%, var(--line))}
 .pday.poffwe{background:color-mix(in srgb, var(--c-list) 6%, color-mix(in srgb, var(--surface) 55%, var(--bg)))}
 .pday.poff .pdn{color:var(--c-list)}
+.pday.poff.phalf{background:color-mix(in srgb, var(--c-list) 7%, var(--surface));border-color:color-mix(in srgb, var(--c-list) 22%, var(--line))}
 .pday .plab{position:absolute;left:6px;right:6px;top:22px;font-size:10px;line-height:1.2;color:var(--c-list);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .pday.poff.droptarget{background:color-mix(in srgb, var(--c-list) 26%, var(--surface));border-color:var(--c-list)}
 .cday.off{color:var(--c-list);background:color-mix(in srgb, var(--c-list) 13%, transparent)}
@@ -1744,10 +1818,11 @@ function migrate(obj) {
   // Notizen und To-dos sind jetzt gemeinsam „Aufgaben“
   if (!Array.isArray(obj.layout)) obj.layout = ['tasks', 'palette'];
   const hadOld = obj.layout.includes('notes') || obj.layout.includes('todos');
-  obj.layout = obj.layout.map((k) => (k === 'notes' || k === 'todos') ? 'tasks' : k).filter((k, i, a) => ['tasks', 'palette', 'timer', 'time'].includes(k) && a.indexOf(k) === i);
+  obj.layout = obj.layout.map((k) => (k === 'notes' || k === 'todos') ? 'tasks' : k).filter((k, i, a) => ['tasks', 'palette', 'timer', 'time', 'abs'].includes(k) && a.indexOf(k) === i);
   for (const k of ['tasks', 'palette']) if (!obj.layout.includes(k)) obj.layout.push(k);
   if (!obj.layout.includes('timer')) obj.layout.splice(obj.layout.indexOf('tasks') + 1, 0, 'timer');
   if (!obj.layout.includes('time')) obj.layout.splice(obj.layout.indexOf('timer') + 1, 0, 'time');
+  if (!obj.layout.includes('abs')) obj.layout.splice(obj.layout.indexOf('time') + 1, 0, 'abs');
   if (obj.time && typeof obj.time !== 'object') delete obj.time;
   obj.collapsed = Object.assign({ palette: false, tasks: false, done: true, trash: true }, obj.collapsed || {});
   if (obj.collapsed.g_normal !== undefined && obj.collapsed.g_inbox === undefined) obj.collapsed.g_inbox = obj.collapsed.g_normal;
@@ -1767,9 +1842,20 @@ function migrate(obj) {
   if (obj.waitNames !== undefined && !Array.isArray(obj.waitNames)) delete obj.waitNames;
   if (obj.plannedGroup !== undefined && !['compact', 'week', 'month'].includes(obj.plannedGroup)) delete obj.plannedGroup;   // Gruppierung „Geplant“
   if (obj.plannedDays !== undefined && typeof obj.plannedDays !== 'boolean') delete obj.plannedDays;
+  if (obj.time && typeof obj.time === 'object' && obj.time.vac && typeof obj.time.vac === 'object') {
+    const off = Array.isArray(obj.offDays) ? obj.offDays.slice() : [], vac = { ...obj.time.vac }; let ch = false;
+    Object.entries(vac).forEach(([d, v]) => {
+      const kind = v === 'sick' ? 'sick' : +v === 1 ? 'vac' : +v === 0.5 ? 'half' : null;
+      if (!kind || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      if (!off.some((x) => x && x.from <= d && x.to >= d && x.kind === kind)) off.push({ id: 'off_t' + d.replace(/-/g, ''), from: d, to: d, label: { vac: 'Urlaub', half: '½ Urlaub', sick: 'Krank' }[kind], kind });
+      delete vac[d]; ch = true;
+    });
+    if (ch) { obj.offDays = off.sort((a, b) => (a.from < b.from ? -1 : 1)); obj.time = { ...obj.time, vac }; }
+  }
+  if (obj.absence !== undefined && (typeof obj.absence !== 'object' || !obj.absence)) delete obj.absence;
   if (obj.offDays !== undefined) {   // freie Tage: nur gültige Einträge
     obj.offDays = Array.isArray(obj.offDays) ? obj.offDays.filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.from) && /^\d{4}-\d{2}-\d{2}$/.test(x.to))
-      .map((x) => ({ id: String(x.id || 'off_' + Math.random().toString(36).slice(2, 9)), from: x.from <= x.to ? x.from : x.to, to: x.from <= x.to ? x.to : x.from, label: String(x.label || '').slice(0, 60), ...(['vac', 'half', 'other'].includes(x.kind) ? { kind: x.kind } : {}) })) : [];
+      .map((x) => ({ id: String(x.id || 'off_' + Math.random().toString(36).slice(2, 9)), from: x.from <= x.to ? x.from : x.to, to: x.from <= x.to ? x.to : x.from, label: String(x.label || '').slice(0, 60), ...(['vac', 'half', 'sick', 'other'].includes(x.kind) ? { kind: x.kind } : {}) })) : [];
   }
   ['offHolidays', 'offWeekend', 'offXmasHalf'].forEach((k) => { if (obj[k] !== undefined && typeof obj[k] !== 'boolean') delete obj[k]; });
   if (obj.offState !== undefined && typeof obj.offState !== 'string') delete obj.offState;
@@ -2078,7 +2164,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) flush
 
 window.addEventListener('storage', (e) => {
   if (e.key === KEY && !drag) {
-    const layoutSig = () => String(data.layout) + `|${data.palShow}|${data.timeShow}` + (isCompWin ? `|${compCfg().timer}|${compCfg().palette}` : '') + `|${navPref()}|${data.navRail}|${data.navW}`;   // Companion: Timer/Palette an- oder abgewählt
+    const layoutSig = () => String(data.layout) + `|${data.palShow}|${data.timeShow}|${data.absShow}` + (isCompWin ? `|${compCfg().timer}|${compCfg().palette}` : '') + `|${navPref()}|${data.navRail}|${data.navW}`;   // Companion: Timer/Palette an- oder abgewählt
     const oldLayout = layoutSig();
     data = load();
     if (editing()) renderSettings();
@@ -2086,7 +2172,8 @@ window.addEventListener('storage', (e) => {
     else if (isPalWin) renderPalette();
     else if (isTimerWin) {}
     else if (isTimeWin) renderTimeLog();
-    else if (!taskWinId) { if (layoutSig() !== oldLayout) renderMain(); else { renderPalette(); renderTasks(); } }
+    else if (isAbsWin) renderAbs();
+    else if (!taskWinId) { if (layoutSig() !== oldLayout) renderMain(); else { renderPalette(); renderTasks(); renderAbs(); renderTimeLog(true); } }
   }
   if (e.key === TASKS_KEY && !editing()) syncTasks();
   if (e.key === TRASH_KEY && !editing()) { trash = loadTrash(); renderTrash(); }
@@ -2259,7 +2346,7 @@ function compListsMenu(x, y) {
     { label: `<span class="micon">${I.paint}</span>Palette${chk(c.palette)}`, run: () => { compToggle('@palette'); isCompWin ? renderMain() : render(); again(); } });
   showMenu(x, y, 'Im Companion anzeigen', opts);
 }
-const isTimerWin = params.has('timerwin'), isPalWin = params.has('palwin'), isTimeWin = params.has('timewin'), isMiniWin = isTimerWin || isPalWin || isTimeWin;   // Timer bzw. Palette im eigenen Fenster
+const isTimerWin = params.has('timerwin'), isPalWin = params.has('palwin'), isTimeWin = params.has('timewin'), isAbsWin = params.has('abswin'), isMiniWin = isTimerWin || isPalWin || isTimeWin || isAbsWin;   // Timer bzw. Palette im eigenen Fenster
 let inlineSettings = false;
 const editing = () => isSettingsWindow || inlineSettings;
 let toastTimer = 0;
@@ -2289,13 +2376,18 @@ function renderTimeWindow() {
   document.title = 'Zeiterfassung';
   renderTimeLog(true);
 }
+function renderAbsWindow() {
+  app.innerHTML = `<div class="twin minwin abswin"><div class="secbar"><span class="twtitle">Abwesenheit</span></div><div class="secbody"><div id="absdash"></div></div></div>`;
+  document.title = 'Abwesenheit';
+  renderAbs();
+}
 function renderPalWindow() {
   app.innerHTML = `<div class="twin minwin"><div class="secbar"><span class="twtitle">Palette</span></div><div class="secbody"><div id="pal"></div></div></div>`;
   document.title = 'Palette';
   renderPalette();
 }
 function popSection(k) {
-  const w = k === 'time' ? window.open(location.pathname + '?timewin', 'dsc-time', winFeat('timewin2', 900, 640)) : k === 'timer' ? window.open(location.pathname + '?timerwin', 'dsc-timer', winFeat('timer', 340, 170)) : window.open(location.pathname + '?palwin', 'dsc-palette', winFeat('palwin', 380, 520));
+  const w = k === 'abs' ? window.open(location.pathname + '?abswin', 'dsc-abs', winFeat('abswin', 760, 680)) : k === 'time' ? window.open(location.pathname + '?timewin', 'dsc-time', winFeat('timewin2', 900, 640)) : k === 'timer' ? window.open(location.pathname + '?timerwin', 'dsc-timer', winFeat('timer', 340, 170)) : window.open(location.pathname + '?palwin', 'dsc-palette', winFeat('palwin', 380, 520));
   if (w) w.focus(); else flash('Das Fenster wurde blockiert');
 }
 function renderListWindow() {
@@ -2548,7 +2640,7 @@ function holidaysOf(y) {
   return (holCache[key] = h);
 }
 /* Art eines freien Tags: Urlaub und ½ Urlaub übernimmt die Zeiterfassung automatisch; „Sonstiges“ (Termin außer Haus, ältere Einträge) nicht */
-const OFF_KINDS = { vac: 'Urlaub', half: '½ Urlaub', other: 'Sonstiges' };
+const OFF_KINDS = { vac: 'Urlaub', half: '½ Urlaub', sick: 'Krank', other: 'Sonstiges' };
 const offKind = (x) => (x && OFF_KINDS[x.kind] ? x.kind : 'other');
 const offList = () => (Array.isArray(data.offDays) ? data.offDays : []).filter((x) => x && typeof x.from === 'string' && typeof x.to === 'string');
 function offInfo(k) {
@@ -2564,7 +2656,7 @@ const offDayTxt = (k) => { const d = parseD(k), z = (x) => String(x).padStart(2,
 // Rückfrage beim Planen auf einen freien Tag (heute und Vergangenes nicht: daran arbeitet man gerade)
 function offOk(k, n = 1) {
   if (!k || k <= todayStr()) return true;
-  const inf = offInfo(k); if (!inf.length) return true;
+  const inf = offInfo(k).filter((x) => !(x.kind === 'user' && offKind(x.entry) === 'half')); if (!inf.length) return true;   // ½ Urlaub: es wird trotzdem gearbeitet
   return confirm(`${offDayTxt(k)}: ${inf.map((x) => (x.kind === 'we' ? 'Wochenende' : `„${x.label}“`)).join(', ')}.\n\n${n > 1 ? n + ' Aufgaben' : 'Die Aufgabe'} trotzdem auf diesen Tag planen?`);
 }
 function offAdd(from, to, label, kind) {
@@ -2573,11 +2665,11 @@ function offAdd(from, to, label, kind) {
   if (!Array.isArray(data.offDays)) data.offDays = [];
   data.offDays.push({ id: 'off_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), from, to, label: String(label || '').trim().slice(0, 60) || OFF_KINDS[kind || 'vac'] || 'Urlaub', kind: OFF_KINDS[kind] ? kind : 'vac' });
   data.offDays.sort((a, b) => (a.from < b.from ? -1 : 1));
-  save(); return true;
+  save(); renderAbs(); renderTimeLog(true); return true;
 }
 function offOpt(k, on) { if (k === 'hol') data.offHolidays = !!on; else if (k === 'we') data.offWeekend = !!on; else if (k === 'xmas') data.offXmasHalf = !!on; save(); }
-function offSetKind(id, kind) { const x = offList().find((y) => y.id === id); if (!x || !OFF_KINDS[kind]) return; x.kind = kind; save(); }
-const offKindSel = (attr, cur) => `<select ${attr} aria-label="Art: Urlaub, halber Tag Urlaub oder Sonstiges" title="Urlaub und ½ Urlaub übernimmt die Zeiterfassung automatisch">${Object.entries(OFF_KINDS).map(([k, v]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
+function offSetKind(id, kind) { const x = offList().find((y) => y.id === id); if (!x || !OFF_KINDS[kind]) return; x.kind = kind; save(); renderAbs(); renderTimeLog(true); }
+const offKindSel = (attr, cur) => `<select ${attr} aria-label="Art: Urlaub, halber Tag Urlaub, krank oder Sonstiges" title="Urlaub, ½ Urlaub und Krank übernehmen Abwesenheit und Zeiterfassung automatisch">${Object.entries(OFF_KINDS).map(([k, v]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
 app.addEventListener('change', (e) => {
   if (editing() || !e.target.dataset || e.target.dataset.offopt === undefined) return;
   offOpt(e.target.dataset.offopt, e.target.checked); renderPlanOff(true); renderPlanCal();
@@ -2591,8 +2683,8 @@ app.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset
 app.addEventListener('input', (e) => {   // Formular beim Neuzeichnen nicht verlieren
   const k = e.target.dataset && e.target.dataset.off; if (!k || !offForm) return;
   offForm[k] = e.target.value; offForm.focus = `[data-off="${k}"]`;
-  if (k === 'from' && e.target.value) { const to = document.querySelector('[data-off="to"]'); if (to && (!to.value || to.value < e.target.value)) { to.value = e.target.value; offForm.to = e.target.value; } }
 });
+const offDateVal = (v) => (/^\d{4}-\d\d-\d\d$/.test(v || '') ? absShow(v) : v || '');   // im Formular: TT.MM.JJ oder der getippte Text
 // Rechtsklick auf einen Tag im Planungskalender: als frei eintragen bzw. Eintrag entfernen
 app.addEventListener('contextmenu', (e) => {
   const pd = e.target.closest && e.target.closest('#plancal .pday[data-day]'); if (!pd || !pd.dataset.day || pd.dataset.day === 'none') return;
@@ -2604,18 +2696,16 @@ app.addEventListener('contextmenu', (e) => {
 }, true);
 function offSettingsAdd() {
   const v = (k) => app.querySelector(`[data-soff="${k}"]`)?.value || '';
-  if (!v('from')) { flash('Bitte ein Datum wählen'); app.querySelector('[data-soff="from"]')?.focus(); return; }
-  offAdd(v('from'), v('to'), v('label'), v('kind') || 'vac'); flash(`Eingetragen: ${v('label').trim() || OFF_KINDS[v('kind') || 'vac']}`); render();
+  const from = absParse(v('from')), to = absParse(v('to'));
+  if (!from) { flash(v('from') ? 'Datum nicht erkannt – z. B. 3.11.25' : 'Bitte ein Datum eintragen'); app.querySelector('[data-soff="from"]')?.focus(); return; }
+  if (to === null) { flash('„Bis“ nicht erkannt – z. B. 7.11.25'); app.querySelector('[data-soff="to"]')?.focus(); return; }
+  offAdd(from, to || from, v('label'), v('kind') || 'vac'); flash(`Eingetragen: ${v('label').trim() || OFF_KINDS[v('kind') || 'vac']}`); render();
 }
 app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.soff !== undefined && editing()) { e.preventDefault(); offSettingsAdd(); } });
-app.addEventListener('input', (e) => {   // „Bis“ folgt „Von“, solange es leer oder früher ist
-  if (!editing() || !e.target.dataset || e.target.dataset.soff !== 'from' || !e.target.value) return;
-  const to = app.querySelector('[data-soff="to"]'); if (to && (!to.value || to.value < e.target.value)) to.value = e.target.value;
-});
 const PLAN_GROUPS = { compact: 'Kompakt: Morgen, Woche, Monate', week: 'Nach Kalenderwoche', month: 'Nach Monat' };
 function plannedGroup() { return PLAN_GROUPS[data.plannedGroup] ? data.plannedGroup : 'compact'; }
 function plannedDays() { return data.plannedDays === true; }
-function offDel(id) { data.offDays = offList().filter((x) => x.id !== id); save(); }
+function offDel(id) { data.offDays = offList().filter((x) => x.id !== id); save(); renderAbs(); renderTimeLog(true); }
 const offRangeTxt = (x) => (x.from === x.to ? offDayTxt(x.from) : `${offDayTxt(x.from)} – ${offDayTxt(x.to)}`);
 let offForm = null;   // { from, to, label } – offenes Eintragsformular im Planungsmodus
 let offSig = '';
@@ -2630,7 +2720,7 @@ function renderPlanOff(force) {
   offSig = sig;
   host.innerHTML = `<div class="poffbox">
     <div class="poffh"><span>${I.planned.replace('<svg', '<svg class="poffi"')}Freie Tage</span><button class="poffadd" data-act="offAdd" title="Urlaub, Brückentag, Termin außer Haus … – im Kalender rötlich, beim Planen eine Rückfrage (auch per Rechtsklick auf einen Tag)">${I.plus}<span>Eintragen</span></button></div>
-    ${offForm ? `<div class="poffform"><label>Von<input type="date" data-off="from" value="${offForm.from || ''}"></label><label>Bis<input type="date" data-off="to" value="${offForm.to || ''}"></label>
+    ${offForm ? `<div class="poffform"><label>Von<input class="absdate" data-off="from" data-absdate="from" value="${esc(offDateVal(offForm.from))}" placeholder="TT.MM.JJ" autocomplete="off" title="z. B. 3.11. oder 3.11.25 – ↑/↓ einen Tag, Umschalt+↑/↓ eine Woche"></label><label>Bis<input class="absdate" data-off="to" data-absdate="to" value="${esc(offDateVal(offForm.to))}" placeholder="TT.MM.JJ" autocomplete="off" title="z. B. 3.11. oder 3.11.25 – ↑/↓ einen Tag, Umschalt+↑/↓ eine Woche"></label>
       <input type="text" data-off="label" maxlength="60" placeholder="Urlaub" value="${esc(offForm.label || '')}" aria-label="Bezeichnung, z. B. Urlaub">${offKindSel('data-off="kind"', offForm.kind || 'vac')}
       <div class="poffbtns"><button class="btn" data-act="offSave">Speichern</button><button class="btn ghost" data-act="offCancel">Abbrechen</button></div></div>` : ''}
     ${rows.map((x) => x.hol
@@ -2645,8 +2735,10 @@ function renderPlanOff(force) {
 function offFormSave() {
   const host = document.getElementById('planoff'); if (!host || !offForm) return;
   const v = (k) => host.querySelector(`[data-off="${k}"]`)?.value || '';
-  if (!v('from')) { flash('Bitte ein Datum wählen'); host.querySelector('[data-off="from"]')?.focus(); return; }
-  offAdd(v('from'), v('to'), v('label'), v('kind') || 'vac');
+  const from = absParse(v('from')), to = absParse(v('to'));
+  if (!from) { flash(v('from') ? 'Datum nicht erkannt – z. B. 3.11.25' : 'Bitte ein Datum eintragen'); host.querySelector('[data-off="from"]')?.focus(); return; }
+  if (to === null) { flash('„Bis“ nicht erkannt – z. B. 7.11.25'); host.querySelector('[data-off="to"]')?.focus(); return; }
+  offAdd(from, to || from, v('label'), v('kind') || 'vac');
   const lab = v('label').trim() || OFF_KINDS[v('kind') || 'vac']; offForm = null;
   renderPlanOff(true); renderPlanCal(); flash(`Eingetragen: ${lab}`);
 }
@@ -2672,7 +2764,8 @@ function renderPlanCal() {
       const d = addDays(m, i), k = dstr(d), n = cnt[k] || 0, past = k < t0, first = (w === 0 && i === 0) || d.getDate() === 1;
       const inf = offInfo(k), offL = inf.filter((x) => x.kind !== 'we').map((x) => x.label).join(' · ');
       const tip = `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.` + (k === t0 ? ' · Heute' : '') + (offL ? ` · ${offL}` : '') + (n ? ` · ${n} ${k === t0 ? 'für heute' : 'geplant'}` : '');
-      cells += `<div class="pday${k === t0 ? ' today' : ''}${past ? ' past' : ''}${i > 4 ? ' pwe' : ''}${offL ? ' poff' : inf.length ? ' poffwe' : ''}" data-day="${past ? '' : k}" ${past ? 'title' : 'data-tip'}="${esc(tip)}">`
+      const halfOnly = !!offL && inf.every((x) => x.kind === 'we' || (x.kind === 'user' && offKind(x.entry) === 'half'));
+      cells += `<div class="pday${k === t0 ? ' today' : ''}${past ? ' past' : ''}${i > 4 ? ' pwe' : ''}${offL ? ' poff' + (halfOnly ? ' phalf' : '') : inf.length ? ' poffwe' : ''}" data-day="${past ? '' : k}" ${past ? 'title' : 'data-tip'}="${esc(tip)}">`
         + `<span class="pdn">${first ? `${d.getDate()}. ${MON[d.getMonth()]}` : d.getDate()}</span>${offL ? `<span class="plab">${esc(offL)}</span>` : ''}${n ? `<span class="pcnt">${n}</span>` : ''}</div>`;
     }
   }
@@ -2898,11 +2991,11 @@ function renderNav() {
   if (navFlyFor && navFlyFor.lg) navFlyFill();
 }
 const palShown = () => data.palShow !== false;   // Palette: bei neuen Nutzern aus, bei bestehenden Daten wie gewohnt an
-const dockKeys = () => data.layout.filter((k) => k !== 'tasks' && (k !== 'palette' || palShown()) && (k !== 'time' || data.timeShow === true));
-const SEC_LABEL = { timer: 'Timer', palette: 'Palette', time: 'Zeiterfassung' }, SEC_ICON = () => ({ timer: I.clock, palette: I.paint, time: I.timelog });
+const dockKeys = () => data.layout.filter((k) => k !== 'tasks' && (k !== 'palette' || palShown()) && (k !== 'time' || data.timeShow === true) && (k !== 'abs' || absShown()));
+const SEC_LABEL = { timer: 'Timer', palette: 'Palette', time: 'Zeiterfassung', abs: 'Abwesenheit' }, SEC_ICON = () => ({ timer: I.clock, palette: I.paint, time: I.timelog, abs: I.planned });
 function navDockHtml() {
   const sec = (k, label) => `<section class="sec${k === 'timer' ? ' timersec' : ''}" data-sec="${k}"><div class="secbar">${secToggle(k, label)}<button class="nbtn secpop" data-act="popSec" data-sec="${k}" title="${label} in eigenem Fenster öffnen" aria-label="${label} in eigenem Fenster öffnen">${I.pop}</button></div>`
-    + (coll(k) ? '' : k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : k === 'time' ? '<div class="secbody timebody"><div id="timelog"></div></div>' : '<div class="secbody"><div id="pal"></div></div>') + '</section>';
+    + (coll(k) ? '' : k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : k === 'time' ? '<div class="secbody timebody"><div id="timelog"></div></div>' : k === 'abs' ? '<div class="secbody absbody"><div id="abslog"></div></div>' : '<div class="secbody"><div id="pal"></div></div>') + '</section>';
   return (navRail() ? '' : `<div class="dnavdock">${dockKeys().map((k) => sec(k, SEC_LABEL[k])).join('')}</div>`)
     + `<div class="dnavdockr">${dockKeys().map((k) => `<button class="nav-it dockbtn${k === 'timer' && readTimer() ? ' run' : ''}" data-act="navDock" data-k="${k}" title="${SEC_LABEL[k]}" aria-haspopup="true"><span class="nic">${SEC_ICON()[k]}</span></button>`).join('')}</div>`;
 }
@@ -2917,7 +3010,7 @@ function renderNavFull() {
       <button class="icon boxed" data-act="settings" title="Einstellungen" aria-label="Einstellungen">${I.gear}</button>
       ${navRail() ? `<button class="icon" data-act="navRail" title="Seitenleiste ausklappen (Strg+Umschalt+L oder Klick auf den Rand)" aria-label="Seitenleiste ausklappen">${I.rail}</button>` : ''}</div>`;   // breit: einklappen per Klick auf den Rand
   renderNav(); updateBackupBadge();
-  if (!navRail()) { renderTimer(); renderPalette(); }
+  if (!navRail()) { renderTimer(); renderPalette(); renderAbs(); }
 }
 const TODAY_SECS = ['pinned', 'backlog'];
 function todaySecOrder() {   // Abschnitte unter „Heute“ (Seitenleiste): Angepinnt und Backlog, Reihenfolge per Rechtsklick
@@ -2957,8 +3050,8 @@ function navFlyFill() {
       + (mem.map((m) => navItemHtml(m, { n: navCount(m, open) }).replace(' ab"', '"').replace(' ab ', ' ')).join('') || '<p class="hint" style="margin:4px 8px">Noch keine Listen</p>');
   } else {
     f.className = 'navfly wide';
-    f.innerHTML = navFlyFor.k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : navFlyFor.k === 'time' ? '<div id="timelog"></div>' : '<div id="pal"></div>';
-    if (navFlyFor.k === 'timer') renderTimer(); else if (navFlyFor.k === 'time') renderTimeLog(true); else renderPalette();
+    f.innerHTML = navFlyFor.k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : navFlyFor.k === 'time' ? '<div id="timelog"></div>' : navFlyFor.k === 'abs' ? '<div id="abslog"></div>' : '<div id="pal"></div>';
+    if (navFlyFor.k === 'timer') renderTimer(); else if (navFlyFor.k === 'time') renderTimeLog(true); else if (navFlyFor.k === 'abs') renderAbs(); else renderPalette();
   }
 }
 function navFlyShow(anchor, what) {
@@ -2976,7 +3069,7 @@ function navFlyHide() {
   clearTimeout(navFlyT);
   const f = document.getElementById('navfly'); if (f) { f.hidden = true; f.innerHTML = ''; }
   navFlyFor = null;
-  if (!navRail()) { renderTimer(); renderPalette(); }   // Timer und Palette wieder in der breiten Leiste
+  if (!navRail()) { renderTimer(); renderPalette(); renderAbs(); }   // Timer und Palette wieder in der breiten Leiste
 }
 /* ---------- Hauptfenster: schmal als Seitenleiste, breit als Dashboard ---------- */
 const isWide = () => !taskWinId && !isListWin && !isMiniWin && !isCompWin && window.innerWidth >= 900;
@@ -3030,7 +3123,7 @@ function renderSections() {
   };
   const stack = (order) => order.map((k, i) => (i ? `<div class="divider" data-above="${order[i - 1]}" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Größe des Bereichs darüber ändern" title="Ziehen: Größe ändern · Doppelklick: zurücksetzen"></div>` : '') + sections[k]).join('');
   // sehr breites Fenster: Timer und Palette links als eigene Spalte, die Aufgaben daneben in voller Höhe
-  const lay = (isCompWin ? data.layout.filter((k) => k === 'tasks' || compCfg()[k]) : data.layout).filter((k) => (k !== 'palette' || palShown()) && (k !== 'time' || (data.timeShow === true && !isCompWin)));   // Companion: Timer und Palette nur, wenn gewählt
+  const lay = (isCompWin ? data.layout.filter((k) => k === 'tasks' || compCfg()[k]) : data.layout).filter((k) => (k !== 'palette' || palShown()) && (k !== 'time' || (data.timeShow === true && !isCompWin)) && k !== 'abs');   // Companion: Timer und Palette nur, wenn gewählt
   sc.innerHTML = (navOn() ? sections.tasks : sideNow ? `<div class="sidecol">${stack(lay.filter((k) => k !== 'tasks'))}</div>${sections.tasks}` : stack(lay))
     + '<p class="nohits" hidden>Keine Treffer.</p>';
   app.querySelector('.main')?.classList.toggle('searching', !!query);
@@ -3521,16 +3614,16 @@ function paintTimeSum() { try { paintTimeSum0(); } catch (err) { console.error('
 function paintTimeSum0() {
   const box = document.getElementById('timelog'); if (!box) return;
   const list = timeLoad(), day = tDayCur(), today = day === todayStr(), c = timeCfg(), wd = isWorkday(day), vac = wd ? dayVac(day) : 0;
-  const tgt = wd ? c.target : 0, tot = timeTotals(list, day) + vac * c.target, rest = tgt - tot;
+  const tgt = dayTarget(day), tot = timeTotals(list, day) + vac * tgt, rest = tgt - tot;
   const run = today && dayEntries(list, day).some((e) => !e.to);
   const t = box.querySelector('.tltot'); if (t) t.innerHTML = `<b>${hm(tot)}</b> <span>${tgt ? `von ${hm(tgt)} h` : 'h · ' + (offLabel(day) || 'Wochenende')}</span>`;
   const bar = box.querySelector('.tlbar i'); if (bar) { bar.style.width = (tgt ? Math.min(100, tot / tgt * 100) : 0) + '%'; bar.parentElement.classList.toggle('full', rest <= 0); }
   const s = box.querySelector('.tlsub');
-  if (s) s.textContent = wd && dayAbs(day) === 'sick' ? 'Krank – zählt als voller Tag' : vac === 1 ? 'Urlaub – zählt als voller Tag' : !tgt ? (tot ? 'alles Plus – kein Soll an diesem Tag' : 'kein Soll an diesem Tag') : rest <= 0 ? `Soll erreicht${rest < 0 ? ` · ${hm(-rest)} h mehr` : ''}${vac ? ' · mit ½ Urlaub' : ''}`
+  if (s) s.textContent = wd && vac && xmasHalf(day) ? (dayAbs(day) === 'sick' ? 'Krank – halber Arbeitstag gedeckt' : '½ Urlaub – Tag frei (halber Arbeitstag)') : wd && dayAbs(day) === 'sick' ? 'Krank – zählt als voller Tag' : vac === 1 ? 'Urlaub – zählt als voller Tag' : !tgt ? (tot ? 'alles Plus' : '') : rest <= 0 ? `Soll erreicht${rest < 0 ? ` · ${hm(-rest)} h mehr` : ''}${vac ? ' · mit ½ Urlaub' : ''}`
     : today ? `noch ${hm(rest)} h · Feierabend ca. ${tStr(tRound(nowMin() + rest))} Uhr` : `${hm(rest)} h fehlen`;
-  if (s && wd && dayAbsAuto(day)) { s.textContent += ' · aus dem Kalender'; s.title = 'Automatisch aus „Freie Tage“ – ändern über die Knöpfe oben oder in den Einstellungen'; }
+  if (s && wd && dayAbsAuto(day)) { s.textContent += ' · Heiligabend/Silvester automatisch'; s.title = 'Gilt automatisch als ½ Urlaub – abschaltbar in den Einstellungen unter „Freie Tage“'; }
   const acc = box.querySelector('.tlacc');
-  if (acc) { const b = timeBalance(list); acc.hidden = isTimeWin || b === null; if (b !== null) { acc.innerHTML = `Stundenkonto <b class="${b < 0 ? 'neg' : 'pos'}">${sgn(b)} h</b> · Übersicht ${I.pop}`; } }
+  if (acc) { const b = timeBalance(list); acc.hidden = isTimeWin || b === null; if (b !== null) { acc.innerHTML = `Konto <b class="${b < 0 ? 'neg' : 'pos'}">${sgn(b)} h</b>`; } }
   box.querySelectorAll('.tlrow.run .tldur').forEach((d) => { const e = list.find((x) => x.id === d.closest('.tlrow').dataset.tl); if (e) d.textContent = hm(Math.max(0, nowMin() - tMin(e.from))); });
 }
 setInterval(() => { if (document.getElementById('timelog')) { const n = document.querySelector('#timelog [data-tln="from"]'); if (n && n.dataset.auto && document.activeElement !== n) { const sf = timeSuggestFrom(timeLoad(), tDayCur()); if (sf !== null) n.value = tStr(sf); } paintTimeSum(); } }, 30000);
@@ -3744,25 +3837,29 @@ function timeAcc() {
 const isWorkday = (day) => !offInfo(day).some((x) => x.kind === 'we' || x.kind === 'hol');
 /* Abwesenheit aus dem Kalender: freie Tage der Art Urlaub/½ Urlaub, dazu Heiligabend und Silvester als ½ Urlaub (abschaltbar).
    Ein eigener Eintrag in der Zeiterfassung hat Vorrang; „Normaler Arbeitstag“ hebt den automatischen auf ('none'). */
-function autoAbs(day) {
-  if (!day || !isWorkday(day)) return '';
+const xmasHalf = (day) => data.offXmasHalf !== false && /-12-(24|31)$/.test(day);
+function absEntryKind(day) {   // aus den Einträgen: Krank vor Urlaub vor ½ Urlaub
   let a = '';
-  offList().forEach((x) => { if (day >= x.from && day <= x.to) { const k = offKind(x); if (k === 'vac') a = 'vac'; else if (k === 'half' && a !== 'vac') a = 'half'; } });
-  if (!a && data.offXmasHalf !== false && /-12-(24|31)$/.test(day)) a = 'half';
+  offList().forEach((x) => { if (day >= x.from && day <= x.to) { const k = offKind(x); if (k === 'sick') a = 'sick'; else if (k === 'vac' && a !== 'sick') a = 'vac'; else if (k === 'half' && !a) a = 'half'; } });
   return a;
 }
+function autoAbs(day) {
+  if (!day || !isWorkday(day)) return '';
+  return absEntryKind(day) || (xmasHalf(day) ? 'half' : '');
+}
 const dayAbs = (day) => { const v = timeAcc().vac[day]; return v === 'none' ? '' : v === 'sick' ? 'sick' : +v === 1 ? 'vac' : +v === 0.5 ? 'half' : autoAbs(day); };   // Urlaub, halber Tag Urlaub, krank
-const dayAbsAuto = (day) => { const v = timeAcc().vac[day]; return v === undefined && !!autoAbs(day); };
-const dayVac = (day) => ({ vac: 1, sick: 1, half: 0.5 }[dayAbs(day)] || 0);   // gutgeschriebener Anteil des Solls
+const dayAbsAuto = (day) => { const v = timeAcc().vac[day]; return v === undefined && isWorkday(day) && !absEntryKind(day) && xmasHalf(day); };   // nur Heiligabend/Silvester
+const dayVac = (day) => (dayAbs(day) && xmasHalf(day) ? 1 : { vac: 1, sick: 1, half: 0.5 }[dayAbs(day)] || 0);   // Anteil am Soll des Tages; an Heiligabend/Silvester deckt jeder Urlaub den halben Arbeitstag   // gutgeschriebener Anteil des Solls
 const ABS_LAB = { vac: 'Urlaub', half: '½ Urlaub', sick: 'Krank' };
-function monthSoll(k) { let n = 0; const [y, m] = k.split('-').map(Number); for (let d = new Date(y, m - 1, 1); d.getMonth() === m - 1; d = addDays(d, 1)) if (isWorkday(dstr(d))) n++; return n * timeCfg().target; }
+function monthSoll(k) { let n = 0; const [y, m] = k.split('-').map(Number); for (let d = new Date(y, m - 1, 1); d.getMonth() === m - 1; d = addDays(d, 1)) if (isWorkday(dstr(d))) n += xmasHalf(dstr(d)) ? 0.5 : 1; return n * timeCfg().target; }
 const monthQuote = (k) => { const q = +timeAcc().mq[k]; return Number.isFinite(q) && q > 0 ? q : null; };   // von Hand eingetragene Monatsquote
 /* Arbeitstage vom 1. Januar bis zum Stichtag (ohne Wochenenden, Feiertage und eingetragene freie Tage) */
 function workdaysUntil(day) { let n = 0; for (let d = parseD(day.slice(0, 4) + '-01-01'), e = parseD(day); d <= e; d = addDays(d, 1)) if (!offInfo(dstr(d)).length) n++; return n; }
-const dayTarget = (day) => (isWorkday(day) ? timeCfg().target : 0);
+/* Heiligabend und Silvester (Schalter an): halber Arbeitstag – Soll halbiert; der halbe Urlaubstag macht den Tag ganz frei */
+const dayTarget = (day) => (isWorkday(day) ? (xmasHalf(day) ? Math.round(timeCfg().target / 2) : timeCfg().target) : 0);
 function timeDays(list) {   // je erfasstem Tag: gearbeitet, Soll, Differenz, Quote, Kontostand danach
   const a = timeAcc(), today = todayStr();
-  const first = list.reduce((m, e) => (!m || e.day < m ? e.day : m), '') || today, auto = [];
+  const first = [...list.map((e) => e.day), ...offList().filter((x) => String(x.id).startsWith('off_t')).map((x) => x.from)].reduce((m, d) => (!m || d < m ? d : m), '') || today, auto = [];
   for (let d = parseD(first), e = parseD(today); d <= e; d = addDays(d, 1)) { const k = dstr(d); if (autoAbs(k) && dayAbs(k)) auto.push(k); }   // automatische Abwesenheit seit dem ersten Eintrag
   const days = [...new Set([...list.map((e) => e.day), ...Object.keys(a.vac).filter((d) => dayVac(d)), ...auto])].sort();
   let bal = a.startBal;
@@ -3882,11 +3979,216 @@ app.addEventListener('change', (e) => {
 app.addEventListener('keydown', (e) => { const f = e.target.closest && e.target.closest('#timedash [data-tdcfg]'); if (f && e.key === 'Enter') { e.preventDefault(); f.dispatchEvent(new Event('change', { bubbles: true })); } });
 
 /* Urlaub: ganzer oder halber Tag – zählt als gearbeitet (Quote 100 %) */
+/* Abwesenheit eines Tags aus der Zeiterfassung setzen: schreibt in die Abwesenheit (freie Tage). Zeiträume werden
+   an diesem Tag geteilt; „Normaler Arbeitstag“ hebt Heiligabend/Silvester mit 'none' auf */
 function setVac(day, v) {
+  const kind = v === 'sick' ? 'sick' : +v === 1 ? 'vac' : +v === 0.5 ? 'half' : '';
+  const out = [];
+  offList().forEach((x) => {
+    if (!(day >= x.from && day <= x.to) || !['vac', 'half', 'sick'].includes(offKind(x))) { out.push(x); return; }
+    if (x.from < day) out.push({ ...x, to: dstr(addDays(parseD(day), -1)) });
+    if (x.to > day) out.push({ ...x, id: x.id + '_' + day.replace(/-/g, ''), from: dstr(addDays(parseD(day), 1)) });
+  });
+  if (kind) out.push({ id: 'off_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), from: day, to: day, label: OFF_KINDS[kind], kind });
+  data.offDays = out.sort((a, b) => (a.from < b.from ? -1 : 1));
   const c = { ...(data.time || {}) }, vac = { ...(c.vac || {}) };
-  if (v) vac[day] = v; else if (autoAbs(day)) vac[day] = 'none'; else delete vac[day];   // automatischen Eintrag aus dem Kalender aufheben
-  c.vac = vac; data.time = c; save(); renderTimeLog(true);
+  delete vac[day]; if (!kind && autoAbs(day)) vac[day] = 'none';
+  c.vac = vac; data.time = c; save(); renderTimeLog(true); renderAbs();
 }
+/* ---------- Abwesenheit: Urlaub, ½ Urlaub und Krankheitstage – Jahresurlaub, genommen, geplant, übrig ----------
+   Die Einträge sind die freien Tage (Art Urlaub, ½ Urlaub, Krank); Planungsmodus und Zeiterfassung lesen dieselben Daten.
+   Gezählt werden Arbeitstage (ohne Wochenende und Feiertage), Heiligabend/Silvester als ½ Urlaub (abschaltbar). */
+const absShown = () => data.absShow !== false;
+function absCfg() {
+  const a = data.absence && typeof data.absence === 'object' ? data.absence : {}, n = parseFloat(String(a.days ?? '').replace(',', '.'));
+  return { days: Number.isFinite(n) && n >= 0 && n < 100 ? n : 30, since: /^\d{4}-\d\d-\d\d$/.test(a.since || '') ? a.since : '', expire: /^\d\d-\d\d$/.test(a.expire || '') ? a.expire : '', years: a.years && typeof a.years === 'object' ? a.years : {} };
+}
+function absSet(fn) { const a = { ...(data.absence || {}) }; a.years = { ...(a.years || {}) }; fn(a); data.absence = a; save(); renderAbs(); renderTimeLog(true); }
+const absNum = (v) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
+const absFmt = (n) => (Math.round(n * 2) / 2).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+const absDayKind = (day) => (timeAcc().vac[day] === 'none' ? '' : autoAbs(day));   // Arbeitstag mit Abwesenheit
+let absMemo = null;
+function absYear(y) {
+  const sig = JSON.stringify([data.offDays, data.absence, data.offXmasHalf, data.offHolidays, data.offState, (data.time || {}).vac, todayStr()]);
+  if (!absMemo || absMemo.sig !== sig) absMemo = { sig };
+  if (absMemo[y]) return absMemo[y];
+  const c = absCfg(), t0 = todayStr(), sy = c.since ? +c.since.slice(0, 4) : null;
+  let from = `${y}-01-01`; if (c.since && c.since > from) from = c.since;
+  let taken = 0, planned = 0, sick = 0, early = 0;
+  const months = Array.from({ length: 12 }, () => ({ vac: 0, sick: 0 })), dl = c.expire ? `${y}-${c.expire}` : `${y}-12-31`;
+  if (!sy || y >= sy) for (let d = parseD(from), e = parseD(`${y}-12-31`); d <= e; d = addDays(d, 1)) {
+    const k = dstr(d), a = absDayKind(k); if (!a) continue;
+    if (a === 'sick') { sick++; months[d.getMonth()].sick++; continue; }
+    const v = a === 'vac' && !xmasHalf(k) ? 1 : 0.5;   // Heiligabend/Silvester kosten höchstens ½ Tag
+    if (k <= t0) taken += v; else planned += v;
+    months[d.getMonth()].vac += v; if (k <= dl && absEntryKind(k)) early += v;
+  }
+  const yc = c.years[y] || {}, entAuto = absEntAuto(y), ent = absNum(yc.days) ?? entAuto;
+  const carryAuto = sy && y > sy ? Math.max(0, absYear(y - 1).rest) : 0, carryRaw = absNum(yc.carry) ?? carryAuto;
+  // Urlaub bis zum Verfallstag zählt zuerst gegen den Rest des Vorjahrs; danach verfällt, was vom Rest übrig ist
+  const carryUsed = Math.min(carryRaw, early), expired = c.expire && t0 > dl ? Math.max(0, carryRaw - carryUsed) : 0, carry = carryRaw - expired;
+  return (absMemo[y] = { y, ent, entAuto, carry, carryRaw, carryAuto, carryUsed, expired, taken, planned, sick, months, rest: ent + carry - taken - planned, before: !!sy && y < sy });
+}
+// Noch frei verplanbar in einem Jahr: übrig minus das, was im Folgejahr schon vom Rest genommen ist
+function absFree(y) {
+  const s = absYear(y), nx = absYear(y + 1), next = s.rest > 0 && !nx.before ? Math.min(s.rest, nx.carryUsed) : 0;
+  return { free: s.rest - next, next };
+}
+// Jahresurlaub: im Eintrittsjahr anteilig – ein Zwölftel je vollem Monat, auf halbe Tage gerundet
+function absEntAuto(y) {
+  const c = absCfg(); if (!c.since || +c.since.slice(0, 4) !== y) return c.days;
+  const m = +c.since.slice(5, 7), full = 12 - m + (c.since.slice(8) === '01' ? 1 : 0);
+  return Math.round(c.days * full / 12 * 2) / 2;
+}
+function absEntryDays(x, y) {   // Arbeitstage eines Eintrags im Jahr (½ Urlaub zählt halb)
+  const c = absCfg(); let from = x.from < `${y}-01-01` ? `${y}-01-01` : x.from; if (c.since && c.since > from) from = c.since;
+  const to = x.to > `${y}-12-31` ? `${y}-12-31` : x.to; let n = 0;
+  for (let d = parseD(from), e = parseD(to); d <= e; d = addDays(d, 1)) { const k = dstr(d); if (absDayKind(k) === offKind(x)) n += offKind(x) === 'half' || (offKind(x) === 'vac' && xmasHalf(k)) ? 0.5 : 1; }
+  return n;
+}
+let absY = null;
+function renderAbs() {
+  const box = document.getElementById('abslog'); if (box) box.innerHTML = absCompactHtml();
+  const dash = document.getElementById('absdash'); if (dash) { const f = dash.querySelector('[data-absf]:focus'); dash.innerHTML = absDashHtml(); if (f) dash.querySelector(`[data-absf="${f.dataset.absf}"]`)?.focus(); }
+}
+function absBar(s) {
+  const tot = Math.max(s.ent + s.carry, s.taken + s.planned, 0.5), w = (n) => Math.max(0, Math.min(100, n / tot * 100)).toFixed(1);
+  return `<div class="absbar" title="${absFmt(s.taken)} genommen · ${absFmt(s.planned)} geplant · ${absFmt(s.rest)} übrig"><i class="tk" style="width:${w(s.taken)}%"></i><i class="pl" style="width:${w(s.planned)}%"></i></div>`;
+}
+function absCompactHtml() {
+  const y = +todayStr().slice(0, 4), s = absYear(y), fr = absFree(y);
+  return `<div class="abs">
+    <div class="absline"><b class="absbig${fr.free < 0 ? ' neg' : ''}">${absFmt(fr.free)}</b><span>${Math.abs(fr.free) === 1 ? 'Urlaubstag' : 'Urlaubstage'} übrig ${y}</span></div>
+    ${absBar(s)}
+    <div class="abssub">${absFmt(s.taken)} genommen · ${absFmt(s.planned)} geplant · von ${absFmt(s.ent + s.carry)}${fr.next ? ` · ${absFmt(fr.next)} als Rest ${y + 1} verplant` : ''}</div>
+  </div>`;
+}
+function absDashHtml() {
+  const c = absCfg(), t0 = todayStr(), y = absY || +t0.slice(0, 4), s = absYear(y), yc = c.years[y] || {}, nx = absYear(y + 1);
+  const ed = absEditId ? offList().find((x) => x.id === absEditId) : null; if (absEditId && !ed) absEditId = null;
+  const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const inY = (x) => x.to >= `${y}-01-01` && x.from <= `${y}-12-31`;
+  const ents = offList().filter((x) => inY(x) && ['vac', 'half', 'sick'].includes(offKind(x)));
+  const overlap = (x) => ents.some((o) => o !== x && o.from <= x.to && o.to >= x.from);
+  const xm = [`${y}-12-24`, `${y}-12-31`].filter((d) => (!c.since || d >= c.since) && isWorkday(d) && !absEntryKind(d) && xmasHalf(d));
+  const sd = (iso) => offDayTxt(iso);   // Mi 05.01.27 – mit Jahr, damit nichts verwechselt wird
+  const rng = (x) => (x.from === x.to ? sd(x.from) : `${sd(x.from)} – ${sd(x.to)}`);
+  // Welche Urlaubstage kommen aus dem Rest des Vorjahrs? Der Reihe nach bis zum Verfallstag, wie in absYear gezählt
+  const fromRest = {}; { let left = s.carryUsed; const dl = c.expire ? `${y}-${c.expire}` : `${y}-12-31`, used = new Set();
+    ents.filter((x) => offKind(x) !== 'sick').sort((a, b) => (a.from < b.from ? -1 : 1)).forEach((x) => {
+      let n = 0, from = x.from < `${y}-01-01` ? `${y}-01-01` : x.from; if (c.since && c.since > from) from = c.since;
+      for (let d = parseD(from), e = parseD(x.to < dl ? x.to : dl); d <= e && left > 0; d = addDays(d, 1)) {
+        const k = dstr(d); if (used.has(k) || absDayKind(k) !== offKind(x)) continue;
+        const v = Math.min(left, offKind(x) === 'half' || xmasHalf(k) ? 0.5 : 1); used.add(k); n += v; left -= v;
+      }
+      if (n) fromRest[x.id] = n;
+    }); }
+  const tg = (n) => `${absFmt(n)} ${n === 1 ? 'Tag' : 'Tage'}`;
+  const KL = { vac: 'Urlaub', half: '½ Urlaub', sick: 'Krank' };
+  const row = (x) => { const k = offKind(x), n = absEntryDays(x, y), lab = x.label && x.label !== KL[k] ? x.label : '';
+    return `<div class="absrow k-${k}${x.from > t0 ? ' fut' : ''}${absEditId === x.id ? ' edit' : ''}" data-absrow="${x.id}" title="Klick: bearbeiten"><span class="absd">${rng(x)}</span><span class="abskind">${KL[k]}</span><span class="abslab">${esc(lab)}${fromRest[x.id] ? `<em class="absrest" title="Diese Tage werden vom Rest des Vorjahrs genommen">${fromRest[x.id] === n ? 'aus' : `davon ${absFmt(fromRest[x.id])} aus`} Rest ${y - 1}</em>` : ''}${overlap(x) ? '<em class="absdup" title="Überschneidet sich mit einem anderen Eintrag – Tage zählen trotzdem nur einmal">überschneidet sich</em>' : ''}</span><span class="absn">${tg(n)}</span><button class="nbtn" data-absedit="${x.id}" title="Bearbeiten" aria-label="Eintrag bearbeiten">${I.edit}</button><button class="nbtn" data-act="offDel" data-id="${x.id}" title="Eintrag entfernen" aria-label="Eintrag entfernen">${I.close}</button></div>`; };
+  const xrow = (d) => { const none = timeAcc().vac[d] === 'none'; return `<div class="absrow k-half auto${d > t0 ? ' fut' : ''}${none ? ' off' : ''}"><span class="absd">${sd(d)}</span><span class="abskind">½ Urlaub</span><span class="abslab">${d.endsWith('-24') ? 'Heiligabend' : 'Silvester'} <em class="absauto">automatisch</em></span><span class="absn">${none ? 'Arbeitstag' : tg(0.5)}</span><span class="nbtn ph"></span><button class="nbtn" data-absxm="${d}" title="${none ? 'Wieder als ½ Urlaub zählen' : 'Dieses Jahr als normalen Arbeitstag zählen'}" aria-label="umschalten">${none ? I.plus : I.close}</button></div>`; };
+  const hrow = (d, name) => `<div class="absrow hol${d > t0 ? ' fut' : ''}"><span class="absd">${sd(d)}</span><span class="abskind">Feiertag</span><span class="abslab">${esc(name)}</span><span class="absn"></span><span class="nbtn ph"></span><span class="nbtn ph"></span></div>`;
+  // Geplant oben, darunter der Jahresverlauf Januar bis Dezember mit Feiertagen
+  const fut = ents.filter((x) => x.from > t0 && offKind(x) !== 'sick');
+  const items = [...ents.map((x) => ({ d: x.from < `${y}-01-01` ? `${y}-01-01` : x.from, h: row(x) })), ...xm.map((d) => ({ d, h: xrow(d) })),
+    ...(data.offHolidays !== false ? Object.entries(holidaysOf(y)).map(([d, n]) => ({ d, h: hrow(d, n) })) : [])].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const months = MON.map((name, i) => {
+    const mk = `${y}-${String(i + 1).padStart(2, '0')}`, list = items.filter((it) => it.d.startsWith(mk)), ms = s.months[i];
+    const sum = [ms.vac ? `${tg(ms.vac)} Urlaub` : '', ms.sick ? `${ms.sick} ${ms.sick === 1 ? 'Tag' : 'Tage'} krank` : ''].filter(Boolean).join(' · ');
+    return `<div class="absmon${list.length ? '' : ' empty'}${mk === t0.slice(0, 7) ? ' now' : ''}"><h4>${name}${sum ? `<span>${sum}</span>` : ''}</h4>${list.map((it) => it.h).join('')}</div>`;
+  }).join('');
+  const tile = (lab, val, sub = '', cls = '') => `<div class="abstile${cls}"><span>${lab}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const expTxt = c.expire ? `${+c.expire.slice(3)}.${+c.expire.slice(0, 2)}.` : '';
+  const carrySub = s.carryRaw ? [`${absFmt(s.ent)} + ${absFmt(s.carry)} Rest aus ${y - 1}`, s.carryUsed ? `davon ${absFmt(s.carryUsed)} verplant` : '', s.expired ? `${absFmt(s.expired)} verfallen` : expTxt && s.carryRaw > s.carryUsed ? `Rest bis ${expTxt}` : ''].filter(Boolean).join(' · ') : `${absFmt(s.ent)} Jahresurlaub`;
+  const fr = absFree(y), restSub = fr.next ? `+ ${tg(fr.next)} als Rest ${y + 1} verplant` : s.rest > 0 && !nx.before ? `geht als Rest nach ${y + 1}` : '';
+  return `<div class="absyr"><button class="tlnav" data-absy="-1" title="Jahr davor" aria-label="Jahr davor">${I.chevLeft}</button><b>Urlaub ${y}</b><button class="tlnav" data-absy="1" title="Jahr danach" aria-label="Jahr danach">${I.chevRight}</button>${y !== +t0.slice(0, 4) ? `<button class="absnow" data-absy="0">Dieses Jahr</button>` : ''}</div>
+    ${s.before ? `<p class="absempty">Vor dem Eintrittsdatum (${offDayTxt(c.since)}) – hier zählt nichts.</p>` : ''}
+    <div class="abstiles">${tile('Anspruch', absFmt(s.ent + s.carry), carrySub)}${tile('Genommen', absFmt(s.taken))}${tile('Geplant', absFmt(s.planned), 'beantragt, noch offen')}${tile('Übrig', absFmt(fr.free), restSub, fr.free < 0 ? ' neg' : ' ok')}${tile('Krank', s.sick, s.sick === 1 ? 'Tag' : 'Tage')}</div>
+    ${absBar(s)}
+    <div class="abscfg">
+      <label>Jahresurlaub ${y}<input data-absc="days" inputmode="decimal" value="${absNum(yc.days) ?? ''}" placeholder="${absFmt(s.entAuto)}" title="Leer: ${s.entAuto !== c.days ? 'anteilig ab Eintritt' : 'Standard'} (${absFmt(s.entAuto)})" aria-label="Jahresurlaub ${y} in Tagen"></label>
+      <label>Rest aus ${y - 1}<input data-absc="carry" inputmode="decimal" value="${absNum(yc.carry) ?? ''}" placeholder="${absFmt(s.carryAuto)}" title="Leer: automatisch aus dem Vorjahr (${absFmt(s.carryAuto)})" aria-label="Resturlaub aus ${y - 1}"></label>
+      <label>Rest verfällt am<input class="absdate" data-absc="expire" value="${expTxt}" placeholder="nie" autocomplete="off" title="z. B. 31.3. – Urlaub bis dahin wird zuerst vom Rest des Vorjahrs genommen; was danach übrig ist, verfällt" aria-label="Resturlaub verfällt am"></label>
+      <label>Standard pro Jahr<input data-absc="def" inputmode="decimal" value="${absFmt(c.days)}" aria-label="Jahresurlaub als Standard"></label>
+      <label>Im Unternehmen seit<input class="absdate" data-absc="since" data-absdate value="${absShow(c.since)}" placeholder="TT.MM.JJ" autocomplete="off" aria-label="Eintrittsdatum"></label>
+    </div>
+    <div class="absform${ed ? ' editing' : ''}"><label>Von<input class="absdate" data-absf="from" data-absdate="from" value="${ed ? absShow(ed.from) : ''}" placeholder="TT.MM.JJ" autocomplete="off" title="z. B. 3.11. oder 3.11.25 – ↑/↓ einen Tag, Umschalt+↑/↓ eine Woche"></label><label>Bis<input class="absdate" data-absf="to" data-absdate="to" value="${ed ? absShow(ed.to) : ''}" placeholder="TT.MM.JJ" autocomplete="off" title="leer: wie „Von“ – ↑/↓ einen Tag, Umschalt+↑/↓ eine Woche"></label>${offKindSel('data-absf="kind"', ed ? offKind(ed) : 'vac')}<input type="text" data-absf="label" maxlength="60" value="${ed ? esc(ed.label || '') : ''}" placeholder="Bezeichnung (optional)" aria-label="Bezeichnung"><button class="btn" data-absadd>${ed ? 'Speichern' : I.plus + ' Eintragen'}</button>${ed ? '<button class="btn ghost" data-abscancel>Abbrechen</button>' : ''}</div>
+    <div class="absgrp"><h3>Geplant</h3>${fut.length || xm.some((d) => d > t0) ? [...fut.map((x) => ({ d: x.from, h: row(x) })), ...xm.filter((d) => d > t0).map((d) => ({ d, h: xrow(d) }))].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)).map((it) => it.h).join('') : '<p class="absempty">Nichts geplant.</p>'}</div>
+    <div class="absgrp"><h3>Jahresverlauf ${y}</h3>${months}</div>
+    <p class="hint absnote">Gezählt werden Arbeitstage – Wochenenden und Feiertage nicht. Urlaub bis zum Verfallstag wird zuerst vom Rest des Vorjahrs genommen. Einträge erscheinen auch im Planungsmodus (½ Urlaub heller und ohne Rückfrage) und in der Zeiterfassung.</p>`;
+}
+/* Datum im Abwesenheits-Fenster: 3.11., 3.11.25, 03.11.2025, 2025-11-03, 3 (Tag im aktuellen Monat), heute, gestern, morgen.
+   Ohne Jahr gilt das gezeigte Jahr; zweistellige Jahre werden 20xx. Angezeigt als TT.MM.JJ */
+const absShow = (iso) => (/^\d{4}-\d\d-\d\d$/.test(iso || '') ? `${iso.slice(8)}.${iso.slice(5, 7)}.${iso.slice(2, 4)}` : '');
+function absParse(text) {
+  const t = String(text || '').trim().toLowerCase(), now = new Date(), y0 = absY || now.getFullYear();
+  if (!t) return '';
+  if (t === 'heute') return todayStr(); if (t === 'gestern') return dstr(addDays(now, -1)); if (t === 'morgen') return dstr(addDays(now, 1));
+  let m, y, mo, d;
+  if ((m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [y, mo, d] = [+m[1], +m[2], +m[3]];
+  else if ((m = t.match(/^(\d{1,2})[.\/,](\d{1,2})\.?(?:(\d{2}|\d{4}))?$/))) [d, mo, y] = [+m[1], +m[2], m[3] ? +(m[3].length === 2 ? '20' + m[3] : m[3]) : y0];
+  else if ((m = t.match(/^(\d{2})(\d{2})(\d{2})?$/))) [d, mo, y] = [+m[1], +m[2], m[3] ? 2000 + +m[3] : y0];   // 031125
+  else if ((m = t.match(/^(\d{1,2})\.?$/))) [d, mo, y] = [+m[1], now.getMonth() + 1, y0];
+  else return null;
+  const x = new Date(y, mo - 1, d); return x.getMonth() === mo - 1 && x.getDate() === d ? dstr(x) : null;
+}
+let absEditId = null;   // Eintrag, der gerade im Formular bearbeitet wird
+function absAdd() {
+  const el = (k) => app.querySelector(`#absdash [data-absf="${k}"]`), v = (k) => el(k)?.value || '';
+  const from = absParse(v('from')), to = absParse(v('to'));
+  if (!from) { flash(v('from') ? 'Datum nicht erkannt – z. B. 3.11.25' : 'Bitte ein Datum eintragen'); el('from')?.focus(); el('from')?.select(); return; }
+  if (to === null) { flash('„Bis“ nicht erkannt – z. B. 7.11.25'); el('to')?.focus(); el('to')?.select(); return; }
+  const kind = v('kind') || 'vac', end = to && to > from ? to : from, lab = v('label') || OFF_KINDS[kind];
+  if (absEditId) {   // Eintrag ändern
+    const x = offList().find((y) => y.id === absEditId); absEditId = null;
+    if (x) { Object.assign(x, { from, to: end, kind, label: lab }); data.offDays.sort((a, b) => (a.from < b.from ? -1 : 1)); save(); renderAbs(); renderTimeLog(true); flash(`Geändert: ${lab} · ${offRangeTxt(x)}`); }
+  } else { offAdd(from, end, lab, kind); flash(`Eingetragen: ${lab} · ${offRangeTxt({ from, to: end })}`); }
+  el('from')?.focus();   // gleich den nächsten Eintrag – Art wieder „Urlaub“
+}
+// ↑/↓ verstellt um einen Tag (Umschalt: eine Woche); leeres „Bis“ startet bei „Von“. Beim Verlassen wird das Datum sauber geschrieben
+app.addEventListener('keydown', (e) => {
+  const t = e.target; if (!t.dataset || t.dataset.absdate === undefined || !['ArrowUp', 'ArrowDown'].includes(e.key) || e.altKey || e.ctrlKey) return;
+  e.preventDefault();
+  const fromEl = t.closest('.absform, .poffform, .offadd')?.querySelector('[data-absdate="from"]');
+  let iso = absParse(t.value) || (t.dataset.absdate === 'to' && absParse(fromEl?.value)) || todayStr();
+  if (absParse(t.value)) iso = dstr(addDays(parseD(iso), (e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 7 : 1)));
+  t.value = absShow(iso); t.classList.remove('bad'); t.dispatchEvent(new Event('input', { bubbles: true }));
+}, true);
+app.addEventListener('focusin', (e) => { const t = e.target; if (t.dataset && t.dataset.absdate !== undefined && t.value) t.select(); });   // Tippen ersetzt das vorgeschlagene Datum
+app.addEventListener('focusout', (e) => {
+  const t = e.target; if (!t.dataset || t.dataset.absdate === undefined || t.dataset.absc !== undefined) return;
+  const iso = absParse(t.value);
+  t.classList.toggle('bad', iso === null);
+  if (iso) t.value = absShow(iso);
+  if (iso) t.dispatchEvent(new Event('input', { bubbles: true }));
+  if (t.dataset.absdate === 'from' && iso) { const to = t.closest('.absform, .poffform, .offadd')?.querySelector('[data-absdate="to"]'), ti = to && absParse(to.value); if (to && (!ti || ti < iso)) { to.value = absShow(iso); to.classList.remove('bad'); to.dispatchEvent(new Event('input', { bubbles: true })); } }
+});
+app.addEventListener('click', (e) => {
+  const dash = e.target.closest && e.target.closest('#absdash'); if (!dash) return;
+  const yb = e.target.closest('[data-absy]'); if (yb) { const t = +todayStr().slice(0, 4), d = +yb.dataset.absy; absY = d ? (absY || t) + d : null; if (absY === t) absY = null; renderAbs(); return; }
+  if (e.target.closest('[data-absadd]')) { absAdd(); return; }
+  if (e.target.closest('[data-abscancel]')) { absEditId = null; renderAbs(); return; }
+  const eb = e.target.closest('[data-absedit]') || (!e.target.closest('select, button') && e.target.closest('[data-absrow]'));
+  if (eb) { absEditId = eb.dataset.absedit || eb.dataset.absrow; renderAbs(); const f = app.querySelector('#absdash [data-absf="from"]'); f?.focus(); f?.select(); return; }
+  const xb = e.target.closest('[data-absxm]');
+  if (xb) { const d = xb.dataset.absxm; if (timeAcc().vac[d] === 'none') { const c = { ...(data.time || {}) }, vac = { ...(c.vac || {}) }; delete vac[d]; c.vac = vac; data.time = c; save(); renderAbs(); renderTimeLog(true); } else setVac(d, 0); }
+});
+app.addEventListener('change', (e) => {
+  const t = e.target; if (!t.dataset) return;
+  if (t.dataset.absc !== undefined) {
+    const k = t.dataset.absc, y = absY || +todayStr().slice(0, 4), n = absNum(t.value);
+    absSet((a) => {
+      if (k === 'def') { if (n !== null && n >= 0) a.days = n; }
+      else if (k === 'expire') { const m = t.value.trim().match(/^(\d{1,2})\.(\d{1,2})\.?$/); if (m && +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31) a.expire = `${String(+m[2]).padStart(2, '0')}-${String(+m[1]).padStart(2, '0')}`; else if (!t.value.trim() || /^nie$/i.test(t.value.trim())) delete a.expire; else flash('Bitte als Tag.Monat, z. B. 31.3.'); }
+      else if (k === 'since') { const iso = absParse(t.value); if (iso) a.since = iso; else if (!t.value.trim()) delete a.since; else flash('Datum nicht erkannt – z. B. 15.10.25'); }
+      else { const yc = { ...(a.years[y] || {}) }; if (n === null || t.value.trim() === '') delete yc[k]; else yc[k] = n; if (Object.keys(yc).length) a.years[y] = yc; else delete a.years[y]; }
+    });
+    return;
+  }
+  if (t.dataset.offkind !== undefined && !editing()) { offSetKind(t.dataset.offkind, t.value); flash(`Art: ${OFF_KINDS[t.value]}`); }
+});
+app.addEventListener('keydown', (e) => { const t = e.target; if (e.key === 'Escape' && absEditId && t.closest && t.closest('#absdash')) { e.preventDefault(); e.stopPropagation(); absEditId = null; renderAbs(); app.querySelector('#absdash [data-absf="from"]')?.focus(); return; } if (e.key !== 'Enter' || !t.dataset) return; if (t.dataset.absf !== undefined) { e.preventDefault(); absAdd(); } else if (t.dataset.absc !== undefined) { e.preventDefault(); t.dispatchEvent(new Event('change', { bubbles: true })); } });
 function vacMenu(x, y, day) {
   if (!isWorkday(day)) { flash('Wochenende oder Feiertag – dafür braucht es keinen Eintrag'); return; }
   const v = dayAbs(day), ck = (on) => (on ? '<span class="mcheck">✓</span>' : '');
@@ -6322,7 +6624,7 @@ function renderTasks0() {
       const rowsOf = (list) => list.map((t) => taskHtml(t, { open: !!t.open && openKey[t.id] === 'v:planned', smart: true })).join('');
       const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
       const byDay = (list) => list.reduce((acc, t) => { const l = acc[acc.length - 1]; if (l && l.day === t.when) l.list.push(t); else acc.push({ day: t.when, list: [t] }); return acc; }, []);
-      return `<div class="gblock g-planned pg-${mode}${days ? ' pg-days' : ''}">` + head + (closed ? '' : secs.map((sec) => shHead('p|' + sec.key, esc(sec.label), mode !== 'week' && sec.list.length > 1 ? sec.list.length : '', sec.list, { cls: 'psec' }) + (shShut('p|' + sec.key, sec.list) ? '' : sec.key === 'morgen'
+      return `<div class="gblock g-planned pg-${mode}${days ? ' pg-days' : ''}">` + head + (closed ? '' : secs.map((sec) => shHead('p|' + sec.key, esc(sec.label), sec.list.length, sec.list, { cls: 'psec' }) + (shShut('p|' + sec.key, sec.list) ? '' : sec.key === 'morgen'
         ? `<div class="tasklist ptomorrow" data-list="v:planned">${rowsOf(sec.list)}</div>`
         : days ? byDay(sec.list).map((x) => { const d = parseD(x.day); return `<div class="pdsep">${WDL[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.</div><div class="tasklist pdaylist" data-list="v:planned">${rowsOf(x.list)}</div>`; }).join('')
         : `<div class="tasklist pgrplist" data-list="v:planned">${rowsOf(sec.list)}</div>`)).join('')) + '</div>';
@@ -10778,7 +11080,7 @@ let sTab = localStorage.getItem('dscboard.settingsTab') || 'general';
 // Ein anderes Fenster möchte einen bestimmten Bereich zeigen (z. B. „Alle Tastenkürzel …“): das offene Einstellungsfenster springt mit
 window.addEventListener('storage', (e) => { if (isSettingsWindow && e.key === 'dscboard.settingsTab' && e.newValue && e.newValue !== sTab) { sTab = e.newValue; render(); } });
 const FEATURES = [
-  ['Grundlagen', ['Seitenleiste unten: „Neue Liste“ klein über dem Planungsmodus, Planungsmodus, Backup und Einstellungen als Knöpfe mit Rahmen, Timer/Zeiterfassung/Palette mit fetten Titeln. Listengruppen klappen nur über den Pfeil oder das Ordner-Symbol – ein Klick auf den Namen zeigt die Gruppe', 'Zwischenüberschriften (Gruppen in Geplant, Ungeplant, Backlog, Warten auf, Mit Datum/Ohne Datum): Klick klappt auf und zu, der Zustand bleibt gespeichert; der Pfeil sitzt in der Spalte der Kästchen, der Text bündig mit den Aufgabentiteln. Enthält eine zugeklappte Gruppe eine geöffnete oder neue Aufgabe, geht sie von selbst auf; die Suche zeigt immer alles', 'Einstellungen › „So arbeitest du“: kurze Anleitung zum Konzept – Inbox leeren, Themenlisten, Prioritäten, Datum oder Backlog, Planungsmodus als roter Faden',
+  ['Grundlagen', ['Seitenleiste unten: Timer, Zeiterfassung, Abwesenheit und Palette als eigene Kästen; Zahlen in den gelben Pillen nach den Maßen der Schrift mittig, die Anzahl neben Überschriften auf deren Grundlinie, in „Geplant“ an jeder Gruppe (auch 1)', 'Seitenleiste unten: „Neue Liste“ klein über dem Planungsmodus, Planungsmodus, Backup und Einstellungen als Knöpfe mit Rahmen, Timer/Zeiterfassung/Palette mit fetten Titeln. Listengruppen klappen nur über den Pfeil oder das Ordner-Symbol – ein Klick auf den Namen zeigt die Gruppe', 'Zwischenüberschriften (Gruppen in Geplant, Ungeplant, Backlog, Warten auf, Mit Datum/Ohne Datum): Klick klappt auf und zu, der Zustand bleibt gespeichert; der Pfeil sitzt in der Spalte der Kästchen, der Text bündig mit den Aufgabentiteln. Enthält eine zugeklappte Gruppe eine geöffnete oder neue Aufgabe, geht sie von selbst auf; die Suche zeigt immer alles', 'Einstellungen › „So arbeitest du“: kurze Anleitung zum Konzept – Inbox leeren, Themenlisten, Prioritäten, Datum oder Backlog, Planungsmodus als roter Faden',
     'Läuft komplett offline als eigenes Edge-Fenster – keine Installation, keine Datenübertragung',
     'Schmale Seitenleiste oder, im breiten Fenster bzw. im Browser, Dashboard-Ansicht', 'Heller und dunkler Modus folgen Windows',
     'Merkt sich Position und Größe aller Fenster: Planen, Companion, Aufgaben- und weitere Fenster öffnen dort, wo sie zuletzt waren – maximiert oder an den Rand gedockt füllen sie wieder dieselbe Fläche; neue Aufgabenfenster übernehmen die Größe des zuletzt genutzten. Das Hauptfenster (Verknüpfung) merkt sich Edge selbst, auch maximiert', 'Bereiche einklappbar und per Trennlinie in der Höhe ziehbar', 'Suche über alles mit <kbd>Strg</kbd>+<kbd>F</kbd>']],
@@ -10839,12 +11141,20 @@ const FEATURES = [
     '<kbd>Enter</kbd>, <kbd>Tab</kbd> oder <kbd>→</kbd> übernimmt, <kbd>←</kbd> oder <kbd>Rücktaste</kbd> im leeren Feld geht einen Schritt zurück, Klick auf einen Eintrag wählt ihn',
     'Aus der Inbox gestartet geht es danach gleich mit der nächsten Inbox-Aufgabe weiter (Zähler „2/5“); mehrere markierte Aufgaben nacheinander; Rechtsklick auf die Inbox → „Inbox durchgehen“',
     'Gespeichert wird erst nach dem letzten Schritt – <kbd>Esc</kbd> bricht ohne Änderung ab, ein <kbd>Strg</kbd>+<kbd>Z</kbd> nimmt eine eingeordnete Aufgabe ganz zurück']],
-  ['Freie Tage', ['Jeder Eintrag hat eine Art: Urlaub, ½ Urlaub oder Sonstiges (z. B. Termin außer Haus). Urlaub und ½ Urlaub übernimmt die Zeiterfassung automatisch („aus dem Kalender“); ältere Einträge stehen auf Sonstiges und lassen sich in den Einstellungen umstellen', 'Urlaub, Brückentage oder Termine außer Haus eintragen: im Planungsmodus unter dem Kalender („Eintragen“: von, bis, Bezeichnung – Enter speichert), per Rechtsklick auf einen Tag oder unter Einstellungen › Allgemein › „Freie Tage“',
+  ['Freie Tage', ['Datum überall gleich tippen (Planungsmodus, Einstellungen, Abwesenheit): 3.11., 3.11.25 oder 031125, angezeigt als TT.MM.JJ; ↑/↓ einen Tag, Umschalt+↑/↓ eine Woche, „Bis“ folgt „Von“, ungültige Daten werden rot markiert', 'Jeder Eintrag hat eine Art: Urlaub, ½ Urlaub, Krank oder Sonstiges (z. B. Termin außer Haus). Urlaub, ½ Urlaub und Krank zählen in Abwesenheit und Zeiterfassung; ältere Einträge stehen auf Sonstiges und lassen sich umstellen. Tage mit ½ Urlaub sind im Kalender heller und lassen sich ohne Rückfrage planen', 'Urlaub, Brückentage oder Termine außer Haus eintragen: im Planungsmodus unter dem Kalender („Eintragen“: von, bis, Bezeichnung – Enter speichert), per Rechtsklick auf einen Tag oder unter Einstellungen › Allgemein › „Freie Tage“',
     'Solche Tage sind im Kalender rötlich und tragen ihre Bezeichnung in der Kachel; auch im kleinen Kalender (Strg+D) markiert, mit Bezeichnung beim Darüberfahren',
     'Feiertage automatisch für jedes Jahr berechnet (Ostern und davon abhängige Tage wie Pfingsten jedes Jahr neu): bundesweit, mit Bundesland (Einstellungen › Allgemein › „Freie Tage“) auch regionale wie Fronleichnam oder Reformationstag',
     'Die Liste unter dem Kalender zeigt eigene Einträge und die Feiertage der nächsten 90 Tage nach Datum, als „Mi 23.12.26“; Vergangenes fällt heraus',
     'Wer auf einen freien Tag, Feiertag oder ein Wochenende plant – Ziehen, Planen-Menü, kleiner Kalender, Schnellplaner oder /Datum –, bekommt eine Rückfrage; Abbrechen plant nicht. Heute und Vergangenes ohne Rückfrage',
     'Feiertage und Wochenende lassen sich abschalten; Einträge mit × oder per Rechtsklick entfernen']],
+  ['Abwesenheit', ['Eigener Bereich in der Seitenleiste: Urlaubstage übrig im laufenden Jahr, genommen, geplant (beantragt, noch offen) und Krankheitstage – „Übersicht und eintragen“ öffnet das Fenster',
+    'Im Fenster je Jahr: Anspruch (Jahresurlaub plus Rest aus dem Vorjahr), genommen, geplant, übrig, krank; oben „Geplant“, darunter der Jahresverlauf Januar bis Dezember mit Urlaub, Krankheit und Feiertagen (dezent) und je Monat der Summe; überschneidende Einträge sind markiert',
+    'Resturlaub: Urlaub im neuen Jahr wird zuerst vom Rest des Vorjahrs genommen – „Rest verfällt am“ (z. B. 31.3.) lässt den nicht genutzten Rest danach verfallen; „Übrig“ zeigt, was im Jahr noch frei verplanbar ist – schon im Folgejahr vom Rest genommene Tage stehen klein darunter („+ 1 Tag als Rest 2027 verplant“). Der automatische ½ Tag an Heiligabend/Silvester verbraucht keinen Rest. Am Eintrag selbst steht „aus Rest 2026“ (bzw. „davon … aus Rest“); alle Daten mit Jahr (Di 05.01.27)',
+    'Jahresurlaub als Standard (30) und je Jahr änderbar; im Eintrittsjahr anteilig (ein Zwölftel je vollem Monat); der Rest des Vorjahrs wird automatisch übertragen und lässt sich überschreiben',
+    'Gezählt werden Arbeitstage – Wochenenden und Feiertage nicht; Heiligabend und Silvester automatisch als ½ Urlaub (je Jahr abwählbar)',
+    'Datum tippen wie 3.11., 3.11.25 oder 031125 – ohne Jahr gilt das gezeigte Jahr, angezeigt als TT.MM.JJ; ↑/↓ verstellt um einen Tag, Umschalt+↑/↓ um eine Woche; „Bis“ folgt „Von“. Enter trägt ein und springt zurück ins erste Feld, die Art steht wieder auf Urlaub',
+    'Bearbeiten: Klick auf einen Eintrag (oder den Stift) füllt das Formular – Speichern ändert ihn, Esc oder Abbrechen bricht ab; × entfernt. Heiligabend und Silvester kosten auch in einem Urlaubszeitraum höchstens einen halben Tag',
+    'Dieselben Einträge wie „Freie Tage“ im Planungsmodus und die Abwesenheit der Zeiterfassung – alles bleibt synchron; ausblendbar unter Einstellungen › Allgemein › Freie Tage']],
   ['Geplant', ['Gruppierung per Rechtsklick auf die Überschrift „Geplant“ › „Gruppierung“: Kompakt (Standard) – Morgen, Diese Woche, Nächste Woche, Später im laufenden Monat, dann je Monat (mit Jahr, wenn nicht dieses); Nach Kalenderwoche; Nach Monat',
     'Das Datum steht klein an jeder Zeile; mit „Wochentage als Überschriften“ gibt es stattdessen je Tag eine Zwischenüberschrift wie „Montag, 14.12.“',
     'Zwischen zwei Aufgaben abgelegt übernimmt eine Aufgabe das Datum der Aufgabe darüber (ganz oben: der darunter); die Anzahl steht an jedem Abschnitt; gilt auch im Planungsmodus']],
@@ -10915,7 +11225,7 @@ const FEATURES = [
     'Enter im leeren Listenpunkt: eingerückt eine Ebene zurück, sonst weiter als Fließtext',
     'Leertaste im leeren Listenpunkt rückt eine Ebene tiefer, Rücktaste am Anfang eines eingerückten Punkts wieder zurück',
     'Links mit <kbd>Strg</kbd>+<kbd>K</kbd>, Rechtsklick zum Bearbeiten oder Kopieren', 'Zeitstempel über „⋯“ genau an der Cursorstelle – in Titel, Notizen oder Checklistenpunkt (Format JJJJ-MM-TT, hh:mm)', 'Notizbereich in der Höhe begrenzbar; im eigenen Fenster wächst er mit dem Fenster – Checkliste und Knöpfe stehen immer unten']],
-  ['Zeiterfassung', ['Abwesenheit aus dem Kalender: freie Tage der Art Urlaub oder ½ Urlaub, dazu Heiligabend und Silvester als ½ Urlaub (Einstellungen › Freie Tage, abschaltbar). Ein eigener Eintrag hat Vorrang, „Normaler Arbeitstag“ hebt den automatischen auf', 'Einschalten unter Einstellungen › Allgemein: Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem übertragen',
+  ['Zeiterfassung', ['Urlaub, ½ Urlaub und Krank kommen aus der Abwesenheit, Heiligabend und Silvester zählen automatisch als ½ Urlaub (abschaltbar). Die Knöpfe Urlaub, ½ Urlaub und Krank schreiben in die Abwesenheit; „Normaler Arbeitstag“ nimmt den Tag heraus und teilt dafür einen Zeitraum', 'Heiligabend und Silvester sind halbe Arbeitstage (halbes Soll); der halbe Urlaubstag macht sie ganz frei, „Normaler Arbeitstag“ heißt dort halbes Soll arbeiten', 'Einschalten unter Einstellungen › Allgemein: Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem übertragen',
     'Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter – der Beginn ist vorgeschlagen (jetzt auf 15 Minuten gerundet bzw. das Ende des letzten Eintrags); eine laufende Tätigkeit endet, wenn die nächste beginnt',
     'Klick auf die Tätigkeit kopiert sie, Rechtsklick bearbeitet (dort auch Löschen), Klick auf „läuft“ trägt das Ende ein; Haken links = übertragen, zählt weiter mit, über der Liste ausblendbar',
     'Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten im 15-Minuten-Raster, der Vorschlag auf Höhe des Felds – Mausrad oder ↑/↓ dreht, Klick übernimmt und springt weiter',
@@ -11246,7 +11556,7 @@ function renderSettings() {
       </div>
     </div>`).join('');
 
-  const LAYOUT_LABELS = { palette: 'Palette (Farben, Grafiken, Texte)', tasks: 'Aufgaben', timer: 'Timer (Countdown)', time: 'Zeiterfassung' };
+  const LAYOUT_LABELS = { palette: 'Palette (Farben, Grafiken, Texte)', tasks: 'Aufgaben', timer: 'Timer (Countdown)', time: 'Zeiterfassung', abs: 'Abwesenheit (Urlaub, Krank)' };
   const layout = data.layout.map((k, i) => `
     <div class="row dnd layoutRow">${handle(LAYOUT_LABELS[k])}<span>${LAYOUT_LABELS[k]}</span></div>`).join('');
   const card = (title, body, extra = '') => `<section class="scard${extra}"><h2>${title}</h2>${body}</section>`;
@@ -11296,11 +11606,11 @@ function renderSettings() {
       <select data-revweeks aria-label="Durchsehen-Rhythmus">${[1, 2, 3, 4, 6, 8, 12].map((n) => `<option value="${n}"${n === reviewWeeks() ? ' selected' : ''}>alle ${n === 1 ? 'Woche' : n + ' Wochen'}</option>`).join('')}</select></label>
       <label class="row toggle"><span><b>Backlog-Grenze</b><br><small>Liegen mehr Aufgaben im Backlog, färbt sich die Zahl an der Überschrift dezent – Zeit zum Ausmisten. Was länger nicht drankam, zurück in die Themenliste. Beliebige Zahl eintragen, 0 schaltet den Hinweis aus.</small></span>
       <span class="blwrap"><input type="number" min="0" max="999" step="1" inputmode="numeric" data-bllimit value="${blLimit()}" aria-label="Backlog-Grenze (Anzahl Aufgaben, 0 = aus)"><span>${blLimit() ? 'Aufgaben' : 'aus'}</span></span></label>`)
-        + card('Freie Tage', `<p class="hint cardhint">Tage, an denen du nichts planen willst: im Kalender rötlich mit Bezeichnung, beim Planen auf so einen Tag kommt eine Rückfrage. Eintragen hier, im Planungsmodus unter dem Kalender oder per Rechtsklick auf einen Tag.</p>
+        + card('Freie Tage', `<label class="row toggle"><span><b>Abwesenheit anzeigen</b><br><small>Bereich in der Seitenleiste: Urlaubstage übrig, genommen, geplant, Krankheitstage – mit Übersicht, Jahresurlaub und Einträgen im eigenen Fenster</small></span><input type="checkbox" data-setting="absShow"${absShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label><p class="hint cardhint">Tage, an denen du nichts planen willst: im Kalender rötlich mit Bezeichnung, beim Planen auf so einen Tag kommt eine Rückfrage. Eintragen hier, im Planungsmodus unter dem Kalender oder per Rechtsklick auf einen Tag.</p>
       <label class="row toggle"><span><b>Feiertage</b></span><input type="checkbox" data-offopt="hol"${data.offHolidays !== false ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
       <label class="row toggle"><span><b>Bundesland</b><br><small>für regionale Feiertage wie Fronleichnam oder Reformationstag</small></span><select data-offstate aria-label="Bundesland">${Object.entries(OFF_STATES).map(([k, v]) => `<option value="${k}"${(data.offState || '') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <label class="row toggle"><span><b>Wochenende</b><br><small>Samstag und Sonntag ebenfalls mit Rückfrage</small></span><input type="checkbox" data-offopt="we"${data.offWeekend !== false ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
-      <div class="row offadd"><label>Von<input type="date" data-soff="from"></label><label>Bis<input type="date" data-soff="to"></label>
+      <div class="row offadd"><label>Von<input class="absdate" data-soff="from" data-absdate="from" value="" placeholder="TT.MM.JJ" autocomplete="off" title="z. B. 3.11. oder 3.11.25 – ↑/↓ einen Tag, Umschalt+↑/↓ eine Woche"></label><label>Bis<input class="absdate" data-soff="to" data-absdate="to" value="" placeholder="TT.MM.JJ" autocomplete="off" title="z. B. 3.11. oder 3.11.25 – ↑/↓ einen Tag, Umschalt+↑/↓ eine Woche"></label>
         <input type="text" data-soff="label" maxlength="60" placeholder="Urlaub" aria-label="Bezeichnung, z. B. Urlaub">${offKindSel('data-soff="kind"', 'vac')}<button class="btn" data-act="offSAdd">${I.plus} Eintragen</button></div>
       <label class="row toggle"><span><b>Heiligabend und Silvester als ½ Urlaub</b><br><small>fallen sie auf einen Werktag, trägt die Zeiterfassung automatisch einen halben Tag Urlaub ein – einzelne Tage dort änderbar</small></span><input type="checkbox" data-offopt="xmas"${data.offXmasHalf !== false ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
       ${offList().length ? `<div class="offlist">${offList().map((x) => `<div class="poffrow"><span class="pofflab">${esc(x.label || 'Frei')}</span>${offKindSel(`data-offkind="${x.id}"`, offKind(x))}<span class="poffd">${offRangeTxt(x)}${x.to < todayStr() ? ' · vorbei' : ''}</span><button class="nbtn" data-act="offDel" data-id="${x.id}" title="Eintrag entfernen" aria-label="Eintrag entfernen">${I.close}</button></div>`).join('')}</div>` : ''}`)
@@ -11615,7 +11925,7 @@ app.addEventListener('click', async (e) => {
    Pop-ups (Planen, Companion, Aufgabe, Liste, Timer, Palette, Einstellungen) öffnen gleich an der zuletzt genutzten Stelle und Größe.
    Maximiert oder an den Bildschirmrand gedockt wird gemerkt und als „ganzer Arbeitsbereich“ bzw. dieselbe Fläche wiederhergestellt
    (echtes Maximieren kann eine Webseite nicht auslösen). Das Hauptfenster kommt aus der Verknüpfung – das merkt sich Edge selbst. */
-const WIN_KEY = 'palette.win.' + (isSettingsWindow ? 'settings' : taskWinId ? 'note.' + taskWinId : isPlanWin ? 'plan' : isListWin ? 'todos' : isCompWin ? 'companion' : isTimerWin ? 'timer' : isTimeWin ? 'timewin2' : isPalWin ? 'palwin' : 'main');
+const WIN_KEY = 'palette.win.' + (isSettingsWindow ? 'settings' : taskWinId ? 'note.' + taskWinId : isPlanWin ? 'plan' : isListWin ? 'todos' : isCompWin ? 'companion' : isTimerWin ? 'timer' : isTimeWin ? 'timewin2' : isAbsWin ? 'abswin' : isPalWin ? 'palwin' : 'main');
 function winSaved(kind) { try { const g = JSON.parse(localStorage.getItem('palette.win.' + kind) || 'null'); return g && g.w >= 160 && g.h >= 100 ? g : null; } catch (e) { return null; } }
 // Merkmale für window.open: gemerkte Position und Größe (Innenmaß), maximiert = ganzer Arbeitsbereich des Bildschirms
 function winFeat(kind, w, h, fallback) {
@@ -11663,7 +11973,27 @@ app.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.code === 'KeyP' && !isPlanWin && !editing()) { e.preventDefault(); openPlan(); }
 });
-function render() { hideMenu(); editing() ? renderSettings() : taskWinId ? renderTaskWindow() : isListWin ? renderListWindow() : isTimerWin ? renderTimerWindow() : isTimeWin ? renderTimeWindow() : isPalWin ? renderPalWindow() : renderMain(); }
+/* Zahl in den gelben Pillen optisch mittig: aus den Glyphenmaßen der tatsächlich verwendeten Schrift berechnet
+   (Ziffern sitzen in Segoe UI tiefer als die Mitte der Zeile) – unabhängig von Edge-Version und Schrift */
+const pillCache = {};
+function pillFix(el) {
+  const cs = getComputedStyle(el); if (cs.display === 'none') return;
+  const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, key = font + '|' + cs.lineHeight;
+  if (!(key in pillCache)) {
+    const c = pillFix.c || (pillFix.c = document.createElement('canvas').getContext('2d')); c.font = font;
+    const m = c.measureText('0123456789'), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent;
+    const L = cs.lineHeight === 'normal' ? fa + fd : parseFloat(cs.lineHeight);
+    const base = (L - (fa + fd)) / 2 + fa, ink = base - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    pillCache[key] = Number.isFinite(ink) ? Math.round((L / 2 - ink) * 20) / 10 : 0;   // doppelt: Flex richtet mittig aus
+  }
+  const p = pillCache[key];
+  el.style.paddingTop = p > 0 ? p + 'px' : ''; el.style.paddingBottom = p < 0 ? -p + 'px' : '';
+}
+let pillT = 0;
+const pillAll = () => { pillT = 0; document.querySelectorAll('.nc.over, .gcount.over').forEach(pillFix); };
+new MutationObserver(() => { if (!pillT) pillT = requestAnimationFrame(pillAll); }).observe(document.body, { childList: true, subtree: true });
+document.fonts && document.fonts.ready.then(() => { Object.keys(pillCache).forEach((k) => delete pillCache[k]); pillAll(); });
+function render() { hideMenu(); editing() ? renderSettings() : taskWinId ? renderTaskWindow() : isListWin ? renderListWindow() : isTimerWin ? renderTimerWindow() : isTimeWin ? renderTimeWindow() : isAbsWin ? renderAbsWindow() : isPalWin ? renderPalWindow() : renderMain(); }
 render();
 })();
 </script>
