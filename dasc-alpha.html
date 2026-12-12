@@ -465,9 +465,9 @@ body.nresizing *{cursor:col-resize!important}
 .tw2 > div{overflow:auto;min-height:0}
 @media (max-width: 640px){ .tw2{grid-template-columns:1fr;height:auto} .tw2 > div{overflow:visible} }
 .td{font-size:12.5px;color:var(--ink)}
-.tdkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.tdk{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb, var(--ink) 5%, transparent)}
-.tdk span{font-size:11.5px;color:var(--muted)} .tdk b{font-size:20px;font-variant-numeric:tabular-nums} .tdk small{font-size:11px;color:var(--muted)}
+.tdkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin-bottom:10px}
+.tdk{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:10px;background:color-mix(in srgb, var(--ink) 5%, transparent)}
+.tdk span{font-size:11.5px;color:var(--muted)} .tdk b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap} .tdk small{font-size:11px;color:var(--muted)}
 .tdk.neg b,.tdk.qlow b{color:#E5484D} .tdk.qok b{color:var(--accent)} .tdk.qtop b{color:var(--accent)}
 .tdbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .tdbar .tlmore svg{width:12px;height:12px}
@@ -482,16 +482,26 @@ body.nresizing *{cursor:col-resize!important}
 .tdhead,.tdrow{display:grid;grid-template-columns:78px 64px 70px minmax(90px,1fr) 64px;align-items:center;column-gap:10px}
 .tdhead{font-size:11px;color:var(--muted);padding:0 8px 4px;border-bottom:1px solid var(--line)}
 .tdhead span:nth-child(n+2):not(:nth-child(4)),.tdrow > span:nth-child(n+2):not(:nth-child(4)){text-align:right}
-.tdmon{margin-top:10px}
-.tdmh{display:flex;align-items:center;gap:10px;padding:4px 8px}
-.tdmh b{font-size:13px} .tdmh span{color:var(--muted);font-size:11.5px;margin-left:auto}
+.tdmon{margin-top:8px}
+.tdmh{display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:8px 8px 0 0;background:color-mix(in srgb, var(--ink) 5%, transparent);padding:2px 6px 0 2px}
+.tdmt{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:4px 6px;border-radius:6px;white-space:nowrap;flex:0 0 auto}
+.tdmt svg{width:12px;height:12px;transition:transform .15s} .tdmon.shut .tdmt svg{transform:rotate(-90deg)}
+.tdmt b{font-size:13px} .tdmt span{font-size:11.5px;color:var(--muted);margin-left:4px}
+.tdms{display:grid;grid-template-columns:78px 64px 70px minmax(90px,1fr) 64px;column-gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-weight:600;padding:2px 8px 6px;border-radius:0 0 8px 8px;background:color-mix(in srgb, var(--ink) 5%, transparent)}
+.tdms .tdd{font-weight:500;color:var(--muted);font-size:11.5px}
+.tdms > span:nth-child(2),.tdms > span:nth-child(3),.tdms > span:nth-child(5),.tdwk > span:nth-child(2),.tdwk > span:nth-child(3),.tdwk > span:nth-child(5){text-align:right}
+.tdwk{display:grid;grid-template-columns:78px 64px 70px minmax(90px,1fr) 64px;column-gap:10px;align-items:center;padding:6px 8px 2px;margin-top:4px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;border-bottom:1px dashed color-mix(in srgb, var(--ink) 14%, transparent)}
+.tdwk .tdd{font-weight:600;color:var(--ink)} .tdwk .tdq b{font-size:11.5px}
+.tdx.neg,.tdwk .tdx.neg,.tdms .tdx.neg{color:#E5484D}
 .tdrow{width:100%;border:0;background:none;color:var(--ink);font:inherit;padding:4px 8px;border-radius:6px;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums;min-height:26px}
 .tdrow:hover{background:color-mix(in srgb, var(--ink) 6%, transparent)}
 .tdrow.on{background:color-mix(in srgb, var(--accent) 14%, transparent)}
 .tdrow.tdtoday{color:var(--muted)}
 .tdx.pos{color:var(--ink)} .tdx.neg{color:#E5484D}
 .tdq{position:relative;display:flex;align-items:center;gap:8px;height:16px}
-.tdq .trk{flex:0 0 72px;height:6px;border-radius:3px;background:color-mix(in srgb, var(--ink) 10%, transparent);overflow:hidden}
+.tdq .trk{position:relative;flex:0 0 78px;height:6px;border-radius:3px;background:color-mix(in srgb, var(--ink) 10%, transparent)}
+.tdq .trk s{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.55;text-decoration:none}
+.tdlegend s{display:inline-block;width:1px;height:10px;background:var(--ink);opacity:.55;margin-left:6px}
 .tdq i{display:block;height:100%;border-radius:3px}
 .tdq b{font-weight:600;font-size:12px} .tdq.qlow b{color:#E5484D} .tdq em{font-style:normal;color:var(--muted);font-size:11.5px}
 .tdb{color:var(--muted)}
@@ -3614,11 +3624,14 @@ app.addEventListener('focusin', (e) => {
   setTimeout(() => { if (document.activeElement === inp) tpkOpen(inp); }, 0);
 });
 app.addEventListener('focusout', (e) => { if (tpk && e.target === tpk.inp) setTimeout(() => { if (tpk && document.activeElement !== tpk.inp) tpkClose(); }, 0); });
-app.addEventListener('input', (e) => {   // getippte Zeit: Rad folgt
-  if (!tpk || e.target !== tpk.inp) return;
-  const m = parseTime(tpk.inp.value); if (m === null) return;
-  let j = tpk.items.findIndex((x) => x >= m); if (j < 0) j = tpk.items.length - 1;
-  tpkShow(j, true, false);
+app.addEventListener('input', (e) => {   // wer tippt, braucht das Rad nicht mehr
+  if (tpk && e.target === tpk.inp) tpkClose();
+});
+/* Getippte Zeit beim Verlassen des Felds sauber schreiben: 0830 → 08:30 (gerundet wie eingestellt) */
+app.addEventListener('focusout', (e) => {
+  const inp = e.target.closest && e.target.closest('#timelog [data-tln="from"], #timelog [data-tln="to"]'); if (!inp) return;
+  const v = inp.value.trim(); if (!v) return;
+  const m = parseTime(v); if (m !== null) { const s = tStr(tRound(m)); if (s !== inp.value) { inp.value = s; if (inp.dataset.tln === 'from') inp.dataset.auto = ''; } }
 });
 
 /* ---------- Speicherplatz: wie viel vom schnellen Browser-Speicher belegt ist ----------
@@ -3652,8 +3665,12 @@ function timeAcc() {
   const c = data.time || {};
   const q = Math.round(+c.minQuote); const minQuote = Number.isFinite(q) && q > 0 && q <= 200 ? q : 96;
   const startDay = /^\d{4}-\d\d-\d\d$/.test(c.startDay || '') ? c.startDay : null, startBal = Number.isFinite(+c.startBal) ? Math.round(+c.startBal) : 0;
-  return { minQuote, startDay, startBal };
+  const bq = parseFloat(String(c.baseQuote ?? '').replace(',', '.')), baseQuote = Number.isFinite(bq) && bq > 0 && bq < 300 ? bq : null;
+  const bd = Math.round(+c.baseDays), baseDays = Number.isFinite(bd) && bd > 0 && bd < 400 ? bd : null;
+  return { minQuote, startDay, startBal, baseQuote, baseDays };
 }
+/* Arbeitstage vom 1. Januar bis zum Stichtag (ohne Wochenenden, Feiertage und eingetragene freie Tage) */
+function workdaysUntil(day) { let n = 0; for (let d = parseD(day.slice(0, 4) + '-01-01'), e = parseD(day); d <= e; d = addDays(d, 1)) if (!offInfo(dstr(d)).length) n++; return n; }
 const dayTarget = (day) => (offInfo(day).length ? 0 : timeCfg().target);
 function timeDays(list) {   // je erfasstem Tag: gearbeitet, Soll, Differenz, Quote, Kontostand danach
   const a = timeAcc(), today = todayStr();
@@ -3670,43 +3687,66 @@ function timeBalance(list) { const ds = timeDays(list), last = [...ds].reverse()
 const sgn = (m) => (m > 0 ? '+' : m < 0 ? '−' : '±') + hm(Math.abs(m));
 const decH = (m) => (m / 60).toFixed(2).replace('.', ',');
 const qCls = (q) => (q === null ? 'qfree' : q >= 100 ? 'qtop' : q >= timeAcc().minQuote ? 'qok' : 'qlow');
+const qTxt = (q, dec) => (q === null ? '' : (dec ? (Math.round(q * 10) / 10).toFixed(1).replace('.', ',') : Math.round(q)) + ' %');
+const QMAX = 120;   // Balken reicht bis 120 %, die feine Linie markiert 100 %
+const qBar = (q, dec) => `<span class="trk"><i style="width:${Math.min(100, Math.max(0, q / QMAX * 100))}%"></i><s style="left:${100 / QMAX * 100}%"></s></span><b>${qTxt(q, dec)}</b>`;
+function tSum(arr) { const w = arr.reduce((n, d) => n + d.worked, 0), t = arr.reduce((n, d) => n + d.target, 0); return { w, t, diff: w - t, quote: t ? w / t * 100 : null, n: arr.length }; }
+function yearSum(ds, y) {   // Jahr: mit Quote zum Stichtag als Grundlage (Soll bis dahin = Arbeitstage × Sollzeit)
+  const a = timeAcc(), today = todayStr(), useBase = a.startDay && a.baseQuote !== null && a.startDay.slice(0, 4) === y;
+  const days = ds.filter((d) => d.day.slice(0, 4) === y && d.day < today && (!useBase || d.day > a.startDay)), s = tSum(days);
+  if (!useBase) return { ...s, base: false };
+  const T0 = (a.baseDays || workdaysUntil(a.startDay)) * timeCfg().target, W0 = T0 * a.baseQuote / 100;
+  const w = s.w + W0, t = s.t + T0; return { w, t, diff: w - t, quote: t ? w / t * 100 : null, base: true };
+}
+let tdOpen = null;   // aufgeklappte Monate (je Gerät gemerkt)
+const TD_OPEN_KEY = 'dasc.time.months';
+function tdIsOpen(k) { if (!tdOpen) { try { tdOpen = JSON.parse(localStorage.getItem(TD_OPEN_KEY) || 'null'); } catch (e) {} } if (tdOpen && k in tdOpen) return tdOpen[k]; const now = todayStr().slice(0, 7), prev = dstr(addDays(parseD(now + '-01'), -1)).slice(0, 7); return k === now || k === prev; }
+function tdToggle(k) { const o = tdIsOpen(k); tdOpen = { ...(tdOpen || {}), [k]: !o }; try { localStorage.setItem(TD_OPEN_KEY, JSON.stringify(tdOpen)); } catch (e) {} }
 const WDS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], MONS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const dLab = (day) => { const d = parseD(day); return `${WDS[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`; };
 let tdSetup = false;
 function renderTimeDash() {
   const box = document.getElementById('timedash'); if (!box) return;
   if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // beim Eintragen nicht dazwischenfunken
-  const list = timeLoad(), ds = timeDays(list), a = timeAcc(), bal = timeBalance(list), today = todayStr();
-  const sum = (arr) => { const w = arr.reduce((n, d) => n + d.worked, 0), t = arr.reduce((n, d) => n + d.target, 0); return { w, t, diff: w - t, quote: t ? Math.round(w / t * 100) : null }; };
-  const mon0 = dstr(addDays(new Date(), -((new Date().getDay() + 6) % 7)));
-  const done = ds.filter((d) => !d.today), wk = sum(done.filter((d) => d.day >= mon0)), mo = sum(done.filter((d) => d.day.slice(0, 7) === today.slice(0, 7)));
-  const kpi = (lab, val, sub, cls = '') => `<div class="tdk${cls}"><span>${lab}</span><b>${val}</b><small>${sub}</small></div>`;
-  const months = []; [...ds].reverse().forEach((d) => { const k = d.day.slice(0, 7); let m = months[months.length - 1]; if (!m || m.k !== k) months.push(m = { k, days: [] }); m.days.push(d); });
+  const list = timeLoad(), ds = timeDays(list), a = timeAcc(), bal = timeBalance(list), today = todayStr(), now = new Date();
+  const done = ds.filter((d) => !d.today), wk0 = dstr(addDays(now, -((now.getDay() + 6) % 7)));
+  const qStart = `${today.slice(0, 4)}-${pad(Math.floor(now.getMonth() / 3) * 3 + 1)}-01`;
+  const wk = tSum(done.filter((d) => d.day >= wk0)), mo = tSum(done.filter((d) => d.day.slice(0, 7) === today.slice(0, 7))), qu = tSum(done.filter((d) => d.day >= qStart)), yr = yearSum(ds, today.slice(0, 4));
+  const kpi = (lab, s, sub) => `<div class="tdk ${s.quote !== null ? qCls(s.quote) : ''}"><span>${lab}</span><b>${s.quote !== null ? qTxt(s.quote, true) : '–'}</b><small>${sub || (s.t || s.w ? `${hm(Math.round(s.w))} h · ${sgn(Math.round(s.diff))}` : 'noch kein Tag')}</small></div>`;
+  const kw = (d) => isoWeek(parseD(d.day));
+  const months = []; [...ds].reverse().forEach((d) => { const k = d.day.slice(0, 7); let m = months[months.length - 1]; if (!m || m.k !== k) months.push(m = { k, weeks: [] }); let w = m.weeks[m.weeks.length - 1]; if (!w || w.kw !== kw(d)) m.weeks.push(w = { kw: kw(d), days: [] }); w.days.push(d); });
   const row = (d) => `<button class="tdrow${d.today ? ' tdtoday' : ''}${d.day === tDayCur() ? ' on' : ''}" data-tdday="${d.day}" title="Diesen Tag links anzeigen">
       <span class="tdd">${dLab(d.day)}</span><span class="tdw">${hm(d.worked)}</span>
       <span class="tdx ${d.target ? (d.diff >= 0 ? 'pos' : 'neg') : 'pos'}">${d.today ? (d.open ? 'läuft' : 'heute') : sgn(d.diff)}</span>
-      <span class="tdq ${qCls(d.quote)}">${d.quote === null ? `<em>${esc(offLabel(d.day) || 'frei')}</em>` : `<span class="trk"><i style="width:${Math.min(100, d.quote)}%"></i></span><b>${d.quote} %</b>`}</span>
+      <span class="tdq ${qCls(d.quote)}">${d.quote === null ? `<em>${esc(offLabel(d.day) || 'frei')}</em>` : qBar(d.quote)}</span>
       <span class="tdb">${d.bal !== null ? sgn(d.bal) : ''}</span></button>`;
+  const sumRow = (cls, lab, s, balEnd) => `<div class="${cls}"><span class="tdd">${lab}</span><span class="tdw">${hm(Math.round(s.w))}</span><span class="tdx ${s.diff >= 0 ? 'pos' : 'neg'}">${s.t ? sgn(Math.round(s.diff)) : ''}</span>
+      <span class="tdq ${s.quote !== null ? qCls(s.quote) : ''}">${s.quote !== null ? qBar(s.quote, true) : ''}</span><span class="tdb">${balEnd !== null && balEnd !== undefined ? sgn(balEnd) : ''}</span></div>`;
+  const lastBal = (days) => { const x = days.find((d) => d.bal !== null); return x ? x.bal : null; };   // Tage sind absteigend: der erste mit Konto ist der letzte Stand
+  const T0n = a.startDay ? (a.baseDays || workdaysUntil(a.startDay)) : 0;
   box.innerHTML = `<div class="td">
     <div class="tdkpis">
-      ${kpi('Stundenkonto', bal !== null ? sgn(bal) + ' h' : '–', bal !== null ? `bis gestern${a.startDay ? ` · Stand ${dLab(a.startDay)} ${sgn(a.startBal)}` : ' · ohne Startstand'}` : 'Startstand eintragen ↓', bal !== null && bal < 0 ? ' neg' : '')}
-      ${kpi('Diese Woche', wk.t || wk.w ? hm(wk.w) + ' h' : '–', wk.t ? `${sgn(wk.diff)} · ${wk.quote} %` : 'noch keine abgeschlossenen Tage', wk.quote !== null ? ' ' + qCls(wk.quote) : '')}
-      ${kpi(MONS[new Date().getMonth()], mo.t || mo.w ? hm(mo.w) + ' h' : '–', mo.t ? `${sgn(mo.diff)} · ${mo.quote} %` : 'noch keine abgeschlossenen Tage', mo.quote !== null ? ' ' + qCls(mo.quote) : '')}
+      <div class="tdk${bal !== null && bal < 0 ? ' neg' : ''}"><span>Stundenkonto</span><b>${bal !== null ? sgn(bal) + ' h' : '–'}</b><small>${bal !== null ? `bis gestern${a.startDay ? ` · Stand ${dLab(a.startDay)} ${sgn(a.startBal)}` : ''}` : 'Stand eintragen ↓'}</small></div>
+      ${kpi('KW ' + isoWeek(now), wk)}${kpi(MONS[now.getMonth()], mo)}${kpi(`Q${Math.floor(now.getMonth() / 3) + 1} ${now.getFullYear()}`, qu)}${kpi(String(now.getFullYear()), yr, yr.base ? `seit 1. Jan. · mit Stand ${dLab(a.startDay)}` : '')}
     </div>
-    <div class="tdbar"><button class="tlmore" data-tdsetup aria-expanded="${tdSetup}">${I.gear}Startstand und Mindestquote</button><span class="tdlegend"><i class="qlow"></i>unter ${a.minQuote} % <i class="qok"></i>ab ${a.minQuote} % <i class="qtop"></i>ab 100 %</span></div>
+    <div class="tdbar"><button class="tlmore" data-tdsetup aria-expanded="${tdSetup}">${I.gear}Stand und Mindestquote</button><span class="tdlegend"><i class="qlow"></i>unter ${a.minQuote} % <i class="qok"></i>ab ${a.minQuote} % <i class="qtop"></i>ab 100 % <s></s>100 %</span></div>
     ${tdSetup ? `<div class="tdsetup">
-      <label>Stundenkonto am <input type="date" data-tdcfg="startDay" value="${a.startDay || dstr(addDays(new Date(), -1))}"></label>
-      <label>Stand <input data-tdcfg="startBal" value="${a.startDay ? sgn(a.startBal) : ''}" placeholder="+3:15 oder −1,5" inputmode="decimal"> h</label>
+      <label>Stand am <input type="date" data-tdcfg="startDay" value="${a.startDay || dstr(addDays(now, -1))}"></label>
+      <label>Stundenkonto <input data-tdcfg="startBal" value="${a.startDay ? sgn(a.startBal) : ''}" placeholder="+3:15 oder −1,5" inputmode="decimal"> h</label>
+      <label>Erfassungsquote seit 1. Januar <input data-tdcfg="baseQuote" value="${a.baseQuote !== null ? String(a.baseQuote).replace('.', ',') : ''}" placeholder="z. B. 97,5" inputmode="decimal" style="width:70px"> %</label>
+      <label>Arbeitstage bis dahin <input data-tdcfg="baseDays" value="${a.baseDays || ''}" placeholder="${a.startDay ? workdaysUntil(a.startDay) : ''}" inputmode="numeric" style="width:60px"></label>
       <label>Mindestquote <input data-tdcfg="minQuote" value="${a.minQuote}" inputmode="numeric" style="width:54px"> %</label>
-      <p class="hint">Stand aus deiner Excel-Liste zum Ende eines Tages – die Tage danach rechnet DASC bis gestern dazu. Soll je Tag: ${hm(timeCfg().target)} h, an Wochenenden, Feiertagen und freien Tagen 0 (Einstellungen › Freie Tage). Gezählt werden nur Tage mit Einträgen.</p></div>` : ''}
+      <p class="hint">Stand aus deiner Excel-Liste zum Ende eines Tages: Stundenkonto und Erfassungsquote seit Jahresbeginn. Die Tage danach rechnet DASC dazu – die Jahresquote gewichtet den Stand mit den Arbeitstagen bis dahin (vorgeschlagen ${T0n || '–'}: Montag bis Freitag ohne Feiertage und eingetragene freie Tage; Urlaub davor bitte abziehen). Soll je Tag ${hm(timeCfg().target)} h, an Wochenenden, Feiertagen und freien Tagen 0. Gezählt werden nur Tage mit Einträgen.</p></div>` : ''}
     <div class="tdhead"><span>Tag</span><span>Gearbeitet</span><span>Plus/Minus</span><span>Quote</span><span>Konto</span></div>
-    ${months.map((m) => { const s = sum(m.days.filter((d) => !d.today)), [y, mm] = m.k.split('-');
-      return `<div class="tdmon"><div class="tdmh"><b>${MONS[+mm - 1]} ${y}</b><span>${hm(s.w)} h · ${s.t ? `${sgn(s.diff)} · ${s.quote} %` : ''}</span><button class="tlmore tlcopy" data-tdcopy="${m.k}" title="Monat kopieren – für die Excel-Liste: Wochentag, Datum, Stunden, Dezimal, Plus/Minus, Quote" aria-label="Monat kopieren">${I.copy}</button></div>${m.days.map(row).join('')}</div>`; }).join('') || '<p class="tlempty">Noch keine Tage erfasst.</p>'}
+    ${months.map((m) => { const all = m.weeks.flatMap((w) => w.days), s = tSum(all.filter((d) => !d.today)), [y, mm] = m.k.split('-'), open = tdIsOpen(m.k);
+      return `<div class="tdmon${open ? '' : ' shut'}"><div class="tdmh"><button class="tdmt" data-tdmon="${m.k}" aria-expanded="${open}">${I.chev}<b>${MONS[+mm - 1]} ${y}</b><span>${s.n} ${s.n === 1 ? 'Tag' : 'Tage'}</span></button><button class="tlmore tlcopy" data-tdcopy="${m.k}" title="Monat kopieren – für die Excel-Liste: Wochentag, Datum, Stunden, Dezimal, Plus/Minus, Quote" aria-label="Monat kopieren">${I.copy}</button></div>${sumRow('tdms', 'Monat', s, lastBal(all))}`
+        + (open ? m.weeks.map((w) => sumRow('tdwk', 'KW ' + w.kw, tSum(w.days.filter((d) => !d.today)), lastBal(w.days)) + w.days.map(row).join('')).join('') : '') + '</div>'; }).join('') || '<p class="tlempty">Noch keine Tage erfasst.</p>'}
   </div>`;
 }
 app.addEventListener('click', async (e) => {
   if (!e.target.closest || !e.target.closest('#timedash')) return;
   if (e.target.closest('[data-tdsetup]')) { tdSetup = !tdSetup; renderTimeDash(); return; }
+  const mt = e.target.closest('[data-tdmon]'); if (mt) { tdToggle(mt.dataset.tdmon); renderTimeDash(); return; }
   const r = e.target.closest('[data-tdday]'); if (r) { timeDay = r.dataset.tdday >= todayStr() ? null : r.dataset.tdday; timeEdit = null; renderTimeLog(true); return; }
   const cp = e.target.closest('[data-tdcopy]');
   if (cp) {
@@ -3729,6 +3769,8 @@ app.addEventListener('change', (e) => {
   const c = { ...(data.time || {}) }, k = f.dataset.tdcfg, v = f.value;
   if (k === 'startDay') { if (!/^\d{4}-\d\d-\d\d$/.test(v)) return; c.startDay = v; if (!Number.isFinite(+c.startBal)) c.startBal = 0; }
   if (k === 'startBal') { const m = parseSigned(v); if (m === null) { flash('Stand bitte z. B. als +3:15, −1:30 oder 2,5'); return; } c.startBal = m; if (!c.startDay) c.startDay = document.querySelector('#timedash [data-tdcfg="startDay"]')?.value || dstr(addDays(new Date(), -1)); }
+  if (k === 'baseQuote') { if (!String(v).trim()) delete c.baseQuote; else { const q = parseFloat(String(v).replace(',', '.').replace('%', '')); if (!(q > 0 && q < 300)) { flash('Quote bitte als Prozentzahl, z. B. 97,5'); return; } c.baseQuote = q; if (!c.startDay) c.startDay = document.querySelector('#timedash [data-tdcfg="startDay"]')?.value || dstr(addDays(new Date(), -1)); } }
+  if (k === 'baseDays') { if (!String(v).trim()) delete c.baseDays; else { const n = Math.round(+v); if (!(n > 0 && n < 400)) { flash('Arbeitstage bitte als Zahl, z. B. 205'); return; } c.baseDays = n; } }
   if (k === 'minQuote') { const q = Math.round(+v); if (!(q > 0 && q <= 200)) { flash('Mindestquote bitte als Prozentzahl, z. B. 96'); return; } c.minQuote = q; }
   data.time = c; save(); f.blur(); renderTimeDash(); paintTimeSum();
 });
@@ -10634,7 +10676,7 @@ const FEATURES = [
     'Klick auf die Tätigkeit kopiert sie, Rechtsklick bearbeitet (dort auch Löschen), Klick auf „läuft“ trägt das Ende ein; Haken links = übertragen, zählt weiter mit, über der Liste ausblendbar',
     'Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten im 15-Minuten-Raster, der Vorschlag auf Höhe des Felds – Mausrad oder ↑/↓ dreht, Klick übernimmt und springt weiter',
     'Oben erfasste Zeit, Sollzeit, „noch …“ und „Feierabend ca. …“; Lücken, Überschneidungen und doppelte Einträge werden angezeigt; „Tag kopieren“ als Tabelle',
-    'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %) und Stundenkonto ab einem eingetragenen Stand; Woche und Monat zusammengefasst, „Monat kopieren“ für die Excel-Liste']],
+    'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %, feine Linie bei 100 %) und Stundenkonto ab einem eingetragenen Stand; Monate aufklappbar mit Kalenderwochen, Kacheln für KW, Monat, Quartal und Jahr (Jahresquote mit Stand zum Stichtag), „Monat kopieren“ für die Excel-Liste']],
   ['Timer', ['Countdown per Klick: Stunden, Minuten, Sekunden mit Enter durchgehen, Enter im Sekundenfeld startet',
     'Bei 0 ein deutlich hörbarer Ton und rotes Blinken – die Zeit läuft ins Minus weiter, bis man klickt',
     'Fokus-Intervalle (Pomodoro) per Rechtsklick: Vorlagen 25/5, 15/3, 50/10 oder eigene Werte für Fokus, Pause, Runden und lange Pause – Fokus grün, Pause gelb, eigener Ton bei jedem Wechsel, ein versehentlicher Klick bricht nichts ab',
