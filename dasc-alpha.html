@@ -458,6 +458,128 @@ body.nresizing *{cursor:col-resize!important}
 .navttl .navhead .gcount{color:var(--muted)!important}
 .navttl .navmore{color:var(--muted)}
 .navm .gblock .dsep{color:var(--muted)}
+.tlacc{display:flex;align-items:center;gap:5px;margin-top:4px;padding:2px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;cursor:pointer}
+.tlacc:hover{color:var(--ink)} .tlacc svg{width:11px;height:11px} .tlacc b.neg{color:#E5484D} .tlacc b.pos{color:var(--ink)}
+/* Zeiterfassung im eigenen Fenster: links der Tag, rechts die Übersicht */
+.tw2{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px;padding:4px 14px 14px;height:calc(100vh - 44px);box-sizing:border-box}
+.tw2 > div{overflow:auto;min-height:0}
+@media (max-width: 640px){ .tw2{grid-template-columns:1fr;height:auto} .tw2 > div{overflow:visible} }
+.td{font-size:12.5px;color:var(--ink)}
+.tdkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tdk{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb, var(--ink) 5%, transparent)}
+.tdk span{font-size:11.5px;color:var(--muted)} .tdk b{font-size:20px;font-variant-numeric:tabular-nums} .tdk small{font-size:11px;color:var(--muted)}
+.tdk.neg b,.tdk.qlow b{color:#E5484D} .tdk.qok b{color:var(--accent)} .tdk.qtop b{color:var(--accent)}
+.tdbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tdbar .tlmore svg{width:12px;height:12px}
+.tdlegend{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.tdlegend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-left:4px}
+.tdlegend i.qlow,.tdq.qlow i{background:#E5484D} .tdlegend i.qok,.tdq.qok i{background:color-mix(in srgb, var(--accent) 65%, transparent)} .tdlegend i.qtop,.tdq.qtop i{background:var(--accent)}
+.tdsetup{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px}
+.tdsetup label{display:flex;align-items:center;gap:6px;font-size:12px}
+.tdsetup input{box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:6px;padding:4px 6px;width:96px}
+.tdsetup input:focus{outline:none;border-color:var(--accent)}
+.tdsetup .hint{flex-basis:100%;margin:0;font-size:11.5px}
+.tdhead,.tdrow{display:grid;grid-template-columns:78px 64px 70px minmax(90px,1fr) 64px;align-items:center;column-gap:10px}
+.tdhead{font-size:11px;color:var(--muted);padding:0 8px 4px;border-bottom:1px solid var(--line)}
+.tdhead span:nth-child(n+2):not(:nth-child(4)),.tdrow > span:nth-child(n+2):not(:nth-child(4)){text-align:right}
+.tdmon{margin-top:10px}
+.tdmh{display:flex;align-items:center;gap:10px;padding:4px 8px}
+.tdmh b{font-size:13px} .tdmh span{color:var(--muted);font-size:11.5px;margin-left:auto}
+.tdrow{width:100%;border:0;background:none;color:var(--ink);font:inherit;padding:4px 8px;border-radius:6px;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums;min-height:26px}
+.tdrow:hover{background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.tdrow.on{background:color-mix(in srgb, var(--accent) 14%, transparent)}
+.tdrow.tdtoday{color:var(--muted)}
+.tdx.pos{color:var(--ink)} .tdx.neg{color:#E5484D}
+.tdq{position:relative;display:flex;align-items:center;gap:8px;height:16px}
+.tdq .trk{flex:0 0 72px;height:6px;border-radius:3px;background:color-mix(in srgb, var(--ink) 10%, transparent);overflow:hidden}
+.tdq i{display:block;height:100%;border-radius:3px}
+.tdq b{font-weight:600;font-size:12px} .tdq.qlow b{color:#E5484D} .tdq em{font-style:normal;color:var(--muted);font-size:11.5px}
+.tdb{color:var(--muted)}
+
+/* Zeiterfassung */
+.timebody{padding:2px 2px 6px}
+.tl{container-type:inline-size;font-size:12.5px;color:var(--ink)}
+.tlsum{padding:2px 2px 8px}
+.tltop{display:flex;align-items:baseline;gap:6px}
+.tltot b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.tltot span{color:var(--muted);font-size:11.5px}
+.tlday{margin-left:auto;display:flex;align-items:center;gap:1px;color:var(--muted);font-size:11.5px;align-self:center}
+.tlnav{width:20px;height:20px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:5px;cursor:pointer;padding:0}
+.tlnav:hover:not(:disabled){background:color-mix(in srgb, var(--ink) 10%, transparent);color:var(--ink)}
+.tlnav:disabled{opacity:.25;cursor:default}
+.tlnav svg{width:13px;height:13px}
+.tlbar{height:4px;border-radius:3px;background:color-mix(in srgb, var(--ink) 12%, transparent);margin:6px 0 5px;overflow:hidden}
+.tlbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+.tlsub{color:var(--muted);font-size:11.5px}
+.tlrows{max-height:210px;overflow:auto;margin:0 -4px;padding:0 4px}
+.tltools{display:flex;justify-content:space-between;align-items:center;margin:0 0 3px}
+/* ein Raster für Einträge und Eingabezeile: Haken | von | – | bis | Tätigkeit | Dauer */
+.tlrow,.tlnew{display:grid;grid-template-columns:18px 50px 10px 50px minmax(0,1fr) auto;align-items:center;column-gap:4px}
+.tlrow{min-height:26px;border-radius:6px;padding:0 2px}
+.tlrow:hover{background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.tlt{border:0;background:none;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;padding:2px 0;border-radius:4px;cursor:pointer;width:100%;text-align:center}
+.tlt:hover{background:color-mix(in srgb, var(--accent) 18%, transparent)}
+.tlt.empty{color:var(--accent);font-weight:600}
+.tldash{color:var(--muted);text-align:center}
+.tltx{min-width:0;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:copy;border-radius:4px}
+.tltx:hover{background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.tltx i{color:var(--muted)}
+.tlrow.copied .tltx{background:color-mix(in srgb, var(--accent) 24%, transparent)}
+.tldup{margin-left:6px;font-size:10.5px;color:#E5484D}
+.tldur{display:none;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px;min-width:30px;text-align:right}
+@container (min-width: 290px){ .tldur{display:inline} }
+.tlck{width:16px;height:16px;justify-self:center;border-radius:4px;border:1.5px solid color-mix(in srgb, var(--ink) 35%, transparent);background:none;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff}
+.tlck:hover{border-color:var(--accent)}
+.tlck.on{background:var(--accent);border-color:var(--accent)}
+.tlrow.tdone .tlt,.tlrow.tdone .tltx,.tlrow.tdone .tldash,.tlrow.tdone .tldur{opacity:.45}
+.tlgap{font-size:10.5px;color:var(--muted);padding:1px 0 1px 8px;margin:1px 0 1px 20px;border-left:2px dashed color-mix(in srgb, var(--ink) 25%, transparent)}
+.tlgap.warn{color:#E5484D;border-left-color:#E5484D}
+.tlempty{color:var(--muted);font-size:11.5px;margin:2px 2px 6px;line-height:1.4}
+.tlnew{margin-top:6px;padding:7px 2px 0;border-top:1px solid var(--line)}
+.tlplus{display:grid;place-items:center;color:var(--muted)}
+.tlplus svg{width:13px;height:13px}
+.tlin{box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:6px;padding:4px 5px;min-width:0;width:100%}
+.tlin:focus{outline:none;border-color:var(--accent)}
+.tlin.tltime{text-align:center;font-variant-numeric:tabular-nums;padding-left:0;padding-right:0}
+.tlnew .tltext{grid-column:5 / -1}
+.tlrow .tltext{padding:2px 5px}
+.tlrow .tltime{padding:2px 0}
+/* Uhrzeit-Rad */
+.tpk{position:fixed;z-index:97;overflow-y:auto;scrollbar-width:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);-webkit-mask-image:linear-gradient(transparent, #000 22%, #000 78%, transparent);mask-image:linear-gradient(transparent, #000 22%, #000 78%, transparent)}
+.tpk::-webkit-scrollbar{display:none}
+.tpi{height:26px;line-height:26px;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--muted);border-radius:6px;margin:0 4px;cursor:pointer}
+.tpi:hover{color:var(--ink);background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.tpi.on{color:var(--ink);font-weight:700;background:color-mix(in srgb, var(--accent) 22%, transparent)}
+.tldel{border:0;background:none;color:#E5484D;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;cursor:pointer;padding:0}
+.tldel:hover{background:color-mix(in srgb, #E5484D 14%, transparent)}
+.tldel svg{width:14px;height:14px}
+.tlmore{white-space:nowrap;border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border-radius:5px}
+.tlmore:hover{color:var(--ink);background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.tlmore svg{width:12px;height:12px}
+.tcfgin{width:80px;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:6px;padding:5px 8px;text-align:right}
+/* Speicherplatz */
+.stbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:color-mix(in srgb, var(--ink) 10%, transparent);margin:4px 0 8px}
+.stbar i{display:block;height:100%;min-width:2px}
+.stbar .a,.stdot.a{background:var(--accent)} .stbar .b,.stdot.b{background:color-mix(in srgb, var(--accent) 45%, var(--muted))} .stbar .c,.stdot.c{background:var(--c-inbox)} .stbar .d,.stdot.d{background:var(--muted)}
+.sttot{margin:0 0 8px}
+.sttot.warn b{color:var(--c-inbox)} .sttot.crit b{color:#E5484D}
+.strow{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px}
+.strow b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.strow small{color:var(--muted)}
+.stdot{width:9px;height:9px;border-radius:3px;flex:none}
+/* Listenhinweis unter dem Titel: nur dort klickbar, wo er steht */
+.navm .task:not(.open) .tlabel:has(.sfrom)::after{content:'';order:19;flex-basis:100%;height:0}
+.navm .task:not(.open) .tlabel .sfrom{flex-basis:auto!important;margin-right:auto!important}
+
+/* Nebeneinander: Karten oben bündig in Spalten, so viele wie das Fenster breit ist */
+.main.wide #tasks.boardon{max-width:none}
+.navm .tasksbody:has(#tasks.boardon){padding-left:24px;padding-right:24px}
+.navm:has(#tasks.boardon) .ntop{padding-left:24px;padding-right:24px}
+.navm .tasksbody:has(#tasks.boardon) .qbar{max-width:760px}
+.cboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:14px;align-items:start;padding:2px 0 24px}
+.cboard > .cbcol{min-width:0}
+.cboard > .cbcol > .task.open{margin:0!important}
+.navttl .nvboard svg{color:var(--c-std)}
 /* Überschriften-Stufen: Titel 22px › Karten (Liste in Gruppe, Abschnitte in Heute) 16px › Zwischenüberschriften 15px › Aufgaben 14px */
 .navm .gblock.gblock :is(.dsep,.psec,.tsec){font-size:15px;font-weight:700;color:var(--ink);letter-spacing:0;opacity:1;padding-top:20px;padding-bottom:5px;line-height:1.3}
 .navm .gblock.gblock .tsec{padding-bottom:6px;margin-bottom:2px}
@@ -1044,6 +1166,37 @@ body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
 .tmbtn.running .tmdisp{color:var(--accent)}
 .tmbtn.alarm{border-color:#E5484D;animation:tmblink 1s steps(1) infinite}
 .tmbtn.alarm .tmdisp,.tmbtn.alarm .tmicon{color:#FF6B6E}
+/* Fokus-Intervalle: Fokus grün, Pause gelb, geschafft in der Akzentfarbe */
+.tmbtn.pomo{flex-wrap:wrap;row-gap:2px}
+.tmbtn.pbreak{border-color:color-mix(in srgb, var(--c-inbox) 60%, transparent);background:color-mix(in srgb, var(--c-inbox) 10%, var(--card))}
+.tmbtn.pbreak .tmdisp,.tmbtn.pbreak .tmicon{color:var(--c-inbox)!important}
+.tmbtn.pdone{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, var(--card))}
+.tmbtn.pdone .tmdisp,.tmbtn.pdone .tmicon{color:var(--accent)}
+.tmbtn .pmdots{display:flex;gap:4px;flex-basis:100%;padding-left:30px}
+.tmbtn .pmdots i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb, var(--ink) 18%, transparent)}
+.tmbtn .pmdots i.on{background:var(--accent)}
+.tmbtn .pmdots i.cur{background:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent)}
+.tmbtn.pbreak .pmdots i.on{background:var(--c-inbox)}
+.navm .tmbtn.pomo .tmhint{display:block!important;flex-basis:100%;padding-left:30px;font-size:11px;color:var(--muted);margin:0}
+.rail .dnavdockr .nav-it.run.brk .nic{color:var(--c-inbox)}
+.pomo[role="dialog"]{position:fixed;z-index:96;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.35);color:var(--ink);font-size:13px}
+.pomo .pmhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pomo .pmhead svg{color:var(--accent)}
+.pomo .pmhead span{margin-left:auto;font-size:11px;color:var(--muted)}
+.pomo .pmintro{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.45}
+.pomo .pmpre{display:flex;gap:6px;margin-bottom:10px}
+.pomo .pmchip{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.pomo .pmchip small{color:var(--muted);font-size:11px}
+.pomo .pmchip.on{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, transparent)}
+.pomo .pmchip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pomo .pmrow{display:grid;grid-template-columns:96px 64px 1fr;align-items:center;gap:8px;padding:3px 0}
+.pomo .pmrow.dim{opacity:.55}
+.pomo .pml{color:var(--ink)}
+.pomo .pmin{width:64px;box-sizing:border-box;padding:5px 6px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;text-align:right}
+.pomo .pmin:focus{outline:none;border-color:var(--accent)}
+.pomo .pmu{color:var(--muted);font-size:11.5px;line-height:1.25}
+.pomo .pmsum{margin:10px 0 12px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb, var(--ink) 5%, transparent);color:var(--muted);font-size:12px;line-height:1.4}
+.pomo .pmbtns{display:flex;justify-content:flex-end;gap:8px}
 @keyframes tmblink{0%{background:color-mix(in srgb, #E5484D 30%, var(--surface))}50%{background:var(--surface)}}
 .main.wide .timerbody{max-width:820px;margin:0 auto;width:100%}
 .task.closing{background:var(--card);border-radius:12px}
@@ -1402,7 +1555,7 @@ textarea.tasktitle{display:block;resize:none;overflow:hidden;field-sizing:conten
 .pdsep{font-size:11px;font-weight:600;color:var(--muted);padding:6px 8px 1px 28px;opacity:.85}
 .psec + .pdsep{padding-top:2px}
 table.mdt{width:100%;border-collapse:collapse;table-layout:fixed;margin:6px 0;font-size:13px}
-table.mdt th,table.mdt td{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;min-width:2em}
+table.mdt th,table.mdt td{border:1px solid color-mix(in srgb, var(--ink) 20%, transparent);padding:4px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;min-width:2em}
 table.mdt th,table.mdt.hcol td:first-child{background:color-mix(in srgb, var(--ink) 7%, transparent);font-weight:600}
 table.mdt.noh th{background:transparent;font-weight:inherit}
 table.mdt.noh.hcol tr:first-child th:first-child{background:color-mix(in srgb, var(--ink) 7%, transparent);font-weight:600}
@@ -1524,9 +1677,11 @@ function migrate(obj) {
   // Notizen und To-dos sind jetzt gemeinsam „Aufgaben“
   if (!Array.isArray(obj.layout)) obj.layout = ['tasks', 'palette'];
   const hadOld = obj.layout.includes('notes') || obj.layout.includes('todos');
-  obj.layout = obj.layout.map((k) => (k === 'notes' || k === 'todos') ? 'tasks' : k).filter((k, i, a) => ['tasks', 'palette', 'timer'].includes(k) && a.indexOf(k) === i);
+  obj.layout = obj.layout.map((k) => (k === 'notes' || k === 'todos') ? 'tasks' : k).filter((k, i, a) => ['tasks', 'palette', 'timer', 'time'].includes(k) && a.indexOf(k) === i);
   for (const k of ['tasks', 'palette']) if (!obj.layout.includes(k)) obj.layout.push(k);
   if (!obj.layout.includes('timer')) obj.layout.splice(obj.layout.indexOf('tasks') + 1, 0, 'timer');
+  if (!obj.layout.includes('time')) obj.layout.splice(obj.layout.indexOf('timer') + 1, 0, 'time');
+  if (obj.time && typeof obj.time !== 'object') delete obj.time;
   obj.collapsed = Object.assign({ palette: false, tasks: false, done: true, trash: true }, obj.collapsed || {});
   if (obj.collapsed.g_normal !== undefined && obj.collapsed.g_inbox === undefined) obj.collapsed.g_inbox = obj.collapsed.g_normal;
   obj.customLists = Array.isArray(obj.customLists) ? obj.customLists.filter((c) => c && c.id) : [];
@@ -1654,7 +1809,9 @@ function tutorialParts() {
     { id: 'ttut3', name: 'Kundennummer Strom', entries: [{ id: 'ttut3a', label: '', value: '4711 0815' }] }
   ];
   let n = 0;
-  const cl = (items) => items.map((x) => ({ id: 'tutc' + (n++), title: x.replace(/^\+/, ''), done: x.startsWith('+') }));
+  const cl = (items) => items.map((x) => (typeof x === 'object' ? { id: 'tutc' + (n++), done: false, ...x }
+    : x.startsWith('# ') ? { id: 'tutc' + (n++), title: x.slice(2), done: false, head: true }
+    : { id: 'tutc' + (n++), title: x.replace(/^\+/, ''), done: x.startsWith('+') }));
   const T = (list, prio, title, x = {}) => {
     const i = n++, age = x.age || 0;
     const t = { id: 'tut' + i, title, notes: x.notes || '', checklist: cl(x.cl || []), done: false, open: !!x.open, mode: 'rich',
@@ -1668,6 +1825,16 @@ function tutorialParts() {
   };
   const H = (list, title) => ({ id: 'tut' + (n++), head: true, title, notes: '', checklist: [], done: false, open: false, mode: 'rich', created: now, updated: now, list });
   const D = (list, title, daysAgo) => ({ id: 'tut' + (n++), title, notes: '', checklist: [], done: true, doneAt: now - daysAgo * 864e5, open: false, mode: 'rich', created: now - (daysAgo + 4) * 864e5, updated: now - daysAgo * 864e5, list });
+  const NOTES_DEMO = ['Notizen schreiben sich wie ein Dokument. Formatieren: Text markieren (Formatierungsleiste), Strg+B/I/U – oder „/“ am Zeilenanfang tippen.',
+    '', '## Überschrift', '### Kleinere Überschrift', '',
+    'Text kann **fett**, *kursiv*, __unterstrichen__, ~~durchgestrichen~~ oder `Code` sein.', '',
+    '- Aufzählung', '  - eingerückt (Leertaste im leeren Punkt)', '- noch ein Punkt', '',
+    '1. Nummerierte Liste', '2. Zweiter Schritt', '',
+    '> Ein Zitat – zum Beispiel die Antwort vom Kundenservice.', '', '---', '',
+    '<details>', '<summary>Aufklappbarer Block – Klick auf den Pfeil</summary>', '', 'Hier steht der eingeklappte Inhalt. Anlegen mit „->“ und Leertaste oder /auf.', '', '</details>', '',
+    '## Tabelle', '', '<!--tbl hcol-->', '| | Mo | Mi | Fr |', '| --- | --- | --- | --- |', '| Sport | ✓ | | ✓ |', '| Lesen | | ✓ | |', '',
+    '## Links', '', '- Webseite: [beispiel.de](https://www.beispiel.de) – Strg+Klick öffnet', '- Andere Aufgabe: [Ferienwohnungen vergleichen](task:@@FEWO@@) – Klick öffnet sie',
+    '', 'Die Uhr unten rechts fügt einen Zeitstempel ein – praktisch für Telefonnotizen.'].join('\n');
   const tasks = [
     // Inbox: hier landet alles zuerst
     T('inbox', 0, '👋 Willkommen bei DASC – lies mich zuerst', { open: true, notes: [
@@ -1680,13 +1847,16 @@ function tutorialParts() {
       '5. **Erledigen:** in **Heute**.',
       '', 'Ziel ist eine leere Inbox. Die Beispiele links zeigen dir, wie das aussieht – probier ruhig alles aus.',
       '', 'Fertig? *Einstellungen › Daten & Sicherung › Einführung entfernen* löscht nur diese Beispiele. Mehr zum Ablauf steht unter *Einstellungen › So arbeitest du*.'].join('\n'),
-      cl: ['+Diese Aufgabe öffnen', 'Links durch Inbox, Heute, Geplant und Backlog klicken', '„Fotobuch“ auf die Liste „Freizeit & Urlaub“ ziehen', 'Eine eigene Aufgabe mit N anlegen', 'Den Planungsmodus öffnen (Strg+Umschalt+P)'] }),
+      cl: ['+Diese Aufgabe öffnen', '„Was Notizen alles können“ öffnen – Formatierungen, Tabellen, Links', 'Links durch Inbox, Heute, Geplant und Backlog klicken', '„Fotobuch“ auf die Liste „Freizeit & Urlaub“ ziehen', 'Eine eigene Aufgabe mit N anlegen', 'Den Planungsmodus öffnen (Strg+Umschalt+P)'] }),
+    T('inbox', 0, '✍️ Was Notizen alles können', { notes: '@@NOTES@@',
+      cl: ['# Zwischenüberschrift in der Checkliste', 'Punkt anlegen: Enter – oder Tab aus den Notizen', '+Erledigte Punkte lassen sich unten ausblenden',
+        '# Links in der Checkliste', { title: 'Verknüpfte Aufgabe:', ref: '@@PASS@@' }, { title: 'Webseite:', url: 'https://www.beispiel.de', label: 'beispiel.de' }] }),
     T('inbox', 0, 'Fotobuch vom Sommerurlaub gestalten', { notes: 'Noch nicht einsortiert. Zieh mich links auf „Freizeit & Urlaub“ – oder markiere mich und drücke Q: Der Schnellplaner fragt Liste, Priorität und Wann nacheinander ab.' }),
     T('inbox', 0, 'Rauchmelder testen', { notes: 'Tipp: Unter der Inbox steht „Planen“. Damit gehst du alle neuen Aufgaben nacheinander durch, bis die Inbox leer ist.' }),
     T('inbox', 0, 'Geschenkidee für Lisa: Kochkurs'),
     // Heute
     T(L.fam, 1, 'Oma zum Geburtstag anrufen', { today: true, notes: 'Die Ziffer im Kästchen ist die Priorität: 1 wichtig, 2 normal, 3 kann warten. Ändern: Aufgabe markieren und 1, 2 oder 3 drücken (0 entfernt sie).' }),
-    T(L.ek, 2, 'Wocheneinkauf', { today: true, notes: 'Checklisten passen gut für Einkaufslisten: Abhaken, was im Wagen liegt.', cl: ['+Spülmittel', 'Milch', 'Brot', 'Äpfel', 'Kaffee', 'Nudeln'] }),
+    T(L.ek, 2, 'Wocheneinkauf', { today: true, notes: 'Checklisten passen gut für Einkaufslisten: Abhaken, was im Wagen liegt.', cl: ['# Obst & Gemüse', 'Äpfel', 'Tomaten', '# Kühlregal', 'Milch', 'Butter', '# Sonstiges', 'Brot', 'Kaffee', '+Spülmittel'] }),
     T(L.hh, 3, 'Wäsche waschen', { today: true }),
     // Angepinnt: immer im Blick
     T(L.pap, 0, 'Wichtige Nummern und Fristen', { pin: true, notes: 'Angepinntes steht in „Heute“ immer oben – gut für Dinge, die du oft brauchst.\n\n- Hausarztpraxis: 01234 56789\n- Handyvertrag: kündbar bis zum 15. des Monats\n- Müllabfuhr: gelbe Tonne alle zwei Wochen' }),
@@ -1697,9 +1867,12 @@ function tutorialParts() {
     T(L.fam, 2, 'Geburtstagsfeier bei Tom', { when: 7, cl: ['Geschenk besorgen', 'Kuchen backen'] }),
     T(L.pap, 1, 'Handyvertrag kündigen – Frist!', { when: 10 }),
     // Backlog: kein fester Tag, aber als Nächstes dran
-    T(L.pap, 1, 'Steuererklärung: Belege sammeln', { bl: 0, notes: 'Der Backlog ist deine Warteschlange für „als Nächstes“ – für alles ohne festen Tag. Halte ihn kurz: Ist „Heute“ leer, holt Alt+Umschalt+B die nächste Aufgabe von hier.', cl: ['+Lohnsteuerbescheinigung', 'Spendenquittungen', 'Handwerkerrechnungen'] }),
+    T(L.pap, 1, 'Steuererklärung: Belege sammeln', { bl: 0, notes: ['Der Backlog ist deine Warteschlange für „als Nächstes“ – für alles ohne festen Tag. Halte ihn kurz: Ist „Heute“ leer, holt Alt+Umschalt+B die nächste Aufgabe von hier. Überschriften wie „Später“ gliedern ihn.',
+      '', '<details>', '<summary>Was alles absetzbar sein kann</summary>', '', '- Fahrten zur Arbeit', '- Arbeitsmittel (z. B. Laptop, Fachbücher)', '- Handwerkerleistungen und haushaltsnahe Dienste', '- Spenden', '', '</details>',
+      '', '> Tipp: Belege das ganze Jahr über in einem Ordner sammeln.'].join('\n'), cl: ['+Lohnsteuerbescheinigung', 'Spendenquittungen', 'Handwerkerrechnungen'] }),
     T(L.mob, 2, 'Fahrradschlauch flicken', { bl: 1 }),
-    T(L.hh, 3, 'Keller ausmisten', { bl: 2 }),
+    { id: 'tut' + (n++), head: true, hv: 'backlog', backlogRank: 2, title: 'Später', notes: '', checklist: [], done: false, open: false, mode: 'rich', created: now, updated: now, list: 'inbox' },
+    T(L.hh, 3, 'Keller ausmisten', { bl: 3 }),
     // Warten auf: liegt gerade bei jemand anderem
     T(L.pap, 2, 'Rückerstattung vom Online-Shop', { wait: 'Online-Shop', waitDays: 5, notes: '„Warten auf“ ist für alles, was gerade bei jemand anderem liegt. Die Tage zählen mit – so siehst du, wann Nachhaken fällig ist.' }),
     T(L.hh, 3, 'Angebot für die neue Küchenarmatur', { wait: 'Handwerker', waitDays: 9 }),
@@ -1709,14 +1882,21 @@ function tutorialParts() {
     T(L.ek, 3, 'Neue Laufschuhe aussuchen'),
     T(L.fam, 3, 'Fotos für Oma ausdrucken'),
     H(L.frei, 'Sommerurlaub'),
-    T(L.frei, 1, 'Reisepass: Gültigkeit prüfen'),
-    T(L.frei, 2, 'Ferienwohnungen vergleichen', { notes: 'Diese Liste ist mit Überschriften gegliedert („Sommerurlaub“, „Irgendwann“). Neue Überschrift: Rechtsklick auf den Listentitel › „Überschrift hinzufügen“.' }),
+    T(L.frei, 1, 'Reisepass: Gültigkeit prüfen', { notes: 'Gehört zu [Ferienwohnungen vergleichen](task:@@FEWO@@) – so ein Verweis entsteht mit Alt+L (Link kopieren) und Einfügen.' }),
+    T(L.frei, 2, 'Ferienwohnungen vergleichen', { notes: ['Diese Liste ist mit Überschriften gegliedert („Sommerurlaub“, „Irgendwann“). Neue Überschrift: Rechtsklick auf den Listentitel › „Überschrift hinzufügen“.',
+      '', '## Vergleich', '', '<!--tbl hcol-->', '| | Preis/Nacht | Zum Strand | Haustiere |', '| --- | --- | --- | --- |', '| Haus Möwe | 95 € | 300 m | ja |', '| Dünenblick | 120 € | 50 m | nein |', '| Seeperle | 80 € | 1,2 km | ja |',
+      '', 'Vorher: [Reisepass prüfen](task:@@PASS@@)'].join('\n') }),
     H(L.frei, 'Irgendwann'),
     T(L.frei, 3, 'Kletterkurs ausprobieren', { age: 50 }),
     T(L.frei, 0, 'Neues Brettspiel für den Spieleabend'),
     // Logbuch: Erledigtes
     D(L.hh, 'Altkleider weggebracht', 1), D(L.pap, 'Zählerstand Strom gemeldet', 2), D(L.fam, 'Paket für Ben abgeschickt', 4)
   ];
+  // Verweise zwischen den Beispielaufgaben
+  const idOf = (title) => (tasks.find((t) => t.title === title) || {}).id;
+  const ref = { '@@PASS@@': idOf('Reisepass: Gültigkeit prüfen'), '@@FEWO@@': idOf('Ferienwohnungen vergleichen') };
+  const fill = (s) => s.replace(/@@(PASS|FEWO)@@/g, (m) => ref[m]);
+  tasks.forEach((t) => { t.notes = fill(t.notes.replace('@@NOTES@@', NOTES_DEMO)); t.checklist.forEach((c) => { if (c.ref) c.ref = fill(c.ref); }); });
   return { lists, groups, order, groupDate, sort, texts, tasks };
 }
 // Allererster Start: nichts gespeichert (auch keine alten Notizen, keine geparkten Beispieldaten) → Einführung als Startbestand.
@@ -1726,7 +1906,7 @@ function tutorialParts() {
     if (location.search || navigator.webdriver) return;
     if (![KEY, TASKS_KEY, NOTES_KEY, TODOS_KEY, 'dscboard.demo.v1', TUT_KEY].every((k) => localStorage.getItem(k) === null)) return;
     const p = tutorialParts(), pal = structuredClone(DEFAULTS);
-    Object.assign(pal, { customLists: p.lists, listGroups: p.groups, groupOrder: [...DEFAULTS.groupOrder, ...p.order], groupDate: p.groupDate, sort: p.sort, texts: p.texts, dgDefault: true });
+    Object.assign(pal, { customLists: p.lists, listGroups: p.groups, groupOrder: [...DEFAULTS.groupOrder, ...p.order], groupDate: p.groupDate, sort: p.sort, texts: p.texts, dgDefault: true, palShow: false, timeShow: false });   // neue Nutzer: Palette erst einmal aus (Einstellungen › Palette)
     localStorage.setItem(TASKS_KEY, JSON.stringify(p.tasks));
     localStorage.setItem(KEY, JSON.stringify(pal));
     localStorage.setItem(TUT_KEY, JSON.stringify({ at: Date.now() }));
@@ -1831,13 +2011,14 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) flush
 
 window.addEventListener('storage', (e) => {
   if (e.key === KEY && !drag) {
-    const layoutSig = () => String(data.layout) + (isCompWin ? `|${compCfg().timer}|${compCfg().palette}` : '') + `|${navPref()}|${data.navRail}|${data.navW}`;   // Companion: Timer/Palette an- oder abgewählt
+    const layoutSig = () => String(data.layout) + `|${data.palShow}|${data.timeShow}` + (isCompWin ? `|${compCfg().timer}|${compCfg().palette}` : '') + `|${navPref()}|${data.navRail}|${data.navW}`;   // Companion: Timer/Palette an- oder abgewählt
     const oldLayout = layoutSig();
     data = load();
     if (editing()) renderSettings();
     else if (isListWin) renderTasks();
     else if (isPalWin) renderPalette();
     else if (isTimerWin) {}
+    else if (isTimeWin) renderTimeLog();
     else if (!taskWinId) { if (layoutSig() !== oldLayout) renderMain(); else { renderPalette(); renderTasks(); } }
   }
   if (e.key === TASKS_KEY && !editing()) syncTasks();
@@ -1902,6 +2083,8 @@ const I = {
   unpl:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="3.4 3.1" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>',
   logbook:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm9.2 5.6a1 1 0 0 0-1.5-1.3l-4.3 5-2-2a1 1 0 0 0-1.4 1.4l2.8 2.8a1 1 0 0 0 1.5-.1z"/></svg>',
   rail:   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg>',
+  board:  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="5" height="15" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="16.5" y="4" width="4.5" height="12.5" rx="1.5"/></svg>',
+  timelog:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><path d="M9 9v3l2 1.5"/><path d="M17 7h4M17 12h4M17 17h4"/></svg>',
   book:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5 7.6 4.5 4 4.5v13c3.6 0 6.2.5 8 2 1.8-1.5 4.4-2 8-2v-13c-3.6 0-6.2.5-8 2Z"/><path d="M12 6.5v13"/></svg>',
   trash:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>'
 };
@@ -2008,7 +2191,7 @@ function compListsMenu(x, y) {
     { label: `<span class="micon">${I.paint}</span>Palette${chk(c.palette)}`, run: () => { compToggle('@palette'); isCompWin ? renderMain() : render(); again(); } });
   showMenu(x, y, 'Im Companion anzeigen', opts);
 }
-const isTimerWin = params.has('timerwin'), isPalWin = params.has('palwin'), isMiniWin = isTimerWin || isPalWin;   // Timer bzw. Palette im eigenen Fenster
+const isTimerWin = params.has('timerwin'), isPalWin = params.has('palwin'), isTimeWin = params.has('timewin'), isMiniWin = isTimerWin || isPalWin || isTimeWin;   // Timer bzw. Palette im eigenen Fenster
 let inlineSettings = false;
 const editing = () => isSettingsWindow || inlineSettings;
 let toastTimer = 0;
@@ -2033,13 +2216,18 @@ function renderTimerWindow() {
   if (!document.title.startsWith('⏰')) document.title = 'Timer';
   renderTimer();
 }
+function renderTimeWindow() {
+  app.innerHTML = `<div class="twin minwin"><div class="secbar"><span class="twtitle">Zeiterfassung</span></div><div class="tw2"><div class="timebody"><div id="timelog"></div></div><div><div id="timedash"></div></div></div></div>`;
+  document.title = 'Zeiterfassung';
+  renderTimeLog(true);
+}
 function renderPalWindow() {
   app.innerHTML = `<div class="twin minwin"><div class="secbar"><span class="twtitle">Palette</span></div><div class="secbody"><div id="pal"></div></div></div>`;
   document.title = 'Palette';
   renderPalette();
 }
 function popSection(k) {
-  const w = k === 'timer' ? window.open(location.pathname + '?timerwin', 'dsc-timer', winFeat('timer', 340, 170)) : window.open(location.pathname + '?palwin', 'dsc-palette', winFeat('palwin', 380, 520));
+  const w = k === 'time' ? window.open(location.pathname + '?timewin', 'dsc-time', winFeat('timewin2', 900, 640)) : k === 'timer' ? window.open(location.pathname + '?timerwin', 'dsc-timer', winFeat('timer', 340, 170)) : window.open(location.pathname + '?palwin', 'dsc-palette', winFeat('palwin', 380, 520));
   if (w) w.focus(); else flash('Das Fenster wurde blockiert');
 }
 function renderListWindow() {
@@ -2635,11 +2823,14 @@ function renderNav() {
   if (fv) box.querySelector(`.nav-it[data-nv="${CSS.escape(fv)}"]`)?.focus({ preventScroll: true });
   if (navFlyFor && navFlyFor.lg) navFlyFill();
 }
+const palShown = () => data.palShow !== false;   // Palette: bei neuen Nutzern aus, bei bestehenden Daten wie gewohnt an
+const dockKeys = () => data.layout.filter((k) => k !== 'tasks' && (k !== 'palette' || palShown()) && (k !== 'time' || data.timeShow === true));
+const SEC_LABEL = { timer: 'Timer', palette: 'Palette', time: 'Zeiterfassung' }, SEC_ICON = () => ({ timer: I.clock, palette: I.paint, time: I.timelog });
 function navDockHtml() {
   const sec = (k, label) => `<section class="sec${k === 'timer' ? ' timersec' : ''}" data-sec="${k}"><div class="secbar">${secToggle(k, label)}<button class="nbtn secpop" data-act="popSec" data-sec="${k}" title="${label} in eigenem Fenster öffnen" aria-label="${label} in eigenem Fenster öffnen">${I.pop}</button></div>`
-    + (coll(k) ? '' : k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : '<div class="secbody"><div id="pal"></div></div>') + '</section>';
-  return (navRail() ? '' : `<div class="dnavdock">${data.layout.filter((k) => k !== 'tasks').map((k) => sec(k, k === 'timer' ? 'Timer' : 'Palette')).join('')}</div>`)
-    + `<div class="dnavdockr">${data.layout.filter((k) => k !== 'tasks').map((k) => `<button class="nav-it dockbtn${k === 'timer' && readTimer() ? ' run' : ''}" data-act="navDock" data-k="${k}" title="${k === 'timer' ? 'Timer' : 'Palette'}" aria-haspopup="true"><span class="nic">${k === 'timer' ? I.clock : I.paint}</span></button>`).join('')}</div>`;
+    + (coll(k) ? '' : k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : k === 'time' ? '<div class="secbody timebody"><div id="timelog"></div></div>' : '<div class="secbody"><div id="pal"></div></div>') + '</section>';
+  return (navRail() ? '' : `<div class="dnavdock">${dockKeys().map((k) => sec(k, SEC_LABEL[k])).join('')}</div>`)
+    + `<div class="dnavdockr">${dockKeys().map((k) => `<button class="nav-it dockbtn${k === 'timer' && readTimer() ? ' run' : ''}" data-act="navDock" data-k="${k}" title="${SEC_LABEL[k]}" aria-haspopup="true"><span class="nic">${SEC_ICON()[k]}</span></button>`).join('')}</div>`;
 }
 function renderNavFull() {
   const nav = document.getElementById('dnav'); if (!nav) return;
@@ -2665,6 +2856,7 @@ function navTo(v, keepSearch) {
   navView = v; try { localStorage.setItem(NAV_KEY, v); } catch (e) {}
   navFlyHide();
   if (query && !keepSearch) { query = ''; const q = document.getElementById('q'); if (q) q.value = ''; app.querySelector('.main')?.classList.remove('searching'); }
+  if (cardBoard) boardClose(true);
   if (selectedTasks.size) clearTaskSel();
   navHeadAll = false;
   navJumping = true; try { renderNav(); renderTasks(); } finally { navJumping = false; }
@@ -2690,8 +2882,8 @@ function navFlyFill() {
       + (mem.map((m) => navItemHtml(m, { n: navCount(m, open) }).replace(' ab"', '"').replace(' ab ', ' ')).join('') || '<p class="hint" style="margin:4px 8px">Noch keine Listen</p>');
   } else {
     f.className = 'navfly wide';
-    f.innerHTML = navFlyFor.k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : '<div id="pal"></div>';
-    if (navFlyFor.k === 'timer') renderTimer(); else renderPalette();
+    f.innerHTML = navFlyFor.k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : navFlyFor.k === 'time' ? '<div id="timelog"></div>' : '<div id="pal"></div>';
+    if (navFlyFor.k === 'timer') renderTimer(); else if (navFlyFor.k === 'time') renderTimeLog(true); else renderPalette();
   }
 }
 function navFlyShow(anchor, what) {
@@ -2755,6 +2947,7 @@ function renderSections() {
   const sections = {
     timer: `<section class="sec timersec" data-sec="timer"><div class="secbar">${secToggle('timer', 'Timer')}<button class="nbtn secpop" data-act="popSec" data-sec="timer" title="Timer in eigenem Fenster öffnen" aria-label="Timer in eigenem Fenster öffnen">${I.pop}</button></div>${coll('timer') ? '' : '<div class="timerbody"><div id="timerbox"></div></div>'}</section>`,
     palette: `<section class="sec" data-sec="palette"><div class="secbar">${secToggle('palette', 'Palette')}<button class="nbtn secpop" data-act="popSec" data-sec="palette" title="Palette in eigenem Fenster öffnen" aria-label="Palette in eigenem Fenster öffnen">${I.pop}</button></div>${coll('palette') ? '' : '<div class="secbody"><div id="pal"></div></div>'}</section>`,
+    time: `<section class="sec" data-sec="time"><div class="secbar">${secToggle('time', 'Zeiterfassung')}<button class="nbtn secpop" data-act="popSec" data-sec="time" title="Zeiterfassung in eigenem Fenster öffnen" aria-label="Zeiterfassung in eigenem Fenster öffnen">${I.pop}</button></div>${coll('time') ? '' : '<div class="secbody timebody"><div id="timelog"></div></div>'}</section>`,
     tasks: `<section class="sec tasksec" data-sec="tasks"><div class="secbar">
               <button class="sechead" data-act="toggleSec" data-sec="tasks" aria-expanded="${!coll('tasks')}"><span>Aufgaben<span class="secCount" id="taskCount">${openTasks || ''}</span></span></button>
               ${taskTools(true)}</div>
@@ -2762,7 +2955,7 @@ function renderSections() {
   };
   const stack = (order) => order.map((k, i) => (i ? `<div class="divider" data-above="${order[i - 1]}" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Größe des Bereichs darüber ändern" title="Ziehen: Größe ändern · Doppelklick: zurücksetzen"></div>` : '') + sections[k]).join('');
   // sehr breites Fenster: Timer und Palette links als eigene Spalte, die Aufgaben daneben in voller Höhe
-  const lay = isCompWin ? data.layout.filter((k) => k === 'tasks' || compCfg()[k]) : data.layout;   // Companion: Timer und Palette nur, wenn gewählt
+  const lay = (isCompWin ? data.layout.filter((k) => k === 'tasks' || compCfg()[k]) : data.layout).filter((k) => (k !== 'palette' || palShown()) && (k !== 'time' || (data.timeShow === true && !isCompWin)));   // Companion: Timer und Palette nur, wenn gewählt
   sc.innerHTML = (navOn() ? sections.tasks : sideNow ? `<div class="sidecol">${stack(lay.filter((k) => k !== 'tasks'))}</div>${sections.tasks}` : stack(lay))
     + '<p class="nohits" hidden>Keine Treffer.</p>';
   app.querySelector('.main')?.classList.toggle('searching', !!query);
@@ -2868,6 +3061,7 @@ app.addEventListener('keydown', (e) => {
   renderTasks();
   setInterval(() => archiveSweep(), 60000);
 })();
+if (!isSettingsWindow && !taskWinId && !isListWin && !isMiniWin) setTimeout(() => { const s = storageInfo(); if (s.pct >= 85) flash(`Browser-Speicher zu ${Math.round(s.pct)} % belegt – bitte eine Sicherung machen (Einstellungen › Daten & Sicherung › Speicherplatz)`, 8000); }, 4000);
 if (RESCUED.length) setTimeout(() => flash('Gespeicherte Daten ließen sich nicht lesen – eine Kopie bleibt erhalten. Bitte unter Einstellungen > Daten & Sicherung die letzte Sicherung oder einen Zwischenstand laden.', 9000), 900);
 /* ---------- Dauerhafter Speicher ----------
    Bittet Edge, die Daten von DASC nicht von selbst zu räumen (etwa bei knappem Speicherplatz).
@@ -2925,23 +3119,9 @@ function fmtCountdown(ms) {
   const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
   return (neg && total ? '−' : '') + [h, m, sec].map(pad).join(':');
 }
-function beep() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const tone = (at) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = 880;
-      g.gain.setValueAtTime(0.0001, ctx.currentTime + at);
-      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + at + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + 0.28);
-      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 0.3);
-    };
-    tone(0); tone(0.38);
-    setTimeout(() => ctx.close(), 1200);
-  } catch (e) {}
-}
+function beep() { chime('alarm'); }
 function renderTimer() {
-  if (navOn()) document.querySelector('[data-act="navDock"][data-k="timer"]')?.classList.toggle('run', !!readTimer());   // eingeklappte Leiste: Uhr grün, solange er läuft
+  if (navOn()) { const d = document.querySelector('[data-act="navDock"][data-k="timer"]'), t0 = readTimer(); d?.classList.toggle('run', !!t0); d?.classList.toggle('brk', !!(t0 && t0.iv && /break|long/.test(t0.iv.phase))); }   // eingeklappte Leiste: Uhr grün, solange er läuft (in der Pause gelb)
   const box = document.getElementById('timerbox'); if (!box) return;
   const t = readTimer();
   if (timerEdit) {
@@ -2955,7 +3135,14 @@ function renderTimer() {
     return;
   }
   if (!t) {
-    box.innerHTML = `<button class="tmbtn" data-act="timerEdit" title="Countdown einstellen"><span class="tmicon">${I.clock}</span><span class="tmdisp">00:00:00</span><span class="tmhint">Countdown starten</span></button>`;
+    box.innerHTML = `<button class="tmbtn" data-act="timerEdit" title="Countdown einstellen · Rechtsklick: Fokus-Intervalle (Pomodoro)"><span class="tmicon">${I.clock}</span><span class="tmdisp">00:00:00</span><span class="tmhint">Countdown starten</span></button>`;
+    return;
+  }
+  if (t.iv) {   // Fokus-Intervalle
+    const v = t.iv, done = v.phase === 'done', pause = !done && v.phase !== 'work';
+    box.innerHTML = `<button class="tmbtn pomo ${done ? 'pdone' : pause ? 'running pbreak' : 'running'}" data-act="${done ? 'timerReset' : 'pomoMenu'}" title="${done ? 'Klick schließt' : 'Klick oder Rechtsklick: weiter, neu beginnen, ändern oder beenden'}">
+      <span class="tmicon">${done ? I.check : I.clock}</span><span class="tmdisp" id="tmdisp">${done ? 'Geschafft' : fmtCountdown(t.endAt - Date.now())}</span>
+      <span class="tmhint">${pomoLabel(v)}</span><span class="pmdots" aria-hidden="true">${Array.from({ length: v.rounds }, (_, i) => `<i class="${i + 1 < v.round || done || (i + 1 === v.round && pause) ? 'on' : i + 1 === v.round ? 'cur' : ''}"></i>`).join('')}</span></button>`;
     return;
   }
   const left = t.endAt - Date.now(), alarm = left <= 0;
@@ -2973,17 +3160,30 @@ function startTimer() {
 function timerLoop() {
   const t = readTimer();
   const disp = document.getElementById('tmdisp');
-  if (!t) { if (document.title.startsWith('⏰')) document.title = BASE_TITLE; return; }
+  if (!t) { timerTitle(null); return; }
+  if (t.iv) {
+    if (t.iv.phase !== 'done' && t.endAt <= Date.now()) {
+      let n = t, k = 0; while (n.iv.phase !== 'done' && n.endAt <= Date.now() && k++ < 200) n = pomoNext(n);
+      const fresh = readTimer();   // ein anderes Fenster war schneller: nichts doppelt
+      if (fresh && fresh.endAt === t.endAt && fresh.iv && fresh.iv.phase === t.iv.phase && fresh.iv.round === t.iv.round) {
+        writeTimer(n);
+        if (!isSettingsWindow && !taskWinId) chime(n.iv.phase === 'done' ? 'done' : n.iv.phase === 'work' ? 'work' : 'break');
+      }
+      renderTimer(); timerTitle(readTimer()); return;
+    }
+    if (disp && t.iv.phase !== 'done') disp.textContent = fmtCountdown(t.endAt - Date.now());
+    timerTitle(t); return;
+  }
   const left = t.endAt - Date.now();
   if (left <= 0 && !t.beeped) {
     t.beeped = true; writeTimer(t);
     if (!isSettingsWindow && !taskWinId) beep();
     renderTimer();
   } else if (disp) disp.textContent = fmtCountdown(left);
-  if (left <= 0 && !isSettingsWindow && !taskWinId && !isListWin) document.title = '⏰ ' + fmtCountdown(left) + ' – ' + BASE_TITLE;
+  if (left <= 0) timerTitle(t);
 }
 setInterval(timerLoop, 250);
-window.addEventListener('storage', (e) => { if (e.key === TIMER_KEY && !timerEdit) { renderTimer(); if (!e.newValue && document.title.startsWith('⏰')) document.title = BASE_TITLE; } });
+window.addEventListener('storage', (e) => { if (e.key === TIMER_KEY && !timerEdit) { renderTimer(); if (!e.newValue) timerTitle(null); } });
 app.addEventListener('keydown', (e) => {
   const inp = e.target.closest && e.target.closest('.tmin'); if (!inp) return;
   const order = ['h', 'm', 's'], i = order.indexOf(inp.dataset.u);
@@ -2997,6 +3197,542 @@ app.addEventListener('focusout', (e) => {
   if (!e.target.classList || !e.target.classList.contains('tmin')) return;
   setTimeout(() => { if (timerEdit && !document.activeElement?.classList.contains('tmin')) { timerEdit = false; renderTimer(); } }, 0);
 });
+
+/* ---------- Fokus-Intervalle (Pomodoro): Rechtsklick auf den Timer ----------
+   Fokus und Pause wechseln sich ab (klassisch 25 + 5 Minuten), nach je 4 Runden auf Wunsch eine lange Pause.
+   Der Ablauf steht im Timer-Speicher; der nächste Abschnitt rechnet vom geplanten Ende des vorigen, so kommen
+   alle Fenster zum selben Stand – auch wenn DASC zwischendurch zu war. In der Pause ist der Timer gelb. */
+const POMO_KEY = 'dasc.pomo.v1';
+const POMO_PRESETS = [['Klassisch', 25, 5, 4, 15], ['Kurz', 15, 3, 4, 10], ['Lang', 50, 10, 3, 0]];
+function pomoCfg() {
+  const c = readJson(POMO_KEY) || {}, n = (v, d, lo, hi, int) => (Number.isFinite(+v) && v !== '' && v !== null ? Math.min(hi, Math.max(lo, int ? Math.round(+v) : Math.round(+v * 60) / 60)) : d);
+  return { work: n(c.work, 25, 0.25, 180), brk: n(c.brk, 5, 0.25, 60), rounds: n(c.rounds, 4, 1, 12, true), long: n(c.long, 15, 0, 60), every: 4 };
+}
+const pomoMin = (v, ph) => (ph === 'work' ? v.work : ph === 'long' ? v.long : v.brk);
+function pomoNext(t) {   // nächster Abschnitt – nur aus dem gespeicherten Stand berechnet
+  const v = t.iv;
+  if (v.phase === 'work') {
+    if (v.round >= v.rounds) return { endAt: t.endAt, beeped: true, iv: { ...v, phase: 'done' } };
+    const lg = v.long > 0 && v.round % v.every === 0;
+    return { endAt: t.endAt + (lg ? v.long : v.brk) * 60000, beeped: false, iv: { ...v, phase: lg ? 'long' : 'break' } };
+  }
+  return { endAt: t.endAt + v.work * 60000, beeped: false, iv: { ...v, phase: 'work', round: v.round + 1 } };
+}
+function pomoTotal(c) {   // Gesamtdauer in Minuten
+  let m = c.rounds * c.work;
+  for (let r = 1; r < c.rounds; r++) m += c.long > 0 && r % c.every === 0 ? c.long : c.brk;
+  return m;
+}
+const fmtDur = (m) => {   // Minuten, auch Bruchteile (0,5 min = 30 s)
+  const s = Math.round(m * 60), h = Math.floor(s / 3600), mi = Math.floor((s % 3600) / 60), se = s % 60;
+  return [h ? `${h} h` : '', mi ? `${mi} min` : '', se ? `${se} s` : ''].filter(Boolean).join(' ') || '0 min';
+};
+function pomoStart(c) {
+  try { localStorage.setItem(POMO_KEY, JSON.stringify({ work: c.work, brk: c.brk, rounds: c.rounds, long: c.long })); } catch (e) {}
+  timerEdit = false;
+  writeTimer({ endAt: Date.now() + c.work * 60000, beeped: false, iv: { work: c.work, brk: c.brk, long: c.long, every: c.every || 4, rounds: c.rounds, round: 1, phase: 'work' } });
+  chime('work'); renderTimer(); timerLoop();
+}
+function pomoLabel(v) {
+  if (v.phase === 'work') return `Fokus · Runde ${v.round} von ${v.rounds}`;
+  if (v.phase === 'done') return `${v.rounds} ${v.rounds === 1 ? 'Runde' : 'Runden'} geschafft`;
+  return `${v.phase === 'long' ? 'Lange Pause' : 'Pause'} · danach Runde ${v.round + 1} von ${v.rounds}`;
+}
+/* Töne: deutlich hörbar, aber freundlich – Pause absteigend, Fokus aufsteigend, Ende ein kleiner Dreiklang */
+function chime(kind) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const note = (f, at, len = 0.55, vol = 0.3) => {
+      [[1, vol], [2, vol * 0.18]].forEach(([mul, v]) => {   // Grundton plus leiser Oberton: klingt nach Glocke statt Piepser
+        const o = ctx.createOscillator(), g = ctx.createGain(), t0 = ctx.currentTime + at;
+        o.type = mul === 1 ? 'triangle' : 'sine'; o.frequency.value = f * mul;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+        o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + len + 0.05);
+      });
+    };
+    const seq = { break: [[784, 0], [659, 0.22], [523, 0.44, 0.9]], work: [[523, 0], [659, 0.18], [784, 0.36, 0.8]],
+      done: [[523, 0], [659, 0.16], [784, 0.32], [1047, 0.5, 1.2], [784, 1.35], [1047, 1.52, 1.3]],
+      alarm: [[880, 0, 0.3], [880, 0.4, 0.3], [880, 0.8, 0.5], [880, 1.6, 0.3], [880, 2, 0.3], [880, 2.4, 0.5]] }[kind] || [[880, 0]];
+    seq.forEach(([f, at, len]) => note(f, at, len));
+    setTimeout(() => ctx.close(), 4000);
+  } catch (e) {}
+}
+/* Einstellen: kleines Feld am Timer */
+let pomoEl = null;
+function pomoClose() { if (!pomoEl) return; pomoEl.remove(); pomoEl = null; if (pomoWinResized) { try { window.resizeTo(pomoWinResized[0], pomoWinResized[1]); } catch (e) {} pomoWinResized = null; } }
+let pomoWinResized = null;
+function pomoOpen(anchor) {
+  pomoClose(); hideMenu();
+  if (isTimerWin && window.innerHeight < 400) { pomoWinResized = [window.outerWidth, window.outerHeight]; try { window.resizeTo(Math.max(window.outerWidth, 360), window.outerHeight + 300); } catch (e) {} }
+  const c = pomoCfg();
+  const row = (k, lab, val, min, max, unit) => `<label class="pmrow"><span class="pml">${lab}</span><input class="pmin" type="number" data-pm="${k}" value="${+(+val).toFixed(3)}" min="${min}" max="${max}" step="${k === 'rounds' ? 1 : 'any'}" aria-label="${lab}"><span class="pmu">${unit}</span></label>`;
+  pomoEl = document.createElement('div');
+  pomoEl.className = 'pomo'; pomoEl.setAttribute('role', 'dialog'); pomoEl.setAttribute('aria-label', 'Fokus-Intervalle einstellen');
+  pomoEl.innerHTML = `<div class="pmhead">${I.clock}<b>Fokus-Intervalle</b><span>Pomodoro</span></div>
+    <p class="pmintro">Konzentriert arbeiten, dann kurz Pause – im Wechsel. Der Timer schaltet von selbst weiter und gibt bei jedem Wechsel einen Ton.</p>
+    <div class="pmpre" role="group" aria-label="Vorlagen">${POMO_PRESETS.map(([n, w, b, r, l]) => `<button type="button" class="pmchip" data-pre="${w},${b},${r},${l}">${n}<small>${w}/${b}</small></button>`).join('')}</div>
+    ${row('work', 'Fokus', c.work, 0.25, 180, 'min')}${row('brk', 'Pause', c.brk, 0.25, 60, 'min')}${row('rounds', 'Runden', c.rounds, 1, 12, '')}${row('long', 'Lange Pause', c.long, 0, 60, 'min nach je 4 Runden')}
+    <p class="pmsum" aria-live="polite"></p>
+    <div class="pmbtns"><button type="button" class="btn" data-pmact="cancel">Abbrechen</button><button type="button" class="btn primary" data-pmact="start">Starten</button></div>`;
+  document.body.appendChild(pomoEl);
+  const r = (anchor && anchor.isConnected ? anchor : app.querySelector('.tmbtn'))?.getBoundingClientRect() || { left: 20, top: 200, bottom: 240 };
+  const w = Math.min(300, innerWidth - 16), h = pomoEl.offsetHeight;
+  pomoEl.style.width = w + 'px';
+  pomoEl.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+  pomoEl.style.top = (r.top - h - 8 >= 8 ? r.top - h - 8 : Math.min(r.bottom + 8, innerHeight - h - 8)) + 'px';
+  pomoPaint();
+  const f = pomoEl.querySelector('[data-pm="work"]'); f.focus(); f.select();
+}
+function pomoRead() {
+  const v = (k) => String(pomoEl.querySelector(`[data-pm="${k}"]`).value).replace(',', '.');
+  // Minuten auch mit Nachkommastellen (0,5 = 30 Sekunden), auf ganze Sekunden genau; Runden ganzzahlig
+  const n = (x, lo, hi, d, int) => { const z = int ? Math.round(+x) : Math.round(+x * 60) / 60; return Number.isFinite(z) && x !== '' ? Math.min(hi, Math.max(lo, z)) : d; };
+  return { work: n(v('work'), 0.25, 180, 25), brk: n(v('brk'), 0.25, 60, 5), rounds: n(v('rounds'), 1, 12, 4, true), long: n(v('long'), 0, 60, 0), every: 4 };
+}
+function pomoPaint() {
+  if (!pomoEl) return;
+  const c = pomoRead(), m = pomoTotal(c), end = new Date(Date.now() + m * 60000);
+  pomoEl.querySelector('.pmsum').textContent = `${c.rounds} × ${fmtDur(c.work)} Fokus · insgesamt ${fmtDur(m)} · fertig gegen ${pad(end.getHours())}:${pad(end.getMinutes())} Uhr`;
+  pomoEl.querySelectorAll('.pmchip').forEach((b) => { const [w, br, r, l] = b.dataset.pre.split(',').map(Number); b.classList.toggle('on', w === c.work && br === c.brk && r === c.rounds && l === c.long); });
+  pomoEl.querySelector('[data-pm="long"]').closest('.pmrow').classList.toggle('dim', c.rounds <= 4);
+}
+document.addEventListener('input', (e) => { if (pomoEl && pomoEl.contains(e.target)) pomoPaint(); });
+document.addEventListener('click', (e) => {
+  if (!pomoEl || !pomoEl.contains(e.target)) return;
+  const pre = e.target.closest('.pmchip');
+  if (pre) { const [w, b, r, l] = pre.dataset.pre.split(','); [['work', w], ['brk', b], ['rounds', r], ['long', l]].forEach(([k, x]) => { pomoEl.querySelector(`[data-pm="${k}"]`).value = x; }); pomoPaint(); return; }
+  const a = e.target.closest('[data-pmact]'); if (!a) return;
+  if (a.dataset.pmact === 'start') { const c = pomoRead(); pomoClose(); pomoStart(c); app.querySelector('.tmbtn')?.focus({ preventScroll: true }); }
+  else { pomoClose(); app.querySelector('.tmbtn')?.focus({ preventScroll: true }); }
+});
+document.addEventListener('keydown', (e) => {
+  if (!pomoEl || !pomoEl.contains(e.target)) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pomoClose(); app.querySelector('.tmbtn')?.focus({ preventScroll: true }); }
+  else if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); e.stopPropagation(); const c = pomoRead(); pomoClose(); pomoStart(c); }
+  else if (e.key === 'Tab') {   // im Feld bleiben
+    const f = [...pomoEl.querySelectorAll('input, button')], i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+  }
+  e.stopPropagation();
+}, true);
+document.addEventListener('pointerdown', (e) => { if (pomoEl && !pomoEl.contains(e.target)) pomoClose(); }, true);
+/* Laufende Intervalle: Klick oder Rechtsklick zeigt, was geht – ein versehentlicher Klick bricht nichts ab */
+const pmi = (ic, text) => `<span class="micon">${ic}</span>${text}`;
+function pomoMenu(btn) {
+  const t = readTimer(); if (!t || !t.iv) return;
+  const r = btn.getBoundingClientRect(), v = t.iv, pause = v.phase !== 'work';
+  const nextLab = v.phase === 'work' ? (v.round >= v.rounds ? 'Jetzt abschließen' : 'Pause jetzt beginnen') : `Runde ${v.round + 1} jetzt beginnen`;
+  showMenu(r.left, r.top - 4, pomoLabel(v), [
+    { label: pmi(pause ? I.clock : I.restore, nextLab), run: () => { const n = pomoNext({ ...t, endAt: Date.now() }); writeTimer(n); chime(n.iv.phase === 'done' ? 'done' : n.iv.phase === 'work' ? 'work' : 'break'); renderTimer(); } },
+    { label: pmi(I.undo, `${pause ? 'Pause' : 'Runde'} neu beginnen`), run: () => { writeTimer({ ...t, endAt: Date.now() + pomoMin(v, v.phase) * 60000, beeped: false }); renderTimer(); } },
+    { label: pmi(I.edit, 'Intervalle ändern …'), run: () => pomoOpen(btn) },
+    { sep: true },
+    { label: pmi(I.close, 'Intervalle beenden'), run: () => { writeTimer(null); timerTitle(null); renderTimer(); } }
+  ]);
+  menuEl.style.top = Math.max(8, r.top - menuEl.offsetHeight - 6) + 'px';
+}
+app.addEventListener('contextmenu', (e) => {
+  const b = e.target.closest && e.target.closest('.tmbtn'); if (!b || b.classList.contains('editing')) return;
+  e.preventDefault(); e.stopPropagation();
+  const t = readTimer();
+  if (t && t.iv && t.iv.phase !== 'done') pomoMenu(b); else pomoOpen(b);
+}, true);
+/* Fenstertitel: laufende Intervalle sieht man auch in der Taskleiste */
+const TITLE_MARKS = ['⏰', '●', '☕'];
+function timerTitle(t) {
+  if (isSettingsWindow || taskWinId || isListWin) return;
+  const base = isTimerWin ? 'Timer' : BASE_TITLE;
+  if (!t) { if (TITLE_MARKS.some((m) => document.title.startsWith(m))) document.title = base; return; }
+  const left = t.endAt - Date.now();
+  if (t.iv && t.iv.phase !== 'done') document.title = `${t.iv.phase === 'work' ? '●' : '☕'} ${fmtCountdown(left)} ${t.iv.phase === 'work' ? 'Fokus' : 'Pause'} ${t.iv.round}/${t.iv.rounds} – ${base}`;
+  else if (left <= 0) document.title = '⏰ ' + (t.iv ? 'Geschafft' : fmtCountdown(left)) + ' – ' + base;
+}
+
+/* ---------- Zeiterfassung: Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem übertragen ----------
+   Ein Eintrag: Tag, von, bis (darf offen sein, solange die Tätigkeit läuft), Tätigkeit, übertragen ja/nein.
+   Vorschläge kommen auf 15 Minuten gerundet (einstellbar), ein neuer Eintrag knüpft an den letzten an.
+   Gespeichert eigenständig im Browser (dasc.time.v1) und in jeder Sicherung; Übertragenes zählt weiter mit. */
+const TIME_KEY = 'dasc.time.v1';
+const timeShown = () => data.timeShow === true;   // Sonderfunktion: erst nach dem Einschalten sichtbar
+function timeCfg() {
+  const c = data.time || {};
+  return { target: Number.isFinite(+c.target) && +c.target > 0 ? Math.round(+c.target) : 384, round: [0, 5, 10, 15, 30].includes(+c.round) ? +c.round : 15 };
+}
+function timeLoad() { const v = readJson(TIME_KEY); return Array.isArray(v) ? v.filter((e) => e && e.id && /^\d{4}-\d\d-\d\d$/.test(e.day || '')) : []; }
+function timeSave(list) { try { localStorage.setItem(TIME_KEY, JSON.stringify(list)); return true; } catch (e) { flash('Zeiterfassung: Speichern nicht möglich – ist der Speicher voll?', 5000); return false; } }
+const tMin = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const tStr = (m) => `${pad(Math.floor(m / 60) % 24)}:${pad(Math.round(m) % 60)}`;
+const hm = (m) => `${m < 0 ? '−' : ''}${Math.floor(Math.abs(m) / 60)}:${pad(Math.floor(Math.abs(m) % 60))}`;
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+const tRound = (m) => { const r = timeCfg().round; return r ? Math.round(m / r) * r : Math.round(m); };
+/* Eingabe: 7 · 730 · 0730 · 7:30 · 7.30 · 7,5 (= 7:30) · „7 Uhr“ */
+function parseTime(s) {
+  s = String(s || '').trim().toLowerCase().replace(/\s*uhr$/, '').replace(/\s+/g, ''); if (!s) return null;
+  let h, m, x;
+  if (/^\d{1,2}$/.test(s)) { h = +s; m = 0; }
+  else if (/^\d{3,4}$/.test(s)) { h = +s.slice(0, -2); m = +s.slice(-2); }
+  else if ((x = /^(\d{1,2})[,.](\d)$/.exec(s))) { h = +x[1]; m = Math.round(+('0.' + x[2]) * 60); }   // 7,5 → 7:30
+  else if ((x = /^(\d{1,2})[:.,h](\d{2})$/.exec(s))) { h = +x[1]; m = +x[2]; }
+  else return null;
+  if (h > 24 || m > 59 || (h === 24 && m)) return null;
+  return h * 60 + m;
+}
+const tDur = (e) => { const a = tMin(e.from), b = tMin(e.to); return a === null ? 0 : b === null ? null : Math.max(0, b - a); };
+let timeDay = null, timeEdit = null;
+const TL_HIDE_KEY = 'dasc.time.hideDone';
+const tlHideDone = () => localStorage.getItem(TL_HIDE_KEY) === '1';   // Übertragene: standardmäßig sichtbar, auf Wunsch ausgeblendet (je Gerät)   // angezeigter Tag (null = heute), Übertragene zeigen, offene Bearbeitung { id, f }
+const tDayCur = () => timeDay || todayStr();
+const dayEntries = (list, day) => list.filter((e) => e.day === day).sort((a, b) => (tMin(a.from) ?? 0) - (tMin(b.from) ?? 0) || (a.created || 0) - (b.created || 0));
+function timeTotals(list, day) {   // erfasste Minuten (laufende Tätigkeit heute bis jetzt)
+  const today = day === todayStr();
+  return dayEntries(list, day).reduce((n, e) => { const d = tDur(e); return n + (d !== null ? d : today ? Math.max(0, nowMin() - (tMin(e.from) ?? nowMin())) : 0); }, 0);
+}
+function timeSuggestFrom(list, day) {   // knüpft an das letzte Ende an, sonst jetzt (gerundet)
+  const es = dayEntries(list, day), ends = es.map((e) => tMin(e.to)).filter((m) => m !== null), open = es.find((e) => !e.to);
+  if (open && day === todayStr()) return Math.max(tRound(nowMin()), tMin(open.from) ?? 0);
+  if (ends.length) return Math.max(...ends);
+  return day === todayStr() ? tRound(nowMin()) : null;
+}
+const tlIcon = (on) => `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${on ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : ''}</svg>`;
+function renderTimeLog(force) {   // Sicherheitsnetz: ein Fehler hier darf den Rest von DASC nie blockieren
+  try { renderTimeDash(); } catch (err) { console.error('Zeiterfassung (Übersicht):', err); }
+  try { renderTimeLog0(force); } catch (err) { console.error('Zeiterfassung:', err); const b = document.getElementById('timelog'); if (b && !b.querySelector('.tl')) b.innerHTML = '<p class="tlempty">Zeiterfassung konnte nicht angezeigt werden.</p>'; }
+}
+function renderTimeLog0(force) {
+  if (force) tpkClose();
+  const box = document.getElementById('timelog'); if (!box) return;
+  if (!force && box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { paintTimeSum(); return; }   // nicht beim Tippen dazwischenfunken
+  const list = timeLoad(), day = tDayCur(), today = day === todayStr(), es = dayEntries(list, day);
+  const doneN = es.filter((e) => e.done).length, vis = es.filter((e) => !e.done || !tlHideDone());
+  const dupKey = (e) => `${e.from}|${e.to}|${(e.text || '').trim().toLowerCase()}`, seen = new Map();
+  es.forEach((e) => seen.set(dupKey(e), (seen.get(dupKey(e)) || 0) + 1));
+  let rows = '', prev = null;
+  vis.forEach((e) => {
+    const a = tMin(e.from);
+    if (prev && a !== null) {
+      const pe = tMin(prev.to);
+      if (pe !== null && a > pe) rows += `<div class="tlgap">${hm(a - pe)} Lücke</div>`;
+      else if (pe !== null && a < pe) rows += `<div class="tlgap warn">Überschneidung ${hm(pe - a)}</div>`;
+    }
+    prev = e;
+    const d = tDur(e), run = !e.to && today, dup = seen.get(dupKey(e)) > 1;
+    const ed = timeEdit && timeEdit.id === e.id ? timeEdit.f : null;
+    const tf = (f) => (ed === f
+      ? `<input class="tlin tltime" data-tle="${f}" value="${esc(f === 'to' && !e.to ? tStr(tRound(nowMin())) : e[f] || '')}" aria-label="${f === 'from' ? 'Beginn' : 'Ende'}" inputmode="numeric">`
+      : `<button class="tlt${f === 'to' && !e.to ? ' empty' : ''}" data-tlf="${f}" data-tip="${f === 'from' ? 'Beginn ändern' : e.to ? 'Ende ändern' : 'Ende eintragen – Vorschlag: jetzt, gerundet'}">${f === 'to' && !e.to ? (run ? 'läuft' : '––:––') : esc(e[f] || '')}</button>`);
+    const tip = `${esc(e.text || '')}&#10;${e.from}–${e.to || '…'}${d !== null ? ` · ${hm(d)} h` : run ? ` · bisher ${hm(Math.max(0, nowMin() - a))} h` : ''}&#10;Klick: Tätigkeit kopieren · Rechtsklick: bearbeiten`;
+    rows += `<div class="tlrow${e.done ? ' tdone' : ''}${run ? ' run' : ''}${dup ? ' dup' : ''}" data-tl="${e.id}">`
+      + `<button class="tlck${e.done ? ' on' : ''}" data-tldone role="checkbox" aria-checked="${!!e.done}" data-tip="${e.done ? 'Übertragen – Klick nimmt den Haken wieder weg' : 'Ins Zeiterfassungssystem übertragen? Haken setzen – zählt weiter mit'}">${tlIcon(e.done)}</button>`
+      + `${tf('from')}<span class="tldash">–</span>${tf('to')}`
+      + (ed === 'text'
+        ? `<input class="tlin tltext" data-tle="text" value="${esc(e.text || '')}" aria-label="Tätigkeit"><button class="tldel" data-tldel title="Eintrag löschen" aria-label="Eintrag löschen">${I.trash}</button>`
+        : `<button class="tltx" data-tlcopy data-tip="${tip}">${esc(e.text || '') || '<i>ohne Text</i>'}${dup ? '<span class="tldup">doppelt?</span>' : ''}</button>`)
+      + (ed === 'text' ? '' : `<span class="tldur">${d !== null ? hm(d) : run ? hm(Math.max(0, nowMin() - a)) : ''}</span>`) + '</div>';
+  });
+  const sf = timeSuggestFrom(list, day);
+  const dl = new Date(day + 'T12:00'), dayLab = today ? 'Heute' : day === dstr(addDays(new Date(), -1)) ? 'Gestern' : dl.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' });
+  box.innerHTML = `<div class="tl">
+    <div class="tlsum"><div class="tltop"><span class="tltot"></span><span class="tlday"><button class="tlnav" data-tlday="-1" title="Tag davor" aria-label="Tag davor">${I.chevLeft}</button><span>${dayLab}</span><button class="tlnav" data-tlday="1" title="Tag danach" aria-label="Tag danach"${today ? ' disabled' : ''}>${I.chevRight}</button></span></div>
+      <div class="tlbar"><i></i></div><div class="tlsub"></div><button class="tlacc" ${isTimeWin ? 'hidden' : 'data-act="popSec" data-sec="time"'} title="Übersicht mit allen Tagen, Quote und Stundenkonto im eigenen Fenster"></button></div>
+    ${es.length ? `<div class="tltools">${doneN ? `<button class="tlmore" data-tlshow title="${tlHideDone() ? 'Übertragene wieder einblenden' : 'Übertragene ausblenden – sie zählen weiter mit'}">${I.eye}${tlHideDone() ? `${doneN} übertragene einblenden` : `Übertragene ausblenden (${doneN})`}</button>` : '<span></span>'}<button class="tlmore tlcopy" data-tlcopyall title="Tag kopieren: alle Einträge als Tabelle (von, bis, Tätigkeit)" aria-label="Tag kopieren">${I.copy}</button></div>` : ''}
+    <div class="tlrows">${rows || (doneN || today ? '' : '<p class="tlempty">An diesem Tag nichts erfasst.</p>')}</div>
+    <div class="tlnew"><span class="tlplus" aria-hidden="true">${I.plus}</span><input class="tlin tltime" data-tln="from" value="${sf !== null ? tStr(sf) : ''}" placeholder="von" aria-label="Beginn" inputmode="numeric" data-auto="1"><span class="tldash">–</span><input class="tlin tltime" data-tln="to" placeholder="bis" aria-label="Ende (darf leer bleiben)" inputmode="numeric"><input class="tlin tltext" data-tln="text" placeholder="Tätigkeit … Enter" aria-label="Tätigkeit" title="Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter"></div>
+  </div>`;
+  paintTimeSum();
+  const fi = timeEdit && box.querySelector('[data-tle]'); if (fi) { fi.focus(); fi.select(); }
+}
+function paintTimeSum() { try { paintTimeSum0(); } catch (err) { console.error('Zeiterfassung:', err); } }
+function paintTimeSum0() {
+  const box = document.getElementById('timelog'); if (!box) return;
+  const list = timeLoad(), day = tDayCur(), today = day === todayStr(), c = timeCfg(), tot = timeTotals(list, day), rest = c.target - tot;
+  const run = today && dayEntries(list, day).some((e) => !e.to);
+  const t = box.querySelector('.tltot'); if (t) t.innerHTML = `<b>${hm(tot)}</b> <span>von ${hm(c.target)} h</span>`;
+  const bar = box.querySelector('.tlbar i'); if (bar) { bar.style.width = Math.min(100, tot / c.target * 100) + '%'; bar.parentElement.classList.toggle('full', rest <= 0); }
+  const s = box.querySelector('.tlsub');
+  if (s) s.textContent = rest <= 0 ? `Soll erreicht${rest < 0 ? ` · ${hm(-rest)} h mehr` : ''}`
+    : today ? `noch ${hm(rest)} h · Feierabend ca. ${tStr(tRound(nowMin() + rest))} Uhr` : `${hm(rest)} h fehlen`;
+  const acc = box.querySelector('.tlacc');
+  if (acc) { const b = timeBalance(list); acc.hidden = isTimeWin || b === null; if (b !== null) { acc.innerHTML = `Stundenkonto <b class="${b < 0 ? 'neg' : 'pos'}">${sgn(b)} h</b> · Übersicht ${I.pop}`; } }
+  box.querySelectorAll('.tlrow.run .tldur').forEach((d) => { const e = list.find((x) => x.id === d.closest('.tlrow').dataset.tl); if (e) d.textContent = hm(Math.max(0, nowMin() - tMin(e.from))); });
+}
+setInterval(() => { if (document.getElementById('timelog')) { const n = document.querySelector('#timelog [data-tln="from"]'); if (n && n.dataset.auto && document.activeElement !== n) { const sf = timeSuggestFrom(timeLoad(), tDayCur()); if (sf !== null) n.value = tStr(sf); } paintTimeSum(); } }, 30000);
+window.addEventListener('storage', (e) => { if (e.key === TIME_KEY) renderTimeLog(); });
+function timeUpdate(id, fn) { const list = timeLoad(), e = list.find((x) => x.id === id); if (!e) return false; fn(e, list); e.updated = Date.now(); return timeSave(list); }
+function timeAdd() {
+  const box = document.getElementById('timelog'), v = (k) => box.querySelector(`[data-tln="${k}"]`).value;
+  const text = v('text').trim(), fromIn = v('from').trim(), toIn = v('to').trim();
+  if (!text) { box.querySelector('[data-tln="text"]').focus(); return; }
+  let from = parseTime(fromIn), to = toIn ? parseTime(toIn) : null;
+  if (from === null) { flash('Beginn bitte als Uhrzeit, z. B. 7:30 oder 730', 2600); box.querySelector('[data-tln="from"]').select(); return; }
+  if (toIn && to === null) { flash('Ende bitte als Uhrzeit, z. B. 8:15', 2600); box.querySelector('[data-tln="to"]').select(); return; }
+  from = tRound(from); if (to !== null) to = tRound(to);
+  if (to !== null && to <= from) { flash('Das Ende liegt nicht nach dem Beginn', 2600); box.querySelector('[data-tln="to"]').select(); return; }
+  const list = timeLoad(), day = tDayCur();
+  // läuft noch eine Tätigkeit, endet sie dort, wo die neue beginnt
+  const open = dayEntries(list, day).filter((e) => !e.to && tMin(e.from) !== null && tMin(e.from) < from);
+  open.forEach((e) => { e.to = tStr(from); e.updated = Date.now(); });
+  list.push({ id: uid(), day, from: tStr(from), to: to !== null ? tStr(to) : '', text, done: false, created: Date.now(), updated: Date.now() });
+  if (!timeSave(list)) return;
+  renderTimeLog(true);
+  if (open.length) flash(`„${open[0].text}“ endet um ${tStr(from)}`, 2600);
+  const f = document.querySelector('#timelog [data-tln="from"]'); if (f) { tpkNoAuto = true; f.focus(); f.select(); }
+}
+function timeEditCommit(inp) {
+  const id = inp.closest('.tlrow').dataset.tl, f = inp.dataset.tle, raw = inp.value.trim();
+  if (f === 'text') { timeUpdate(id, (e) => { e.text = raw; }); timeEdit = null; renderTimeLog(true); return true; }
+  const m = raw ? parseTime(raw) : null;
+  if (raw && m === null) { flash('Bitte als Uhrzeit, z. B. 8:15 oder 815', 2600); inp.select(); return false; }
+  let ok = true;
+  timeUpdate(id, (e) => {
+    const v = m === null ? '' : tStr(tRound(m));
+    if (f === 'from' && !v) { ok = false; return; }
+    const a = f === 'from' ? tMin(v) : tMin(e.from), b = f === 'to' ? tMin(v) : tMin(e.to);
+    if (a !== null && b !== null && b <= a) { ok = false; return; }
+    e[f] = v;
+  });
+  if (!ok) { flash(f === 'from' ? 'Beginn muss vor dem Ende liegen' : 'Das Ende liegt nicht nach dem Beginn', 2600); inp.select(); return false; }
+  timeEdit = null; renderTimeLog(true); return true;
+}
+app.addEventListener('click', async (e) => {
+  const box = e.target.closest && e.target.closest('#timelog'); if (!box) return;
+  const openInp = box.querySelector('[data-tle]');   // offene Bearbeitung erst übernehmen
+  if (openInp && !e.target.closest('[data-tle], .tldel') && !timeEditCommit(openInp)) return;
+  const row = e.target.closest('.tlrow'), id = row && row.dataset.tl;
+  const tf = e.target.closest('[data-tlf]');
+  if (tf) { timeEdit = { id, f: tf.dataset.tlf }; renderTimeLog(true); return; }
+  if (e.target.closest('[data-tlcopy]')) {
+    const en = timeLoad().find((x) => x.id === id); if (!en) return;
+    flash((await copyText(en.text || '')) ? `Kopiert: ${en.text}` : 'Kopieren fehlgeschlagen', 1800);
+    row.classList.add('copied'); setTimeout(() => row.classList.remove('copied'), 900); return;
+  }
+  if (e.target.closest('[data-tldone]')) { timeUpdate(id, (x) => { x.done = !x.done; }); renderTimeLog(true); return; }
+  if (e.target.closest('[data-tldel]')) {
+    const en = timeLoad().find((x) => x.id === id); if (!en) return;
+    if (!confirm(`Eintrag löschen?\n\n${en.from}–${en.to || '…'}  ${en.text || ''}`)) return;
+    const list = timeLoad().filter((x) => x.id !== id); timeSave(list); timeEdit = null; renderTimeLog(true); flash('Eintrag gelöscht'); return;
+  }
+  if (e.target.closest('[data-tlshow]')) { try { localStorage.setItem(TL_HIDE_KEY, tlHideDone() ? '0' : '1'); } catch (err) {} renderTimeLog(true); return; }
+  if (e.target.closest('[data-tlcopyall]')) {
+    const es = dayEntries(timeLoad(), tDayCur());
+    const txt = es.map((x) => `${x.from}\t${x.to || ''}\t${x.text || ''}`).join('\n');
+    flash((await copyText(txt)) ? `${es.length} Einträge kopiert (von, bis, Tätigkeit – tabulatorgetrennt)` : 'Kopieren fehlgeschlagen', 2400); return;
+  }
+  const nav = e.target.closest('[data-tlday]');
+  if (nav) { const d = dstr(addDays(new Date(tDayCur() + 'T12:00'), +nav.dataset.tlday)); timeDay = d >= todayStr() ? null : d; timeEdit = null; renderTimeLog(true); }
+});
+app.addEventListener('mousedown', (e) => { if (e.target.closest && e.target.closest('#timelog .tldel')) e.preventDefault(); });   // Löschen: Eingabe behält den Fokus
+app.addEventListener('contextmenu', (e) => {
+  const tx = e.target.closest && e.target.closest('#timelog .tlrow'); if (!tx) return;
+  e.preventDefault(); e.stopPropagation();
+  const f = e.target.closest('[data-tlf]');
+  timeEdit = { id: tx.dataset.tl, f: f ? f.dataset.tlf : 'text' }; renderTimeLog(true);
+}, true);
+app.addEventListener('keydown', (e) => {
+  const inp = e.target.closest && e.target.closest('#timelog input'); if (!inp) return;
+  e.stopPropagation();   // keine Tastenkürzel der Aufgaben beim Tippen
+  if (tpk && tpk.inp === inp && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); tpkShow(Math.max(0, Math.min(tpk.items.length - 1, tpk.i + (e.key === 'ArrowDown' ? 1 : -1))), true, true); return; }
+  if (tpk && tpk.inp === inp && e.key === 'Escape') { e.preventDefault(); tpkClose(); return; }
+  if (tpk && (e.key === 'Tab' || e.key === 'Enter')) tpkClose();
+  if (inp.dataset.tln) {
+    if (inp.dataset.tln !== 'text') inp.dataset.auto = inp.dataset.tln === 'from' && inp.dataset.auto && e.key === 'Tab' ? '1' : '';
+    if (e.key === 'Enter') { e.preventDefault(); timeAdd(); }
+    else if (e.key === 'Escape') { e.preventDefault(); inp.closest('.tlnew').querySelectorAll('input').forEach((x) => { if (x.dataset.tln !== 'from') x.value = ''; }); inp.blur(); }
+    return;
+  }
+  if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey && inp.dataset.tle !== 'text')) { e.preventDefault(); timeEditCommit(inp); }
+  else if (e.key === 'Escape') { e.preventDefault(); timeEdit = null; renderTimeLog(true); }
+}, true);
+app.addEventListener('focusin', (e) => {   // Ende: Vorschlag ist jetzt, gerundet – ins leere Feld des neuen Eintrags nur, wenn schon ein Beginn steht
+  const inp = e.target.closest && e.target.closest('#timelog [data-tln="from"]'); if (!inp || !inp.dataset.auto) return;
+  const sf = timeSuggestFrom(timeLoad(), tDayCur()); if (sf !== null) inp.value = tStr(sf); setTimeout(() => inp.select(), 0);
+});
+app.addEventListener('focusout', (e) => {
+  const inp = e.target.closest && e.target.closest('#timelog [data-tle]'); if (!inp) return;
+  setTimeout(() => { if (inp.isConnected && document.activeElement !== inp && timeEdit) { if (!timeEditCommit(inp)) { timeEdit = null; renderTimeLog(true); } } }, 120);
+});
+/* ---------- Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten in Rasterschritten, die vorgeschlagene genau auf Höhe des Felds ----------
+   Mausrad oder ↑/↓ dreht, Klick übernimmt; Tippen geht weiter wie bisher. */
+var tpk = null;   // { el, inp, items: [Minuten], i }
+const TPK_H = 26, TPK_VIS = 9;
+function tpkCenter(inp) {
+  const own = parseTime(inp.value); if (own !== null) return own;
+  const k = inp.dataset.tln || inp.dataset.tle, day = tDayCur(), list = timeLoad();
+  if (k === 'from') { const s = timeSuggestFrom(list, day); return s !== null ? s : tRound(nowMin()); }
+  const fromV = parseTime((inp.dataset.tln ? inp.closest('.tlnew').querySelector('[data-tln="from"]') : null)?.value || (timeLoad().find((x) => x.id === inp.closest('.tlrow')?.dataset.tl) || {}).from || '');
+  const step = timeCfg().round || 5, now = day === todayStr() ? tRound(nowMin()) : (fromV ?? 8 * 60) + 60;
+  return fromV !== null && now <= fromV ? fromV + step : now;
+}
+function tpkOpen(inp) {
+  tpkClose();
+  const step = timeCfg().round || 5, c = tpkCenter(inp);
+  const lo = Math.max(0, Math.floor((c - 240) / step) * step), hi = Math.min(24 * 60, c + 180);
+  const items = []; for (let m = lo; m <= hi; m += step) items.push(m);
+  if (!items.includes(c)) { items.push(c); items.sort((a, b) => a - b); }
+  const el = document.createElement('div');
+  el.className = 'tpk'; el.setAttribute('role', 'listbox'); el.setAttribute('aria-label', 'Uhrzeit wählen');
+  el.innerHTML = `<div class="tpkpad"></div>${items.map((m, i) => `<div class="tpi" role="option" data-i="${i}">${tStr(m)}</div>`).join('')}<div class="tpkpad"></div>`;
+  document.body.appendChild(el);
+  tpk = { el, inp, items, i: items.indexOf(c) };
+  const r = inp.getBoundingClientRect(), H = TPK_H * TPK_VIS;
+  el.style.width = Math.round(r.width + 16) + 'px'; el.style.height = H + 'px';
+  el.style.left = Math.round(r.left - 8) + 'px';
+  const cy = r.top + r.height / 2, top = Math.max(6, Math.min(innerHeight - H - 6, cy - H / 2));
+  el.style.top = top + 'px';
+  tpk.line = cy - top;   // Höhe der Auswahl im Rad = Höhe des Felds
+  el.querySelectorAll('.tpkpad').forEach((p) => { p.style.height = Math.max(TPK_H, H) + 'px'; });
+  tpkShow(tpk.i, false);
+  let st = 0;
+  el.addEventListener('scroll', () => {   // Rad: nach dem Drehen rastet die nächste Zeit auf Höhe des Felds ein und steht im Feld
+    if (tpk && tpk.silent) return;
+    clearTimeout(st); st = setTimeout(() => { if (!tpk || tpk.el !== el) return; const i = Math.round((el.scrollTop + tpk.line - H - TPK_H / 2) / TPK_H); tpkShow(Math.max(0, Math.min(items.length - 1, i)), true, true); }, 90);
+  });
+}
+function tpkShow(i, smooth, setVal) {
+  if (!tpk) return;
+  tpk.i = i;
+  const el = tpk.el, H = TPK_H * TPK_VIS;
+  el.querySelectorAll('.tpi').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-selected', String(j === i)); });
+  tpk.silent = true; el.scrollTo({ top: H + i * TPK_H + TPK_H / 2 - tpk.line, behavior: smooth ? 'smooth' : 'auto' }); setTimeout(() => { if (tpk) tpk.silent = false; }, smooth ? 260 : 30);
+  if (setVal && tpk.inp.isConnected) { tpk.inp.value = tStr(tpk.items[i]); if (tpk.inp.dataset.tln === 'from') tpk.inp.dataset.auto = ''; }
+}
+function tpkClose() { if (tpk) { tpk.el.remove(); tpk = null; } }
+function tpkPick(i) {   // übernehmen und weiter: Beginn → Ende → Tätigkeit; bei einem Eintrag gleich speichern
+  if (!tpk) return;
+  const inp = tpk.inp; tpkShow(i, false, true); tpkClose();
+  if (!inp.isConnected) return;
+  if (inp.dataset.tle) { timeEditCommit(inp); return; }
+  const nx = inp.closest('.tlnew').querySelector(inp.dataset.tln === 'from' ? '[data-tln="to"]' : '[data-tln="text"]'); nx?.focus();
+}
+document.addEventListener('mousedown', (e) => { if (tpk && tpk.el.contains(e.target)) e.preventDefault(); }, true);   // Feld behält den Fokus
+document.addEventListener('click', (e) => { const it = tpk && e.target.closest && e.target.closest('.tpk .tpi'); if (it) { e.stopPropagation(); tpkPick(+it.dataset.i); } }, true);
+document.addEventListener('scroll', (e) => { if (tpk && e.target !== tpk.el && !(e.target.contains && e.target.contains(tpk.el))) tpkClose(); }, true);
+window.addEventListener('resize', tpkClose);
+let tpkNoAuto = false;   // nach dem Speichern steht der Cursor bereit, ohne dass gleich das Rad aufgeht
+app.addEventListener('focusin', (e) => {
+  const inp = e.target.closest && e.target.closest('#timelog [data-tln="from"], #timelog [data-tln="to"], #timelog [data-tle="from"], #timelog [data-tle="to"]'); if (!inp) return;
+  if (tpkNoAuto) { tpkNoAuto = false; return; }
+  setTimeout(() => { if (document.activeElement === inp) tpkOpen(inp); }, 0);
+});
+app.addEventListener('focusout', (e) => { if (tpk && e.target === tpk.inp) setTimeout(() => { if (tpk && document.activeElement !== tpk.inp) tpkClose(); }, 0); });
+app.addEventListener('input', (e) => {   // getippte Zeit: Rad folgt
+  if (!tpk || e.target !== tpk.inp) return;
+  const m = parseTime(tpk.inp.value); if (m === null) return;
+  let j = tpk.items.findIndex((x) => x >= m); if (j < 0) j = tpk.items.length - 1;
+  tpkShow(j, true, false);
+});
+
+/* ---------- Speicherplatz: wie viel vom schnellen Browser-Speicher belegt ist ----------
+   Edge erlaubt dafür rund 5 MB (gezählt in Zeichen). Erledigtes liegt im Archiv mit weit größerem Platz. */
+const LS_MAX = 5 * 1024 * 1024;
+function storageInfo() {
+  const p = { tasks: 0, snaps: 0, time: 0, rest: 0 }; let tot = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i), n = k.length + (localStorage.getItem(k) || '').length; tot += n;
+      if (k === TASKS_KEY) p.tasks += n; else if (k === SNAP_KEY) p.snaps += n; else if (k === TIME_KEY) p.time += n; else p.rest += n;
+    }
+  } catch (e) {}
+  return { tot, p, pct: tot / LS_MAX * 100 };
+}
+const fmtKB = (n) => (n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+function storageCardHtml() {
+  const s = storageInfo(), seg = (n, c) => `<i class="${c}" style="width:${(n / LS_MAX * 100).toFixed(2)}%"></i>`;
+  const lvl = s.pct >= 85 ? ' crit' : s.pct >= 70 ? ' warn' : '';
+  const row = (c, lab, n, hint = '') => `<div class="strow"><span class="stdot ${c}"></span><span>${lab}${hint ? `<small> · ${hint}</small>` : ''}</span><b>${fmtKB(n)}</b></div>`;
+  return `<div class="stbar${lvl}" role="img" aria-label="${Math.round(s.pct)} Prozent belegt">${seg(s.p.tasks, 'a')}${seg(s.p.snaps, 'b')}${seg(s.p.time, 'c')}${seg(s.p.rest, 'd')}</div>
+    <p class="sttot${lvl}"><b>${fmtKB(s.tot)}</b> von 5 MB belegt (${s.pct < 1 ? 'unter 1' : Math.round(s.pct)} %)${lvl ? ' – ' + (s.pct >= 85 ? 'fast voll' : 'wird langsam eng') : ''}</p>
+    ${row('a', 'Offene Aufgaben', s.p.tasks)}${row('b', 'Zwischenstände', s.p.snaps, 'kürzt DASC bei Platzmangel selbst')}${row('c', 'Zeiterfassung', s.p.time)}${row('d', 'Einstellungen und Sonstiges', s.p.rest)}
+    <p class="hint">Erledigte Aufgaben liegen im Archiv (${archive.length}) mit viel mehr Platz und zählen hier nicht mit.${lvl ? ' Platz schaffen: offene Aufgaben mit sehr langen Notizen kürzen oder Erledigtes abhaken – und vorher eine Sicherung machen.' : ''}</p>`;
+}
+
+/* ---------- Zeiterfassung: Übersicht im eigenen Fenster – Tage, Plus/Minus, Erfassungsquote, Stundenkonto ----------
+   Gezählt werden nur Tage mit Einträgen. Soll an Wochenenden, Feiertagen und freien Tagen (Einstellungen › Freie Tage): 0.
+   Das Stundenkonto beginnt mit einem eingetragenen Stand und rechnet die Tage danach bis gestern dazu. */
+function timeAcc() {
+  const c = data.time || {};
+  const q = Math.round(+c.minQuote); const minQuote = Number.isFinite(q) && q > 0 && q <= 200 ? q : 96;
+  const startDay = /^\d{4}-\d\d-\d\d$/.test(c.startDay || '') ? c.startDay : null, startBal = Number.isFinite(+c.startBal) ? Math.round(+c.startBal) : 0;
+  return { minQuote, startDay, startBal };
+}
+const dayTarget = (day) => (offInfo(day).length ? 0 : timeCfg().target);
+function timeDays(list) {   // je erfasstem Tag: gearbeitet, Soll, Differenz, Quote, Kontostand danach
+  const a = timeAcc(), today = todayStr();
+  const days = [...new Set(list.map((e) => e.day))].sort();
+  let bal = a.startBal;
+  return days.map((day) => {
+    const worked = Math.round(timeTotals(list, day)), target = dayTarget(day), diff = worked - target;
+    const counts = day < today && (!a.startDay || day > a.startDay);
+    if (counts) bal += diff;
+    return { day, worked, target, diff, quote: target ? Math.round(worked / target * 100) : null, today: day === today, counts, bal: counts ? bal : null, open: list.some((e) => e.day === day && !e.to) };
+  });
+}
+function timeBalance(list) { const ds = timeDays(list), last = [...ds].reverse().find((d) => d.counts); const a = timeAcc(); return last ? last.bal : a.startDay ? a.startBal : null; }
+const sgn = (m) => (m > 0 ? '+' : m < 0 ? '−' : '±') + hm(Math.abs(m));
+const decH = (m) => (m / 60).toFixed(2).replace('.', ',');
+const qCls = (q) => (q === null ? 'qfree' : q >= 100 ? 'qtop' : q >= timeAcc().minQuote ? 'qok' : 'qlow');
+const WDS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], MONS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const dLab = (day) => { const d = parseD(day); return `${WDS[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`; };
+let tdSetup = false;
+function renderTimeDash() {
+  const box = document.getElementById('timedash'); if (!box) return;
+  if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // beim Eintragen nicht dazwischenfunken
+  const list = timeLoad(), ds = timeDays(list), a = timeAcc(), bal = timeBalance(list), today = todayStr();
+  const sum = (arr) => { const w = arr.reduce((n, d) => n + d.worked, 0), t = arr.reduce((n, d) => n + d.target, 0); return { w, t, diff: w - t, quote: t ? Math.round(w / t * 100) : null }; };
+  const mon0 = dstr(addDays(new Date(), -((new Date().getDay() + 6) % 7)));
+  const done = ds.filter((d) => !d.today), wk = sum(done.filter((d) => d.day >= mon0)), mo = sum(done.filter((d) => d.day.slice(0, 7) === today.slice(0, 7)));
+  const kpi = (lab, val, sub, cls = '') => `<div class="tdk${cls}"><span>${lab}</span><b>${val}</b><small>${sub}</small></div>`;
+  const months = []; [...ds].reverse().forEach((d) => { const k = d.day.slice(0, 7); let m = months[months.length - 1]; if (!m || m.k !== k) months.push(m = { k, days: [] }); m.days.push(d); });
+  const row = (d) => `<button class="tdrow${d.today ? ' tdtoday' : ''}${d.day === tDayCur() ? ' on' : ''}" data-tdday="${d.day}" title="Diesen Tag links anzeigen">
+      <span class="tdd">${dLab(d.day)}</span><span class="tdw">${hm(d.worked)}</span>
+      <span class="tdx ${d.target ? (d.diff >= 0 ? 'pos' : 'neg') : 'pos'}">${d.today ? (d.open ? 'läuft' : 'heute') : sgn(d.diff)}</span>
+      <span class="tdq ${qCls(d.quote)}">${d.quote === null ? `<em>${esc(offLabel(d.day) || 'frei')}</em>` : `<span class="trk"><i style="width:${Math.min(100, d.quote)}%"></i></span><b>${d.quote} %</b>`}</span>
+      <span class="tdb">${d.bal !== null ? sgn(d.bal) : ''}</span></button>`;
+  box.innerHTML = `<div class="td">
+    <div class="tdkpis">
+      ${kpi('Stundenkonto', bal !== null ? sgn(bal) + ' h' : '–', bal !== null ? `bis gestern${a.startDay ? ` · Stand ${dLab(a.startDay)} ${sgn(a.startBal)}` : ' · ohne Startstand'}` : 'Startstand eintragen ↓', bal !== null && bal < 0 ? ' neg' : '')}
+      ${kpi('Diese Woche', wk.t || wk.w ? hm(wk.w) + ' h' : '–', wk.t ? `${sgn(wk.diff)} · ${wk.quote} %` : 'noch keine abgeschlossenen Tage', wk.quote !== null ? ' ' + qCls(wk.quote) : '')}
+      ${kpi(MONS[new Date().getMonth()], mo.t || mo.w ? hm(mo.w) + ' h' : '–', mo.t ? `${sgn(mo.diff)} · ${mo.quote} %` : 'noch keine abgeschlossenen Tage', mo.quote !== null ? ' ' + qCls(mo.quote) : '')}
+    </div>
+    <div class="tdbar"><button class="tlmore" data-tdsetup aria-expanded="${tdSetup}">${I.gear}Startstand und Mindestquote</button><span class="tdlegend"><i class="qlow"></i>unter ${a.minQuote} % <i class="qok"></i>ab ${a.minQuote} % <i class="qtop"></i>ab 100 %</span></div>
+    ${tdSetup ? `<div class="tdsetup">
+      <label>Stundenkonto am <input type="date" data-tdcfg="startDay" value="${a.startDay || dstr(addDays(new Date(), -1))}"></label>
+      <label>Stand <input data-tdcfg="startBal" value="${a.startDay ? sgn(a.startBal) : ''}" placeholder="+3:15 oder −1,5" inputmode="decimal"> h</label>
+      <label>Mindestquote <input data-tdcfg="minQuote" value="${a.minQuote}" inputmode="numeric" style="width:54px"> %</label>
+      <p class="hint">Stand aus deiner Excel-Liste zum Ende eines Tages – die Tage danach rechnet DASC bis gestern dazu. Soll je Tag: ${hm(timeCfg().target)} h, an Wochenenden, Feiertagen und freien Tagen 0 (Einstellungen › Freie Tage). Gezählt werden nur Tage mit Einträgen.</p></div>` : ''}
+    <div class="tdhead"><span>Tag</span><span>Gearbeitet</span><span>Plus/Minus</span><span>Quote</span><span>Konto</span></div>
+    ${months.map((m) => { const s = sum(m.days.filter((d) => !d.today)), [y, mm] = m.k.split('-');
+      return `<div class="tdmon"><div class="tdmh"><b>${MONS[+mm - 1]} ${y}</b><span>${hm(s.w)} h · ${s.t ? `${sgn(s.diff)} · ${s.quote} %` : ''}</span><button class="tlmore tlcopy" data-tdcopy="${m.k}" title="Monat kopieren – für die Excel-Liste: Wochentag, Datum, Stunden, Dezimal, Plus/Minus, Quote" aria-label="Monat kopieren">${I.copy}</button></div>${m.days.map(row).join('')}</div>`; }).join('') || '<p class="tlempty">Noch keine Tage erfasst.</p>'}
+  </div>`;
+}
+app.addEventListener('click', async (e) => {
+  if (!e.target.closest || !e.target.closest('#timedash')) return;
+  if (e.target.closest('[data-tdsetup]')) { tdSetup = !tdSetup; renderTimeDash(); return; }
+  const r = e.target.closest('[data-tdday]'); if (r) { timeDay = r.dataset.tdday >= todayStr() ? null : r.dataset.tdday; timeEdit = null; renderTimeLog(true); return; }
+  const cp = e.target.closest('[data-tdcopy]');
+  if (cp) {
+    const ds = timeDays(timeLoad()).filter((d) => d.day.slice(0, 7) === cp.dataset.tdcopy && !d.today);
+    const txt = ds.map((d) => { const x = parseD(d.day); return [WDS[x.getDay()], `${pad(x.getDate())}.${pad(x.getMonth() + 1)}.${x.getFullYear()}`, hm(d.worked), decH(d.worked), d.target ? sgn(d.diff) : '+' + hm(d.worked), d.quote === null ? 'frei' : d.quote + ' %'].join('\t'); }).join('\n');
+    flash((await copyText(txt)) ? `${ds.length} Tage kopiert – Wochentag, Datum, Stunden, Dezimal, Plus/Minus, Quote` : 'Kopieren fehlgeschlagen', 2600);
+  }
+});
+function parseSigned(s) {   // +3:15 · -1:30 · −2 · 1,5 → Minuten
+  s = String(s || '').trim().replace('−', '-').replace(/\s*h$/i, ''); if (!s) return 0;
+  const neg = s.startsWith('-'); s = s.replace(/^[+-]/, '');
+  let m, x;
+  if ((x = /^(\d{1,4}):(\d{1,2})$/.exec(s))) m = +x[1] * 60 + +x[2];
+  else if (/^\d+([.,]\d+)?$/.test(s)) m = Math.round(parseFloat(s.replace(',', '.')) * 60);
+  else return null;
+  return neg ? -m : m;
+}
+app.addEventListener('change', (e) => {
+  const f = e.target.closest && e.target.closest('#timedash [data-tdcfg]'); if (!f) return;
+  const c = { ...(data.time || {}) }, k = f.dataset.tdcfg, v = f.value;
+  if (k === 'startDay') { if (!/^\d{4}-\d\d-\d\d$/.test(v)) return; c.startDay = v; if (!Number.isFinite(+c.startBal)) c.startBal = 0; }
+  if (k === 'startBal') { const m = parseSigned(v); if (m === null) { flash('Stand bitte z. B. als +3:15, −1:30 oder 2,5'); return; } c.startBal = m; if (!c.startDay) c.startDay = document.querySelector('#timedash [data-tdcfg="startDay"]')?.value || dstr(addDays(new Date(), -1)); }
+  if (k === 'minQuote') { const q = Math.round(+v); if (!(q > 0 && q <= 200)) { flash('Mindestquote bitte als Prozentzahl, z. B. 96'); return; } c.minQuote = q; }
+  data.time = c; save(); f.blur(); renderTimeDash(); paintTimeSum();
+});
+app.addEventListener('keydown', (e) => { const f = e.target.closest && e.target.closest('#timedash [data-tdcfg]'); if (f && e.key === 'Enter') { e.preventDefault(); f.dispatchEvent(new Event('change', { bubbles: true })); } });
 
 /* ---------- Backup-Erinnerung ---------- */
 const LAST_BACKUP_KEY = 'palette.lastBackup';
@@ -3030,6 +3766,7 @@ window.addEventListener('focus', () => {
 
 /* ---------- Palette ---------- */
 function renderPalette() {
+  renderTimeLog();   // die Zeiterfassung wird überall dort mitgezeichnet, wo die Bereiche neu entstehen
   const pal = document.getElementById('pal'); if (!pal) return;
   const ok = (t) => !query || matches(t);
   hits.palette = data.colors.filter((c) => ok(c.name + ' ' + c.hex)).length
@@ -5444,7 +6181,11 @@ function renderTasks0() {
     if (afterMarker && !lallDone && pt.ids.some((x) => below.includes(x))) { lallDone = true; return lallHtml + pt.html; }
     return pt.html;
   }).join('');
-  if (NAV) {
+  const BRD = NAV && !isPlanWin ? boardLive() : null;
+  if (BRD) {
+    navHeadHtml = `<div class="tgroup navhead nvstatic nvboard">${I.board}<span>Multitasking</span><span class="gcount">${BRD.ids.length}</span></div><button class="icon navmore" data-act="boardClose" title="Zurück zu „${esc(navName(nv))}“ (Esc)" aria-label="Multitasking-Ansicht schließen">${I.close}</button>`;
+    gridHtml = `<div class="cboard">${BRD.ids.map((id) => `<div class="tasklist smartlist cbcol" data-list="s:__board">${taskHtml(getTask(id), { open: true, smart: true })}</div>`).join('')}</div>`;
+  } else if (NAV) {
     if (isGrp(nv)) {
       const grp = data.listGroups.find((x) => x.id === nv), cnt = shown.reduce((n, m) => n + (isSmart(m) ? 0 : realN(m)), 0);
       navHeadHtml = `<button class="tgroup lghead navhead" data-act="toggleListGroup" data-lg="${nv}" aria-expanded="true" title="Rechtsklick oder ⋯: weitere Optionen">${I.folder}<span>${esc(grp.name)}</span><span class="gcount">${cnt || ''}</span></button>`;
@@ -5462,7 +6203,7 @@ function renderTasks0() {
       navHeadHtml = `<div class="tgroup navhead nvstatic">${I.logbook}<span>Logbuch</span><span class="gcount">${done.length || ''}</span></div>`;
       gridHtml = done.length ? '' : '<p class="gempty">Noch nichts erledigt.</p>';
     } else gridHtml = shown.map(block).join('');
-    if (nv === 'inbox' && realN('inbox') > 1) gridHtml += `<div class="nvplanrow"><button class="nvplan" data-act="navInboxPlan" title="Inbox der Reihe nach einordnen: Liste › Priorität › Wann (Schnellplaner)">${I.quick}<span>Planen</span></button><button class="nvplan2" data-act="navInboxPlanWin" title="Planungsmodus öffnen, Schritt ① Einsortieren">im Planungsmodus</button></div>`;
+    if (nv === 'inbox' && realN('inbox') > 1 && !BRD) gridHtml += `<div class="nvplanrow"><button class="nvplan" data-act="navInboxPlan" title="Inbox der Reihe nach einordnen: Liste › Priorität › Wann (Schnellplaner)">${I.quick}<span>Planen</span></button><button class="nvplan2" data-act="navInboxPlanWin" title="Planungsmodus öffnen, Schritt ① Einsortieren">im Planungsmodus</button></div>`;
   }
   const nt = document.getElementById('navtitle');
   if (nt) {
@@ -5506,11 +6247,12 @@ function renderTasks0() {
   box.innerHTML = ''
     + `<div class="lgrid" style="--cols:${cols}">${gridHtml}</div>` + `
     ${open.length || qDateN || NAV ? '' : `<p class="tempty">${query ? 'Keine passenden offenen Aufgaben.' : 'Keine offenen Aufgaben. Mit N legst du eine an.'}</p>`}
-    ${done.length && (!NAV || nv === 'log') ? `<div class="tsub">
+    ${done.length && (!NAV || (nv === 'log' && !BRD)) ? `<div class="tsub">
         <button data-act="toggleDone" aria-expanded="${showDone}"${flashArchive ? ' class="flash"' : ''}>${I.chev}Erledigt (${done.length})</button>
         ${showDone && !query ? '<button data-act="doneClear">Alle endgültig löschen</button>' : ''}
       </div>
       ${showDone && (!NAV || nv === 'log') ? `<div class="tdone">${done.slice(0, doneLimit).map((t) => taskHtml(t, { archived: true })).join('')}</div>${done.length > doneLimit ? `<button class="moredone" data-act="moreDone">Weitere ${Math.min(200, done.length - doneLimit)} von ${done.length - doneLimit} anzeigen</button>` : ''}` : ''}` : ''}`;
+  box.classList.toggle('boardon', !!BRD);
   box.querySelectorAll('[title]').forEach((x) => { x.dataset.tip = x.getAttribute('title'); x.removeAttribute('title'); });   // auch Listenüberschriften ohne Browser-Tooltip
   box.querySelectorAll('.task.open').forEach((el) => {
     if (keepEl && el.dataset.id === fid) return;
@@ -5641,6 +6383,7 @@ function closeOthers(id) {
   const closed = [];
   tasks.forEach((x) => {
     if (x.id === id || !x.open) return;
+    if (cardBoard && cardBoard.ids.includes(x.id)) return;   // Karten in „Nebeneinander“ bleiben offen
     if (isEmptyTask(x)) return;               // leere neue Aufgaben räumt das Verlassen ohnehin auf
     x.open = false; dirtyTasks.add(x.id); closed.push(x);
   });
@@ -5690,6 +6433,7 @@ app.addEventListener('focusout', (e) => {
 function closeTask(id) {
   const t = getTask(id); if (!t || taskWinId) return;
   if (isEmptyTask(t)) { removeTask(id, false); renderTasks(); return; }   // wie in Things: leere Aufgabe verschwindet
+  if (cardBoard && cardBoard.ids.includes(id)) { t.open = false; taskChanged(id); flushTasks(); cardBoard.ids = cardBoard.ids.filter((x) => x !== id); if (!cardBoard.ids.length) cardBoard = null; renderTasks(); return; }
   t.open = false; taskChanged(id); flushTasks(); replaceTaskAnimated(t);
   if (autoOpen.size && settleAutoOpen()) setTimeout(() => { renderTasks(); const r = taskEl(id); if (r && document.activeElement === document.body) r.querySelector('.tlabel')?.focus({ preventScroll: true }); }, 0);
 }
@@ -5916,7 +6660,51 @@ function caretToX(ta, x, line) {
   }
   ta.focus(); ta.setSelectionRange(best, best);
 }
+/* ---------- Nebeneinander: mehrere markierte Aufgaben mit Enter als Karten nebeneinander (wie Spalten eines Kanban-Boards) ----------
+   Nur in diesem Fenster und nur, solange man nicht woanders hinwechselt. Beim Verlassen sind wieder genau die Aufgaben aufgeklappt wie vorher. */
+var cardBoard = null;   // { ids, prev: { id: war vorher aufgeklappt } }
+const BOARD_MAX = 12;
+const selOrder = () => { const seen = new Set(); return [...app.querySelectorAll('.task')].map((r) => r.dataset.id).filter((id) => selectedTasks.has(id) && !seen.has(id) && seen.add(id)); };
+function boardOpen(ids) {
+  if (!navOn()) return false;
+  const all = ids.filter((id) => { const t = getTask(id); return t && !t.done && !t.head; });
+  ids = all.slice(0, BOARD_MAX);
+  if (ids.length < 2) return false;
+  if (cardBoard) boardClose(true);
+  if (query) clearSearch();
+  const prev = {};
+  ids.forEach((id) => { const t = getTask(id); prev[id] = !!t.open; if (!t.open) { t.open = true; dirtyTasks.add(id); } });
+  flushTasks(); clearTaskSel();
+  cardBoard = { ids, prev };
+  renderTasks();
+  document.querySelector('.nmain')?.scrollTo?.({ top: 0 }); window.scrollTo(0, 0);
+  const ti = taskEl(ids[0])?.querySelector('.tasktitle'); if (ti) { ti.focus({ preventScroll: true }); ti.setSelectionRange(ti.value.length, ti.value.length); }
+  if (all.length > ids.length) flash(`Die ersten ${BOARD_MAX} von ${all.length} Aufgaben in der Multitasking-Ansicht`, 3000);
+  return true;
+}
+function boardClose(silent) {
+  if (!cardBoard) return;
+  const b = cardBoard; cardBoard = null;
+  b.ids.forEach((id) => { const t = getTask(id); if (t && t.open && !b.prev[id]) { t.open = false; dirtyTasks.add(id); } });
+  flushTasks();
+  if (silent) return;
+  renderTasks();
+  const r = b.ids.map(taskEl).find(Boolean);
+  if (r) { clearTaskSel(); b.ids.filter((id) => taskEl(id)).forEach((id) => selectedTasks.add(id)); lastSel = r.dataset.id; paintSel(); r.querySelector('.tlabel')?.focus(); }
+}
+function boardLive() {   // Erledigte, Gelöschte und anderswo Zugeklappte fallen heraus
+  if (!cardBoard) return null;
+  cardBoard.ids = cardBoard.ids.filter((id) => { const t = getTask(id); return t && !t.done && !t.head && t.open; });
+  if (!cardBoard.ids.length) cardBoard = null;
+  return cardBoard;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented || !cardBoard || editing() || !menuEl.hidden || selectedTasks.size) return;
+  if (document.querySelector('.slash:not([hidden]), .linkbox:not([hidden]), .tpick:not([hidden])')) return;
+  e.preventDefault(); boardClose();
+});
 function closeAndSelect(id) {
+  if (cardBoard && cardBoard.ids.includes(id)) { document.activeElement?.blur?.(); return; }   // Nebeneinander: Esc beendet nur das Bearbeiten, ein zweites Esc schließt die Ansicht
   closeTask(id);
   const lab = taskEl(id)?.querySelector('.tlabel');
   if (lab) { clearTaskSel(); selectedTasks.add(id); lastSel = id; paintSel(); lab.focus(); }
@@ -7686,7 +8474,7 @@ app.addEventListener('dblclick', (e) => {
 app.addEventListener('keydown', (e) => {
   const lab = e.target.closest && e.target.closest('.tlabel'); if (!lab || editing() || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
   const id = lab.closest('.task').dataset.id;
-  if (e.key === 'Enter') { e.preventDefault(); clearTaskSel(); openAt[id] = instKey(lab.closest('.task')); openTask(id, 'title'); return; }
+  if (e.key === 'Enter') { e.preventDefault(); if (selectedTasks.size > 1 && selectedTasks.has(id) && boardOpen(selOrder())) return; clearTaskSel(); openAt[id] = instKey(lab.closest('.task')); openTask(id, 'title'); return; }
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault(); const row = lab.closest('.task');
     if (e.key === 'ArrowLeft' && !row.querySelector(':scope > .clpeek')) { const h = ownHead(lab); if (h) focusHead(h); return; }   // ohne offene Checkliste: zur Listenüberschrift
@@ -8167,6 +8955,15 @@ let downInside = false;   // ob der Klick in einer geöffneten Aufgabe (oder ein
 // die angeklickte Aktion (z. B. Listenüberschrift) folgt danach beim Loslassen
 document.addEventListener('pointerdown', (e) => {
   downInside = !!(e.target.closest && e.target.closest('.task.open, #menu, .menu, .cal, .tbar, .tpick, #linkbox, .tfloat, .fmtbar, .tip'));
+  if (cardBoard && !downInside) {
+    if (e.button === 0 && e.target.closest && e.target.closest('.nmain') && !e.target.closest('.ntop, .qbar, #navtitle button, .pomo')) {
+      const swallow = (ev) => { ev.stopImmediatePropagation(); ev.preventDefault(); };   // der Klick selbst trifft danach nichts in der Liste
+      ['mousedown', 'mouseup', 'click'].forEach((k) => { document.addEventListener(k, swallow, { capture: true, once: true }); setTimeout(() => document.removeEventListener(k, swallow, true), 700); });
+      e.stopPropagation(); e.preventDefault();
+      boardClose();
+    }
+    return;
+  }
   if (e.button !== 0 || editing() || taskWinId || data.multiOpen || tdrag || cdrag || downInside) return;
   const ids = tasks.filter((t) => t.open && taskEl(t.id)?.classList.contains('open')).map((t) => t.id);
   if (!ids.length) return;
@@ -8277,6 +9074,7 @@ function taskMenu(row, x, y) {
   items.push({ sep: true });
   if (!multi) items.push(t.open ? { label: ic(I.chevUp, 'Zuklappen', 'Strg+Enter'), run: () => closeAndSelect(id) } : { label: ic(I.chev, 'Öffnen', 'Enter'), run: () => { openAt[id] = instKey(row); openTask(id, 'title'); } });
   if (!multi) items.push({ label: ic(I.pop, 'Im eigenen Fenster öffnen', 'Strg+Umschalt+F'), run: () => popTask(id) });
+  if (multi && navOn() && list.filter((x) => !x.done && !x.head).length > 1) items.unshift({ label: ic(I.board, 'In der Multitasking-Ansicht öffnen', 'Enter'), run: () => boardOpen(selOrder()) });
   if (!multi) items.push({ label: ic(I.taskref, 'Link zur Aufgabe kopieren', 'Alt+L'), run: () => copyTaskLink(t) });
   items.push({ label: ic(I.copy, multi ? `${list.length} Aufgaben kopieren` : 'Kopieren', 'Strg+C'), run: () => { flushTasks(); copyTasks(list); } });
   if (!multi && !t.open) items.push({ label: ic(I.edit, 'Umbenennen'), run: () => inlineRename(id) });
@@ -8798,6 +9596,8 @@ async function applyBackup(obj) {
   dirtyTasks.clear(); tasksStructure = false; deletedIds.clear(); clearTimeout(tasksTimer);
   undoStack.length = 0; redoStack.length = 0;
   save(); localStorage.setItem(TASKS_KEY, JSON.stringify(tasks)); saveTrash();
+  // Zeiterfassung: zusammenführen statt ersetzen – Einträge, die die Sicherung nicht kennt, bleiben erhalten
+  if (Array.isArray(obj.time)) { const cur = timeLoad(), inB = new Set(obj.time.map((x) => x && x.id)); timeSave([...obj.time.filter((x) => x && x.id && x.day), ...cur.filter((x) => !inB.has(x.id))]); }
 }
 
 /* ---------- Beispieldaten: zum Ausprobieren laden, die eigenen Daten werden solange geparkt ----------
@@ -8912,11 +9712,52 @@ window.addEventListener('storage', (e) => {
 });
 paintDemo();
 
+/* ---------- Mac: Tastenkürzel mit ⌘, ⌥ und ⇧ anzeigen; ⌥-Kürzel und ⌫ wie unter Windows auslösen ----------
+   Strg-Kürzel nehmen überall auch ⌘ an. Am Mac liefert ⌥+Buchstabe ein Sonderzeichen (⌥+L = @) – außerhalb von
+   Textfeldern wird daraus das gewohnte Kürzel, in Textfeldern bleibt ⌥ für Sonderzeichen frei. */
+const IS_MAC = /mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
+if (IS_MAC) {
+  document.documentElement.classList.add('mac');
+  const editable = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  window.addEventListener('keydown', (e) => {
+    if (!e.isTrusted || e.ctrlKey || e.metaKey) return;
+    const t = e.target;
+    if (e.altKey) {
+      const m = /^(?:Key([A-Z])|Digit(\d))$/.exec(e.code); if (!m) return;
+      const want = m[1] ? (e.shiftKey ? m[1] : m[1].toLowerCase()) : m[2];
+      if (e.key === want || editable(t)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      t.dispatchEvent(new KeyboardEvent('keydown', { key: want, code: e.code, altKey: true, shiftKey: e.shiftKey, bubbles: true, cancelable: true, composed: true }));
+    } else if (e.key === 'Backspace' && !e.shiftKey && !editable(t)) {   // ⌫ = Entf
+      e.preventDefault(); e.stopImmediatePropagation();
+      t.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', code: 'Delete', bubbles: true, cancelable: true, composed: true }));
+    }
+  }, true);
+  // Anzeige: Strg → ⌘, Alt → ⌥, Umschalt → ⇧, Entf → ⌫ – nur in Bedienelementen, nie in Aufgaben und Notizen
+  const SKIP = '.ned, .tlabel .ttext, .tasktitle, .cltitle, .clafter, .pkitem, .tsect, .tsecin, textarea, input, [contenteditable="true"], #timelog .tltx, .pal';
+  const macStr = (s) => s.replace(/\bStrg(?=\s*\+|\s*\/|\s*$)/g, '⌘').replace(/\bAlt(?=\s*\+)/g, '⌥').replace(/\bUmschalt(?=\s*\+)/g, '⇧').replace(/\bEntf\b/g, '⌫');
+  const KBD = { Strg: '⌘', Alt: '⌥', Umschalt: '⇧', Entf: '⌫' };
+  const fixNode = (n) => {
+    if (n.nodeType === 3) {
+      const p = n.parentElement; if (!p || p.closest(SKIP)) return;
+      const v = n.nodeValue, w = p.tagName === 'KBD' && KBD[v.trim()] ? KBD[v.trim()] : /Strg|Alt|Umschalt|Entf/.test(v) ? macStr(v) : v;
+      if (w !== v) n.nodeValue = w;
+    } else if (n.nodeType === 1) {
+      if (n.closest('.ned')) return;
+      ['title', 'data-tip', 'aria-label', 'placeholder'].forEach((a) => { const v = n.getAttribute(a); if (v && /Strg|Alt|Umschalt|Entf/.test(v)) { const w = macStr(v); if (w !== v) n.setAttribute(a, w); } });
+      if (!n.closest(SKIP)) { const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); let x; while ((x = tw.nextNode())) fixNode(x); }
+    }
+  };
+  const mo = new MutationObserver((ms) => ms.forEach((m) => { if (m.type === 'attributes') fixNode(m.target); else if (m.type === 'characterData') fixNode(m.target); else m.addedNodes.forEach(fixNode); }));
+  const startMo = () => { fixNode(document.body); mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['title', 'data-tip', 'aria-label', 'placeholder'] }); };
+  if (document.body) startMo(); else document.addEventListener('DOMContentLoaded', startMo);
+}
+
 /* ---------- Backup in Unterordner „Backup“ ---------- */
 function exportObj() {
   flushTasks();
   const act = readJson(TASKS_KEY) || [], ids = new Set(act.map((t) => t.id));
-  return { app: 'dasc-alpha', version: 4, exported: new Date().toISOString(), palette: load(), tasks: [...act, ...archive.filter((a) => !ids.has(a.id))], trash: loadTrash() };
+  return { app: 'dasc-alpha', version: 4, exported: new Date().toISOString(), palette: load(), tasks: [...act, ...archive.filter((a) => !ids.has(a.id))], trash: loadTrash(), time: timeLoad() };
 }
 function download(text, name) {
   const a = document.createElement('a');
@@ -9124,7 +9965,8 @@ app.addEventListener('click', (e) => {
     case 'taskCopy': return copyTasks(displayOpen());
     case 'taskPin': return togglePin(tid);
     case 'timerEdit': timerEdit = true; return renderTimer();
-    case 'timerReset': writeTimer(null); timerEdit = false; if (document.title.startsWith('⏰')) document.title = BASE_TITLE; return renderTimer();
+    case 'timerReset': writeTimer(null); timerEdit = false; timerTitle(null); return renderTimer();
+    case 'pomoMenu': return pomoMenu(b);
     case 'taskToday': return chipMenu('plan', tid, b);
     case 'taskList': return listMenu(tid, b);
     case 'taskBacklinks': return backlinksMenu(tid, b);
@@ -9157,6 +9999,7 @@ app.addEventListener('click', (e) => {
     case 'navInboxPlan': return qpStart(['_'], { inbox: true });
     case 'navInboxPlanWin': { planCfg().view = 'sort'; save(); return openPlan(); }
     case 'navRail': return navSetRail(!navRail());
+    case 'boardClose': return boardClose();
     case 'navMore': { const hd = app.querySelector('#navtitle .navhead'); const r = b.getBoundingClientRect(); if (hd) hd.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left, clientY: r.bottom + 4 })); return; }
     case 'navNew': { const r = b.getBoundingClientRect(); return navNewMenu(r.left, Math.max(8, r.top - 120)); }
     case 'navDock': { if (navFlyFor && navFlyFor.k === b.dataset.k) return navFlyHide(); return navFlyShow(b, { k: b.dataset.k }); }
@@ -9678,7 +10521,9 @@ const FEATURES = [
     'Einführung beim ersten Start: Ist DASC noch leer, stehen Beispiele aus dem Alltag drin (Haushalt, Einkaufen, Papierkram, Urlaub …) – mit Erklärungen in den Notizen und „Willkommen bei DASC“ in der Inbox; bei vorhandenen Daten nie',
     'Einstellungen › Daten &amp; Sicherung › Einführung: entfernen löscht nur die Beispiele (Listen mit eigenen Aufgaben bleiben), hinzufügen ergänzt sie wieder, ohne etwas zu ersetzen',
     'Beispieldaten zum Ausprobieren unter Einstellungen → Daten &amp; Sicherung: Die eigenen Daten werden geparkt und zusätzlich gesichert, „Beispieldaten entfernen“ stellt sie exakt wieder her']],
-  ['Seitenleiste (wie in Things)', ['Links die Ansichten: Inbox, Angepinnt, Heute, Backlog, Geplant, Ungeplant, Warten auf und Logbuch; darunter Listengruppen und Listen; unten „Planen“, Timer und Palette, Neue Liste, Backup und Einstellungen – rechts steht immer genau eine Ansicht, Titel und Trennzeilen in der Farbe der Liste',
+  ['Seitenleiste (wie in Things)', ['Am Mac zeigt DASC überall ⌘, ⌥ und ⇧ statt Strg, Alt und Umschalt; ⌘ wirkt wie Strg, ⌥-Kürzel außerhalb von Textfeldern, ⌫ löscht markierte Aufgaben',
+    'Multitasking-Ansicht: mehrere Aufgaben markieren und Enter (oder Rechtsklick „In der Multitasking-Ansicht öffnen“) – Karten oben bündig nebeneinander wie ein Kanban-Board, so viele Spalten wie das Fenster breit ist; zweites Esc führt zurück',
+    'Links die Ansichten: Inbox, Angepinnt, Heute, Backlog, Geplant, Ungeplant, Warten auf und Logbuch; darunter Listengruppen und Listen; unten „Planen“, Timer und Palette, Neue Liste, Backup und Einstellungen – rechts steht immer genau eine Ansicht, Titel und Trennzeilen in der Farbe der Liste',
     'Anzahl offener Aufgaben an jedem Eintrag; <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>8</kbd> wechselt zu Inbox, Angepinnt, Heute, Backlog, Geplant, Ungeplant, Warten auf und Logbuch',
     '„Heute“: oben die Aufgaben für heute, darunter Angepinnt und Backlog als eigene, abgesetzte Abschnitte – einzeln zuklappbar, Reihenfolge per Rechtsklick auf die Überschrift; Aufgaben nach oben ziehen oder mit <kbd>Strg</kbd>+<kbd>T</kbd> holen',
     'Listengruppe in der Seitenleiste: erster Klick zeigt die Gruppe, jeder weitere klappt ihre Listen auf und zu; Schrift bleibt einfarbig, Farbe nur in den Icons',
@@ -9784,8 +10629,15 @@ const FEATURES = [
     'Enter im leeren Listenpunkt: eingerückt eine Ebene zurück, sonst weiter als Fließtext',
     'Leertaste im leeren Listenpunkt rückt eine Ebene tiefer, Rücktaste am Anfang eines eingerückten Punkts wieder zurück',
     'Links mit <kbd>Strg</kbd>+<kbd>K</kbd>, Rechtsklick zum Bearbeiten oder Kopieren', 'Zeitstempel über „⋯“ genau an der Cursorstelle – in Titel, Notizen oder Checklistenpunkt (Format JJJJ-MM-TT, hh:mm)', 'Notizbereich in der Höhe begrenzbar; im eigenen Fenster wächst er mit dem Fenster – Checkliste und Knöpfe stehen immer unten']],
+  ['Zeiterfassung', ['Einschalten unter Einstellungen › Allgemein: Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem übertragen',
+    'Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter – der Beginn ist vorgeschlagen (jetzt auf 15 Minuten gerundet bzw. das Ende des letzten Eintrags); eine laufende Tätigkeit endet, wenn die nächste beginnt',
+    'Klick auf die Tätigkeit kopiert sie, Rechtsklick bearbeitet (dort auch Löschen), Klick auf „läuft“ trägt das Ende ein; Haken links = übertragen, zählt weiter mit, über der Liste ausblendbar',
+    'Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten im 15-Minuten-Raster, der Vorschlag auf Höhe des Felds – Mausrad oder ↑/↓ dreht, Klick übernimmt und springt weiter',
+    'Oben erfasste Zeit, Sollzeit, „noch …“ und „Feierabend ca. …“; Lücken, Überschneidungen und doppelte Einträge werden angezeigt; „Tag kopieren“ als Tabelle',
+    'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %) und Stundenkonto ab einem eingetragenen Stand; Woche und Monat zusammengefasst, „Monat kopieren“ für die Excel-Liste']],
   ['Timer', ['Countdown per Klick: Stunden, Minuten, Sekunden mit Enter durchgehen, Enter im Sekundenfeld startet',
-    'Bei 0 ein kurzer, dezenter Ton und rotes Blinken – die Zeit läuft ins Minus weiter, bis man klickt',
+    'Bei 0 ein deutlich hörbarer Ton und rotes Blinken – die Zeit läuft ins Minus weiter, bis man klickt',
+    'Fokus-Intervalle (Pomodoro) per Rechtsklick: Vorlagen 25/5, 15/3, 50/10 oder eigene Werte für Fokus, Pause, Runden und lange Pause – Fokus grün, Pause gelb, eigener Ton bei jedem Wechsel, ein versehentlicher Klick bricht nichts ab',
     'Läuft auch weiter, wenn das Fenster neu geladen wird; Position des Bereichs in den Einstellungen wählbar']],
   ['Tastatur-Navigation', ['Spickzettel: Knopf mit Tastatur oben im Hauptfenster und im Planungsmodus (oder <kbd>?</kbd>) zeigt die wichtigsten Kürzel als kleines Fenster im Fenster – im Planungsmodus in der Reihenfolge der Schritte, der aktuelle hervorgehoben; der Fokus bleibt in der Liste, man arbeitet einfach weiter. Schließen mit <kbd>Esc</kbd>, × oder noch einmal <kbd>?</kbd>; „Alle Tastenkürzel …“ öffnet die Übersicht in den Einstellungen', 'Tab springt von Bereich zu Bereich: Schnelleingabe › Heute › Sofort-Notiz › jede Listenüberschrift › Timer › jede Palettenzeile › wieder Schnelleingabe; Umschalt+Tab rückwärts. Von einer Aufgabe aus springt Tab zur nächsten Liste, Umschalt+Tab zur eigenen Überschrift',
     'Die Pfeiltasten ↑/↓ laufen durch Listenüberschriften, Aufgaben und Checklistenpunkte; zugeklappte und leere Listen werden übersprungen, ↓ in der Schnelleingabe führt zur ersten Überschrift',
@@ -9848,6 +10700,7 @@ function keysHtml() {
       [K('Strg', '+', 'P'), I.pin, 'Anpinnen bzw. lösen (auch Alt+P)'],
       [K('Alt', '+', 'B'), I.backlog, 'In den Backlog (nach Priorität einsortiert) bzw. wieder heraus'],
       [K('Alt', '+', 'Umschalt', '+', 'B'), I.today, 'Nächste Aufgabe aus dem Backlog nach „Heute“ holen'],
+      [K('Enter'), I.board, 'Mehrere markierte Aufgaben in der Multitasking-Ansicht öffnen (Karten nebeneinander wie ein Kanban-Board) – zweites Esc führt zurück'],
       [K('Alt', '+', 'L'), I.taskref, 'Link zur Aufgabe kopieren – zum Einfügen in Notizen oder Checklisten anderer Aufgaben (Strg+K erledigt)'],
       [K('Strg', '+', 'L'), I.edit, 'Cursor ans Ende des Aufgabentitels (wie die Adresszeile im Browser) – für Schrägstrich-Befehle; öffnet die markierte Aufgabe'],
       [K('Alt', '+', 'W'), I.wait, 'Warten auf: Person wählen, nachhaken planen oder „Antwort da“'],
@@ -9897,7 +10750,8 @@ function keysHtml() {
       [K('~Klick'), I.clock, 'Countdown einstellen: Stunden → Minuten → Sekunden'],
       [K('Enter'), I.chev, 'Nächstes Feld – im Sekundenfeld: Start (leer = 0)'],
       [K('Tab'), I.updown, 'Felder reihum wechseln, startet nicht'],
-      [K('Esc'), I.close, 'Eingabe abbrechen']]],
+      [K('Esc'), I.close, 'Eingabe abbrechen'],
+      [K('~Rechtsklick'), I.clock, 'Fokus-Intervalle (Pomodoro) einstellen bzw. laufende weiterschalten, ändern oder beenden']]],
     ['Palette', [
       [K('~Klick'), I.copy, 'In die Zwischenablage kopieren'],
       [K('~Rechtsklick'), I.paint, 'Variante wählen (Hex, RGB, PNG …)'],
@@ -10104,7 +10958,7 @@ function renderSettings() {
       </div>
     </div>`).join('');
 
-  const LAYOUT_LABELS = { palette: 'Palette (Farben, Grafiken, Texte)', tasks: 'Aufgaben', timer: 'Timer (Countdown)' };
+  const LAYOUT_LABELS = { palette: 'Palette (Farben, Grafiken, Texte)', tasks: 'Aufgaben', timer: 'Timer (Countdown)', time: 'Zeiterfassung' };
   const layout = data.layout.map((k, i) => `
     <div class="row dnd layoutRow">${handle(LAYOUT_LABELS[k])}<span>${LAYOUT_LABELS[k]}</span></div>`).join('');
   const card = (title, body, extra = '') => `<section class="scard${extra}"><h2>${title}</h2>${body}</section>`;
@@ -10137,7 +10991,14 @@ function renderSettings() {
       <input type="checkbox" data-setting="navClassic"${navPref() ? '' : ' checked'}><span class="switch" aria-hidden="true"></span></label>`)
         + (navPref() ? '' : card('Dashboard', `<p class="hint cardhint">Die Ansicht passt sich der Fensterbreite an: schmal als Seitenleiste mit einer Spalte; ab etwa 900 Pixeln zwei Spalten über die ganze Fensterbreite (Inbox mit Angepinnt darunter neben Heute, Geplant mit Backlog darunter, eigene Listen zu zweit); ab etwa 1440 Pixeln drei Spalten (Inbox mit Angepinnt darunter, Heute sowie Geplant mit Backlog darunter nebeneinander, eigene Listen zu dritt); ab etwa 1680 Pixeln stehen Timer und Palette zusätzlich als schmale Spalte links, die Aufgaben nutzen daneben die volle Höhe.</p>`))
         + card(navPref() ? 'Timer und Palette in der Seitenleiste' : 'Anordnung im Hauptfenster', `<div class="list" data-list="layout">${layout}</div>
-    <p class="hint">${navPref() ? 'Reihenfolge von Timer und Palette unten in der Seitenleiste (Aufgaben stehen immer rechts).' : 'Was oben steht, erscheint im Hauptfenster oben.'}</p>`) + card('Verhalten', `<label class="row toggle"><span><b>Mehrere Aufgaben gleichzeitig aufklappen</b><br><small>Aus (Standard): Es ist immer nur eine Aufgabe offen, ein Klick daneben klappt sie zu – wie in Things.</small></span>
+    <p class="hint">${navPref() ? 'Reihenfolge von Timer und Palette unten in der Seitenleiste (Aufgaben stehen immer rechts).' : 'Was oben steht, erscheint im Hauptfenster oben.'}</p>
+    <label class="row toggle"><span><b>Palette anzeigen</b><br><small>Farben, Grafiken und Texte zum Kopieren per Klick – einrichten unter „Palette“.</small></span>
+      <input type="checkbox" data-setting="palShow"${palShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>`)
+        + card('Zeiterfassung', `<label class="row toggle"><span><b>Zeiterfassung anzeigen</b><br><small>Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem der Firma übertragen: Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter. Klick auf eine Tätigkeit kopiert sie, Rechtsklick bearbeitet, der Haken blendet Übertragenes aus.</small></span>
+      <input type="checkbox" data-setting="timeShow"${data.timeShow === true ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
+      <label class="row toggle"><span><b>Sollzeit pro Tag</b><br><small>z. B. 6,4 (Stunden) oder 6:24 – daraus „noch“ und „Feierabend ca.“</small></span><span class="blwrap"><input class="tcfgin" data-timecfg="target" value="${hm(timeCfg().target)}" inputmode="decimal" aria-label="Sollzeit pro Tag"><span>h</span></span></label>
+      <label class="row toggle"><span><b>Runden auf</b><br><small>Vorschläge und eingetippte Zeiten</small></span><select data-timecfg="round" aria-label="Runden auf">${[[15, '15 Minuten'], [30, '30 Minuten'], [10, '10 Minuten'], [5, '5 Minuten'], [0, 'nicht runden']].map(([v, l]) => `<option value="${v}"${timeCfg().round === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="hint">Stundenkonto, Mindestquote (Standard 96 %) und die Übersicht aller Tage: im eigenen Fenster der Zeiterfassung (Symbol oben rechts im Bereich). Soll an Wochenenden, Feiertagen und freien Tagen: 0.</p>`) + card('Verhalten', `<label class="row toggle"><span><b>Mehrere Aufgaben gleichzeitig aufklappen</b><br><small>Aus (Standard): Es ist immer nur eine Aufgabe offen, ein Klick daneben klappt sie zu – wie in Things.</small></span>
       <input type="checkbox" data-setting="multiOpen"${data.multiOpen ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
       <label class="row toggle"><span><b>Leere Listen ausblenden</b><br><small>Listen ohne Aufgaben verschwinden (die Inbox bleibt). Beim Ziehen einer Aufgabe stehen sie oben in der Ablageleiste trotzdem zur Wahl.</small></span>
       <input type="checkbox" data-setting="hideEmpty"${data.hideEmpty ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
@@ -10164,7 +11025,8 @@ function renderSettings() {
     <div class="btnrow"><button class="btn" data-act="addList">Liste hinzufügen</button><button class="btn" data-act="addSmart">${I.spark} Smarte Liste hinzufügen</button><button class="btn" data-act="addGroup">${I.folder} Listengruppe hinzufügen</button></div>
     <p class="hint">Angepinnt und Heute sind Ansichten: Aufgaben bleiben dabei in ihrer Liste und erscheinen zusätzlich dort. Die Zeile „Alle zuklappen“ setzt den Schalter an diese Stelle. Reihenfolge per Anfasser – oder im Hauptfenster die Überschrift einer Liste greifen und ziehen. Rechtsklick auf eine Überschrift im Hauptfenster: Aufgaben alphabetisch, nach letzter Änderung, nach Erstellung, nach Priorität oder benutzerdefiniert sortieren.</p>`) },
     palette: { label: 'Palette', icon: I.paint, desc: 'Farben, Grafiken und Texte für den schnellen Zugriff per Klick.',
-      body: card('Farben', `<div class="list" data-list="colors">${colors}</div><button class="btn" data-act="addColor">Farbe hinzufügen</button>`) + card('Grafiken', `<div class="list" data-list="graphics">${gfx}</div><button class="btn" data-act="addGfx">Grafik hinzufügen</button>
+      body: card('Palette anzeigen', `<label class="row toggle"><span><b>Palette in der Seitenleiste</b><br><small>Farben, Grafiken und Texte, die du oft brauchst – ein Klick kopiert sie. Praktisch z. B. für Adresse, E-Mail-Signatur oder Markenfarben. Bei neuen Nutzern zunächst aus.</small></span>
+      <input type="checkbox" data-setting="palShow"${palShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>`) + card('Farben', `<div class="list" data-list="colors">${colors}</div><button class="btn" data-act="addColor">Farbe hinzufügen</button>`) + card('Grafiken', `<div class="list" data-list="graphics">${gfx}</div><button class="btn" data-act="addGfx">Grafik hinzufügen</button>
     <p class="hint">Klick kopiert die oberste Datei einer Grafik. Per Rechtsklick wählst du eine andere.</p>`) + card('Texte', `<div class="list" data-list="texts">${texts}</div><button class="btn" data-act="addText">Textgruppe hinzufügen</button>
     <p class="hint">Klick kopiert den obersten Eintrag einer Gruppe. Per Rechtsklick wählst du einen anderen.</p>
     <p class="hint">Einträge dürfen mehrzeilig sein (Enter = neue Zeile), z. B. für Prompts in Markdown. Ein Klick kopiert den Text genau so, wie er dasteht – Markdown bleibt Markdown, ideal für Claude oder ChatGPT. Umschalt+Klick oder Rechtsklick → „Formatiert kopieren“ wandelt Überschriften, Listen und **fett** in echte Formatierung für Word, Outlook und Teams.</p>`)
@@ -10183,6 +11045,7 @@ function renderSettings() {
       return list.map((x) => { let n = 0; try { n = JSON.parse(x.data).filter((t) => !t.done).length; } catch (e) {}
         return `<div class="row snaprow"><span><b>${new Date(x.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</b> · ${x.kind === 'daily' ? 'Tagesstand' : x.kind === 'manual' ? 'vor Wiederherstellung' : 'automatisch'} · ${n} offene Aufgabe${n === 1 ? '' : 'n'}</span><button class="btn" data-snap="${x.at}">Wiederherstellen</button></div>`; }).join('');
     })()}</div>`)
+        + card('Speicherplatz', storageCardHtml())
         + (demoOn() ? '' : card('Einführung', tutorialPresent()
           ? `<p class="hint cardhint">Die Beispiele aus dem Alltag (Haushalt, Papierkram, Urlaub …) zeigen, wie DASC gedacht ist. Wenn du sie nicht mehr brauchst: Entfernt werden nur die Beispiele – Listen, in die du eigene Aufgaben gelegt hast, bleiben stehen.</p>
       <div class="btnrow"><button class="btn" data-act="tutRemove">Einführung entfernen …</button></div>`
@@ -10356,8 +11219,18 @@ app.addEventListener('change', (e) => {
   if (editing() && e.target.dataset.comp !== undefined) { compToggle(e.target.dataset.comp); return; }
   if (editing() && e.target.dataset.offopt !== undefined) { offOpt(e.target.dataset.offopt, e.target.checked); return; }
   if (editing() && e.target.dataset.offstate !== undefined) { data.offState = e.target.value; save(); return renderSettings(); }
+  if (editing() && e.target.dataset.timecfg !== undefined) {   // Zeiterfassung: Sollzeit (6,4 oder 6:24) und Rundung
+    const c = { ...(data.time || {}) }, v = String(e.target.value).trim();
+    if (e.target.dataset.timecfg === 'round') c.round = +v;
+    else { const m = /^(\d{1,2}):(\d{2})$/.exec(v), h = parseFloat(v.replace(',', '.')); const min = m ? +m[1] * 60 + +m[2] : Number.isFinite(h) ? Math.round(h * 60) : NaN;
+      if (!(min > 0 && min <= 24 * 60)) { flash('Sollzeit bitte z. B. als 6,4 oder 6:24'); e.target.value = hm(timeCfg().target); return; }
+      c.target = min; e.target.value = hm(min); }
+    data.time = c; save(); return;
+  }
   if (!editing() || !e.target.dataset.setting) return;
   data[e.target.dataset.setting] = e.target.checked; save();
+  if (e.target.dataset.setting === 'timeShow') { const sc = () => app.querySelector('.settings'), y = sc()?.scrollTop || 0; renderSettings(); if (sc()) sc().scrollTop = y; }
+  if (e.target.dataset.setting === 'palShow') { const sc = () => app.querySelector('.settings'), y = sc()?.scrollTop || 0; renderSettings(); if (sc()) sc().scrollTop = y; }
   if (e.target.dataset.setting === 'navClassic') { const sc = () => app.querySelector('.settings'), y = sc()?.scrollTop || 0; renderSettings(); if (sc()) sc().scrollTop = y; }   // Karten für Companion bzw. Dashboard ein- oder ausblenden
 });
 app.addEventListener('change', async (e) => {
@@ -10452,7 +11325,7 @@ app.addEventListener('click', async (e) => {
    Pop-ups (Planen, Companion, Aufgabe, Liste, Timer, Palette, Einstellungen) öffnen gleich an der zuletzt genutzten Stelle und Größe.
    Maximiert oder an den Bildschirmrand gedockt wird gemerkt und als „ganzer Arbeitsbereich“ bzw. dieselbe Fläche wiederhergestellt
    (echtes Maximieren kann eine Webseite nicht auslösen). Das Hauptfenster kommt aus der Verknüpfung – das merkt sich Edge selbst. */
-const WIN_KEY = 'palette.win.' + (isSettingsWindow ? 'settings' : taskWinId ? 'note.' + taskWinId : isPlanWin ? 'plan' : isListWin ? 'todos' : isCompWin ? 'companion' : isTimerWin ? 'timer' : isPalWin ? 'palwin' : 'main');
+const WIN_KEY = 'palette.win.' + (isSettingsWindow ? 'settings' : taskWinId ? 'note.' + taskWinId : isPlanWin ? 'plan' : isListWin ? 'todos' : isCompWin ? 'companion' : isTimerWin ? 'timer' : isTimeWin ? 'timewin2' : isPalWin ? 'palwin' : 'main');
 function winSaved(kind) { try { const g = JSON.parse(localStorage.getItem('palette.win.' + kind) || 'null'); return g && g.w >= 160 && g.h >= 100 ? g : null; } catch (e) { return null; } }
 // Merkmale für window.open: gemerkte Position und Größe (Innenmaß), maximiert = ganzer Arbeitsbereich des Bildschirms
 function winFeat(kind, w, h, fallback) {
@@ -10500,7 +11373,7 @@ app.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.code === 'KeyP' && !isPlanWin && !editing()) { e.preventDefault(); openPlan(); }
 });
-function render() { hideMenu(); editing() ? renderSettings() : taskWinId ? renderTaskWindow() : isListWin ? renderListWindow() : isTimerWin ? renderTimerWindow() : isPalWin ? renderPalWindow() : renderMain(); }
+function render() { hideMenu(); editing() ? renderSettings() : taskWinId ? renderTaskWindow() : isListWin ? renderListWindow() : isTimerWin ? renderTimerWindow() : isTimeWin ? renderTimeWindow() : isPalWin ? renderPalWindow() : renderMain(); }
 render();
 })();
 </script>
