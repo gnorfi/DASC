@@ -11,14 +11,6 @@
   --hover:#E8E8E8; --focus:#18B28D; --danger:#A3123F;
   color-scheme: light;
   font-family: "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
-  /* Notizfarben: Fläche, Akzentstreifen, Schrift */
-  --n-gelb:#FFF3B0;  --n-gelb-s:#E8C31B;
-  --n-gruen:#D6F5EC; --n-gruen-s:#18B28D;
-  --n-rosa:#FBE0EC;  --n-rosa-s:#E58AB6;
-  --n-lila:#E9E1FA;  --n-lila-s:#A98BE8;
-  --n-blau:#DCEBFB;  --n-blau-s:#6FA6E3;
-  --n-grau:#ECECEC;  --n-grau-s:#9A9A9A;
-  --n-ink:#161616;
   --card:#FFFFFF; --accent:#18B28D; --accent-strong:#15A07F; --link:#0E7A60;
   /* Listenfarben – kräftig (Dezember 2026; vorher gedämpft): Standardansichten Grünblau, Inbox Gelb, Listen Rot, smarte Listen Lila */
   --c-std:#0E9F84;   --c-std-s:#0B8570;
@@ -29,8 +21,7 @@
 @media (prefers-color-scheme: dark){
   :root{ --bg:#1A1A1A; --surface:#262626; --line:#363636; --ink:#F2F2F2; --muted:#ABABAB;
          --hover:#303030; --danger:#F08AAE; color-scheme: dark;
-         --n-gelb:#6B5C10; --n-gruen:#1D5547; --n-rosa:#76405B; --n-lila:#4E4070; --n-blau:#25476A; --n-grau:#3A3A3A;
-         --n-ink:#FFFFFF; --card:#24272C; --link:#2CC79F;
+         --card:#24272C; --link:#2CC79F;
          --c-std:#22C3A5;   --c-std-s:#1BA88E;
          --c-inbox:#F2BE2C; --c-inbox-s:#D9A61A;
          --c-list:#EF5A50;  --c-list-s:#D6463C;
@@ -95,44 +86,42 @@ button.sechead:hover{color:var(--ink)}
 .sec{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .sec:not(.coll){min-height:72px}
 .secbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.notesbody{padding-bottom:4px}
+
 .divider{height:13px;margin:2px 0;cursor:row-resize;position:relative;touch-action:none;outline:none}
 .divider::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line);transition:background .12s}
 .divider:hover::before,.divider.active::before,.divider:focus-visible::before{top:5px;height:3px;border-radius:2px;background:var(--focus)}
 .searching .divider{display:none}
 .divider{flex:0 0 auto}
 body.resizing{cursor:row-resize;user-select:none}
-.sec > .sechead, .sec > .secbar{padding:10px 2px 6px}
+.sec > .sechead,.sec > .secbar{padding:10px 2px 6px}
 .secbar{display:flex;align-items:center;gap:4px}
 .secbar .sechead{padding:0;flex:1;width:auto}
 .secbar .icon{width:28px;height:28px}
 .sec .notes{padding-bottom:8px}
 .notes{display:flex;flex-direction:column;gap:10px}
-.note{border-radius:8px;background:var(--nc);color:var(--n-ink);border-top:4px solid var(--ns);overflow:hidden}
-.nhead{display:flex;align-items:center;gap:2px;padding:4px 6px 0 6px;height:30px}
-.nhead .ntime{margin-left:auto;font-size:12px;padding:0 4px;opacity:.85}
+
+
+
 .nbtn.keep{opacity:.55}
-.nbtn.fold svg{transform:rotate(180deg);transition:transform .15s}
-.nbtn.fold[aria-expanded="false"] svg{transform:none}
-.nprev{display:block;width:100%;text-align:left;border:none;background:transparent;color:inherit;font-size:14px;font-weight:600;
-       padding:0 16px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.note.collapsed .nhead{height:28px}
-.ntitlewrap{margin:0 16px 4px;border-bottom:1px solid color-mix(in srgb, currentColor 22%, transparent)}
-.ntitle{display:block;width:100%;border:none;outline:none;background:transparent;color:inherit;font-family:inherit;
-        font-size:16px;font-weight:600;line-height:1.3;padding:0 0 6px;transition:font-size .15s ease,opacity .15s ease,padding .15s ease}
-.ntitle::placeholder{color:inherit;opacity:.45;font-weight:500}
-.note.scrolled .ntitle{font-size:13px;opacity:.7;padding-bottom:3px}
+
+
+
+
+
+
+
+
 .nbtn{width:26px;height:26px;border:none;border-radius:6px;background:transparent;color:inherit;display:grid;place-items:center;
       padding:0;opacity:0;transition:opacity .12s}
-.note:hover .nbtn,.note:focus-within .nbtn,.nbtn:focus-visible{opacity:.8}
+.nbtn:focus-visible{opacity:.8}
 .nbtn:hover{opacity:1!important;background:rgba(128,128,128,.22)}
 .ntext{display:block;width:100%;min-height:56px;border:none;outline:none;background:transparent;color:inherit;resize:vertical;
        padding:4px 16px 14px;font-size:14px;line-height:1.45}
 .ntext::placeholder{color:inherit;opacity:.6}
-.c-gelb{--nc:var(--n-gelb);--ns:var(--n-gelb-s)} .c-gruen{--nc:var(--n-gruen);--ns:var(--n-gruen-s)}
-.c-rosa{--nc:var(--n-rosa);--ns:var(--n-rosa-s)} .c-lila{--nc:var(--n-lila);--ns:var(--n-lila-s)}
-.c-blau{--nc:var(--n-blau);--ns:var(--n-blau-s)} .c-grau{--nc:var(--n-grau);--ns:var(--n-grau-s)}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ns);vertical-align:-2px;margin-right:8px}
+ 
+ 
+ 
+
 .noNotes{font-size:13px;color:var(--muted);padding:8px 2px}
 
 /* Kontextmenü */
@@ -237,17 +226,17 @@ body.sdragging .settings .lgnest{min-height:30px}
 .exopt .btn{flex:0 0 auto}
 .err{font-size:12px;color:var(--danger);margin:8px 0 0}
 /* Notizen: Markdown-Ansicht, Bearbeiten, eigenes Fenster */
-.nbody{overflow:auto;resize:vertical;min-height:56px;padding:0;cursor:text}
+
 .ntext{display:block;width:100%;height:100%;min-height:48px;border:none;outline:none;background:transparent;color:inherit;resize:none;padding:2px 16px 14px!important;box-sizing:border-box;
        padding:0;font-size:14px;line-height:1.45;font-family:inherit}
-.nbody{position:relative}
+
 .ned.rich{outline:none;min-height:100%;box-sizing:border-box;padding:2px 16px 14px;font-size:14px;line-height:1.45;word-wrap:break-word;caret-color:currentColor}
 .ned.rich.leer::before{content:"Notiz … (# Überschrift, - Liste, 1. Liste, ---)";position:absolute;left:16px;top:2px;right:16px;opacity:.6;pointer-events:none}
 .ned.rich a{cursor:pointer}
 .nbtn.mode{width:auto;min-width:26px;padding:0 5px;font-size:10px;font-weight:700;letter-spacing:.04em}
 .nbtn.mode[aria-pressed="true"]{opacity:.9;background:rgba(128,128,128,.22)}
 .md p{margin:0}
-.md .gap{height:.6em}
+
 .md h1{font-size:19px;line-height:1.3;margin:1.05em 0 .3em;font-weight:600}
 .md h2{font-size:16px;line-height:1.3;margin:.85em 0 .25em;font-weight:600}
 .md h3{font-size:14px;line-height:1.35;margin:.65em 0 .15em;font-weight:700}
@@ -274,50 +263,46 @@ body.sdragging .settings .lgnest{min-height:30px}
 .md [data-tgd="4"]{margin-left:80px} .md [data-tgd="5"]{margin-left:100px} .md [data-tgd="6"]{margin-left:120px}
 .md .tgh{display:none!important}
 .slash .nsi{display:inline-grid;place-items:center;min-width:16px;font-size:11px;font-weight:700;line-height:1;color:inherit}
-.nwin{height:100%;padding:8px;display:flex}
-.note.win{flex:1;display:flex;flex-direction:column;min-height:0}
-.note.win .nbody{flex:1;height:auto;resize:none}
+
+
+
 .nhandle{cursor:grab;touch-action:none}
-.note.dragging{opacity:.9}
+
 /* To-dos im Stil von Things */
-.tcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 4px}
-.titem{display:flex;align-items:flex-start;gap:6px;padding:3px 6px 3px 2px;border-radius:6px;position:relative;background:var(--surface)}
-.titem:hover{background:var(--hover)}
-.titem:focus-within{background:var(--hover)}
-.titem .nhandle{width:16px;height:24px;flex-shrink:0;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;
-                padding:0;opacity:0;border-radius:4px}
-.titem:hover .nhandle,.titem .nhandle:focus-visible{opacity:1}
+
+
+
+
+
+
 .tcheck{width:18px;height:18px;margin-top:3px;flex-shrink:0;border-radius:5px;border:1.5px solid var(--muted);background:transparent;
         display:grid;place-items:center;padding:0;color:#FFFFFF;transition:background .12s,border-color .12s}
 .tcheck:hover{border-color:var(--ink)}
 .tcheck svg{opacity:0}
-.titem.done .tcheck{background:#18B28D;border-color:#18B28D}
-.titem.done .tcheck svg{opacity:1}
-.titem.done .ttitle{color:var(--muted)}
-.ttitle{flex:1;min-width:0;border:none;outline:none;background:transparent;resize:none;overflow:hidden;font-size:14px;line-height:1.45;
-        padding:1px 0;height:24px;color:var(--ink)}
-.ttitle::placeholder{color:var(--muted)}
-.tdone .titem{padding-left:24px}
-.tadd{display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;color:var(--muted);font-size:13px;
-      padding:6px 8px 6px 24px;border-radius:6px;text-align:left}
-.tadd:hover{background:var(--hover);color:var(--ink)}
+
+
+
+
+
+
+
+
 .tsub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;border-top:1px solid var(--line);padding:6px 4px 0}
 .tsub button{border:none;background:transparent;color:var(--muted);font-size:12px;padding:4px 6px;border-radius:6px;display:flex;align-items:center;gap:6px}
 .tsub button:hover{color:var(--ink);background:var(--hover)}
 .tsub [aria-expanded="false"] svg{transform:rotate(-90deg)}
 .tempty{font-size:13px;color:var(--muted);padding:4px 8px 4px 24px}
-.titem.leaving{opacity:0;transform:translateY(8px);max-height:0!important;padding-top:0;padding-bottom:0;overflow:hidden;
-               transition:opacity .22s ease,transform .22s ease,max-height .25s ease,padding .25s ease}
+
 @keyframes arrive{from{background:rgba(24,178,141,.30)}to{background:transparent}}
-.titem.arrive{animation:arrive 1.4s ease-out}
+
 @keyframes ring{from{box-shadow:0 0 0 3px rgba(24,178,141,.75)}to{box-shadow:0 0 0 3px rgba(24,178,141,0)}}
-.note.arrive{animation:ring 1.6s ease-out}
+
 .trashhead{margin-top:2px;border-top:none}
 #trash{flex:0 0 auto}
 .trashlist{display:flex;flex-direction:column;gap:2px;padding:4px 0 6px}
 .trow{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 8px;border-radius:6px;font-size:13px}
 .trow:hover{background:var(--hover)}
-.tdot{width:10px;height:10px;border-radius:50%;background:var(--ns);flex-shrink:0}
+
 .tprev{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
 .trow:hover .tprev{color:var(--ink)}
 .tdate{font-size:11px;color:var(--muted);flex-shrink:0}
@@ -325,8 +310,8 @@ body.sdragging .settings .lgnest{min-height:30px}
 .tbtn2:hover{background:var(--hover);color:var(--ink)}
 .tbtn2.del:hover{color:var(--danger)}
 .tsub button.flash{animation:arrive 1.4s ease-out}
-.tadd{margin-bottom:2px}
-.titem.sel,.titem.sel:hover{background:rgba(24,178,141,.20)}
+
+
 .twin{height:100%;overflow-y:auto;padding:8px 10px 16px}
 .twin .secbar{padding:4px 2px 8px}
 .twtitle{flex:1;font-size:13px;font-weight:600;padding-left:4px}
@@ -338,7 +323,7 @@ body.sdragging .settings .lgnest{min-height:30px}
 .layoutRow .lyfix{font-size:11.5px;color:var(--muted);margin-left:auto}
 .layoutRow.off > span:not(.switch):not(.lyfix){color:var(--muted)}
 /* Suche */
-.searchrow{padding:0 12px 6px}
+
 .search{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);
         background:var(--surface);color:var(--muted);min-width:0}
 .search:focus-within{border-color:var(--muted);color:var(--ink)}
@@ -369,13 +354,12 @@ section[hidden]{display:none}
 /* breit: das Eingabefeld bleibt handlich und steht links über den Aufgaben */
 .main.wide.wide3 .qbar > .qadd,.main.wide.side .qbar > .qadd{max-width:720px;margin:0}
 .main.wide.wide3 .qbar{max-width:1280px;margin:0 auto}
-.main.wide.wide3 .tgroup,.main.wide.wide3 .tgroupsep{max-width:none}
+.main.wide.wide3 .tgroup{max-width:none}
 /* mittlere Breite (900–1439 px, zwei Spalten): Fensterbreite nutzen statt fest 820 px – kein verschenkter Rand links und rechts */
 .main.wide:not(.wide3){--mw:1340px}   /* wie drei Spalten: kein Sprung bei 1440 px */
 .main.wide:not(.wide3) .qbar{padding-left:0;padding-right:0}
 .main.wide:not(.wide3) .qbar > .qadd{max-width:none;margin:0 1px}   /* so breit wie die Aufgabenspalte */
-.main.wide:not(.wide3) #tasks,.main.wide:not(.wide3) #trash,.main.wide:not(.wide3) .qadd,.main.wide:not(.wide3) .timerbody,
-.main.wide:not(.wide3) .tgroup,.main.wide:not(.wide3) .tgroupsep{max-width:none}
+.main.wide:not(.wide3) #tasks,.main.wide:not(.wide3) #trash,.main.wide:not(.wide3) .qadd,.main.wide:not(.wide3) .timerbody,.main.wide:not(.wide3) .tgroup{max-width:none}
 .main.wide .top{grid-template-columns:auto minmax(200px,1fr) auto;align-items:center;padding:16px 24px 12px;gap:16px}
 .main.wide .tleft{display:flex;gap:8px}
 .main.wide .tright{display:flex;justify-content:flex-end}
@@ -393,9 +377,9 @@ section[hidden]{display:none}
 .main.wide.side .qbar{max-width:none}
 .main.wide.side .timerbody{max-width:none}
 .main.side .sidecol #notes{grid-template-columns:minmax(0,1fr)}
-#notes .nbody{max-height:max(56px, calc(var(--avail, 99999px) - 78px))}
+
 .main.wide #notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
-.main.wide .note.collapsed{align-self:start}
+
 
 /* ---------- Seitenleiste wie in Things (Dezember 2026): links Ansichten und Listen, rechts immer eine Ansicht ---------- */
 .main.navm{flex-direction:row}
@@ -734,8 +718,8 @@ body.nresizing *{cursor:col-resize!important}
 /* Überschriften-Stufen: Titel 22px › Karten (Liste in Gruppe, Abschnitte in Heute) 18px › Zwischenüberschriften 17px › Aufgaben 14px */
 .navm .gblock.gblock :is(.dsep,.psec,.tsec){font-size:15px;font-weight:700;color:var(--ink);letter-spacing:0;opacity:1;padding-top:20px;padding-bottom:5px;line-height:1.3}
 .navm .gblock.gblock .tsec{padding-bottom:6px;margin-bottom:2px}
-.navm .gblock.gblock :is(.dsep > span,.psec .psecn){font-weight:500;color:var(--muted);opacity:1;margin-left:2px}
-.navm .gblock.gblock .psec .psecn{margin-left:8px}
+.navm .gblock.gblock .dsep > span{font-weight:500;color:var(--muted);opacity:1;margin-left:2px}
+
 .navm .gblock.gblock .dsep{gap:8px}
 .navm .gblock.gblock .dsep svg,.navm .gblock.gblock .dsep.wsep svg{width:14px;height:14px;margin:0;vertical-align:0;flex-shrink:0}
 .navm .gblock.gblock .dsep .pdig{width:15px;height:15px;font-size:10px}
@@ -769,7 +753,7 @@ body.nresizing *{cursor:col-resize!important}
 .navttl .navhead .gcount{font-size:15px;font-weight:600;opacity:1}
 .navttl .navhead.droptarget{border-radius:8px}
 .navttl .icon{width:30px;height:30px}
-.navttl .nvsub{margin-left:auto;font-size:12px;color:var(--muted)}
+
 .gblock.g-unpl,.navttl .g-std{--accent:var(--c-std)}
 .navttl .lghead > svg{color:var(--muted)!important}
 
@@ -798,8 +782,8 @@ body.nresizing *{cursor:col-resize!important}
 .navm .gblock:is(.g-drawer,.g-pintop),.navm .navgrp > .gblock{margin-top:12px;border-radius:12px;padding:4px;background:color-mix(in srgb, var(--surface) 50%, var(--bg))}
 .navm .gblock.g-drawer:first-of-type,.navm .gblock.g-pintop:first-of-type{margin-top:22px}
 /* „Heute“ mit weiteren Abschnitten: die eigenen Aufgaben für heute ebenfalls als Karte – so ist alles klar zugeordnet */
-.navm .gblock.g-tcard{margin-top:10px;border-radius:12px;padding:6px 4px 4px;background:color-mix(in srgb, var(--surface) 50%, var(--bg))}
-.navm .gblock.g-tcard + .gblock:is(.g-drawer,.g-pintop){margin-top:12px}
+
+
 .navm .navgrp > .gblock:first-child{margin-top:14px}
 .navm :is(.gblock.g-drawer,.gblock.g-pintop,.navgrp > .gblock) > .tgroup:focus-visible{background:color-mix(in srgb, var(--accent) 18%, transparent);background-image:none!important}
 .navm :is(.gblock.g-drawer,.gblock.g-pintop,.navgrp > .gblock) > .tgroup.droptarget{background:color-mix(in srgb, var(--accent) 22%, transparent)}
@@ -914,13 +898,8 @@ body.presizing *{cursor:col-resize!important}
 .pnext:hover{background:color-mix(in srgb, var(--accent) 18%, transparent)}
 /* was im aktuellen Schritt nicht gebraucht wird, tritt zurück (bleibt bedienbar) */
 .pgrid :is(.ptiles, .ptgrid, .ptgrp, #plancal, .pstep){transition:opacity .15s}
-.pgrid[data-step="sort"] :is(.ptiles.prio, #plancal),
-.pgrid[data-step="prio"] :is(.ptgrid, .ptgrp, #plancal),
-.pgrid[data-step="todo"] :is(.ptiles.prio, .ptgrp),
-.pgrid[data-step="todo"] .ptgrid .ptile:not(.g-backlog){opacity:.4}
-.pgrid[data-step="sort"] .pstep:is([data-s="1"],[data-s="3"]),
-.pgrid[data-step="prio"] .pstep:is([data-s="2"],[data-s="3"]),
-.pgrid[data-step="todo"] .pstep:is([data-s="1"],[data-s="2"]){opacity:.5}
+.pgrid[data-step="sort"] :is(.ptiles.prio, #plancal),.pgrid[data-step="prio"] :is(.ptgrid, .ptgrp, #plancal),.pgrid[data-step="todo"] :is(.ptiles.prio, .ptgrp),.pgrid[data-step="todo"] .ptgrid .ptile:not(.g-backlog){opacity:.4}
+.pgrid[data-step="sort"] .pstep:is([data-s="1"],[data-s="3"]),.pgrid[data-step="prio"] .pstep:is([data-s="2"],[data-s="3"]),.pgrid[data-step="todo"] .pstep:is([data-s="1"],[data-s="2"]){opacity:.5}
 .pgrid[data-step] :is(.ptiles.prio, .ptgrid, .ptgrp, #plancal):hover,.pgrid[data-step] .ptgrid .ptile:hover{opacity:1}
 .ptile{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px;min-width:0;text-align:left;transition:background .1s,border-color .1s}
 .ptile:hover{border-color:color-mix(in srgb, var(--muted) 60%, var(--line))}
@@ -1009,27 +988,27 @@ body.presizing *{cursor:col-resize!important}
 .task .tcheck{margin-top:0;margin-right:2px;width:14px;height:14px;border-radius:3.5px;border-width:1.3px;border-color:color-mix(in srgb, var(--muted) 55%, transparent)}
 .task .tcheck:hover{border-color:var(--muted)}
 /* Priorität: Ziffer im Kästchen – kein zusätzliches Element in der Zeile */
-.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck,.srow:is(.p1,.p2,.p3):not(.done) .tcheck{position:relative}
-.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck::before,.srow:is(.p1,.p2,.p3):not(.done) .tcheck::before{position:absolute;inset:0;display:grid;place-items:center;
+.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck{position:relative}
+.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck::before{position:absolute;inset:0;display:grid;place-items:center;
   font-size:9.5px;font-weight:700;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
-.task.p1:not(.done) .thead .tcheck::before,.srow.p1:not(.done) .tcheck::before{content:"1";color:var(--ink)}
-.task.p2:not(.done) .thead .tcheck::before,.srow.p2:not(.done) .tcheck::before{content:"2"}
-.task.p3:not(.done) .thead .tcheck::before,.srow.p3:not(.done) .tcheck::before{content:"3";opacity:.7}
-.task.p1:not(.done) .thead .tcheck,.srow.p1:not(.done) .tcheck{border-color:var(--ink)}
-.task.p2:not(.done) .thead .tcheck,.srow.p2:not(.done) .tcheck{border-color:var(--muted)}
+.task.p1:not(.done) .thead .tcheck::before{content:"1";color:var(--ink)}
+.task.p2:not(.done) .thead .tcheck::before{content:"2"}
+.task.p3:not(.done) .thead .tcheck::before{content:"3";opacity:.7}
+.task.p1:not(.done) .thead .tcheck{border-color:var(--ink)}
+.task.p2:not(.done) .thead .tcheck{border-color:var(--muted)}
 .task .tcheck svg{width:10px;height:10px}
 /* Priorität: Kästchen und Ziffer als eine Grafik – so sitzt die Ziffer in jeder Zeile genau mittig (Dezember 2026) */
-.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck,.srow:is(.p1,.p2,.p3):not(.done) .tcheck{border-color:transparent!important}
-.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck::before,.srow:is(.p1,.p2,.p3):not(.done) .tcheck::before{content:""!important;inset:-1.3px;
+.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck{border-color:transparent!important}
+.task:is(.p1,.p2,.p3):not(.done) .thead .tcheck::before{content:""!important;inset:-1.3px;
   background:currentColor;-webkit-mask:var(--pm) center/100% 100% no-repeat;mask:var(--pm) center/100% 100% no-repeat}
-.task.p1:not(.done) .thead .tcheck,.srow.p1:not(.done) .tcheck{--pm:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22 fill=%22none%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%22.65%22 y=%22.65%22 width=%2212.7%22 height=%2212.7%22 rx=%223.2%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M5.7 5 7.3 3.75V10.25%22 stroke-width=%221.45%22/%3E%3C/svg%3E");color:var(--ink)}
-.task.p2:not(.done) .thead .tcheck,.srow.p2:not(.done) .tcheck{--pm:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22 fill=%22none%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%22.65%22 y=%22.65%22 width=%2212.7%22 height=%2212.7%22 rx=%223.2%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M5 5.35C5 4.35 5.85 3.75 7 3.75S9 4.4 9 5.4c0 .8-.45 1.35-1.15 1.95L5 10.25h4.1%22 stroke-width=%221.45%22/%3E%3C/svg%3E");color:var(--muted)}
-.task.p3:not(.done) .thead .tcheck,.srow.p3:not(.done) .tcheck{--pm:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22 fill=%22none%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%22.65%22 y=%22.65%22 width=%2212.7%22 height=%2212.7%22 rx=%223.2%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M5.05 4.35C5.45 3.95 6.15 3.75 6.95 3.75c1.2 0 2 .6 2 1.5s-.8 1.6-2.05 1.6h-.3M6.6 6.85h.35c1.3 0 2.15.65 2.15 1.65s-.85 1.75-2.15 1.75c-.9 0-1.55-.3-1.95-.75%22 stroke-width=%221.45%22/%3E%3C/svg%3E");color:color-mix(in srgb, var(--muted) 60%, transparent)}
-.task.p3:not(.done) .thead .tcheck::before,.srow.p3:not(.done) .tcheck::before{opacity:1}
-.task:is(.p2,.p3):not(.done) .thead .tcheck:hover,.srow:is(.p2,.p3):not(.done) .tcheck:hover{color:var(--ink)}
+.task.p1:not(.done) .thead .tcheck{--pm:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22 fill=%22none%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%22.65%22 y=%22.65%22 width=%2212.7%22 height=%2212.7%22 rx=%223.2%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M5.7 5 7.3 3.75V10.25%22 stroke-width=%221.45%22/%3E%3C/svg%3E");color:var(--ink)}
+.task.p2:not(.done) .thead .tcheck{--pm:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22 fill=%22none%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%22.65%22 y=%22.65%22 width=%2212.7%22 height=%2212.7%22 rx=%223.2%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M5 5.35C5 4.35 5.85 3.75 7 3.75S9 4.4 9 5.4c0 .8-.45 1.35-1.15 1.95L5 10.25h4.1%22 stroke-width=%221.45%22/%3E%3C/svg%3E");color:var(--muted)}
+.task.p3:not(.done) .thead .tcheck{--pm:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22 fill=%22none%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%22.65%22 y=%22.65%22 width=%2212.7%22 height=%2212.7%22 rx=%223.2%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M5.05 4.35C5.45 3.95 6.15 3.75 6.95 3.75c1.2 0 2 .6 2 1.5s-.8 1.6-2.05 1.6h-.3M6.6 6.85h.35c1.3 0 2.15.65 2.15 1.65s-.85 1.75-2.15 1.75c-.9 0-1.55-.3-1.95-.75%22 stroke-width=%221.45%22/%3E%3C/svg%3E");color:color-mix(in srgb, var(--muted) 60%, transparent)}
+.task.p3:not(.done) .thead .tcheck::before{opacity:1}
+.task:is(.p2,.p3):not(.done) .thead .tcheck:hover{color:var(--ink)}
 
-.task.done .tcheck,.titem.done .tcheck{background:transparent;border-color:var(--accent);color:var(--accent)}
-.task.done .tcheck svg,.titem.done .tcheck svg{opacity:1}
+.task.done .tcheck{background:transparent;border-color:var(--accent);color:var(--accent)}
+.task.done .tcheck svg{opacity:1}
 .tlabel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:none;background:transparent;color:var(--ink);
         font-size:14px;text-align:left;padding:5px 0;cursor:pointer}
 .tlabel .ttext{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1098,9 +1077,8 @@ body.presizing *{cursor:col-resize!important}
 .task.leaving{opacity:0;transform:translateY(8px);max-height:0!important;overflow:hidden;
               transition:opacity .22s ease,transform .22s ease,max-height .25s ease}
 .task.arrive{animation:arrive 1.4s ease-out}
-.fab{position:absolute;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent-strong);
-     color:#FFFFFF;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:6;transition:transform .12s,background .12s}
-.fab:hover{background:#128A6D;transform:scale(1.05)}
+
+
 .twin{height:100%;display:flex;flex-direction:column;padding:8px 10px 0;position:relative}
 .twin .secbody{flex:1}
 .twinwrap{height:100%;overflow-y:auto;padding:8px}
@@ -1193,7 +1171,7 @@ body.presizing *{cursor:col-resize!important}
 .poffopts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted)}
 .poffopts label{display:flex;align-items:center;gap:5px}
 .poffopts input{accent-color:var(--accent)}
-.poffn{margin-left:4px;opacity:.75}
+
 .offlist{padding:4px 0}
 .row.offadd{flex-wrap:wrap;gap:8px;padding:8px 10px}
 .row.offadd label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
@@ -1247,8 +1225,8 @@ kbd{display:inline-block;min-width:18px;padding:1px 5px;border:1px solid var(--l
 .task:not(.open) > .thead{cursor:default}
 .tlabel{cursor:default}
 .clitem.sel,.clitem.sel:hover{background:color-mix(in srgb, var(--accent) 28%, transparent)}
-.grow2{display:grid;grid-template-columns:repeat(var(--cols, 2), minmax(0,1fr));gap:18px 22px;align-items:start}
-.grow2 .gblock{min-width:0}
+
+
 /* zugeklappte Zeilen: Knöpfe nehmen erst beim Darüberfahren Platz ein, damit der Titel möglichst lang lesbar bleibt */
 .task:not(.open) > .thead .nbtn{display:none}
 .task:not(.open):hover > .thead .nbtn,.task:not(.open):focus-within > .thead .nbtn{display:grid}
@@ -1278,10 +1256,10 @@ kbd{display:inline-block;min-width:18px;padding:1px 5px;border:1px solid var(--l
         background:transparent;color:var(--muted);font-size:12px}
 .qtoday:hover,.qtoday:focus-visible{color:var(--ink);border-color:var(--line)}
 .qtoday[aria-pressed="true"]{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 60%, transparent);background:color-mix(in srgb, var(--accent) 12%, transparent)}
-.tgroupsep{height:1px;background:var(--line);margin:6px 8px 4px 28px}
+
 .task.pinned .nbtn.pin{opacity:.9;color:var(--c-std)}
 .task.pinned .nbtn.pin svg path:first-child{fill:currentColor}
-.main.wide .tgroup,.main.wide .tgroupsep{max-width:820px}
+.main.wide .tgroup{max-width:820px}
 /* Ziehen von Aufgaben */
 body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
 .task.tfloat{background:var(--card);border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
@@ -1404,7 +1382,7 @@ body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
          background:color-mix(in srgb, var(--card) 92%, transparent);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);
          backdrop-filter:blur(6px);animation:dbin .15s ease-out}
 @keyframes dbin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.dbhint{font-size:11px;color:var(--muted);margin-right:2px}
+
 .dropchip{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border-radius:8px;font-size:12.5px;color:var(--ink);
           white-space:nowrap;overflow:hidden;
           border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);transition:background .12s,border-color .12s}
@@ -1467,8 +1445,8 @@ body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
 .gblock.lfloat{background:var(--card);border-radius:10px;box-shadow:0 14px 32px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);transform:rotate(.4deg) scale(1.02)}
 .lplace{border-radius:10px;margin:2px 0;background:color-mix(in srgb, var(--accent) 10%, transparent);border:1px dashed color-mix(in srgb, var(--line) 100%, transparent)}
 .gblock.arrive{animation:arrive .9s ease}
-.fixedrow{color:var(--muted)} .fixtag{margin-left:auto;font-size:11px;color:var(--muted)}
-.fixedlists{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+ 
+
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-shrink:0}
 .seg button{min-width:36px;height:30px;border:none;background:transparent;color:var(--muted);font-size:13px}
 .seg button + button{border-left:1px solid var(--line)}
@@ -1503,17 +1481,17 @@ textarea.tasktitle{display:block;resize:none;overflow:hidden;field-sizing:conten
 .lrow .lfix{display:grid;place-items:center;color:var(--muted);opacity:.55}
 .lrow > .mini,.lrow > button[data-dellist]{justify-self:center}
 .gsort{margin-left:6px;padding:1px 6px;border-radius:999px;font-size:9.5px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);text-transform:none;font-weight:500}
-.lgrid.inboxwide > .gblock.g-inbox{grid-column:1 / -1}
+
 .gblock.g-smart{--accent:var(--c-smart);--accent-strong:var(--c-smart-s);--link:var(--c-smart)}
 .lrow .licon.g-smart{color:var(--c-smart)}
 .smartlist{display:flex;flex-direction:column}
-.srow{display:flex;align-items:center;gap:8px;min-height:32px;padding:1px 8px 1px 26px;border-radius:10px}
-.srow:hover{background:var(--hover)}
-.srow .tcheck{width:14px;height:14px;border-radius:3.5px;border-width:1.3px;border-color:color-mix(in srgb, var(--muted) 55%, transparent);margin-right:2px}
-.srow .tcheck svg{width:10px;height:10px}
-.srow.done .ttext{color:var(--muted);text-decoration:line-through}
-.slabel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:none;background:transparent;color:var(--ink);font-size:14px;text-align:left;padding:5px 0;cursor:pointer}
-.slabel .ttext{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+
+
+
+
+
+
 .sfrom{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);flex-shrink:0}
 .sfrom svg{width:12px;height:12px}
 .sfrom.g-pinned svg,.sfrom.g-today svg{color:var(--c-std)} .sfrom.g-inbox svg{color:var(--c-inbox)} .sfrom.g-custom svg{color:var(--c-list)}
@@ -1617,6 +1595,8 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .lgroupblk > .lghead{border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:2px}
 .lnamewrap{display:flex;gap:8px;align-items:center;min-width:0}
 .lnamewrap input{flex:1;min-width:0}
+.lgmove{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;color:var(--muted)}
+.lgmove:hover{color:var(--ink)}
 .lgsel{height:34px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:12px;padding:0 6px;max-width:150px}
 .lgcount{font-size:12px;color:var(--muted);white-space:nowrap}
 .grouprow .licon{color:var(--muted)}
@@ -1627,7 +1607,7 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .scond{display:grid;grid-template-columns:34px minmax(0,150px) minmax(0,190px) minmax(0,1fr) 28px;gap:6px;align-items:center}
 .scond select,.scond .smartval{width:100%;min-width:0}
 .sjoin{font-size:11px;color:var(--muted);text-align:right}
-.sfield-na{font-size:12px;color:var(--muted);padding-left:4px}
+
 .btn.small{align-self:flex-start;height:28px;font-size:12px;display:inline-flex;align-items:center;gap:6px;padding:0 10px}
 .btn.small svg{width:12px;height:12px}
 .menu .msep{height:1px;background:var(--line);margin:4px 6px}
@@ -1713,10 +1693,10 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .tlabel:not(:has(.sfrom)) .twhen{margin-left:auto}
 .tlabel .tchip{cursor:pointer;border-radius:5px;padding:1px 4px;margin-right:-4px}
 .tlabel .tchip:hover{background:var(--hover);color:var(--ink)}
-.tlabel .tmeta,.tlabel .tcl{order:2}
+.tlabel .tmeta{order:2}
 .twhen svg{width:12px;height:12px}
 .psec{font-size:11px;color:var(--muted);padding:8px 8px 2px 28px;letter-spacing:.02em}
-.psec .psecn{margin-left:6px;opacity:.7;font-variant-numeric:tabular-nums}
+
 .g-planned:not(.pg-days) .psec{padding-top:6px}
 .cal{position:fixed;z-index:90;width:286px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.45);animation:dbin .12s ease-out}
 .cal[hidden]{display:none}
@@ -1808,9 +1788,7 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .task.tmulti{opacity:.4}
 .tfloat .mcount{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent-strong);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 /* Ansichten: kein doppelter Hinweis – in Angepinnt keine Stecknadel, in Heute kein Kalender, unter „Morgen“ kein Datum */
-[data-list="g:pinned"] > .task:not(.open) > .thead .nbtn.pin,
-[data-list="g:today"] > .task:not(.open) > .thead .nbtn.todaybtn,
-.ptomorrow > .task:not(.open) .twhen,.pdaylist > .task:not(.open) .twhen{display:none!important}   /* Datum steht schon in der Überschrift */
+[data-list="g:pinned"] > .task:not(.open) > .thead .nbtn.pin,[data-list="g:today"] > .task:not(.open) > .thead .nbtn.todaybtn,.ptomorrow > .task:not(.open) .twhen,.pdaylist > .task:not(.open) .twhen{display:none!important}   /* Datum steht schon in der Überschrift */
 .tnew{position:absolute;left:15px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#E8C31B;display:none}
 [data-list="g:today"] > .task:not(.open) .tnew{display:block}
 [data-list="g:today"] > .task:not(.open) > .thead{position:relative}
@@ -1928,7 +1906,7 @@ const pad = (n) => String(n).padStart(2, '0');
 
 const DEFAULTS = {
   collapsed: { palette: false, tasks: false, done: true, trash: true },
-  groupOrder: ['inbox', 'pinned', 'today', 'planned', 'backlog', 'wait'],
+  groupOrder: ['inbox', 'pinned', 'today', 'backlog', 'planned', 'wait'],
   customLists: [],
   sizes: { narrow: {}, wide: {} },
   layout: ['tasks', 'timer', 'palette'],
@@ -2137,26 +2115,26 @@ function tutorialParts() {
       '2. **Einsortieren:** Jede Aufgabe kommt in eine **Liste** für ihr Thema – Haushalt, Papierkram, Urlaub …',
       '3. **Priorisieren:** **1** wichtig, **2** normal, **3** kann warten.',
       '4. **Einplanen:** ein **Datum**, wenn es einen festen Tag gibt – sonst ein Platz im **Backlog** für „als Nächstes“.',
-      '5. **Erledigen:** in **Heute**.',
+      '5. **Erledigen:** im **Dashboard** – dort stehen Heute, Angepinnt und der Backlog auf einen Blick.',
       '', 'Ziel ist eine leere Inbox. Die Beispiele links zeigen dir, wie das aussieht – probier ruhig alles aus.',
       '', 'Fertig? *Einstellungen › Daten & Sicherung › Einführung entfernen* löscht nur diese Beispiele. Mehr zum Ablauf steht unter *Einstellungen › So arbeitest du*.'].join('\n'),
-      cl: ['+Diese Aufgabe öffnen', '„Was Notizen alles können“ öffnen – Formatierungen, Tabellen, Links', 'Links durch Inbox, Heute, Geplant und Backlog klicken', '„Fotobuch“ auf die Liste „Freizeit & Urlaub“ ziehen', 'Eine eigene Aufgabe mit N anlegen', 'Den Planungsmodus öffnen (Strg+Umschalt+P)'] }),
+      cl: ['+Diese Aufgabe öffnen', '„Was Notizen alles können“ öffnen – Formatierungen, Tabellen, Links', 'Links durch Dashboard, Inbox, Heute, Geplant und Backlog klicken', '„Fotobuch“ auf die Liste „Freizeit & Urlaub“ ziehen', 'Eine eigene Aufgabe mit N anlegen', 'Das Dashboard anpassen: Rechtsklick auf „Dashboard“', 'Den Planungsmodus öffnen (Strg+Umschalt+P)'] }),
     T('inbox', 0, '✍️ Was Notizen alles können', { notes: '@@NOTES@@',
       cl: ['# Zwischenüberschrift in der Checkliste', 'Punkt anlegen: Enter – oder Tab aus den Notizen', '+Erledigte Punkte lassen sich unten ausblenden',
         '# Links in der Checkliste', { title: 'Verknüpfte Aufgabe:', ref: '@@PASS@@' }, { title: 'Webseite:', url: 'https://www.beispiel.de', label: 'beispiel.de' }] }),
     T('inbox', 0, 'Fotobuch vom Sommerurlaub gestalten', { notes: 'Noch nicht einsortiert. Zieh mich links auf „Freizeit & Urlaub“ – oder markiere mich und drücke Q: Der Schnellplaner fragt Liste, Priorität und Wann nacheinander ab.' }),
-    T('inbox', 0, 'Rauchmelder testen', { notes: 'Tipp: Unter der Inbox steht „Planen“. Damit gehst du alle neuen Aufgaben nacheinander durch, bis die Inbox leer ist.' }),
+    T('inbox', 0, 'Rauchmelder testen', { notes: 'Tipp: Neben der Anzahl der Inbox steht „Planen“. Damit gehst du alle neuen Aufgaben nacheinander durch, bis die Inbox leer ist.' }),
     T('inbox', 0, 'Geschenkidee für Lisa: Kochkurs'),
     // Heute
     T(L.fam, 1, 'Oma zum Geburtstag anrufen', { today: true, notes: 'Die Ziffer im Kästchen ist die Priorität: 1 wichtig, 2 normal, 3 kann warten. Ändern: Aufgabe markieren und 1, 2 oder 3 drücken (0 entfernt sie).' }),
-    T(L.ek, 2, 'Wocheneinkauf', { today: true, notes: 'Checklisten passen gut für Einkaufslisten: Abhaken, was im Wagen liegt.', cl: ['# Obst & Gemüse', 'Äpfel', 'Tomaten', '# Kühlregal', 'Milch', 'Butter', '# Sonstiges', 'Brot', 'Kaffee', '+Spülmittel'] }),
+    T(L.ek, 2, 'Wocheneinkauf', { today: true, notes: 'Checklisten passen gut für Einkaufslisten: Abhaken, was im Wagen liegt. Sind die Erledigten ausgeblendet, bleiben frisch abgehakte Punkte stehen, bis du unten auf „… ausblenden“ klickst.', cl: ['# Obst & Gemüse', 'Äpfel', 'Tomaten', '# Kühlregal', 'Milch', 'Butter', '# Sonstiges', 'Brot', 'Kaffee', '+Spülmittel'] }),
     T(L.hh, 3, 'Wäsche waschen', { today: true }),
     // Angepinnt: immer im Blick
     T(L.pap, 0, 'Wichtige Nummern und Fristen', { pin: true, notes: 'Angepinntes steht im Dashboard immer oben – gut für Dinge, die du oft brauchst.\n\n- Hausarztpraxis: 01234 56789\n- Handyvertrag: kündbar bis zum 15. des Monats\n- Müllabfuhr: gelbe Tonne alle zwei Wochen' }),
     // Geplant: fester Tag
     T(L.pap, 1, 'Zahnarzt: Kontrolltermin 10:30 Uhr', { when: 2, notes: 'Mit Datum steht eine Aufgabe unter „Geplant“ und rutscht am Tag selbst von allein nach „Heute“.' }),
     T(L.hh, 3, 'Gelbe Tonne rausstellen', { when: 3 }),
-    T(L.mob, 2, 'Winterreifen aufziehen lassen', { when: 4 }),
+    T(L.mob, 2, 'Winterreifen aufziehen lassen', { when: 4, notes: 'Datum ändern: Strg+D öffnet den kleinen Kalender – „morgen“, „Fr“ oder „12.12.“ eintippen. Doch kein fester Tag? Unten „In den Backlog“.' }),
     T(L.fam, 2, 'Geburtstagsfeier bei Tom', { when: 7, cl: ['Geschenk besorgen', 'Kuchen backen'] }),
     T(L.pap, 1, 'Handyvertrag kündigen – Frist!', { when: 10 }),
     // Backlog: kein fester Tag, aber als Nächstes dran
@@ -2176,7 +2154,7 @@ function tutorialParts() {
     T(L.fam, 3, 'Fotos für Oma ausdrucken'),
     H(L.frei, 'Sommerurlaub'),
     T(L.frei, 1, 'Reisepass: Gültigkeit prüfen', { notes: 'Gehört zu [Ferienwohnungen vergleichen](task:@@FEWO@@) – so ein Verweis entsteht mit Alt+L (Link kopieren) und Einfügen.' }),
-    T(L.frei, 2, 'Ferienwohnungen vergleichen', { notes: ['Diese Liste ist mit Überschriften gegliedert („Sommerurlaub“, „Irgendwann“). Neue Überschrift: Rechtsklick auf den Listentitel › „Überschrift hinzufügen“.',
+    T(L.frei, 2, 'Ferienwohnungen vergleichen', { notes: ['Diese Liste ist mit Überschriften gegliedert („Sommerurlaub“, „Irgendwann“). Neue Überschrift: ⋯ rechts im Listentitel (oder Rechtsklick) › „Überschrift hinzufügen“.',
       '', '## Vergleich', '', '<!--tbl hcol-->', '| | Preis/Nacht | Zum Strand | Haustiere |', '| --- | --- | --- | --- |', '| Haus Möwe | 95 € | 300 m | ja |', '| Dünenblick | 120 € | 50 m | nein |', '| Seeperle | 80 € | 1,2 km | ja |',
       '', 'Vorher: [Reisepass prüfen](task:@@PASS@@)'].join('\n') }),
     H(L.frei, 'Irgendwann'),
@@ -2362,6 +2340,7 @@ const I = {
   dash:   '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>',
   group:  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7M4 9h12M4 13h9"/><path d="M4 18h7M4 22h12" opacity=".55"/><path d="M19 4v7M16.5 8.5 19 11l2.5-2.5"/></svg>',
   updown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>',
+  folderMove: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13h6M13 10.5l2.5 2.5-2.5 2.5"/></svg>',
   folder: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
   chevRight:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   taskref:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
@@ -2510,7 +2489,6 @@ function taskTools(inMain) {
     ${inMain ? `<button class="icon secfold" data-act="toggleSec" data-sec="tasks" aria-expanded="${!coll('tasks')}" title="${coll('tasks') ? 'Aufklappen' : 'Einklappen'}" aria-label="Aufgaben ein- oder ausklappen">${I.chev}</button>
     <button class="icon" data-act="listPop" title="In eigenem Fenster öffnen" aria-label="Aufgaben in eigenem Fenster öffnen">${I.pop}</button>` : ''}`;
 }
-const fabHtml = () => `<button class="fab" data-act="taskAdd" title="Neue Aufgabe" aria-label="Neue Aufgabe">${I.plusBig}</button>`;
 /* Timer bzw. Palette im eigenen kleinen Fenster */
 function renderTimerWindow() {
   app.innerHTML = `<div class="twin minwin"><div class="secbar"><span class="twtitle">Timer</span></div><div class="timerbody"><div id="timerbox"></div></div></div>`;
@@ -3093,6 +3071,12 @@ function navCount(v, open) {
   if (c && c.smart) return open.filter((t) => smartMatch(c.smart, t)).length;
   return open.filter((t) => groupOf(t) === v).length;
 }
+// Anzahl an einer Listengruppe: alle offenen Aufgaben ihrer Listen und smarten Listen – jede Aufgabe nur einmal, auch wenn sie in mehreren steht
+function navGrpCount(mem, open) {
+  const ids = new Set();
+  mem.forEach((m) => { const c = isSmart(m) && data.customLists.find((x) => x.id === m); open.forEach((t) => { if (c ? smartMatch(c.smart, t) : groupOf(t) === m) ids.add(t.id); }); });
+  return ids.size;
+}
 function navItemHtml(v, o = {}) {
   const cur = navCur(), name = o.name || navName(v);
   const kind = o.kind || (['dash', 'pinned', 'today', 'planned', 'backlog', 'unpl', 'wait', 'log'].includes(v) ? 'std' : v === 'inbox' ? 'inbox' : isGrp(v) ? 'grp' : isSmart(v) ? 'smart' : 'list');
@@ -3124,7 +3108,7 @@ function navListHtml() {
       const grp = data.listGroups.find((x) => x.id === g); if (!grp) return;
       const mem = G().filter((m) => grpOf(m) === g); mem.forEach((m) => done.add(m));
       const shut = navGrpShut(g);
-      h += navItemHtml(g, { n: mem.reduce((s, m) => s + (isSmart(m) ? 0 : cnt(m)), 0), shut }) + (shut ? '' : `<div class="nav-sub" data-lg="${esc(g)}">${mem.map((m) => navItemHtml(m, { n: cnt(m) })).join('')}</div>`) + '<div class="nav-gap"></div>';
+      h += navItemHtml(g, { n: navGrpCount(mem, open), shut }) + (shut ? '' : `<div class="nav-sub" data-lg="${esc(g)}">${mem.map((m) => navItemHtml(m, { n: cnt(m) })).join('')}</div>`) + '<div class="nav-gap"></div>';
       return;
     }
     if (done.has(g) || grpOf(g) || !G().includes(g)) return;
@@ -3764,7 +3748,6 @@ function timerTitle(t) {
    Vorschläge kommen auf 15 Minuten gerundet (einstellbar), ein neuer Eintrag knüpft an den letzten an.
    Gespeichert eigenständig im Browser (dasc.time.v1) und in jeder Sicherung; Übertragenes zählt weiter mit. */
 const TIME_KEY = 'dasc.time.v1';
-const timeShown = () => data.timeShow === true;   // Sonderfunktion: erst nach dem Einschalten sichtbar
 function timeCfg() {
   const c = data.time || {};
   return { target: Number.isFinite(+c.target) && +c.target > 0 ? Math.round(+c.target) : 384, round: [0, 5, 10, 15, 30].includes(+c.round) ? +c.round : 15 };
@@ -4097,7 +4080,6 @@ const ABS_LAB = { vac: 'Urlaub', half: '½ Urlaub', sick: 'Krank' };
 function monthSoll(k) { let n = 0; const [y, m] = k.split('-').map(Number); for (let d = new Date(y, m - 1, 1); d.getMonth() === m - 1; d = addDays(d, 1)) if (isWorkday(dstr(d))) n += xmasHalf(dstr(d)) ? 0.5 : 1; return n * timeCfg().target; }
 const monthQuote = (k) => { const q = +timeAcc().mq[k]; return Number.isFinite(q) && q > 0 ? q : null; };   // von Hand eingetragene Monatsquote
 /* Arbeitstage vom 1. Januar bis zum Stichtag (ohne Wochenenden, Feiertage und eingetragene freie Tage) */
-function workdaysUntil(day) { let n = 0; for (let d = parseD(day.slice(0, 4) + '-01-01'), e = parseD(day); d <= e; d = addDays(d, 1)) if (!offInfo(dstr(d)).length) n++; return n; }
 /* Heiligabend und Silvester (Schalter an): halber Arbeitstag – Soll halbiert; der halbe Urlaubstag macht den Tag ganz frei */
 const dayTarget = (day) => (isWorkday(day) ? (xmasHalf(day) ? Math.round(timeCfg().target / 2) : timeCfg().target) : 0);
 function timeDays(list) {   // je erfasstem Tag: gearbeitet, Soll, Differenz, Quote, Kontostand danach
@@ -4130,13 +4112,6 @@ function periodSum(ds, from, to) {   // Zeitraum [from, to): je Monat entweder d
     ds.filter((d) => d.day.slice(0, 7) === k && d.day >= from && d.day < to && d.day < today).forEach((d) => { w += d.worked; t += d.target; n++; });
   });
   return { w, t, diff: w - t, quote: t ? w / t * 100 : null, n, manual };
-}
-function yearSum(ds, y) {   // Jahr: mit Quote zum Stichtag als Grundlage (Soll bis dahin = Arbeitstage × Sollzeit)
-  const a = timeAcc(), today = todayStr(), useBase = a.startDay && a.baseQuote !== null && a.startDay.slice(0, 4) === y;
-  const days = ds.filter((d) => d.day.slice(0, 4) === y && d.day < today && (!useBase || d.day > a.startDay)), s = tSum(days);
-  if (!useBase) return { ...s, base: false };
-  const T0 = (a.baseDays || workdaysUntil(a.startDay)) * timeCfg().target, W0 = T0 * a.baseQuote / 100;
-  const w = s.w + W0, t = s.t + T0; return { w, t, diff: w - t, quote: t ? w / t * 100 : null, base: true };
 }
 let tdOpen = null;   // aufgeklappte Monate (je Gerät gemerkt)
 const TD_OPEN_KEY = 'dasc.time.months';
@@ -4492,7 +4467,7 @@ function renderPalette() {
   hits.palette = data.colors.filter((c) => ok(c.name + ' ' + c.hex)).length
     + data.graphics.filter((g) => ok(g.name + ' ' + g.files.map((f) => f.label).join(' '))).length
     + data.texts.filter((t) => ok(t.name + ' ' + t.entries.map((e) => e.label + ' ' + e.value).join(' '))).length;
-  if (coll('palette') && !isPalWin) { pal.innerHTML = ''; pal.className = ''; return; }   // im eigenen Fenster immer sichtbar
+  if (coll('palette') && !isPalWin && !pal.closest('#navfly')) { pal.innerHTML = ''; pal.className = ''; return; }   // im eigenen Fenster und im Menü der schmalen Leiste immer sichtbar (zugeklappt gilt nur für den Bereich in der breiten Leiste)
   pal.className = 'pal';
   const colors = data.colors.map((c, i) => !ok(c.name + ' ' + c.hex) ? '' :
     `<button class="swatch" data-kind="color" data-i="${i}" style="background:${c.hex}" title="${esc(c.name)} ${c.hex}" aria-label="${esc(c.name)} ${c.hex} kopieren"></button>`).join('');
@@ -6349,7 +6324,6 @@ function smartRule(rule) {
   const conds = Array.isArray(rule.conds) ? rule.conds : [{ field: rule.field || 'all', op: rule.op || 'contains', value: rule.value || '' }];
   return { mode: rule.mode === 'or' ? 'or' : 'and', conds: conds.map(normCond), ...extra };
 }
-const DATE_OPS = ['created', 'updated', 'stale', 'planned', 'donein'];   // alte Bezeichnungen (nur noch für Übernahme)
 const condActive = (c) => { c = normCond(c); return c.field === 'prio' || c.field === 'backlog' || (c.field === 'wait' && c.op !== 'who') ? true : DATE_FIELDS.includes(c.field) ? (NOVAL_OPS.includes(c.op) || DAY_OPS.includes(c.op) || !!c.value) : String(c.value || '').trim() !== ''; };
 function smartMatch(rule, t) {
   const r = smartRule(rule), conds = r.conds.filter(condActive);
@@ -6438,14 +6412,14 @@ function moveItems(list) {
   data.groupOrder.forEach((g) => {
     if (isGrp(g)) {
       const grp = data.listGroups.find((x) => x.id === g), mem = GR().filter((m) => grpOf(m) === g); if (!grp || !mem.length) return;
-      ord.push({ head: grp.name }); mem.forEach((m) => { ord.push({ g: m, ind: true }); done.add(m); }); return;
+      ord.push({ head: grp.name, mem }); mem.forEach((m) => done.add(m)); return;
     }
     if (GR().includes(g) && !grpOf(g) && !done.has(g)) { ord.push({ g }); done.add(g); }
   });
   GR().forEach((g) => { if (!done.has(g)) ord.push({ g }); });
   const inb = ord.findIndex((o) => o.g === 'inbox'); if (inb > 0) ord.unshift(ord.splice(inb, 1)[0]);
-  return ord.map((o) => o.head ? { label: `<span class="micon">${I.folder}</span>${esc(o.head)}`, disabled: true } : ({
-    indent: !!o.ind, disabled: o.g === cur,
+  const item = (o) => ({
+    disabled: o.g === cur,
     label: `<span class="micon">${listIcon(o.g)}</span>${esc(listName(o.g))}${o.g === cur ? '<span class="mhint">hier</span>' : ''}`,
     run: () => {
       const g = o.g;
@@ -6456,13 +6430,14 @@ function moveItems(list) {
       flash((move.length > 1 ? `${move.length} Aufgaben` : 'Verschoben') + ' nach „' + listName(g) + '“');
       paintSel(); taskEl(move[0].id)?.querySelector('.tlabel')?.focus();
     }
-  }));
+  });
+  // Listengruppen als eigener Eintrag mit Untermenü (Baum statt eingerückter Liste); ein Klick darauf schließt nichts
+  return ord.map((o) => o.head ? { grp: true, label: `<span class="micon">${I.folder}</span>${esc(o.head)}${o.mem.includes(cur) ? '<span class="mhint">hier</span>' : ''}`, sub: o.mem.map((m) => item({ g: m })) } : item(o));
 }
 function moveMenu(ids, r) {
   const list = ids.map(getTask).filter((t) => t && !t.done); if (!list.length) return;
   showMenu(r.left, r.bottom + 4, list.length > 1 ? `${list.length} Aufgaben verschieben nach` : 'In Liste verschieben', moveItems(list));
 }
-function toggleToday(id) { const on = toggleFlag(id, 'today'); if (on !== undefined) flash(on ? 'Für heute vorgemerkt' : 'Nicht mehr für heute'); }
 const CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const XMARK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 const CHECK_S = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -6701,14 +6676,6 @@ function commitRich(ed) {
 }
 function setWinTitle(t) { document.title = labelOf(t).slice(0, 40) || 'Aufgabe'; }
 
-/* Zeile in einer smarten Liste: abhaken direkt, Klick öffnet die Aufgabe in ihrer eigenen Liste */
-function smartRow(t) {
-  const g = groupOf(t);
-  return `<div class="srow${t.done ? ' done' : ''}${prioOf(t) ? ' p' + prioOf(t) : ''}" data-ref="${t.id}">
-    <button class="tcheck" data-act="smartCheck" role="checkbox" aria-checked="${!!t.done}" aria-label="Erledigt">${CHECK}</button>
-    <button class="slabel" data-act="smartOpen" title="${esc(t.title || '')} – in „${esc(listName(g))}“ öffnen"><span class="ttext">${esc(labelOf(t)) || '<i>Ohne Titel</i>'}</span><span class="sfrom g-${['pinned', 'today', 'inbox'].includes(g) ? g : 'custom'}">${listIcon(g)}${esc(listName(g))}</span></button>
-  </div>`;
-}
 let doneLimit = 100, searchMore = false;
 /* Logbuch (Seitenleiste): ein Verlauf – zuletzt beendet (erledigt oder abgebrochen) oben, je 25 und „Weitere 25 anzeigen“.
    Wahlweise gruppiert nach Erledigt und Abgebrochen (data.logGroup), jede Gruppe mit eigenem Nachladen */
@@ -7941,7 +7908,7 @@ function cselPaint() {
 }
 function cselClear() { if (!csel) return; csel.table.classList.remove('cselon'); csel = null; cselPaint(); }
 document.addEventListener('mousedown', (e) => {
-  if (csel && (e.button !== 0 && e.target.closest?.('.csel') || menuEl.contains(e.target) || subEl.contains(e.target))) return;   // Rechtsklick bzw. Menü: Markierung bleibt
+  if (csel && (e.button !== 0 && e.target.closest?.('.csel') || menuEl.contains(e.target) || subEl.contains(e.target) || sub2El.contains(e.target))) return;   // Rechtsklick bzw. Menü: Markierung bleibt
   const cell = e.button === 0 && e.target.closest ? e.target.closest('.ned.rich td, .ned.rich th') : null;
   if (cell && e.shiftKey && csel && cell.closest('table') === csel.table) { e.preventDefault(); csel.b = cellPos(cell); cselPaint(); getSelection().removeAllRanges(); return; }
   cselClear(); if (!cell) return;
@@ -10458,7 +10425,7 @@ function taskMenu(row, x, y) {
   if (!multi) items.push(t.open ? { label: ic(I.chevUp, 'Zuklappen', 'Strg+Enter'), run: () => closeAndSelect(id) } : { label: ic(I.chev, 'Öffnen', 'Enter'), run: () => { openAt[id] = instKey(row); openTask(id, 'title'); } });
   if (!multi) items.push({ label: ic(I.pop, 'Im eigenen Fenster öffnen', 'Strg+Umschalt+F'), run: () => popTask(id) });
   if (multi && navOn() && list.filter((x) => !x.done && !x.head).length > 1) items.unshift({ label: ic(I.board, 'In der Multitasking-Ansicht öffnen', 'Enter'), run: () => boardOpen(selOrder()) });
-  if (!multi) items.push({ label: ic(I.taskref, 'Link zur Aufgabe kopieren', 'Alt+L'), run: () => copyTaskLink(t) });
+  { const lk = list.filter((z) => !z.head); if (lk.length) items.push({ label: ic(I.taskref, lk.length > 1 ? `${lk.length} Links zu den Aufgaben kopieren` : 'Link zur Aufgabe kopieren', 'Alt+L'), run: () => (lk.length > 1 ? copyTaskLinks(selOrder().map(getTask).filter((z) => z && !z.head)) : copyTaskLink(lk[0])) }); }
   if (!multi && !t.head) items.push({ label: ic(I.mdexp, 'Als Markdown exportieren …'), run: () => exportTaskMd(t) });
   items.push({ label: ic(I.copy, multi ? `${list.length} Aufgaben kopieren` : 'Kopieren', 'Strg+C'), run: () => { flushTasks(); copyTasks(list); } });
   if (!multi && !t.open) items.push({ label: ic(I.edit, 'Umbenennen'), run: () => inlineRename(id) });
@@ -10543,7 +10510,7 @@ document.addEventListener('mouseover', (e) => {
     if (!menuEl.hidden && !blHover) return;   // ein anderes Menü ist offen
     blT = setTimeout(() => {
       if (!b.isConnected || !b.matches(':hover') || (!menuEl.hidden && !blHover)) return;
-      const id = b.closest('.task')?.dataset.id || b.closest('.srow')?.dataset.ref; if (id) backlinksMenu(id, b, true);
+      const id = b.closest('.task')?.dataset.id; if (id) backlinksMenu(id, b, true);
     }, 250);
     return;
   }
@@ -10717,13 +10684,22 @@ setInterval(() => { const d = todayStr(); if (d !== lastDay) { lastDay = d; if (
 document.addEventListener('keydown', (e) => {
   if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.code !== 'KeyL' || editing() || !menuEl.hidden) return;
   const a = document.activeElement, card = a && a.closest && a.closest('.task');
+  if (!taskWinId && !(card && card.classList.contains('open')) && selectedTasks.size > 1) {   // mehrere markiert: je Aufgabe eine Zeile, in der Reihenfolge der Anzeige
+    const list = selOrder().map(getTask).filter((z) => z && !z.head);
+    if (list.length) { e.preventDefault(); e.stopPropagation(); copyTaskLinks(list); }
+    return;
+  }
   const id = taskWinId || (card && card.dataset.id) || (selectedTasks.size === 1 ? [...selectedTasks][0] : null);
   const t = id && getTask(id); if (!t) return;
   e.preventDefault(); e.stopPropagation(); copyTaskLink(t);
 }, true);
+const taskLinkMd = (t) => `[${(labelOf(t) || 'Aufgabe').replace(/[\[\]]/g, '')}](task:${t.id})`;
 function copyTaskLink(t) {
-  const text = `[${(labelOf(t) || 'Aufgabe').replace(/[\[\]]/g, '')}](task:${t.id})`;
-  navigator.clipboard.writeText(text).then(() => flash('Link kopiert – in Notizen oder Checkliste einfügen')).catch(() => flash('Kopieren nicht möglich'));
+  navigator.clipboard.writeText(taskLinkMd(t)).then(() => flash('Link kopiert – in Notizen oder Checkliste einfügen')).catch(() => flash('Kopieren nicht möglich'));
+}
+function copyTaskLinks(list) {   // in der Checkliste eingefügt wird daraus je ein Punkt mit Verknüpfung, in den Notizen je eine Zeile
+  if (list.length === 1) return copyTaskLink(list[0]);
+  navigator.clipboard.writeText(list.map(taskLinkMd).join('\n')).then(() => flash(`${list.length} Links kopiert – in der Checkliste wird daraus je ein Punkt`)).catch(() => flash('Kopieren nicht möglich'));
 }
 function openLinkedTask(id) {
   const t = getTask(id); if (!t) { flash('Diese Aufgabe gibt es nicht mehr'); return; }
@@ -10878,24 +10854,56 @@ function openSub(i, btn, focusFirst) {
   const o = menuOpts[i]; if (!o || !o.sub) return;
   subOpts = o.sub; subFor = i;
   menuEl.querySelectorAll('.opt.open').forEach((x) => x.classList.remove('open')); btn.classList.add('open');
-  subEl.innerHTML = subOpts.map((s2, j) => s2.sep ? '<div class="msep"></div>' : `<button class="opt${s2.disabled ? ' dis' : ''}${s2.indent ? ' ind' : ''}" role="menuitem" data-sopt="${j}"${s2.disabled ? ' disabled aria-disabled="true"' : ''}>${s2.label}</button>`).join('');
+  subEl.innerHTML = subOpts.map((s2, j) => s2.sep ? '<div class="msep"></div>' : subOptHtml(s2, j, 'sopt')).join('');
   subEl.hidden = false;
   const r = btn.getBoundingClientRect(), w = subEl.offsetWidth, h = subEl.offsetHeight;
   let left = r.right + 4; if (left + w > innerWidth - 8) left = Math.max(8, r.left - w - 4);
   subEl.style.left = left + 'px'; subEl.style.top = Math.max(8, Math.min(r.top - 4, innerHeight - h - 8)) + 'px';
   if (focusFirst) subEl.querySelector('.opt:not(:disabled)')?.focus();
 }
-function closeSub() { subEl.hidden = true; subOpts = []; subFor = -1; menuEl.querySelectorAll('.opt.open').forEach((x) => x.classList.remove('open')); }
+function closeSub() { closeSub2(); subEl.hidden = true; subOpts = []; subFor = -1; menuEl.querySelectorAll('.opt.open').forEach((x) => x.classList.remove('open')); }
+/* Eintrag eines Untermenüs; mit .sub (z. B. eine Listengruppe) öffnet er beim Darüberfahren eine weitere Ebene – ein Klick darauf tut nichts weiter */
+const subOptHtml = (s2, j, k) => `<button class="opt${s2.disabled ? ' dis' : ''}${s2.indent ? ' ind' : ''}${s2.sub ? ' hassub' : ''}" role="menuitem"${s2.sub ? ' aria-haspopup="true"' : ''} data-${k}="${j}"${s2.disabled ? ' disabled aria-disabled="true"' : ''}>${s2.label}${s2.sub ? `<span class="msubarr">${I.chevRight}</span>` : ''}</button>`;
+const sub2El = document.createElement('div'); sub2El.className = 'menu submenu'; sub2El.setAttribute('role', 'menu'); sub2El.hidden = true; document.body.appendChild(sub2El);
+let sub2Opts = [], sub2For = -1;
+function openSub2(j, btn, focusFirst) {
+  const o = subOpts[j]; if (!o || !o.sub) return;
+  sub2Opts = o.sub; sub2For = j;
+  subEl.querySelectorAll('.opt.open').forEach((x) => x.classList.remove('open')); btn.classList.add('open');
+  sub2El.innerHTML = sub2Opts.map((s3, k) => s3.sep ? '<div class="msep"></div>' : subOptHtml(Object.assign({}, s3, { sub: null }), k, 's2opt')).join('');
+  sub2El.hidden = false;
+  const r = btn.getBoundingClientRect(), w = sub2El.offsetWidth, h = sub2El.offsetHeight;
+  const toLeft = subEl.getBoundingClientRect().left < menuEl.getBoundingClientRect().left;   // Untermenü klappte nach links: weiter nach links, sonst läge es über dem Hauptmenü
+  let left = toLeft ? r.left - w - 4 : r.right + 4;
+  if (toLeft && left < 8) left = r.right + 4; else if (!toLeft && left + w > innerWidth - 8) left = Math.max(8, r.left - w - 4);
+  sub2El.style.left = left + 'px'; sub2El.style.top = Math.max(8, Math.min(r.top - 4, innerHeight - h - 8)) + 'px';
+  if (focusFirst) sub2El.querySelector('.opt:not(:disabled)')?.focus();
+}
+function closeSub2() { sub2El.hidden = true; sub2Opts = []; sub2For = -1; subEl.querySelectorAll('.opt.open').forEach((x) => x.classList.remove('open')); }
+subEl.addEventListener('mouseover', (e) => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  if (b.classList.contains('hassub')) { if (sub2For !== +b.dataset.sopt) openSub2(+b.dataset.sopt, b, false); }
+  else closeSub2();
+});
+sub2El.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-s2opt]'); if (!b) return;
+  const o = sub2Opts[+b.dataset.s2opt]; hideMenu(); o && o.run && o.run();
+});
+sub2El.addEventListener('keydown', (e) => {
+  const opts = [...sub2El.querySelectorAll('.opt:not(:disabled)')], i = opts.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length]?.focus(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); const parent = subEl.querySelector('.opt.open'); closeSub2(); parent?.focus(); }
+});
 function showMenu(x, y, title, options, opt) {
   closeSub(); blHover = null; clearTimeout(blT);
   menuOpts = options;
   menuEl.innerHTML = `<div class="mtitle">${esc(title)}</div>` +
-    options.map((o, i) => o.sep ? '<div class="msep"></div>' : o.row ? `<div class="mrow" role="group">${o.row.map((r, j) => `<button class="opt mrb${r.end ? ' mend' : ''}" role="menuitem" data-opt="${i}" data-rj="${j}" title="${esc(r.title)}" aria-label="${esc(r.title)}"${r.disabled ? ' disabled' : ''}>${r.icon}</button>`).join('')}</div>` : `<button class="opt${o.sub ? ' hassub' : ''}" role="menuitem"${o.sub ? ' aria-haspopup="true"' : ''} data-opt="${i}">${o.label}${o.sub ? `<span class="msubarr">${I.chevRight}</span>` : ''}</button>`).join('');
+    options.map((o, i) => o.sep ? '<div class="msep"></div>' : o.row ? `<div class="mrow" role="group">${o.row.map((r, j) => `<button class="opt mrb${r.end ? ' mend' : ''}" role="menuitem" data-opt="${i}" data-rj="${j}" title="${esc(r.title)}" aria-label="${esc(r.title)}"${r.disabled ? ' disabled' : ''}>${r.icon}</button>`).join('')}</div>` : `<button class="opt${o.sub ? ' hassub' : ''}${o.disabled ? ' dis' : ''}" role="menuitem"${o.sub ? ' aria-haspopup="true"' : ''} data-opt="${i}"${o.disabled ? ' disabled aria-disabled="true"' : ''}>${o.label}${o.sub ? `<span class="msubarr">${I.chevRight}</span>` : ''}</button>`).join('');
   menuEl.hidden = false;
   const r = menuEl.getBoundingClientRect();
   menuEl.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
   menuEl.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
-  if (!opt?.noFocus) menuEl.querySelector('.opt')?.focus();
+  if (!opt?.noFocus) menuEl.querySelector('.opt:not(:disabled)')?.focus();
 }
 let kbReturn = null;   // nach einem per Tastatur geöffneten Menü dorthin zurück (Selektor)
 function hideMenu() {
@@ -10913,17 +10921,20 @@ menuEl.addEventListener('mouseover', (e) => {
 });
 subEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-sopt]'); if (!b) return;
-  const o = subOpts[+b.dataset.sopt]; hideMenu(); o && o.run && o.run();
+  const o = subOpts[+b.dataset.sopt];
+  if (o && o.sub) { openSub2(+b.dataset.sopt, b, true); return; }   // Listengruppe: nichts schließen, nur die Listen darin zeigen
+  hideMenu(); o && o.run && o.run();
 });
 subEl.addEventListener('keydown', (e) => {
   const opts = [...subEl.querySelectorAll('.opt:not(:disabled)')], i = opts.indexOf(document.activeElement);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length]?.focus(); }
+  else if ((e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') && document.activeElement?.classList.contains('hassub')) { e.preventDefault(); openSub2(+document.activeElement.dataset.sopt, document.activeElement, true); }
   else if (e.key === 'ArrowLeft' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); const parent = menuEl.querySelector('.opt.open'); closeSub(); parent?.focus(); }
 });
 menuEl.addEventListener('keydown', (e) => {
   if ((e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') && document.activeElement?.classList.contains('hassub')) { e.preventDefault(); openSub(+document.activeElement.dataset.opt, document.activeElement, true); return; }
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-  const opts = [...menuEl.querySelectorAll('.opt')], i = opts.indexOf(document.activeElement);
+  const opts = [...menuEl.querySelectorAll('.opt:not(:disabled)')], i = opts.indexOf(document.activeElement);
   e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length]?.focus();
 });
 menuEl.addEventListener('click', (e) => {
@@ -10934,7 +10945,7 @@ menuEl.addEventListener('click', (e) => {
   hideMenu(); o && o.run && o.run();
 });
 document.addEventListener('mousedown', (e) => { if (blHover && e.target.closest?.('.backlinks') === blHover) return;   // Klick heftet die Vorschau an
-  if (!menuEl.hidden && !menuEl.contains(e.target) && !subEl.contains(e.target)) hideMenu(); });
+  if (!menuEl.hidden && !menuEl.contains(e.target) && !subEl.contains(e.target) && !sub2El.contains(e.target)) hideMenu(); });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') hideMenu();
   const q = document.getElementById('q'); if (!q) return;
@@ -10947,12 +10958,20 @@ let typeBuf = '', typeT = 0;
 document.addEventListener('keydown', (e) => {
   if (menuEl.hidden || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
   if (e.key === ' ' && !typeBuf) return;
-  const box = !subEl.hidden ? subEl : menuEl;
-  const opts = [...box.querySelectorAll('.opt:not(:disabled)')]; if (!opts.length) return;   // ausgegraute Einträge (Gruppen, aktuelle Liste) überspringen
-  const now = Date.now(); typeBuf = (now - typeT > 900 ? '' : typeBuf) + e.key; typeT = now;
+  // Ebene: im Untermenü (samt aufgeklappter Listengruppe) oder im Hauptmenü; Listen in Gruppen werden mit durchsucht und dafür aufgeklappt
+  const lvl = !subEl.hidden && !menuOpts[subFor]?.grp ? 1 : 0, host = lvl ? subEl : menuEl, hostOpts = lvl ? subOpts : menuOpts, attr = lvl ? 'sopt' : 'opt';
+  const nest = lvl ? sub2El : subEl, nAttr = lvl ? 's2opt' : 'sopt', nFor = () => (lvl ? sub2For : subFor);
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
   const text = (b) => { const c = b.cloneNode(true); c.querySelectorAll('.mkey,.mhint,.mcheck,.msubarr').forEach((x) => x.remove()); return norm(c.textContent.trim()); };
-  const q = norm(typeBuf), tx = opts.map(text);
+  const labTxt = (h) => { const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.mkey,.mhint,.mcheck,.msubarr').forEach((x) => x.remove()); return norm(d.textContent.trim()); };
+  const ents = [];
+  [...host.querySelectorAll('.opt:not(:disabled)')].forEach((b) => {
+    const j = +b.dataset[attr], o = hostOpts[j]; if (!(o && o.grp)) ents.push({ b, j, t: text(b) });   // die Gruppe selbst ist kein Ziel – ihre Listen schon
+    if (o && o.grp && o.sub) o.sub.forEach((x, k) => { if (!x.sep && !x.disabled) ents.push({ b, j, k, t: labTxt(x.label) }); });
+  });
+  if (!ents.length) return;   // ausgegraute Einträge (aktuelle Liste) überspringen
+  const now = Date.now(); typeBuf = (now - typeT > 900 ? '' : typeBuf) + e.key; typeT = now;
+  const q = norm(typeBuf), tx = ents.map((x) => x.t);
   const find = (q) => { let i = tx.findIndex((t) => t.startsWith(q));
     if (i < 0) i = tx.findIndex((t) => t.split(/[\s&\-–\/]+/).some((w) => w.startsWith(q)));
     if (i < 0 && q.length > 1) i = tx.findIndex((t) => t.includes(q));
@@ -10960,14 +10979,19 @@ document.addEventListener('keydown', (e) => {
   let i = find(q);
   if (i < 0 && typeBuf.length > 1) { typeBuf = e.key; i = find(norm(e.key)); }   // passt nichts mehr: neu anfangen mit dem letzten Buchstaben
   // derselbe Buchstabe noch einmal: reihum durch alle Einträge, die so anfangen (wie im Windows-Explorer)
-  const k = norm(e.key), cur = opts.indexOf(document.activeElement);
+  const a = document.activeElement, k = norm(e.key);
+  const cur = ents.findIndex((x) => (x.k === undefined ? x.b === a : nest.contains(a) && nFor() === x.j && +a.dataset[nAttr] === x.k));
   if (k.trim() && [...norm(typeBuf)].every((ch) => ch === k)) {
     let hits = tx.map((t, j) => (t.startsWith(k) ? j : -1)).filter((j) => j >= 0);
     if (!hits.length) hits = tx.map((t, j) => (t.split(/[\s&\-–\/]+/).some((w) => w.startsWith(k)) ? j : -1)).filter((j) => j >= 0);
     if (hits.length) { typeBuf = e.key; i = hits.includes(cur) ? (hits.find((j) => j > cur) ?? hits[0]) : hits[0]; }
   }
   e.preventDefault(); e.stopPropagation();
-  if (i >= 0) opts[i].focus();
+  if (i < 0) return;
+  const en = ents[i];
+  if (en.k === undefined) { if (lvl) closeSub2(); else if (!hostOpts[en.j]?.grp) closeSub(); en.b.focus(); return; }
+  if (nFor() !== en.j) (lvl ? openSub2 : openSub)(en.j, en.b, false);
+  nest.querySelector(`[data-${nAttr}="${en.k}"]`)?.focus();
 }, true);
 
 async function doText(t) { flash((await copyText(t)) ? 'Kopiert: ' + t : 'Kopieren fehlgeschlagen'); }
@@ -10975,7 +10999,6 @@ async function doText(t) { flash((await copyText(t)) ? 'Kopiert: ' + t : 'Kopier
 const txtLines = (v) => String(v || '').split(/\r?\n/).length;
 const txtMulti = (v) => /\r?\n/.test(String(v || ''));
 const txtFirst = (v, n = 60) => { const l = String(v || '').split(/\r?\n/).find((x) => x.trim()) || ''; const c = l.replace(/^\s*(#{1,6}\s+|[-*+]\s+|\d+\.\s+|>\s*)/, '').trim(); return c.length > n ? c.slice(0, n - 1) + '…' : c; };
-const txtHint = (v) => txtMulti(v) ? `${txtFirst(v)} (${txtLines(v)} Zeilen)` : String(v || '');
 // Klick: Text so, wie er dasteht (Markdown bleibt Markdown – ideal für Prompts); mehrzeilig mit Windows-Zeilenumbrüchen
 async function doPaletteText(v) {
   const plain = String(v || '').replace(/\r?\n/g, '\r\n');
@@ -11052,7 +11075,7 @@ function paintDemo() {
 function demoData() {
   const pal = load(), p = tutorialParts();
   pal.customLists = p.lists; pal.listGroups = p.groups;
-  pal.groupOrder = ['inbox', 'pinned', 'today', 'planned', 'backlog', 'wait', ...p.order];
+  pal.groupOrder = ['inbox', 'pinned', 'today', 'backlog', 'planned', 'wait', ...p.order];
   pal.groupDate = p.groupDate; pal.sort = p.sort; pal.dgDefault = true;
   pal.collapsed = Object.fromEntries(Object.entries(pal.collapsed || {}).filter(([k]) => !/^[gGN]_/.test(k)));
   pal.collapsed.tasks = false;
@@ -11464,7 +11487,7 @@ app.addEventListener('click', (e) => {
 
   const b = e.target.closest('button'); if (!b) return;
   const act = b.dataset.act;
-  const tid = b.closest('.task')?.dataset.id || b.closest('.srow')?.dataset.ref;
+  const tid = b.closest('.task')?.dataset.id;
   switch (act) {
     case 'backup': return backup();
     case 'settings': return openSettings();
@@ -11497,13 +11520,6 @@ app.addEventListener('click', (e) => {
     case 'taskBacklinks': return backlinksMenu(tid, b);
     case 'revHide': { const n = [...revKeep].filter((id) => { const t = getTask(id); return t && !t.done && !reviewDue(t); }).length; revKeep.clear(); renderTasks(); return flash(`${n} gesichtete ${n === 1 ? 'Aufgabe' : 'Aufgaben'} ausgeblendet`); }
     case 'popSec': return popSection(b.dataset.sec);
-    case 'smartCheck': { const id = b.closest('.srow')?.dataset.ref; if (id) { toggleTask(id); renderTasks(); } return; }
-    case 'smartOpen': {
-      const id = b.closest('.srow')?.dataset.ref, t = getTask(id); if (!t) return;
-      const g = groupOf(t); if (data.collapsed['g_' + g]) { data.collapsed['g_' + g] = false; save(); }
-      clearTaskSel(); openAt[id] = 'g:' + g; renderTasks(); openTask(id, 'title');
-      taskEl(id)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return;
-    }
     case 'clToggleDone': { const t = getTask(tid); if (!t) return; recordUndo('op'); t.hideDone = !t.hideDone; clKeepClear(tid); touch(t); redrawChecklist(t); return; }
     case 'clHideNow': {   // die gerade abgehakten Punkte ausblenden – sanft
       const t = getTask(tid); if (!t) return;
@@ -11768,20 +11784,26 @@ app.addEventListener('paste', (e) => {
     const inp = e.target, t = getTask(inp.dataset.tid); if (!t) return;
     recordUndo('op');
     const parse = (l) => { const hm = l.match(/^#{1,6}\s+(.*)$/); if (hm) return { title: hm[1], done: false, head: true };
-      const m = l.replace(/^([-*+•]|\d+[.)])\s+/, '').match(/^\[([ xX]?)\]\s*(.*)$/); return m ? { title: m[2], done: /x/i.test(m[1]) } : { title: l.replace(/^([-*+•]|\d+[.)])\s+/, ''), done: false }; };
+      const m = l.replace(/^([-*+•]|\d+[.)])\s+/, '').match(/^\[([ xX]?)\]\s*(.*)$/), x = m ? { title: m[2], done: /x/i.test(m[1]) } : { title: l.replace(/^([-*+•]|\d+[.)])\s+/, ''), done: false };
+      // Verweis auf eine Aufgabe (z. B. aus Alt+L mit mehreren markierten): der Punkt bekommt die Verknüpfung, Text davor und danach bleibt
+      const rm = x.title.match(/^(.*?)\[([^\]]*)\]\(task:([A-Za-z0-9_-]+)\)(.*)$/);
+      if (rm) { x.title = rm[1].trim(); x.ref = rm[3]; const a = rm[4].trim(); if (a) x.after = a; if (!x.title && !a) { const lx = getTask(rm[3]); if (lx) x.done = !!lx.done; } }
+      return x; };
+    const mk = (x) => ({ id: uid(), title: x.title, done: x.done, ...(x.head ? { head: true } : {}), ...(x.ref ? { ref: x.ref } : {}), ...(x.after ? { after: x.after } : {}) });
     const idx = t.checklist.findIndex((c) => c.id === inp.dataset.cid);
     const before = inp.value.slice(0, inp.selectionStart), after = inp.value.slice(inp.selectionEnd);
     const items = lines.map(parse);
     let added;
     if (!inp.value.trim()) {                              // leerer Punkt: erste Zeile füllt ihn
-      Object.assign(t.checklist[idx], { title: items[0].title, done: items[0].done }); if (items[0].head) t.checklist[idx].head = true;
-      added = items.slice(1).map((x) => ({ id: uid(), title: x.title, done: x.done, ...(x.head ? { head: true } : {}) }));
+      const { id: _k, ...first } = mk(items[0]); Object.assign(t.checklist[idx], first);
+      added = items.slice(1).map(mk);
     } else if (!after) {                                  // Cursor am Ende: alles als neue Punkte darunter
-      added = items.map((x) => ({ id: uid(), title: x.title, done: x.done, ...(x.head ? { head: true } : {}) }));
+      added = items.map(mk);
     } else {                                              // mitten im Text: wie Teilen
       t.checklist[idx].title = before + items[0].title;
-      added = items.slice(1).map((x) => ({ id: uid(), title: x.title, done: x.done, ...(x.head ? { head: true } : {}) }));
-      added[added.length - 1].title += after;
+      added = items.slice(1).map(mk);
+      const last = added[added.length - 1]; if (last.ref) last.after = ((last.after || '') + after).trim() || undefined; else last.title += after;
+      if (last.after === undefined) delete last.after;
     }
     t.checklist.splice(idx + 1, 0, ...added);
     touch(t); redrawChecklist(t); clFocus(t.id, added[added.length - 1].id);
@@ -12210,6 +12232,10 @@ const FEATURES = [
     'Als Markdown exportieren (über „⋯“ in der geöffneten Aufgabe oder Rechtsklick): Titel als Überschrift und die Notizen ohne Checkliste als .md-Datei, Speicherort im Dialog wählen – lesbar für Markdown-Apps und KI. Verweise auf andere Aufgaben werden zu [Titel], aufklappbare Blöcke bleiben &lt;details&gt;',
     'Markierte Aufgaben mit <kbd>Strg</kbd>+<kbd>C</kbd>',
     'Verweise zwischen Aufgaben: Rechtsklick „Link zur Aufgabe kopieren“ und in Notizen oder Checkliste einfügen; in der Checkliste sitzt die Verknüpfung wie ein Zeichen im Text (Text davor und dahinter, ← und → springen darüber), bei erledigtem Punkt ausgegraut; Rechtsklick auf die Verknüpfung: öffnen, eigenes Fenster, Link kopieren, entfernen; der Pfeil mit Zahl unten in der Aufgabe zeigt beim Darüberfahren, wo sie verlinkt ist (Einträge anklickbar), ein Klick heftet die Liste an', 'Palette: Farben, Logos und Texte per Klick in die Zwischenablage, Varianten per Rechtsklick',
+    'Mehrere Aufgaben markieren und Alt+L (oder Rechtsklick „n Links zu den Aufgaben kopieren“): je Aufgabe ein Link in der Reihenfolge der Anzeige – in die Checkliste eingefügt wird daraus je ein verknüpfter Punkt, in den Notizen je eine Zeile',
+    '„Verschieben …“ und Klick auf die Liste an einer Aufgabe: Listengruppen erscheinen als eigener Eintrag, ihre Listen klappen beim Darüberfahren daneben auf (Klick auf die Gruppe schließt nichts, → per Tastatur); die aktuelle Liste ist ausgegraut',
+    'Anzahl an einer Listengruppe in der Seitenleiste: alle offenen Aufgaben ihrer Listen und smarten Listen, jede nur einmal',
+    'Einstellungen › Aufgaben & Listen: der Ordner-Knopf mit Pfeil an jeder Liste verschiebt sie in eine andere Listengruppe (oder in keine)',
     'Texte der Palette auch mehrzeilig, z. B. Prompts in Markdown: Klick kopiert den Text unverändert, Umschalt+Klick oder Rechtsklick „Formatiert kopieren“ für Word, Outlook und Teams']],
   ['Datensicherheit', ['Speichert automatisch beim Tippen, beim Schließen und beim Wechsel in den Hintergrund', 'Mehrere Fenster bleiben live synchron',
     'Backup-Knopf mit Erinnerung und Datum des letzten Backups', 'Rechtsklick auf Backup: Backup erstellen und kopieren oder Backup-Ordner öffnen', 'Automatische Wiederherstellungspunkte alle 10 Minuten und täglich',
@@ -12533,7 +12559,6 @@ document.addEventListener('click', (e) => {
 }, true);
 /* Einstellungen → Listen: Gruppen mit ihren Listen darunter (wie Grafiken mit ihren Dateien), Details auf- und zuklappbar */
 const lsOpen = new Set(), lgClosedS = new Set();
-const OP_TXT = { contains: 'enthält', starts: 'beginnt mit', not: 'enthält nicht', planned: 'fällig in', updated: 'geändert in', donein: 'erledigt in', created: 'erstellt in', stale: 'seit … unverändert' };
 function smartSummary(c) {
   const r = smartRule(c.smart), act = r.conds.filter(condActive);
   if (!act.length) return 'Noch keine Regel';
@@ -12586,10 +12611,23 @@ function reorderListsSettings(path, from, to) {
   data.groupOrder.forEach((g) => { if (!out.includes(g)) out.push(g); });
   data.groupOrder = out;
 }
-function grpSelect(c) {
+function grpSelect(c) {   // Verschieben-Knopf statt Auswahlfeld: wo die Liste liegt, sieht man schon an der Gliederung
   if (!data.listGroups.length) return '';
-  return `<select class="lgsel" data-lgroup="${c.id}" aria-label="Listengruppe"><option value="">Keine Gruppe</option>${data.listGroups.map((x) => `<option value="${x.id}"${c.group === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+  const cur = data.listGroups.find((x) => x.id === c.group);
+  return `<button class="mini lgmove" data-lgmove="${c.id}" title="In eine andere Listengruppe verschieben (jetzt: ${esc(cur ? cur.name : 'keine Gruppe')})" aria-label="Liste in eine andere Listengruppe verschieben">${I.folderMove}</button>`;
 }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-lgmove]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const c = data.customLists.find((x) => x.id === b.dataset.lgmove); if (!c) return;
+  const cur = data.listGroups.some((x) => x.id === c.group) ? c.group : '';
+  const set = (v) => { if (v) c.group = v; else delete c.group; save(); render(); app.querySelector(`.lrow[data-lid="${CSS.escape(c.id)}"] [data-lgmove]`)?.focus(); flash('„' + c.name + '“ ' + (v ? 'liegt jetzt in „' + data.listGroups.find((x) => x.id === v).name + '“' : 'liegt in keiner Gruppe mehr')); };
+  const r = b.getBoundingClientRect();
+  showMenu(r.left, r.bottom + 4, '„' + c.name + '“ verschieben nach', [
+    ...data.listGroups.map((x) => ({ label: `<span class="micon">${I.folder}</span>${esc(x.name)}${x.id === cur ? '<span class="mhint">hier</span>' : ''}`, disabled: x.id === cur, run: () => set(x.id) })),
+    { sep: true },
+    { label: `<span class="micon">${I.close}</span>Keine Gruppe${!cur ? '<span class="mhint">hier</span>' : ''}`, disabled: !cur, run: () => set('') }]);
+}, true);
 function renderSettings() {
   const old = app.querySelector('.settings');
   const keepScroll = old && old.dataset.tab === sTab ? old.scrollTop : 0;
@@ -12646,23 +12684,24 @@ function renderSettings() {
     ['1 · Erfassen', `<p>Neue Aufgabe mit ${k('N')} oder über das Eingabefeld – in der Inbox muss sie noch nicht sortiert sein. Wer schon weiß, wohin sie gehört, tippt es gleich mit (z. B. /haushalt, /1, /morgen).</p>
       <p><b>Ziel: Die Inbox ist leer.</b> Solange etwas drinliegt, steht die Zahl auf gelbem Grund. Die Inbox ist ein Eingangskorb, kein Aufbewahrungsort.</p>`],
     ['2 · Einsortieren', `<p>Jede Aufgabe kommt in die <b>Liste ihres Themas</b> (z. B. Haushalt, Einkaufen, Papierkram &amp; Termine). Verwandte Listen fasst eine <b>Listengruppe</b> zusammen, etwa „Zuhause“ mit Haushalt und Einkaufen. Die Liste sagt <i>worum</i> es geht – nicht wie wichtig oder wann.</p>
-      <p>Ziehen auf eine Liste in der Seitenleiste, Rechtsklick › „Verschieben …“ oder in der Inbox „Planen“ (Schnellplaner: Liste › Priorität › Wann).</p>`],
+      <p>Ziehen auf eine Liste in der Seitenleiste, Rechtsklick › „Verschieben …“ oder neben der Anzahl der Inbox „Planen“ (Schnellplaner: Liste › Priorität › Wann).</p>`],
     ['3 · Priorisieren', `<ul class="flist"><li><b>1 – hoch:</b> wichtig, hat Folgen, wenn es liegen bleibt (Kündigungsfrist, Reisepass prüfen)</li><li><b>2 – mittel:</b> soll erledigt werden, aber nicht um jeden Preis sofort (Winterreifen, Wocheneinkauf)</li><li><b>3 – kann warten:</b> nett zu haben, wenn Luft ist (Keller ausmisten, Fenster putzen)</li></ul>
       <p>Setzen mit ${k('1')} ${k('2')} ${k('3')} auf markierten Aufgaben, ${k('0')} entfernt sie. Möglichst jede Aufgabe bekommt eine Priorität – dann sortieren sich Backlog und „Ungeplant“ fast von selbst.</p>`],
     ['4 · Einplanen: Datum oder Backlog', `<p><b>Datum</b>, wenn es einen festen Tag gibt (Zahnarzttermin, Geburtstagsfeier, Kündigungsfrist). Die Aufgabe steht dann unter „Geplant“ und erscheint am Tag selbst in „Heute“.</p>
-      <p><b>Backlog</b>, wenn es keinen festen Tag gibt, die Aufgabe aber als Nächstes drankommen soll (Steuerbelege sammeln, Fahrradschlauch flicken) – eine einzige Reihenfolge über alle Listen hinweg. Hineinlegen mit ${k('Alt')}+${k('B')}; neue Aufgaben sortieren sich nach Priorität ein.</p>
+      <p><b>Backlog</b>, wenn es keinen festen Tag gibt, die Aufgabe aber als Nächstes drankommen soll (Steuerbelege sammeln, Fahrradschlauch flicken) – eine einzige Reihenfolge über alle Listen hinweg. Hineinlegen mit ${k('Alt')}+${k('B')} oder im Kalender (${k('Strg')}+${k('D')}) über „In den Backlog“; neue Aufgaben sortieren sich nach Priorität ein.</p>
       <p><b>Der Backlog bleibt kurz.</b> Er ist die Warteschlange für die nächsten Tage, keine zweite Ablage. Wird er zu lang, färbt sich die Zahl gelb (Grenze unter Allgemein › Verhalten): Zeit, Unwichtiges zurück in die Themenliste zu legen.</p>
       <p>Alles andere bleibt ohne Datum in seiner Liste („Ungeplant“) – bewusst geparkt, nicht vergessen. Wartest du auf jemanden – etwa auf die Rückerstattung vom Online-Shop –, gehört die Aufgabe nach <b>Warten auf</b>.</p>`],
-    ['5 · Abarbeiten', `<p>Gearbeitet wird in <b>Heute</b>: oben die Aufgaben für heute, darunter Angepinntes und der Backlog. Ist „Heute“ leer, holt ${k('Alt')}+${k('Umschalt')}+${k('B')} die nächste Aufgabe aus dem Backlog – oder ziehe sie nach oben.</p>
+    ['5 · Abarbeiten', `<p>Gearbeitet wird im <b>Dashboard</b>: oben die Aufgaben für heute, darunter Angepinntes und der Backlog – welche Abschnitte dort stehen, bestimmst du selbst (Rechtsklick auf „Dashboard“). Ist „Heute“ leer, holt ${k('Alt')}+${k('Umschalt')}+${k('B')} die nächste Aufgabe aus dem Backlog – oder ziehe sie nach oben.</p>
+      <p>Mehrere Dinge parallel? Aufgaben markieren und ${k('Enter')}: Die <b>Multitasking-Ansicht</b> zeigt sie als Karten nebeneinander – frei anzuordnen, das X nimmt eine Karte wieder heraus.</p>
       <p>Angepinnt ist für das, was dauerhaft im Blick bleiben soll – wichtige Nummern und Fristen zum Beispiel –, nicht für die Tagesplanung.</p>`],
     ['6 · Der rote Faden: Planen', `<p>Der Planungsmodus geht dieselben Fragen der Reihe nach durch – zu öffnen über „Planungsmodus“ in der Seitenleiste oder ${k('Strg')}+${k('Umschalt')}+${k('P')}:</p>
       <ul class="flist"><li><b>① Einsortieren</b> – Inbox leeren</li><li><b>② Priorisieren</b> – alles ohne Priorität einstufen</li><li><b>③ Einplanen</b> – Datum, Backlog oder bewusst ungeplant lassen</li><li><b>④ Überblick</b> – Listen links, Geplant und Backlog rechts zum Nachjustieren</li><li><b>⑤ Durchsehen</b> – was lange niemand angefasst hat</li></ul>
       <p>Das <b>Durchsehen</b> holt Aufgaben aus den Themenlisten zurück, die seit einigen Wochen weder geändert noch bestätigt wurden (Rhythmus unter Allgemein › Verhalten). Pro Aufgabe eine kurze Entscheidung: passt so mit ${k('Enter')}, in den Backlog, auf heute oder löschen. So bleibt auch Geparktes auf dem Schirm, ohne dass du je alles auf einmal lesen musst.</p>`],
-    ['Ein sinnvoller Rhythmus', `<ul class="flist"><li><b>Morgens kurz:</b> Inbox leeren, „Heute“ zusammenstellen, bei Bedarf aus dem Backlog nachziehen</li><li><b>Tagsüber:</b> nur erfassen und abarbeiten – Einsortieren hat Zeit bis zur nächsten Planung</li><li><b>Einmal pro Woche</b> (z. B. sonntags)<b>:</b> Planungsmodus von ① bis ⑤ durchgehen, Backlog kürzen, Durchsehen erledigen</li><li><b>Faustregel:</b> Jede offene Aufgabe hat eine Liste, eine Priorität und entweder ein Datum, einen Backlog-Platz oder ist bewusst geparkt</li></ul>`]
+    ['Ein sinnvoller Rhythmus', `<ul class="flist"><li><b>Morgens kurz:</b> Inbox leeren (dort steht „Planen“), „Heute“ zusammenstellen, bei Bedarf aus dem Backlog nachziehen</li><li><b>Tagsüber:</b> nur erfassen und abarbeiten – Einsortieren hat Zeit bis zur nächsten Planung</li><li><b>Einmal pro Woche</b> (z. B. sonntags)<b>:</b> Planungsmodus von ① bis ⑤ durchgehen, Backlog kürzen, Durchsehen erledigen</li><li><b>Faustregel:</b> Jede offene Aufgabe hat eine Liste, eine Priorität und entweder ein Datum, einen Backlog-Platz oder ist bewusst geparkt</li></ul>`]
   ];
   const SECTIONS = {
     general: { label: 'Allgemein', icon: I.gear, desc: 'Darstellung, Seitenleiste und Verhalten der Aufgaben.',
-      body: card('Darstellung', `<label class="row toggle"><span><b>Klassische Darstellung</b><br><small>Aus (Standard): Seitenleiste wie in Things – links Inbox, Heute, Geplant, Backlog, Ungeplant, Warten auf, Logbuch und deine Listen, rechts immer eine Ansicht. An: alle Listen untereinander bzw. in Spalten wie bisher, mit Companion-Fenster.</small></span>
+      body: card('Darstellung', `<label class="row toggle"><span><b>Klassische Darstellung</b><br><small>Aus (Standard): Seitenleiste wie in Things – links Inbox, Dashboard, Angepinnt, Heute, Backlog, Geplant, Ungeplant, Warten auf, Logbuch und deine Listen, rechts immer eine Ansicht. An: alle Listen untereinander bzw. in Spalten wie bisher, mit Companion-Fenster.</small></span>
       <input type="checkbox" data-setting="navClassic"${navPref() ? '' : ' checked'}><span class="switch" aria-hidden="true"></span></label>`)
         + (navPref() ? '' : card('Dashboard', `<p class="hint cardhint">Die Ansicht passt sich der Fensterbreite an: schmal als Seitenleiste mit einer Spalte; ab etwa 900 Pixeln zwei Spalten über die ganze Fensterbreite (Inbox mit Angepinnt darunter neben Heute, Geplant mit Backlog darunter, eigene Listen zu zweit); ab etwa 1440 Pixeln drei Spalten (Inbox mit Angepinnt darunter, Heute sowie Geplant mit Backlog darunter nebeneinander, eigene Listen zu dritt); ab etwa 1680 Pixeln stehen Timer und Palette zusätzlich als schmale Spalte links, die Aufgaben nutzen daneben die volle Höhe.</p>`))
         + card(navPref() ? 'Bereiche unten in der Seitenleiste' : 'Anordnung im Hauptfenster', `<div class="list" data-list="layout">${layout}</div>
@@ -12686,13 +12725,13 @@ function renderSettings() {
     tasks: { label: 'Aufgaben & Listen', icon: I.list, desc: 'Eigene Listen anlegen, benennen und sortieren.',
       body: card('Listen', `${settingsListsHtml()}
     <div class="btnrow"><button class="btn" data-act="addList">Liste hinzufügen</button><button class="btn" data-act="addSmart">${I.spark} Smarte Liste hinzufügen</button><button class="btn" data-act="addGroup">${I.folder} Listengruppe hinzufügen</button></div>
-    <p class="hint">Angepinnt und Heute sind Ansichten: Aufgaben bleiben dabei in ihrer Liste und erscheinen zusätzlich dort. ${navPref() ? 'Die Reihenfolge gilt auch für die Seitenleiste (Dashboard steht oben, Ungeplant folgt Geplant). ' : 'Die Zeile „Alle zuklappen“ setzt den Schalter an diese Stelle. '}Reihenfolge per Anfasser – oder im Hauptfenster die Überschrift einer Liste greifen und ziehen. Rechtsklick auf eine Überschrift im Hauptfenster: Aufgaben alphabetisch, nach letzter Änderung, nach Erstellung, nach Priorität oder benutzerdefiniert sortieren.</p>`) },
+    <p class="hint">Angepinnt und Heute sind Ansichten: Aufgaben bleiben dabei in ihrer Liste und erscheinen zusätzlich dort. ${navPref() ? 'Die Reihenfolge gilt auch für die Seitenleiste (Dashboard steht oben, Ungeplant folgt Geplant). ' : 'Die Zeile „Alle zuklappen“ setzt den Schalter an diese Stelle. '}Reihenfolge per Ziehen an der Zeile – oder im Hauptfenster die Überschrift einer Liste greifen und ziehen. ${navPref() ? 'Sortieren und Gruppieren: die Knöpfe rechts in der Titelzeile einer Liste (erscheinen beim Darüberfahren) oder Rechtsklick auf die Überschrift.' : 'Rechtsklick auf eine Überschrift im Hauptfenster: Aufgaben alphabetisch, nach letzter Änderung, nach Erstellung, nach Priorität oder benutzerdefiniert sortieren.'}</p>`) },
     time: { label: 'Zeit & Abwesenheit', icon: I.timelog, desc: 'Zeiterfassung, Urlaub, Feiertage und freie Tage.',
       body: card('Zeiterfassung', `<label class="row toggle"><span><b>Zeiterfassung anzeigen</b><br><small>Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem der Firma übertragen: Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter. Klick auf eine Tätigkeit kopiert sie, Rechtsklick bearbeitet, der Haken blendet Übertragenes aus.</small></span>
       <input type="checkbox" data-setting="timeShow"${data.timeShow === true ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
       <label class="row toggle"><span><b>Sollzeit pro Tag</b><br><small>z. B. 6,4 (Stunden) oder 6:24 – daraus „noch“ und „Feierabend ca.“</small></span><span class="blwrap"><input class="tcfgin" data-timecfg="target" value="${hm(timeCfg().target)}" inputmode="decimal" aria-label="Sollzeit pro Tag"><span>h</span></span></label>
       <label class="row toggle"><span><b>Runden auf</b><br><small>Vorschläge und eingetippte Zeiten</small></span><select data-timecfg="round" aria-label="Runden auf">${[[15, '15 Minuten'], [30, '30 Minuten'], [10, '10 Minuten'], [5, '5 Minuten'], [0, 'nicht runden']].map(([v, l]) => `<option value="${v}"${timeCfg().round === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-      <p class="hint">Stundenkonto, Mindestquote (Standard 96 %) und die Übersicht aller Tage: im eigenen Fenster der Zeiterfassung (Symbol oben rechts im Bereich). Soll: Montag bis Freitag, an Wochenenden und Feiertagen 0. Urlaub trägst du je Tag ein – er zählt als voller Tag (100 %).</p>`)
+      <p class="hint">Stundenkonto, Mindestquote (Standard 96 %) und die Übersicht aller Tage: im eigenen Fenster der Zeiterfassung (Symbol oben rechts im Bereich). Soll: Montag bis Freitag, an Wochenenden und Feiertagen 0. Urlaub, ½ Urlaub und Krankheit kommen aus der Abwesenheit – ein Urlaubstag zählt als voller Tag (100 %).</p>`)
         + card('Freie Tage', `<label class="row toggle"><span><b>Abwesenheit anzeigen</b><br><small>Bereich in der Seitenleiste: Urlaubstage übrig, genommen, geplant, Krankheitstage – mit Übersicht, Jahresurlaub und Einträgen im eigenen Fenster</small></span><input type="checkbox" data-setting="absShow"${absShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label><p class="hint cardhint">Tage, an denen du nichts planen willst: im Kalender rötlich mit Bezeichnung, beim Planen auf so einen Tag kommt eine Rückfrage. Eintragen hier, im Planungsmodus unter dem Kalender oder per Rechtsklick auf einen Tag.</p>
       <label class="row toggle"><span><b>Feiertage</b></span><input type="checkbox" data-offopt="hol"${data.offHolidays !== false ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
       <label class="row toggle"><span><b>Bundesland</b><br><small>für regionale Feiertage wie Fronleichnam oder Reformationstag</small></span><select data-offstate aria-label="Bundesland">${Object.entries(OFF_STATES).map(([k, v]) => `<option value="${k}"${(data.offState || '') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
