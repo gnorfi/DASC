@@ -1624,7 +1624,8 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .tlink span{overflow:hidden;text-overflow:ellipsis}
 .tlink svg{flex-shrink:0;color:var(--accent);width:11px;height:11px}
 .tlink:hover{background:color-mix(in srgb, var(--accent) 24%, transparent)}
-.tlink.isdone span{text-decoration:line-through;color:var(--muted)}
+.tlink.isdone span{color:var(--muted)}   /* erledigt: nur gedämpft – durchgestrichen sind allein abgebrochene Aufgaben */
+.tlink.iscanceled span{text-decoration:line-through}
 .tlink.gone{opacity:.6;border-style:dashed}
 .xlink{display:inline-flex;align-items:center;gap:2px;max-width:100%;margin:0 1px;color:var(--link)!important;text-decoration:none!important;font-size:.95em;line-height:1.5;cursor:pointer;white-space:nowrap;vertical-align:baseline}
 .xlink span{overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--link) 40%, transparent);text-underline-offset:2px}
@@ -1885,6 +1886,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* iOS vergrößert 
 }
 body.clsweep .cl, body.clsweep .cl *{user-select:none;-webkit-user-select:none}
 body.clsweep .cl textarea, body.clsweep .cl .clflow{caret-color:transparent}
+.clitem.done.cxl .clcheck{color:var(--c-list)}
 </style>
 </head>
 <body>
@@ -4552,7 +4554,7 @@ function extChip(c) {
 function taskChip(id, fallback) {
   let t = null; try { t = getTask(id); } catch (e) {}
   const label = t ? esc(labelOf(t) || 'Ohne Titel') : fallback;
-  return `<a class="tlink${t ? (t.done ? ' isdone' : '') : ' gone'}" href="task:${id}" data-task="${id}" contenteditable="false" title="${t ? 'Verknüpfte Aufgabe – Klick öffnet' : 'Diese Aufgabe gibt es nicht mehr'}">${I.taskref}<span>${label}</span></a>`;
+  return `<a class="tlink${t ? (t.done ? (t.canceled ? ' isdone iscanceled' : ' isdone') : '') : ' gone'}" href="task:${id}" data-task="${id}" contenteditable="false" title="${t ? 'Verknüpfte Aufgabe – Klick öffnet' : 'Diese Aufgabe gibt es nicht mehr'}">${I.taskref}<span>${label}</span></a>`;
 }
 function mdInline(s) {
   s = esc(s);
@@ -5978,7 +5980,7 @@ const allBelow = () => { const o = data.groupOrder, i = o.indexOf('__all'); retu
 const grpOf = (g) => { const c = data.customLists.find((x) => x.id === g); return c && c.group && data.listGroups.some((x) => x.id === c.group) ? c.group : null; };
 const grpClosed = (g) => { const gr = grpOf(g); return !!gr && !!data.collapsed['G_' + gr]; };
 /* Sortierung je Liste: benutzerdefiniert (gespeicherte Reihenfolge) oder automatisch */
-const SORTS = { manual: 'Benutzerdefiniert', alpha: 'Alphabetisch (A–Z)', updated: 'Zuletzt geändert', created: 'Zuletzt erstellt', prio: 'Nach Priorität' };
+const SORTS = { manual: 'Benutzerdefiniert', alpha: 'Alphabetisch (A–Z)', updated: 'Zuletzt geändert', created: 'Zuletzt erstellt', prio: 'Nach Priorität', when: 'Nach Datum und Backlog' };
 const SORT_BADGE = { alpha: 'A–Z', updated: 'geändert', created: 'neueste' };
 const WAIT_SORTS = { since: 'Nach Wartezeit (längste zuerst)', alpha: 'Nach Titel (A–Z)', who: 'Nach Person' }, WAIT_BADGE = { alpha: 'A–Z', who: 'Person' };
 const waitSortOf = () => (WAIT_SORTS[data.waitSort] ? data.waitSort : 'since');   // nach Priorität: keine Marke – die Ziffern in den Kästchen zeigen die Ordnung schon
@@ -5994,6 +5996,13 @@ function sortView0(g, list) {
   else if (m === 'updated') a.sort((x, y) => (y.updated || 0) - (x.updated || 0));
   else if (m === 'created') a.sort((x, y) => (y.created || 0) - (x.created || 0));
   else if (m === 'prio') a.sort((x, y) => (prioOf(x) || 9) - (prioOf(y) || 9));   // stabil: innerhalb einer Stufe bleibt die eigene Reihenfolge
+  else if (m === 'when') {   // wie die Gruppierung: Backlog (in seiner Reihenfolge), mit Datum (Tag, am selben Tag die Reihenfolge aus „Geplant“), Warten auf, ohne Datum – zuletzt A–Z
+    const cls = (t) => (secKey(t) === '~backlog' ? 0 : dateKey(t) ? 1 : !t.done && t.waitSince ? 2 : 3), az = (x, y) => (labelOf(x) || '').localeCompare(labelOf(y) || '', 'de', { numeric: true, sensitivity: 'base' });
+    a.sort((x, y) => cls(x) - cls(y)
+      || (cls(x) === 0 ? (x.backlogRank ?? 1e9) - (y.backlogRank ?? 1e9) : 0)
+      || (cls(x) === 1 ? (dateKey(x) < dateKey(y) ? -1 : dateKey(x) > dateKey(y) ? 1 : (x.plannedRank ?? 1e9) - (y.plannedRank ?? 1e9)) : 0)
+      || az(x, y));
+  }
   return a;
 }
 /* Wer in einer sortierten Liste von Hand umstellt, macht daraus eine neue benutzerdefinierte Reihenfolge */
@@ -6474,6 +6483,7 @@ function moveMenu(ids, r) {
 }
 const CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const XMARK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+const XMARK_S = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 const CHECK_S = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let arriveId = null, flashArchive = false, flashTrash = false;
 /* Priorität: Eigenschaft der Aufgabe (1, 2, 3 oder keine) – die Liste bleibt frei für das Thema */
@@ -6529,10 +6539,11 @@ function clHtml(t, c) {
     <textarea class="cltitle" rows="1" data-tid="${t.id}" data-cid="${c.id}" placeholder="Überschrift" aria-label="Überschrift in der Checkliste" spellcheck="true">${esc(c.title)}</textarea>
     <button class="nhandle clhandle" title="Zum Sortieren ziehen" aria-label="Überschrift verschieben (ziehen oder Pfeiltasten)">${I.grip}</button>
   </div>`;
+  const lx = clSub(c) ? getTask(c.ref) : null, cxl = !!(lx && lx.done && lx.canceled && c.done);   // Teilaufgabe abgebrochen: X statt Haken
   const lnk = clLinked(c), chip = lnk ? (c.ref ? taskChip(c.ref, 'Aufgabe').replace('<a class="tlink', `<a data-cref="${c.id}" class="tlink clref`) : extChip(c)) : '';
   // verknüpfter Punkt: zum Lesen als Fließtext (Pille im Text wie in den Notizen), zum Bearbeiten die Felder davor und dahinter
-  return `<div class="clitem dnd${lnk && !c.title ? ' cl0' : ''}${lnk ? ' cllnk' : ''}${c.done ? ' done' : ''}${clHidden(t, c) ? ' hid' : ''}" data-cid="${c.id}">
-    <button class="clcheck" data-act="clCheck" role="checkbox" aria-checked="${!!c.done}" aria-label="${clSub(c) ? 'Teilaufgabe erledigt – Haken folgt der verknüpften Aufgabe' : 'Punkt erledigt'}">${CHECK_S}</button>
+  return `<div class="clitem dnd${lnk && !c.title ? ' cl0' : ''}${lnk ? ' cllnk' : ''}${c.done ? ' done' : ''}${cxl ? ' cxl' : ''}${clHidden(t, c) ? ' hid' : ''}" data-cid="${c.id}">
+    <button class="clcheck" data-act="clCheck" role="checkbox" aria-checked="${!!c.done}" aria-label="${cxl ? 'Teilaufgabe abgebrochen' : clSub(c) ? 'Teilaufgabe erledigt – Haken folgt der verknüpften Aufgabe' : 'Punkt erledigt'}">${cxl ? XMARK_S : CHECK_S}</button>
     ${lnk ? `<div class="clflow" contenteditable="true" spellcheck="true" role="textbox" aria-label="Checklistenpunkt mit Verknüpfung" data-tid="${t.id}" data-cid="${c.id}"><span class="cfx" data-part="title">${esc(c.title || '')}</span><span class="cfs">${c.title ? ' ' : ''}</span>${chip.replace('<a class="xlink', '<a contenteditable="false" class="xlink')}<span class="cfs">${c.after ? ' ' : ''}</span><span class="cfx" data-part="after">${esc(c.after || '')}</span></div>` : ''}
     <textarea class="cltitle" rows="1" data-tid="${t.id}" data-cid="${c.id}" placeholder="${lnk ? '' : 'Checkliste'}" aria-label="Checklistenpunkt" spellcheck="true"${lnk ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(c.title)}</textarea>
     ${lnk ? `<textarea class="clafter" rows="1" tabindex="-1" aria-hidden="true" data-tid="${t.id}" data-cid="${c.id}" aria-label="Text hinter der verknüpften Aufgabe" spellcheck="true">${esc(c.after || '')}</textarea>` : ''}
@@ -6788,7 +6799,7 @@ function listGroupMenu(g, x, y) {
     run: () => { if (m === cur) return; setListGroup(g, m); renderTasks(); flash(m === 'prio' ? 'Nach Priorität gruppiert – Ziehen unter eine Priorität ändert sie' : m === 'date' ? 'Gruppiert: mit Datum, Backlog, ohne Datum' : 'Gruppierung aufgehoben'); } })));
 }
 function listSortMenu(g, x, y) {
-  const cur = sortMode(g), SICON = { manual: I.grip, alpha: I.sortAlpha, updated: I.clock, created: I.plus, prio: '<span class="pdig">1</span>' };
+  const cur = sortMode(g), SICON = { manual: I.grip, alpha: I.sortAlpha, updated: I.clock, created: I.plus, prio: '<span class="pdig">1</span>', when: I.planned };
   showMenu(x, y, `Sortieren: „${listName(g)}“`, Object.entries(SORTS).map(([k, label]) => ({ label: `<span class="micon">${SICON[k]}</span>${label}${k === cur ? '<span class="mcheck">✓</span>' : ''}`,
     run: () => { if (k === cur) return; data.sort[g] = k; save(); renderTasks(); flash(k === 'manual' ? 'Benutzerdefinierte Reihenfolge wiederhergestellt' : `Sortiert: ${label}`); } })));
 }
@@ -6801,16 +6812,17 @@ function prioGrouped(g, items, row) {
 const secKey = (t) => dateKey(t) || (!t.done && flagOf(t, 'backlog') ? '~backlog' : '');
 function dateSplit(g, items) {
   if (!dateGroupOn(g)) return null;
-  const dated = items.filter((t) => dateKey(t)), bl = items.filter((t) => secKey(t) === '~backlog'), rest = items.filter((t) => !secKey(t));
+  const dated = items.filter((t) => dateKey(t)), bl = items.filter((t) => secKey(t) === '~backlog');
+  const wait = items.filter((t) => !secKey(t) && !t.done && t.waitSince), rest = items.filter((t) => !secKey(t) && !(!t.done && t.waitSince));   // wartend ohne Nachhak-Datum: eigene Gruppe
   dated.sort((a, b) => (dateKey(a) < dateKey(b) ? -1 : dateKey(a) > dateKey(b) ? 1 : 0));   // stabil: gleiche Tage behalten ihre Reihenfolge
-  return { dated, bl, rest };
+  return { dated, bl, wait, rest };
 }
 function dateGrouped(g, items, row) {
   const sp = dateSplit(g, items); if (!sp) return items.map(row).join('');
   const sec = (svg, name, list) => (list.length ? { h: shHead(`d|${g}|${name}`, name, list.length, list), list, shut: shShut(`d|${g}|${name}`, list) } : null);
   const parts = (isPlanWin   // Planungsmodus: das Ungeplante zuerst – darum geht es hier
-    ? [sec('', 'Ungeplant', sp.rest), sec(I.backlog, 'Backlog', sp.bl), sec(I.planned, 'Mit Datum', sp.dated)]
-    : [sec(I.backlog, 'Backlog', sp.bl), sec(I.planned, 'Mit Datum', sp.dated), sec(I.unpl, 'Ohne Datum', sp.rest)]).filter(Boolean);   // Backlog oben, dann Datiertes beieinander
+    ? [sec('', 'Ungeplant', sp.rest), sec(I.backlog, 'Backlog', sp.bl), sec(I.planned, 'Mit Datum', sp.dated), sec(I.wait, 'Warten auf', sp.wait)]
+    : [sec(I.backlog, 'Backlog', sp.bl), sec(I.planned, 'Mit Datum', sp.dated), sec(I.wait, 'Warten auf', sp.wait), sec(I.unpl, 'Ohne Datum', sp.rest)]).filter(Boolean);   // Backlog oben, dann Datiertes beieinander, dann Wartendes
   if (parts.length < 2) return parts.flatMap((p) => p.list).map(row).join('');   // nur ein Abschnitt: ohne Zwischenüberschrift
   return parts.map((p) => p.h + (p.shut ? '' : p.list.map(row).join(''))).join('');
 }   // Suche: weitere Fundstellen (Ansichten, smarte Listen) zunächst eingeklappt
@@ -8731,7 +8743,7 @@ app.addEventListener('contextmenu', (e) => {
   const hd = e.target.closest('.tgroup[data-g]'); if (!hd || editing()) return;
   e.preventDefault();
   const g = hd.dataset.g, cur = sortMode(g);
-  const SICON = { manual: I.grip, alpha: I.sortAlpha, updated: I.clock, created: I.plus, prio: '<span class="pdig">1</span>' };
+  const SICON = { manual: I.grip, alpha: I.sortAlpha, updated: I.clock, created: I.plus, prio: '<span class="pdig">1</span>', when: I.planned };
   const opts = [], c = data.customLists.find((x) => x.id === g), mi = (svg, text, extra = '') => `<span class="micon">${svg}</span>${text}${extra}`;
   if (hd.dataset.drawer && navOn()) {   // Abschnitt unter „Heute“: Reihenfolge ändern, ausblenden
     const o = todaySecs(), i = o.indexOf(g), mv = (d) => () => { o.splice(i, 1); o.splice(i + d, 0, g); setTodaySecs(o); };
@@ -12252,6 +12264,8 @@ const FEATURES = [
     'Liste löschen (Rechtsklick): Hat sie Aufgaben, wählst du, wohin sie kommen – in die Inbox, in eine andere Liste (auch die erledigten im Logbuch) oder mitlöschen in den Papierkorb (Logbuch › Gelöscht). Leere und smarte Listen nach einer Rückfrage',
     'Im Dashboard steht jeder Abschnitt, auch „Heute“, auf einer eigenen Karte; Ansichten mit nur einer Liste bleiben ohne Karte',
     'Listenansicht: rechts außen Sortieren, Gruppieren und ⋯ – sie erscheinen nur, wenn die Maus in der Titelzeile ist (aktive farbig). Ebenso an jeder Karte in Listengruppe und Dashboard: Sortieren und Gruppieren für genau diese Liste rechts vor ⋯. Gruppieren: ohne, nach Datum und Backlog oder nach Priorität – wie im Backlog, Ziehen unter eine Priorität ändert sie; auch per Rechtsklick „Nach Priorität gruppieren“',
+    'Sortieren „Nach Datum und Backlog“: oben der Backlog in seiner Reihenfolge, dann mit Datum (früheste zuerst, am selben Tag die Reihenfolge aus „Geplant“), dann Warten auf, dann ohne Datum – bei Gleichstand A–Z; wirkt auch innerhalb der Gruppen nach Priorität',
+    'Verknüpfte Aufgaben (Pillen): erledigte gedämpft mit Haken in der Checkliste, abgebrochene durchgestrichen mit rotem X – durchgestrichen sind nur abgebrochene',
     'Dashboard anpassen: Rechtsklick auf „Dashboard“ (oder ⋯) öffnet „Abschnitte im Dashboard“ – Suchfeld oben (Enter blendet die erste Fundstelle ein), Heute, Angepinnt, Backlog und jede Liste (auch smarte) mit dem Auge ein- und ausblenden, die eingeblendeten per Ziehen (oder Alt+↑/↓) ordnen; im Dashboard selbst die Abschnitte an der Überschrift ziehen wie in einer Listengruppe. Rechtsklick auf eine Liste: „Im Dashboard zeigen“; an einem Abschnitt: nach oben/unten, ausblenden. Leere Listen erscheinen nicht',
     'Smarte Liste: Rechtsklick › „Regeln bearbeiten …“ öffnet ein kleines Fenster nur für diese Liste – die Treffer erscheinen dahinter sofort; Esc, Enter oder „Fertig“ schließt',
     'Breite am Anfasser (rechter Rand) ziehen; ein Klick auf den Anfasser, schmal gezogen oder <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>L</kbd>: nur noch Icons mit Anzahl – noch ein Klick (oder der Knopf unten) holt die vorige Breite zurück. Im schmalen Fenster klappt sie von selbst ein',
@@ -12336,7 +12350,7 @@ const FEATURES = [
     'Position des Schalters „Alle zuklappen“ in den Einstellungen frei wählbar (klassische Darstellung)',
     'Neue Liste direkt in einer Listengruppe: am Ende der Gruppe „Liste hinzufügen“ (erscheint beim Darüberfahren) – Liste oder smarte Liste',
     'Zugeklappte Listen bleiben zu, wenn eine Aufgabe dorthin wandert (z. B. per <code>/yt</code>), aber oben in einer aufgeklappten Ansicht steht (Angepinnt, Heute, Geplant, Backlog, Warten auf) – die Karte öffnet sich dann oben. Ist sie nur in der Liste zu sehen, geht die Liste vorübergehend auf und klappt von selbst wieder zu, sobald die Aufgabe oben steht oder die Karte geschlossen wird',
-    'Eigene Listen sind standardmäßig gruppiert: oben „Backlog“, darunter „Mit Datum“, dann „Ohne Datum“ (jeweils in der eigenen Reihenfolge der Liste); Rechtsklick auf die Überschrift → „Gruppierung aufheben“ bzw. „Nach Datum und Backlog gruppieren“ – auch für neue Listen',
+    'Eigene Listen sind standardmäßig gruppiert: oben „Backlog“, darunter „Mit Datum“, dann „Warten auf“, dann „Ohne Datum“ (jeweils in der eigenen Reihenfolge der Liste); Rechtsklick auf die Überschrift → „Gruppierung aufheben“ bzw. „Nach Datum und Backlog gruppieren“ – auch für neue Listen',
     'Beim Löschen einer Liste bleiben ihre Aufgaben erhalten und landen in der Inbox',
     'In offenen Menüs springt Tippen zum passenden Eintrag, z. B. „y“ im Untermenü „In Liste verschieben“ zu YouTube; derselbe Buchstabe noch einmal springt zur nächsten Liste mit diesem Anfang',
     'Smarte Listen: zeigen Aufgaben aus allen Listen, deren Titel oder Inhalt bestimmte Begriffe enthält, damit beginnt oder sie nicht enthält (mehrere Begriffe mit Komma) – oder die in den letzten Tagen erstellt bzw. geändert wurden oder seit Tagen liegen bleiben']],
