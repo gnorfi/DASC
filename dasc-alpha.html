@@ -1883,6 +1883,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* iOS vergrößert 
   .main.navm:not(.rail) .dnavdockr .nav-it{width:52px;height:40px;justify-content:center;padding:0}
   .main.navm:not(.rail) .dnavdockr .nav-it .nab,.main.navm:not(.rail) .dnavdockr .nav-it .nl,.main.navm:not(.rail) .dnavdockr .nav-it .nc{display:none}
 }
+body.clsweep .cl, body.clsweep .cl *{user-select:none;-webkit-user-select:none}
+body.clsweep .cl textarea, body.clsweep .cl .clflow{caret-color:transparent}
 </style>
 </head>
 <body>
@@ -7406,6 +7408,36 @@ function extendClSel(tid, cid, dir) {
   }
   paintClSel();
 }
+/* Text in einem Checklistenpunkt markieren und mit gedrückter Maustaste in weitere Punkte ziehen: die Punkte werden ganz markiert
+   (wie Umschalt+Klick) – danach z. B. gemeinsam mit Alt+↑/↓ verschieben, abhaken, löschen oder kopieren */
+let clSweep = null;
+app.addEventListener('pointerdown', (e) => {
+  clSweep = null;
+  if (e.button !== 0 || e.pointerType === 'touch' || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || !e.target.closest) return;
+  const ed = e.target.closest('.clitem .cltitle, .clitem .clflow, .clitem .clafter'); if (!ed || e.target.closest('.tlink')) return;
+  const item = ed.closest('.clitem'), task = item.closest('.task'); if (!task || !item.dataset.cid) return;
+  clSweep = { tid: task.dataset.id, start: item.dataset.cid, on: false };
+}, true);
+document.addEventListener('pointermove', (e) => {
+  const d = clSweep; if (!d) return;
+  if (!(e.buttons & 1)) { clSweep = null; return; }
+  const under = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.clitem');
+  if (!under || !under.dataset.cid || under.closest('.task')?.dataset.id !== d.tid) return;
+  if (under.dataset.cid === d.start) {   // zurück im ersten Punkt: wieder normales Markieren von Text
+    if (d.on) { d.on = false; clearClSel(); document.body.classList.remove('clsweep'); }
+    return;
+  }
+  const box = taskEl(d.tid)?.querySelector('.cl'); if (!box) return;
+  const order = [...box.querySelectorAll(':scope > .clitem:not(.hid)')].map((r) => r.dataset.cid).filter(Boolean);
+  const a = order.indexOf(d.start), z = order.indexOf(under.dataset.cid); if (a < 0 || z < 0) return;
+  clSel = { tid: d.tid, ids: new Set(order.slice(Math.min(a, z), Math.max(a, z) + 1)), anchor: d.start, head: under.dataset.cid };
+  paintClSel();
+  if (!d.on) { d.on = true; document.body.classList.add('clsweep'); }
+  const act = document.activeElement;   // die Textmarkierung im ersten Punkt auflösen – markiert sind jetzt die Punkte
+  if (act && act.setSelectionRange && act.closest?.('.clitem')) act.setSelectionRange(act.selectionStart, act.selectionStart);
+  else { const sel = getSelection(); if (sel.rangeCount && !sel.isCollapsed) sel.collapseToStart(); }
+});
+document.addEventListener('pointerup', () => { if (clSweep?.on) document.body.classList.remove('clsweep'); clSweep = null; }, true);
 function moveClGroup(t, up) {
   const cl = t.checklist, idx = cl.map((c, i) => (clSel.ids.has(c.id) ? i : -1)).filter((i) => i >= 0);
   if (!idx.length || (up && idx[0] === 0) || (!up && idx[idx.length - 1] === cl.length - 1)) return;
@@ -11488,7 +11520,7 @@ app.addEventListener('mousedown', (e) => {
   if (e.target.closest('[data-act="keysPop"]')) { e.preventDefault(); return; }   // Spickzettel: Markierung und Fokus bleiben
   if (selectedTasks.size && !e.target.closest('[data-act="taskCopy"], .tasktitle.inline, #planprops .ptile, #plancal .pbl')) clearTaskSel();
   // Klick in den Text eines Punkts hebt die Markierung auf; Haken und Anfasser wirken weiter auf alle markierten
-  if (clSel.ids.size && (!e.target.closest('.clitem.sel') || (e.target.closest('.cltitle') && !e.shiftKey))) clearClSel();
+  if (clSel.ids.size && (!e.target.closest('.clitem.sel') || (e.target.closest('.cltitle, .clflow') && !e.shiftKey))) clearClSel();
   if (e.target.closest('[data-act="taskStamp"], [data-act="taskMore"]')) e.preventDefault();   // Cursor bleibt, wo er ist
 });
 app.addEventListener('click', (e) => {
@@ -12003,20 +12035,31 @@ function taskTab(e) {
   if (el === more) { back ? (plan ? plan.focus() : lastItem()) : toTitle(); return true; }
   return false;
 }
+// Cursor in einem Checklistenpunkt merken und nach dem Neuzeichnen wiederherstellen – auch im Fließtext eines verknüpften Punkts
+function clCaretSave(el) {
+  if (!el.classList.contains('clflow')) return { cid: el.dataset.cid, pos: el.selectionStart };
+  const sel = getSelection(), chip = el.querySelector('.clref'); if (!sel.rangeCount || !el.contains(sel.anchorNode)) return { cid: el.dataset.cid, flow: true, part: 'after', off: 1e9 };
+  const r = sel.getRangeAt(0), pre = document.createRange();
+  const before = chip && (r.startContainer === el ? r.startOffset <= [...el.childNodes].indexOf(chip) : !!(chip.compareDocumentPosition(r.startContainer) & Node.DOCUMENT_POSITION_PRECEDING));
+  if (before || !chip) pre.setStart(el, 0); else pre.setStartAfter(chip);
+  pre.setEnd(r.startContainer, r.startOffset);
+  return { cid: el.dataset.cid, flow: true, part: before || !chip ? 'title' : 'after', off: pre.toString().replace(/[\r\n]+/g, '').length };
+}
+function clCaretRestore(k) {
+  const fl = app.querySelector(`.clflow[data-cid="${k.cid}"]`);
+  if (fl) { fl.focus(); flowCaret(fl, k.part || 'after', k.flow ? k.off : 1e9); return; }
+  const n = app.querySelector(`.cltitle[data-cid="${k.cid}"]`); if (n) { n.focus(); const p = k.flow ? n.value.length : Math.min(k.pos, n.value.length); n.setSelectionRange(p, p); }
+}
 function moveByKey(e) {
-  const el = e.target, up = e.key === 'ArrowUp';
-  if (el.classList.contains('cltitle')) {
+  const up = e.key === 'ArrowUp';
+  const el = e.target.closest && (e.target.closest('.clflow') || (e.target.classList.contains('clafter') && e.target.closest('.clitem')?.querySelector('.clflow')) || e.target);
+  if (el.classList.contains('cltitle') || el.classList.contains('clflow')) {   // Checklistenpunkt verschieben – auch mit verknüpfter Aufgabe, nie die ganze Aufgabe
     const t = getTask(el.dataset.tid); if (!t) return false;
-    if (clSel.tid === t.id && clSel.ids.size > 1 && clSel.ids.has(el.dataset.cid)) {
-      const pos0 = el.selectionStart; moveClGroup(t, up);
-      const n0 = app.querySelector(`.cltitle[data-cid="${el.dataset.cid}"]`); if (n0) { n0.focus(); n0.setSelectionRange(pos0, pos0); }
-      return true;
-    }
+    const k = clCaretSave(el);
+    if (clSel.tid === t.id && clSel.ids.size > 1 && clSel.ids.has(el.dataset.cid)) { moveClGroup(t, up); clCaretRestore(k); return true; }
     const from = t.checklist.findIndex((c) => c.id === el.dataset.cid), to = from + (up ? -1 : 1);
     if (from < 0 || to < 0 || to >= t.checklist.length) return true;
-    const pos = el.selectionStart;
-    reorder('cl:' + t.id, from, to); redrawChecklist(t);
-    const n = app.querySelector(`.cltitle[data-cid="${el.dataset.cid}"]`); if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+    reorder('cl:' + t.id, from, to); redrawChecklist(t); clCaretRestore(k);
     return true;
   }
   const row = el.closest('.task'); if (!row || row.closest('.tdone') || query || taskWinId) return false;
@@ -12066,7 +12109,7 @@ app.addEventListener('keydown', (e) => {
     const task = el.closest('.task.open');
     if (task && !task.classList.contains('win')) { e.preventDefault(); e.stopPropagation(); closeAndSelect(task.dataset.id); return; }
   }
-  if (e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && el.classList.contains('cltitle')) {
+  if (e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && (el.classList.contains('cltitle') || el.classList.contains('clflow'))) {
     e.preventDefault(); extendClSel(el.dataset.tid, el.dataset.cid, e.key === 'ArrowUp' ? -1 : 1); return;
   }
   if (e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')
@@ -12301,6 +12344,7 @@ const FEATURES = [
     '<kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> verschiebt, <kbd>Umschalt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> markiert mehrere für Gruppenverschiebungen',
     'Mehrere markierte Checklistenpunkte gemeinsam abhaken',
     'Erledigte Checklistenpunkte pro Aufgabe ausblenden und wieder einblenden',
+    'Text in einem Checklistenpunkt markieren und mit gedrückter Maustaste in weitere Punkte ziehen: die Punkte werden ganz markiert – dann gemeinsam mit Alt+↑/↓ verschieben, abhaken, löschen oder kopieren; Alt+↑/↓ und Umschalt+↑/↓ wirken auch in Punkten mit verknüpfter Aufgabe',
     'Bei ausgeblendeten Erledigten bleiben frisch abgehakte Punkte stehen (nichts verrutscht beim Abhaken mehrerer); unter der Checkliste blendet „2 ausblenden“ sie mit einem Klick aus, spätestens beim Schließen der Aufgabe verschwinden sie',
     'Markierte Aufgabe: Leertaste legt darunter an, Entf löscht, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>M</kbd> verschiebt in eine Liste, <kbd>Strg</kbd>+<kbd>P</kbd> pinnt an, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>F</kbd> öffnet im eigenen Fenster',
     'Markierte Aufgaben mit <kbd>Strg</kbd>+<kbd>K</kbd> erledigen, mit <kbd>Strg</kbd>+<kbd>T</kbd> für heute vormerken (und wieder herausnehmen)']],
