@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>DASC alpha</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect id='Hintergrund' width='64' height='64' rx='14.40' fill='%231E1E1E'/%3E%3Cg id='Schriftzug' fill='%23F2F2F0'%3E%3Cpath id='DA' d='M26.13 20.68Q26.13 16.83 24.72 15.03Q23.31 13.23 20.14 13.23H19.15V28.06Q20.43 28.17 21.46 28.17Q23.19 28.17 24.19 27.43Q25.2 26.68 25.66 25.09Q26.13 23.51 26.13 20.68ZM21.16 11.77Q25.95 11.77 28.24 13.94Q30.54 16.11 30.54 20.57Q30.54 25.15 28.34 27.39Q26.15 29.63 21.72 29.63L12.7 29.58V28.61L14.98 28.25V13.08L12.7 12.74V11.77ZM37.82 28.61V29.58H32.4V28.61L33.73 28.25L40.06 11.62H43.92L50.23 28.25L51.58 28.61V29.58H43.65V28.61L45.71 28.25L44.01 23.64H37.17L35.54 28.25ZM40.65 14.3 37.71 22.18H43.5Z'/%3E%3Cpath id='SC' d='M15.93 48.6H17.1L17.69 51.45Q18.25 52.11 19.38 52.54Q20.51 52.98 21.72 52.98Q25.53 52.98 25.53 49.85Q25.53 48.86 24.81 48.19Q24.08 47.51 22.53 46.98Q20.24 46.22 19.24 45.75Q18.24 45.28 17.55 44.64Q16.86 44 16.44 43.09Q16.03 42.18 16.03 40.86Q16.03 38.5 17.63 37.28Q19.23 36.05 22.31 36.05Q24.55 36.05 27.26 36.62V40.86H26.07L25.48 38.41Q24.12 37.43 22.31 37.43Q20.68 37.43 19.8 38.03Q18.93 38.64 18.93 39.89Q18.93 40.78 19.66 41.41Q20.39 42.04 21.94 42.53Q24.98 43.53 26.12 44.26Q27.26 45 27.85 46.09Q28.45 47.18 28.45 48.65Q28.45 54.32 21.77 54.32Q20.24 54.32 18.66 54.06Q17.07 53.8 15.93 53.38ZM40.7 54.32Q36.23 54.32 33.72 51.95Q31.21 49.57 31.21 45.36Q31.21 40.79 33.6 38.42Q36 36.05 40.69 36.05Q43.78 36.05 47.1 36.94L47.18 41.21H45.99L45.62 38.64Q43.86 37.44 41.54 37.44Q38.46 37.44 37.04 39.36Q35.62 41.28 35.62 45.32Q35.62 49.05 37.1 51Q38.59 52.95 41.43 52.95Q42.93 52.95 44.06 52.56Q45.18 52.16 45.82 51.61L46.24 48.69H47.45L47.37 53.21Q46.17 53.67 44.26 54Q42.35 54.32 40.7 54.32Z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -1851,6 +1851,38 @@ table.mdt.noh.hcol tr:first-child th:first-child{background:color-mix(in srgb, v
 :is(.menu,.kpop,.linkbox,.slash,.tpk,.spop,.cal,.tpick,.tbar,.fmtbar,.pomo[role="dialog"]){background:color-mix(in srgb, var(--surface) var(--glass), transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .navfly{background:color-mix(in srgb, var(--card) var(--glass), transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 @media (prefers-reduced-transparency: reduce){:root{--glass:100%;--glass-blur:none}}
+/* ---------- Touch (Handy, Tablet): nur wenn der Finger das Hauptwerkzeug ist – am Rechner mit Maus ändert sich nichts ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* iOS vergrößert sonst im Querformat einzelne Texte von selbst */
+@media (pointer: coarse){
+  body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .task:not(.open),.task.open > .thead .nhandle,.nav-it,.tgroup,.sh,.lrow,.tprow,.pkitem,.clhandle,.dockbtn,.menu .opt{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .lparmed{background:color-mix(in srgb, var(--accent) 16%, transparent)!important;border-radius:8px;transition:background .15s}
+  .ngrip{flex-basis:22px;margin:0 -11px 0 -11px}
+  .ngrip::before{left:8px;width:6px;height:48px;margin-top:-24px}
+  .main.navm:not(.rail) .dnav .nav-it{font-size:15px;height:34px}
+  .dnavdock{max-height:40%}
+  .dnavdock .sec > .secbar{padding:3px 0 2px}
+  .dnavdock .sec{padding-bottom:3px;margin-bottom:4px}
+  .dnavdock .sec > .secbar .sechead{font-size:13px}
+  .dnavdock .tmbtn,.navfly .tmbtn{min-height:34px;padding:3px 10px}
+  .dnavdock .tmdisp{font-size:16px}
+  .menu .opt{padding-top:9px;padding-bottom:9px}
+}
+@media (pointer: coarse) and (max-width: 699px){
+  .navm .tasksbody{padding:0 10px 48px}
+  /* ausgeklappte Seitenleiste liegt über der Ansicht (wie eine Schublade), die Ansicht behält ihre Breite */
+  .main.navm:not(.rail) .dnav{position:fixed;left:0;top:0;bottom:0;z-index:80;width:min(300px, 86vw);box-shadow:8px 0 30px rgba(0,0,0,.35);background:var(--bg)}
+  .main.navm:not(.rail) .ngrip{position:fixed;left:min(300px, 86vw);top:0;bottom:0;z-index:81}
+  .main.navm:not(.rail) .nmain{margin-left:56px}
+  /* Platz für die Aufgaben: kein Anfasser-Abstand links (gezogen wird per Halten), keine Desktop-Knöpfe oben */
+  .navm .task > .thead > :is(.nhspace,.nhandle){display:none}
+  .ntop [data-act="listPop"],.ntop [data-act="keysPop"],.navttl .nvplan2{display:none}
+  /* in der Schublade: Timer, Zeiterfassung, Abwesenheit und Palette als Symbolzeile – Tipp öffnet sie neben der schmalen Leiste */
+  .main.navm:not(.rail) .dnavdock{display:none}
+  .main.navm:not(.rail) .dnavdockr{display:flex;flex-direction:row;justify-content:space-around;padding:4px 8px;border-top:1px solid var(--line)}
+  .main.navm:not(.rail) .dnavdockr .nav-it{width:52px;height:40px;justify-content:center;padding:0}
+  .main.navm:not(.rail) .dnavdockr .nav-it .nab,.main.navm:not(.rail) .dnavdockr .nav-it .nl,.main.navm:not(.rail) .dnavdockr .nav-it .nc{display:none}
+}
 </style>
 </head>
 <body>
@@ -8439,6 +8471,7 @@ document.addEventListener('mouseover', (e) => {
   if (!el) return;
   if (el.hasAttribute('title')) { el.dataset.tip = el.getAttribute('title'); el.removeAttribute('title'); }   // eigenes Tooltip statt des Browser-Tooltips
   if (el === tipFor) return;
+  if (performance.now() - touchAt < 1200) return;   // Finger: keine Hinweise (die sind für die Maus gedacht)
   // nur bei echter Mausbewegung – nicht, wenn sich der Inhalt unter einer ruhenden Maus ändert (z. B. Verschieben per Tastatur)
   // nach einer Taste: erst wieder Tooltips, wenn die Maus wirklich bewegt wurde
   if (lastKeyAt && !farFrom(e, keyMouse, 4) && performance.now() - lastKeyAt < 60000) return;
@@ -8450,6 +8483,73 @@ document.addEventListener('mouseout', (e) => { if (tipFor && !tipFor.contains(e.
 document.addEventListener('pointerdown', hideTip, true);
 document.addEventListener('keydown', hideTip, true);
 document.addEventListener('scroll', hideTip, true);
+
+/* ---------- Touch: Tippen öffnet eine Aufgabe (ohne Tastatur), lange drücken = Kontextmenü, halten und ziehen = verschieben ----------
+   Greift nur bei Fingereingaben (pointerType „touch“); Maus und Stift bleiben genau wie bisher. Wischen scrollt wie gewohnt. */
+let touchAt = -1e9, touchClickBlock = 0, lp = null;   // Zeitpunkt der letzten Berührung (ohne Berührung weit in der Vergangenheit)
+const LP_MS = 430;
+const touchUI = () => matchMedia('(pointer: coarse)').matches;
+const lpEditable = (t) => !!t.closest('input, textarea, select, [contenteditable="true"], .ned, .clflow');
+function lpEnd() { if (!lp) return; clearTimeout(lp.timer); lp.el?.classList.remove('lparmed'); lp = null; }
+function lpArm() {
+  if (!lp || lp.moved) return;
+  lp.armed = true; lp.el = lp.t.closest('.task, .nav-it, .tgroup, .sh, .lrow, .tprow, .clitem, .pkitem, .tsec') || null;
+  lp.el?.classList.add('lparmed'); try { navigator.vibrate?.(8); } catch (_) {}
+}
+window.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch') return;
+  touchAt = performance.now(); hideTip();
+  if (e.dlp || !e.isPrimary) return;
+  lpEnd();
+  const t = e.target; if (!t || !t.closest || lpEditable(t)) return;   // in Textfeldern bleiben Cursor, Markieren und Einfügen des Systems
+  lp = { t, x: e.clientX, y: e.clientY, id: e.pointerId, armed: false, moved: false, drag: false, native: false, timer: setTimeout(lpArm, LP_MS) };
+}, true);
+window.addEventListener('pointermove', (e) => {
+  if (!lp || e.pointerId !== lp.id || e.dlp) return;
+  const d = Math.hypot(e.clientX - lp.x, e.clientY - lp.y);
+  if (!lp.armed) { if (d > 10) { lp.moved = true; lpEnd(); } return; }   // vor dem Halten bewegt: das ist Wischen bzw. Scrollen
+  if (!lp.drag && d > 6) {   // gehalten und dann bewegt: Ziehen wie mit der Maus beginnen
+    lp.drag = true; lp.el?.classList.remove('lparmed');
+    const ev = new PointerEvent('pointerdown', { bubbles: true, cancelable: true, composed: true, clientX: lp.x, clientY: lp.y, screenX: lp.x, screenY: lp.y, pointerId: e.pointerId, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 });
+    ev.dlp = true; lp.t.dispatchEvent(ev);
+  }
+}, true);
+document.addEventListener('touchmove', (e) => { if (lp && lp.armed) e.preventDefault(); }, { passive: false });   // während des Haltens und Ziehens nicht scrollen
+window.addEventListener('contextmenu', (e) => { if (lp && e.isTrusted) { lp.native = true; touchClickBlock = performance.now() + 700; } }, true);   // Android meldet das lange Drücken selbst
+window.addEventListener('pointercancel', (e) => { if (lp && e.pointerId === lp.id && !lp.drag) lpEnd(); }, true);
+window.addEventListener('pointerup', (e) => {
+  if (!lp || e.pointerId !== lp.id || e.dlp) return;
+  const p = lp; lpEnd();
+  if (p.drag) { touchClickBlock = performance.now() + 500; return; }
+  if (p.armed) {   // lange gedrückt und losgelassen: Kontextmenü wie ein Rechtsklick
+    touchClickBlock = performance.now() + 700;
+    if (!p.native) p.t.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, screenX: e.screenX, screenY: e.screenY, button: 2, buttons: 0 }));
+    return;
+  }
+  // kurz getippt auf eine zugeklappte Aufgabe: gleich öffnen – ohne Tastatur, erst ein Tipp in Titel oder Notizen holt sie
+  const row = p.t.closest('.task:not(.open)');
+  if (row && row.dataset.id && !p.t.closest('.tcheck, .nbtn, [data-chip], .tlink, .pkitem, .clpeek, a, button:not(.tlabel)') && !row.closest('.tdone, #trash') && getTask(row.dataset.id) && !getTask(row.dataset.id).done && !getTask(row.dataset.id).head) {
+    touchClickBlock = performance.now() + 600;
+    const id = row.dataset.id; clearTaskSel(); openAt[id] = instKey(row); openTask(id);
+    document.activeElement?.blur?.();
+    taskEl(id)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}, true);
+['mousedown', 'mouseup', 'click', 'dblclick'].forEach((k) => window.addEventListener(k, (e) => {   // die vom System nachgereichten Mausereignisse des Tipps schlucken (sonst landet der Cursor im Titel)
+  if (performance.now() < touchClickBlock) { e.preventDefault(); e.stopImmediatePropagation(); if (k === 'click') touchClickBlock = 0; }
+}, true));
+// schmales Touch-Gerät: die ausgeklappte Seitenleiste liegt als Schublade über der Ansicht – Auswahl oder Tipp daneben schließt sie
+const navDrawer = () => touchUI() && navNarrow() && navOn() && !navRail();
+document.addEventListener('click', (e) => {
+  if (!navDrawer() || !e.target.closest) return;
+  const it = e.target.closest('#dnavlist .nav-it[data-nv]');
+  if (it && !e.target.closest('.nchev') && !it.dataset.lg) setTimeout(() => { if (navDrawer()) navSetRail(true); }, 60);
+}, true);
+document.addEventListener('pointerdown', (e) => {
+  if (!navDrawer() || !e.target.closest || e.target.closest('#dnav, .ngrip, #menu, .menu, #navfly, .tip')) return;
+  navSetRail(true);
+  if (e.pointerType === 'touch') { lpEnd(); touchClickBlock = performance.now() + 600; }   // der Tipp schließt nur die Schublade, öffnet nichts dahinter
+}, true);
 
 /* ---------- Zeitstempel „18.06.26, 14:22 “ ---------- */
 /* Formate für den Zeitstempel-Knopf (dahinter immer ein Leerzeichen); Standard bei Klick in den Einstellungen wählbar */
@@ -8938,6 +9038,7 @@ function navDropApply(d, t) {
   flash(d.kind === 'grp' ? 'Gruppe verschoben' : t.pos === 'in' ? `In „${navName(t.group)}“ verschoben` : 'Liste verschoben');
 }
 app.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' && !e.dlp) return;   // Finger: erst nach dem Halten (siehe Touch)
   if (e.button !== 0 || !navOn() || navRail() || editing() || !e.target.closest) return;
   const it = e.target.closest('#dnavlist .nav-it[data-nv]'); if (!it || e.target.closest('.nchev')) return;
   const kind = it.classList.contains('k-grp') ? 'grp' : it.classList.contains('k-list') || it.classList.contains('k-smart') ? 'list' : null; if (!kind) return;
@@ -9166,6 +9267,7 @@ function renameList(g) {
 /* Listen an der Überschrift greifen und verschieben: währenddessen sind alle Listen zugeklappt */
 let ldrag = null;
 app.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' && !e.dlp) return;   // Finger: erst nach dem Halten (siehe Touch)
   const hd = e.target.closest('.tgroup.movable');
   if (!hd || e.button !== 0 || editing() || query || taskWinId || e.ctrlKey || e.shiftKey || e.metaKey) return;
   const g = hd.dataset.g, x0 = e.clientX, y0 = e.clientY, hr = hd.getBoundingClientRect(), offX = x0 - hr.left, offY = y0 - hr.top;
@@ -9288,6 +9390,7 @@ function beginTaskDrag(row, e, gx, gy) {
   tdragMove(e);
 }
 app.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' && !e.dlp) return;   // Finger: erst nach dem Halten (siehe Touch)
   if (e.button !== 0 || editing() || query || taskWinId || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const h = e.target.closest('.task > .thead .nhandle');
   if (!h && e.target.closest('.clpeek')) return;   // Checklistenpunkte unter einer zugeklappten Aufgabe ziehen sich selbst
@@ -10107,6 +10210,7 @@ app.addEventListener('focusin', (e) => { if (e.target.classList && e.target.clas
 // Ziehen: der Punkt hängt an der Maus und bleibt in seiner Aufgabe – in eine andere Aufgabe lässt er sich nicht ziehen
 let pkdrag = null;
 app.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' && !e.dlp) return;   // Finger: erst nach dem Halten (siehe Touch)
   const it = e.target.closest && e.target.closest('.clpeek .pkitem');
   if (!it || e.button !== 0 || editing() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.target.closest('.pkcheck') || pkdrag) return;
   const x0 = e.clientX, y0 = e.clientY;
@@ -10881,7 +10985,7 @@ function openSub2(j, btn, focusFirst) {
 }
 function closeSub2() { sub2El.hidden = true; sub2Opts = []; sub2For = -1; subEl.querySelectorAll('.opt.open').forEach((x) => x.classList.remove('open')); }
 subEl.addEventListener('mouseover', (e) => {
-  const b = e.target.closest('.opt'); if (!b) return;
+  const b = e.target.closest('.opt'); if (!b || performance.now() - touchAt < 1500) return;
   if (b.classList.contains('hassub')) { if (sub2For !== +b.dataset.sopt) openSub2(+b.dataset.sopt, b, false); }
   else closeSub2();
 });
@@ -10915,7 +11019,7 @@ function hideMenu() {
   }
 }
 menuEl.addEventListener('mouseover', (e) => {
-  const b = e.target.closest('.opt'); if (!b) return;
+  const b = e.target.closest('.opt'); if (!b || performance.now() - touchAt < 1500) return;   // Finger: Untermenüs per Tipp, nicht per nachgereichtem Mausereignis
   if (b.classList.contains('hassub')) { if (subFor !== +b.dataset.opt) openSub(+b.dataset.opt, b, false); }
   else closeSub();
 });
@@ -11551,7 +11655,11 @@ app.addEventListener('click', (e) => {
     case 'boardRemove': return boardRemove(tid);
     case 'navMore': { const hd = app.querySelector('#navtitle .navhead'); const r = b.getBoundingClientRect(); if (hd) hd.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left, clientY: r.bottom + 4 })); return; }
     case 'navNew': { const r = b.getBoundingClientRect(); return navNewMenu(r.left, Math.max(8, r.top - 120)); }
-    case 'navDock': { if (navFlyFor && navFlyFor.k === b.dataset.k) return navFlyHide(); return navFlyShow(b, { k: b.dataset.k }); }
+    case 'navDock': {
+      if (navFlyFor && navFlyFor.k === b.dataset.k) return navFlyHide();
+      if (navDrawer()) { const k = b.dataset.k; navSetRail(true); const rb = app.querySelector(`.dnavdockr [data-act="navDock"][data-k="${k}"]`); return rb ? navFlyShow(rb, { k }) : undefined; }   // Schublade: zu, dann neben der schmalen Leiste öffnen
+      return navFlyShow(b, { k: b.dataset.k });
+    }
     case 'toggleAllLists': {
       const ids = allBelow(), close = ids.some((g) => !data.collapsed['g_' + g]);
       ids.forEach((g) => { data.collapsed['g_' + g] = close; }); save(); renderTasks();
@@ -12046,6 +12154,8 @@ let sTab = localStorage.getItem('dscboard.settingsTab') || 'general';
 window.addEventListener('storage', (e) => { if (isSettingsWindow && e.key === 'dscboard.settingsTab' && e.newValue && e.newValue !== sTab) { sTab = e.newValue; render(); } });
 const FEATURES = [
   ['Grundlagen', ['Seitenleiste unten: Timer, Zeiterfassung, Abwesenheit und Palette als eigene Kästen, je mit schlichtem Symbol vor dem Namen; Zahlen in den gelben Pillen nach den Maßen der Schrift mittig, die Anzahl neben Überschriften auf deren Grundlinie, in „Geplant“ an jeder Gruppe (auch 1)', 'Seitenleiste unten: „Neue Liste“ klein über dem Planungsmodus, Planungsmodus, Backup und Einstellungen als Knöpfe mit Rahmen, Timer/Zeiterfassung/Palette mit fetten Titeln. Listengruppen klappen nur über den Pfeil oder das Ordner-Symbol – ein Klick auf den Namen zeigt die Gruppe', 'Zwischenüberschriften (Gruppen in Geplant, Ungeplant, Backlog, Warten auf, Mit Datum/Ohne Datum): Klick klappt auf und zu, der Zustand bleibt gespeichert; der Pfeil sitzt in der Spalte der Kästchen, der Text bündig mit den Aufgabentiteln. Enthält eine zugeklappte Gruppe eine geöffnete oder neue Aufgabe, geht sie von selbst auf; die Suche zeigt immer alles', 'Einstellungen › „So arbeitest du“: kurze Anleitung zum Konzept – Inbox leeren, Themenlisten, Prioritäten, Datum oder Backlog, Planungsmodus als roter Faden',
+    'Handy und Tablet (Touch): ein Tipp öffnet eine Aufgabe – ohne Tastatur, die kommt erst beim Tippen in Titel, Notizen oder Checkliste; lange drücken und loslassen öffnet das Kontextmenü (Aufgaben, Listen, Überschriften); halten und dann ziehen verschiebt, Wischen scrollt wie gewohnt; keine Hinweis-Einblendungen, kein Hineinzoomen beim Tippen in Felder',
+    'Touch auf schmalem Bildschirm: die ausgeklappte Seitenleiste liegt als Schublade über der Ansicht (Tipp auf eine Liste oder daneben schließt sie), Timer, Zeiterfassung, Abwesenheit und Palette darin als Symbolzeile; Tipp auf den Balken klappt auf und zu; mehr Platz für die Aufgaben. Mit Maus bleibt alles wie bisher',
     'Läuft komplett offline als eigenes Edge-Fenster – keine Installation, keine Datenübertragung',
     'Schmale Seitenleiste oder, im breiten Fenster bzw. im Browser, Dashboard-Ansicht', 'Heller und dunkler Modus folgen Windows',
     'Merkt sich Position und Größe aller Fenster: Planen, Companion, Aufgaben- und weitere Fenster öffnen dort, wo sie zuletzt waren – maximiert oder an den Rand gedockt füllen sie wieder dieselbe Fläche; neue Aufgabenfenster übernehmen die Größe des zuletzt genutzten. Das Hauptfenster (Verknüpfung) merkt sich Edge selbst, auch maximiert', 'Bereiche einklappbar und per Trennlinie in der Höhe ziehbar', 'Suche über alles mit <kbd>Strg</kbd>+<kbd>F</kbd>']],
