@@ -1202,6 +1202,12 @@ kbd{display:inline-block;min-width:18px;padding:1px 5px;border:1px solid var(--l
 .task.pinned:not(.open) > .thead .nbtn.pin,.task.istoday:not(.open) > .thead .nbtn.todaybtn{display:grid}
 .tgroup .gcount{font-weight:400;opacity:.8;margin-left:2px}
 .tgroup .gcount.over{opacity:1!important;color:#1A1A1A!important;font-weight:700;background:var(--c-inbox);border-radius:999px;padding:0 .45em;line-height:1;display:inline-flex;align-items:center;justify-content:center;height:1.5em;min-width:1.5em;box-sizing:border-box;vertical-align:middle;font-variant-numeric:tabular-nums}
+/* Anzahl neben Überschriften (Seitenleisten-Darstellung): überall gleich dezent – 14 px, normal, grau, auf der Grundlinie;
+   Titel, Abschnitte (Angepinnt/Backlog in „Heute“, Listen einer Gruppe) und Zwischenüberschriften wie „Priorität 1“ */
+.navttl .navhead .gcount,.navm .gblock > .tgroup .gcount{font-size:14px;font-weight:500;color:var(--muted);opacity:1;margin-left:8px}
+.navm .gblock.gblock .sh .shn{font-size:14px;font-weight:500}
+/* gelbe Pille (Inbox, Backlog-Grenze): klein und kompakt statt in Überschriftgröße */
+.navttl .navhead .gcount.over,.navm .gblock > .tgroup .gcount.over{font-size:12px;font-weight:700;height:19px;min-width:19px;padding:0 6px;margin-left:10px}
 .gempty{font-size:12px;color:var(--muted);padding:2px 8px 6px 28px;margin:0}
 .revhint{font-size:11.5px;color:var(--muted);padding:6px 8px 2px 28px;margin:0}
 /* ⑤ Durchsehen: gesichtete Aufgaben bleiben ausgegraut stehen */
@@ -1649,6 +1655,19 @@ textarea.tasktitle{display:block;resize:none;overflow:hidden;field-sizing:conten
 .tfoot .planbtn.on.today svg{color:var(--c-std)}
 .moredone{display:block;margin:6px auto 4px;border:none;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;padding:6px 10px;border-radius:7px}
 .moredone:hover{background:var(--hover);color:var(--ink)}
+/* Checklisten-Symbol an der Zeile: Klick klappt die Checkliste darunter auf und zu */
+.tlabel .tclp{cursor:pointer;border-radius:5px;padding:1px 4px;margin:-1px -4px -1px 0}
+.tlabel .tclp:hover{background:var(--hover);color:var(--ink)}
+.task.peek > .thead .tclp{color:var(--ink)}
+/* Abgebrochen: rotes X im Kästchen, Titel durchgestrichen */
+.task.done.cancel .tcheck{border-color:var(--c-list);color:var(--c-list)}
+.task.done.cancel .tcheck svg{opacity:1}
+.task.done.cancel .ttext{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb, var(--muted) 80%, transparent)}
+.task.done.cancel .tcheck:hover{border-color:var(--c-list);background:color-mix(in srgb, var(--c-list) 12%, transparent)}
+/* Logbuch als Verlauf, wahlweise gruppiert */
+.logmore{display:flex;align-items:center;gap:8px;margin:6px 0 4px 24px}
+.logmore .lmn{opacity:.7}
+.navm .gblock.g-log.logg > .sh:first-child{padding-top:8px}
 .task.selghost{outline:1px dashed color-mix(in srgb, var(--accent) 50%, transparent);outline-offset:-1px;border-radius:10px}
 .lgroupwrap{display:block!important;padding:0!important;background:transparent!important;border:none!important}
 .lgroupwrap > .grouprow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 10px}
@@ -5792,6 +5811,13 @@ function planItems(list, x, y) {
   if (list.some((z) => z.when || flagOf(z, 'today'))) sub.push({ label: ic(I.close, 'Datum entfernen'), run: () => planTasks(list, null) });
   return sub;
 }
+/* Klick auf das Checklisten-Symbol (z. B. „0/3“) einer zugeklappten Aufgabe: Checkliste darunter auf- und zuklappen – wie → / ← */
+app.addEventListener('click', (e) => {
+  const c = e.target.closest && e.target.closest('.tlabel .tclp'); if (!c || e.button || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+  const row = c.closest('.task'); if (!row || row.closest('.tdone') || row.classList.contains('open')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (row.querySelector(':scope > .clpeek')) pkCollapse(row); else pkKey(row, true);
+}, true);
 /* Klick auf Datum, Heute-Symbol oder Herkunftsliste an einer Aufgabe: kleines Auswahlmenü */
 app.addEventListener('click', (e) => {
   const c = e.target.closest && e.target.closest('.tlabel .tchip'); if (!c) return;
@@ -6213,6 +6239,7 @@ function moveMenu(ids, r) {
 }
 function toggleToday(id) { const on = toggleFlag(id, 'today'); if (on !== undefined) flash(on ? 'Für heute vorgemerkt' : 'Nicht mehr für heute'); }
 const CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const XMARK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 const CHECK_S = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let arriveId = null, flashArchive = false, flashTrash = false;
 /* Priorität: Eigenschaft der Aufgabe (1, 2, 3 oder keine) – die Liste bleibt frei für das Thema */
@@ -6241,11 +6268,12 @@ const clHtmlText = (c) => (c.url ? [esc((c.title || '').trim()), `<a href="${esc
 // Text eines Punkts: Text davor, verknüpfte Aufgabe, Text dahinter
 const clText = (c) => [(c.title || '').trim(), c.url ? clUrlLabel(c) : '', c.ref ? (() => { let r = null; try { r = getTask(c.ref); } catch (e) {} return '→ ' + (r ? labelOf(r) || 'Ohne Titel' : 'Aufgabe'); })() : '', clLinked(c) ? (c.after || '').trim() : ''].filter(Boolean).join(' ');
 
-function metaHtml(t) {
+function metaHtml(t, o = {}) {
   const cl = (t.checklist || []).filter((c) => !c.head), d = cl.filter((c) => c.done).length;
   return waitChip(t) + (isPlanned(t) && !t.done ? `<span class="twhen tchip" data-chip="plan" title="${t.waitSince ? 'Nachhaken am' : 'Geplant für'} ${parseD(t.when).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })} (KW ${isoWeek(parseD(t.when))})">${I.planned}${fmtWhen(t.when)}</span>` : '')
     + (t.notes.trim() ? `<span class="tmeta" title="Hat Notizen">${I.notes}</span>` : '')
-    + (cl.length ? `<span class="tmeta" title="Checkliste">${I.list}${d}/${cl.length}</span>` : '');
+    + (cl.length ? (o.archived ? `<span class="tmeta" title="Checkliste">${I.list}${d}/${cl.length}</span>`
+      : `<span class="tmeta tclp" title="Klick: Checkliste darunter auf- und zuklappen (→ / ←)">${I.list}${d}/${cl.length}</span>`) : '');
 }
 const clHidden = (t, c) => !!(t.hideDone && c.done);
 /* dezenter Schalter unter der Checkliste: erledigte Punkte aus- und einblenden */
@@ -6276,14 +6304,14 @@ function taskHtml0(t, o = {}) {
   const open = o.win || (o.open !== undefined ? !!o.open : !!t.open);
   const drag = !o.win && !o.archived;
   const src = modeOf(t) === 'source';
-  return `<div class="task${drag ? ' dnd' : ''}${open ? ' open' : ''}${t.done ? ' done' : ''}${o.win ? ' win' : ''}${flagOf(t, 'pinned') ? ' pinned' : ''}${flagOf(t, 'today') ? ' istoday' : ''}${prioOf(t) ? ' p' + prioOf(t) : ''}" data-id="${t.id}">
+  return `<div class="task${drag ? ' dnd' : ''}${open ? ' open' : ''}${t.done ? ' done' : ''}${t.done && t.canceled ? ' cancel' : ''}${o.win ? ' win' : ''}${flagOf(t, 'pinned') ? ' pinned' : ''}${flagOf(t, 'today') ? ' istoday' : ''}${prioOf(t) ? ' p' + prioOf(t) : ''}" data-id="${t.id}">
     <div class="thead">
       ${drag && open ? `<button class="nhandle" title="Zum Sortieren ziehen" aria-label="Aufgabe verschieben (ziehen oder Pfeiltasten)">${I.grip}</button>` : '<span class="nhspace"></span>'}
-      <button class="tcheck" data-act="taskCheck" role="checkbox" aria-checked="${!!t.done}" aria-label="Erledigt" title="${t.done ? 'Wieder öffnen' : 'Erledigt'} (Strg+K)${prioOf(t) && !t.done ? ' · Priorität ' + prioOf(t) : ''}">${CHECK}</button>
+      <button class="tcheck" data-act="taskCheck" role="checkbox" aria-checked="${!!t.done}" aria-label="${t.done && t.canceled ? 'Abgebrochen' : 'Erledigt'}" title="${t.done ? (t.canceled ? 'Abgebrochen – Klick: wieder öffnen' : 'Wieder öffnen (Strg+K)') : 'Erledigt (Strg+K) · Umschalt+Klick: abbrechen (Strg+Alt+K)'}${prioOf(t) && !t.done ? ' · Priorität ' + prioOf(t) : ''}">${t.done && t.canceled ? XMARK : CHECK}</button>
       ${open
         ? `<textarea class="tasktitle" data-id="${t.id}" rows="1" placeholder="Neue Aufgabe" aria-label="Titel der Aufgabe" autocomplete="off">${esc(t.title)}</textarea>`
-        : `<button class="tlabel" data-act="taskOpen"${t.title.trim() ? ` title="${esc(t.title)}"` : ""}>${isNewToday(t) ? '<span class="tnew" aria-label="Heute neu dazugekommen"></span>' : ''}<span class="ttext">${esc(t.title) || '<span class="ph">Neue Aufgabe</span>'}</span>${metaHtml(t)}${!o.inBl && !t.done && flagOf(t, 'backlog') ? `<span class="tbl tchip" data-chip="bl" title="Im Backlog auf Platz ${blPos(t)}${blAge(t)} – Klick: Backlog-Menü">${I.backlog}</span>` : ''}${o.smart ? `<span class="sfrom tchip g-${['pinned', 'today', 'inbox'].includes(groupOf(t)) ? groupOf(t) : 'custom'}" data-chip="move" title="Klick: in eine andere Liste verschieben">${listIcon(groupOf(t))}${esc(listName(groupOf(t)))}</span>` : ''}</button>`}
-      ${o.archived ? `<span class="tdate" title="Erledigt: ${new Date(t.doneAt || Date.now()).toLocaleString('de-DE')}">${fmtTime(t.doneAt || Date.now())}</span>
+        : `<button class="tlabel" data-act="taskOpen"${t.title.trim() ? ` title="${esc(t.title)}"` : ""}>${isNewToday(t) ? '<span class="tnew" aria-label="Heute neu dazugekommen"></span>' : ''}<span class="ttext">${esc(t.title) || '<span class="ph">Neue Aufgabe</span>'}</span>${metaHtml(t, o)}${!o.inBl && !t.done && flagOf(t, 'backlog') ? `<span class="tbl tchip" data-chip="bl" title="Im Backlog auf Platz ${blPos(t)}${blAge(t)} – Klick: Backlog-Menü">${I.backlog}</span>` : ''}${o.smart ? `<span class="sfrom tchip g-${['pinned', 'today', 'inbox'].includes(groupOf(t)) ? groupOf(t) : 'custom'}" data-chip="move" title="Klick: in eine andere Liste verschieben">${listIcon(groupOf(t))}${esc(listName(groupOf(t)))}</span>` : ''}</button>`}
+      ${o.archived ? `<span class="tdate" title="${t.canceled ? 'Abgebrochen' : 'Erledigt'}: ${new Date(t.doneAt || Date.now()).toLocaleString('de-DE')}">${fmtTime(t.doneAt || Date.now())}</span>
         ${open ? '' : `<button class="nbtn" data-act="doneKill" title="Endgültig löschen" aria-label="Endgültig löschen">${I.trash}</button>`}` : ''}
       ${!o.archived ? `<button class="nbtn" data-act="taskCopyOne" title="Aufgabe komplett kopieren" aria-label="Aufgabe komplett kopieren">${I.copy}</button>` : ''}
       ${!o.archived ? `<button class="nbtn listbtn" data-act="taskList" title="In Liste verschieben (aktuell: ${esc(listName(groupOf(t)))})" aria-label="In Liste verschieben">${I.inbox}</button>` : ''}
@@ -6447,6 +6475,36 @@ function smartRow(t) {
   </div>`;
 }
 let doneLimit = 100, searchMore = false;
+/* Logbuch (Seitenleiste): ein Verlauf – zuletzt beendet (erledigt oder abgebrochen) oben, je 25 und „Weitere 25 anzeigen“.
+   Wahlweise gruppiert nach Erledigt und Abgebrochen (data.logGroup), jede Gruppe mit eigenem Nachladen */
+const LOG_STEP = 25;
+let logLim = { all: LOG_STEP, done: LOG_STEP, cancel: LOG_STEP };
+const logGrouped = () => !!data.logGroup;
+function logListHtml(done) {
+  const row = (t) => taskHtml(t, { archived: true });
+  const more = (k, n) => (n > logLim[k] ? `<button class="moredone logmore" data-act="logMore" data-k="${k}">Weitere ${Math.min(LOG_STEP, n - logLim[k])} anzeigen<span class="lmn">noch ${n - logLim[k]}</span></button>` : '');
+  if (!logGrouped()) return `<div class="gblock g-log"><div class="tdone">${done.slice(0, logLim.all).map(row).join('')}</div>${more('all', done.length)}</div>`;
+  const parts = [['done', 'Erledigt', done.filter((t) => !t.canceled)], ['cancel', 'Abgebrochen', done.filter((t) => t.canceled)]].filter((x) => x[2].length);
+  return `<div class="gblock g-log logg">` + parts.map(([k, lab, list]) => shHead('log|' + k, lab, list.length, list)
+    + (shShut('log|' + k, list) ? '' : `<div class="tdone">${list.slice(0, logLim[k]).map(row).join('')}</div>${more(k, list.length)}`)).join('') + '</div>';
+}
+function doneClearAll() {
+  const done = [...tasks.filter((t) => t.done && !pendingDone.has(t.id)), ...archive];
+  if (!done.length || !confirm(`${done.length} beendete Aufgabe${done.length === 1 ? '' : 'n'} (erledigt und abgebrochen) endgültig löschen? Tipp: vorher ein Backup machen – es dient als Archiv für Rückblicke.`)) return;
+  recordUndo('op');
+  done.forEach((t) => deletedIds.add(t.id));
+  const aIds = archive.map((a) => a.id); archive = []; archDel(aIds).then(archNotify).catch(() => {});
+  tasks = tasks.filter((t) => !done.includes(t)); tasksRestructured(); renderTasks();
+}
+function logMenu(x, y) {
+  const done = [...tasks.filter((t) => t.done && !pendingDone.has(t.id)), ...archive];
+  const mi = (svg, text) => `<span class="micon">${svg}</span>${text}`;
+  showMenu(x, y, 'Logbuch', [
+    { label: mi(logGrouped() ? I.check : '', 'Nach Erledigt und Abgebrochen gruppieren'), run: () => { data.logGroup = !logGrouped(); if (!data.logGroup) delete data.logGroup; save(); logLim = { all: LOG_STEP, done: LOG_STEP, cancel: LOG_STEP }; renderTasks(); } },
+    { sep: true },
+    ...(done.length ? [{ label: mi(I.trash, 'Alle endgültig löschen …'), run: doneClearAll }] : [])
+  ]);
+}
 const todoMoved = new Set();
 /* Nach Datum und Backlog gruppieren (pro Liste, Standard für eigene Listen; Rechtsklick auf die Überschrift → „Gruppierung aufheben“):
    oben die Aufgaben mit Datum (heute zuerst, dann chronologisch – am selben Tag in der eigenen Reihenfolge), darunter die aus dem
@@ -6678,6 +6736,7 @@ function renderTasks0() {
     return pt.html;
   }).join('');
   const BRD = NAV && !isPlanWin ? boardLive() : null;
+  if (!(NAV && nv === 'log')) logLim = { all: LOG_STEP, done: LOG_STEP, cancel: LOG_STEP };
   if (BRD) {
     navHeadHtml = `<div class="tgroup navhead nvstatic nvboard">${I.board}<span>Multitasking</span><span class="gcount">${BRD.ids.length}</span></div><button class="icon navmore" data-act="boardClose" title="Zurück zu „${esc(navName(nv))}“ (Esc)" aria-label="Multitasking-Ansicht schließen">${I.close}</button>`;
     gridHtml = `<div class="cboard">${BRD.ids.map((id) => `<div class="tasklist smartlist cbcol" data-list="s:__board">${taskHtml(getTask(id), { open: true, smart: true })}</div>`).join('')}</div>`;
@@ -6696,8 +6755,8 @@ function renderTasks0() {
         + (shShut('u|' + g, by.get(g)) ? '' : by.get(g).map((t) => taskHtml(t, { open: !!t.open })).join(''))).join('')}</div></div>`
         : '<p class="gempty">Alles eingeplant – jede offene Aufgabe hat ein Datum, einen Platz im Backlog oder wartet.</p>';
     } else if (nv === 'log') {
-      navHeadHtml = `<div class="tgroup navhead nvstatic">${I.logbook}<span>Logbuch</span><span class="gcount">${done.length || ''}</span></div>`;
-      gridHtml = done.length ? '' : '<p class="gempty">Noch nichts erledigt.</p>';
+      navHeadHtml = `<div class="tgroup navhead nvstatic nvlog" title="Rechtsklick oder ⋯: gruppieren, alle löschen">${I.logbook}<span>Logbuch</span><span class="gcount">${done.length || ''}</span></div><button class="icon navmore" data-act="logMenu" title="Weitere Optionen: gruppieren, alle löschen" aria-label="Weitere Optionen für das Logbuch" aria-haspopup="menu">${I.more}</button>`;
+      gridHtml = done.length || query ? '' : '<p class="gempty">Noch nichts erledigt oder abgebrochen.</p>';
     } else gridHtml = shown.map(block).join('');
     if (nv === 'inbox' && realN('inbox') > 1 && !BRD) gridHtml += `<div class="nvplanrow"><button class="nvplan" data-act="navInboxPlan" title="Inbox der Reihe nach einordnen: Liste › Priorität › Wann (Schnellplaner)">${I.quick}<span>Planen</span></button><button class="nvplan2" data-act="navInboxPlanWin" title="Planungsmodus öffnen, Schritt ① Einsortieren">im Planungsmodus</button></div>`;
   }
@@ -6743,11 +6802,12 @@ function renderTasks0() {
   box.innerHTML = ''
     + `<div class="lgrid" style="--cols:${cols}">${gridHtml}</div>` + `
     ${open.length || qDateN || NAV ? '' : `<p class="tempty">${query ? 'Keine passenden offenen Aufgaben.' : 'Keine offenen Aufgaben. Mit N legst du eine an.'}</p>`}
-    ${done.length && (!NAV || (nv === 'log' && !BRD)) ? `<div class="tsub">
+    ${done.length && NAV && nv === 'log' && !BRD ? logListHtml(done) : ''}
+    ${done.length && !NAV ? `<div class="tsub">
         <button data-act="toggleDone" aria-expanded="${showDone}"${flashArchive ? ' class="flash"' : ''}>${I.chev}Erledigt (${done.length})</button>
         ${showDone && !query ? '<button data-act="doneClear">Alle endgültig löschen</button>' : ''}
       </div>
-      ${showDone && (!NAV || nv === 'log') ? `<div class="tdone">${done.slice(0, doneLimit).map((t) => taskHtml(t, { archived: true })).join('')}</div>${done.length > doneLimit ? `<button class="moredone" data-act="moreDone">Weitere ${Math.min(200, done.length - doneLimit)} von ${done.length - doneLimit} anzeigen</button>` : ''}` : ''}` : ''}`;
+      ${showDone ? `<div class="tdone">${done.slice(0, doneLimit).map((t) => taskHtml(t, { archived: true })).join('')}</div>${done.length > doneLimit ? `<button class="moredone" data-act="moreDone">Weitere ${Math.min(200, done.length - doneLimit)} von ${done.length - doneLimit} anzeigen</button>` : ''}` : ''}` : ''}`;
   box.classList.toggle('boardon', !!BRD);
   box.querySelectorAll('[title]').forEach((x) => { x.dataset.tip = x.getAttribute('title'); x.removeAttribute('title'); });   // auch Listenüberschriften ohne Browser-Tooltip
   box.querySelectorAll('.task.open').forEach((el) => {
@@ -6965,15 +7025,18 @@ function syncSubDone(id, done) {
 function subFollow(items, state) {
   items.forEach((c) => { if (!clSub(c)) return; const x = getTask(c.ref); if (x && !x.head && !!x.done !== state) toggleTask(x.id, true); });
 }
-function toggleTask(id, noUndo) {
+/* cancel: abbrechen statt erledigen (Umschalt+Klick, Strg+Alt+K) – die Aufgabe ist beendet wie eine erledigte, trägt aber canceled */
+function toggleTask(id, noUndo, cancel) {
   const t = getTask(id); if (!t) return;
   if (!noUndo) recordUndo('op');
   if (pendingDone.has(id)) {
+    if (cancel && !t.canceled) { t.canceled = true; taskChanged(id); flushTasks(); replaceTask(t); return; }   // frisch erledigt → abgebrochen
     clearTimeout(pendingDone.get(id)); pendingDone.delete(id);
-    t.done = false; delete t.doneAt; taskChanged(id); flushTasks(); replaceTask(t); syncSubDone(id, false); return;
+    t.done = false; delete t.doneAt; delete t.canceled; taskChanged(id); flushTasks(); replaceTask(t); syncSubDone(id, false); return;
   }
   if (!t.done) {
-    t.done = true; t.doneAt = Date.now(); t.open = false; taskChanged(id); flushTasks(); replaceTask(t); syncSubDone(id, true);
+    t.done = true; t.doneAt = Date.now(); t.open = false; if (cancel) t.canceled = true; else delete t.canceled;
+    taskChanged(id); flushTasks(); replaceTask(t); syncSubDone(id, true);
     pendingDone.set(id, setTimeout(() => moveOut(id, () => {
       pendingDone.delete(id); flashArchive = true; arriveId = id; renderTasks();
       flushTasks(); archiveSweep().then(() => renderTasks());
@@ -6981,7 +7044,7 @@ function toggleTask(id, noUndo) {
     return;
   }
   // aus „Erledigt“ zurückholen: wandert nach oben zu den offenen Aufgaben
-  t.done = false; delete t.doneAt; dirtyTasks.add(id);   // Änderung muss mitgespeichert werden
+  t.done = false; delete t.doneAt; delete t.canceled; dirtyTasks.add(id);   // Änderung muss mitgespeichert werden
   syncSubDone(id, false);
   if (inArchive(id)) { archive = archive.filter((a) => a.id !== id); archDel([id]).then(archNotify).catch(() => {}); }
   tasks = [t, ...tasks.filter((x) => x.id !== id)];
@@ -8068,7 +8131,7 @@ function restoreTask(id) {
   const i = trash.findIndex((x) => x.id === id); if (i < 0) return;
   recordUndo('op');
   const [t] = trash.splice(i, 1); delete t.deletedAt;
-  const task = noteToTask(t); task.done = false; delete task.doneAt;
+  const task = noteToTask(t); task.done = false; delete task.doneAt; delete task.canceled;
   dirtyTasks.add(task.id); tasks.unshift(task); tasksRestructured(); saveTrash();
   arriveId = task.id; renderTasks();
   taskEl(task.id)?.scrollIntoView({ block: 'nearest' });
@@ -8144,7 +8207,7 @@ app.addEventListener('contextmenu', (e) => {
     if (!list.some((t) => !t.head)) return flash('Keine Aufgaben sichtbar');
     // kompakt als Checkliste – praktisch für Rückblicke und Zusammenfassungen
     const dd = (ts) => new Date(ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
-    const lines = list.map((t) => t.head ? `\r\n### ${t.title}` : `- [${t.done ? 'x' : ' '}] ${labelOf(t) || 'Ohne Titel'}${t.waitSince && !t.done ? ` (wartet${t.waitFor ? ' auf ' + t.waitFor : ''} seit ${new Date(t.waitSince).toLocaleDateString('de-DE')})` : ''}${t.done && t.doneAt ? ` (erledigt ${dd(t.doneAt)})` : isPlanned(t) ? ` (geplant ${fmtWhen(t.when)})` : ''}`);
+    const lines = list.map((t) => t.head ? `\r\n### ${t.title}` : `- [${t.done ? 'x' : ' '}] ${labelOf(t) || 'Ohne Titel'}${t.waitSince && !t.done ? ` (wartet${t.waitFor ? ' auf ' + t.waitFor : ''} seit ${new Date(t.waitSince).toLocaleDateString('de-DE')})` : ''}${t.done && t.doneAt ? ` (${t.canceled ? 'abgebrochen' : 'erledigt'} ${dd(t.doneAt)})` : isPlanned(t) ? ` (geplant ${fmtWhen(t.when)})` : ''}`);
     const text = `## ${listName(g)}\r\n` + lines.join('\r\n');
     navigator.clipboard.writeText(text).then(() => flash(`${list.filter((t) => !t.head).length} Aufgaben kopiert`)).catch(() => flash('Kopieren nicht möglich'));
   } });
@@ -8784,6 +8847,14 @@ function cdragEnd() {
 }
 document.addEventListener('keydown', (e) => { if (cdrag && e.key === 'Escape') { e.preventDefault(); cdragCancel(); } }, true);
 
+/* Abbrechen: beendet wie erledigt, aber mit rotem X und durchgestrichen; sind alle schon abgebrochen, öffnet es sie wieder */
+function cancelTasks(list) {
+  const allC = list.every((t) => t.done && t.canceled), ids = list.map((t) => t.id);
+  recordUndo('op');
+  list.forEach((t) => { if (allC) toggleTask(t.id, true); else if (!t.canceled) toggleTask(t.id, true, true); });
+  flash(list.length > 1 ? `${list.length} Aufgaben ${allC ? 'wieder geöffnet' : 'abgebrochen'}` : (allC ? 'Wieder geöffnet' : 'Abgebrochen'));
+  ids.forEach((id) => selectedTasks.add(id)); paintSel();
+}
 /* Tastenkürzel für markierte Aufgaben: Strg+K erledigt, Strg+T (oder Alt+T) Heute ↔ Inbox */
 function targetTasks() {
   if (selectedTasks.size) return [...selectedTasks].map(getTask).filter(Boolean);
@@ -8791,8 +8862,16 @@ function targetTasks() {
   return row ? [getTask(row.dataset.id)].filter(Boolean) : [];
 }
 document.addEventListener('keydown', (e) => {
-  if (editing() || (e.altKey && !['t', 'p', 'b'].includes(e.key.toLowerCase()) && e.code !== 'KeyB')) return;
+  if (editing() || (e.altKey && !['t', 'p', 'b'].includes(e.key.toLowerCase()) && e.code !== 'KeyB' && !(e.code === 'KeyK' && (e.ctrlKey || e.metaKey)))) return;
   const k = e.key.toLowerCase();
+  // Strg+Alt+K: abbrechen (zweimal: wieder öffnen)
+  if ((e.ctrlKey || e.metaKey) && e.altKey && !e.shiftKey && e.code === 'KeyK') {
+    const a = document.activeElement;
+    if (a && (a.closest?.('.ned') || a.classList?.contains('cltitle') || a.id === 'q' || a.id === 'qadd' || linkbox.contains(a))) return;
+    const list = targetTasks().filter((t) => !t.head && (!t.done || pendingDone.has(t.id))); if (!list.length) return;
+    e.preventDefault(); e.stopPropagation();
+    cancelTasks(list); return;
+  }
   // Alt+B: in den Backlog (nach Priorität) bzw. heraus – Alt+Umschalt+B holt die nächste Aufgabe aus dem Backlog nach „Heute“
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyB') {
     const a0 = document.activeElement;
@@ -8985,11 +9064,11 @@ app.addEventListener('pointerdown', (e) => {
     clearTaskSel(); openAt[d.id] = d.key; openTask(d.id, 'title'); if (d.cid) clFocus(d.id, d.cid); return;
   }
   const row = e.target.closest('.task:not(.open)');
-  lastRowDown = row && !row.closest('.tdone') && !e.target.closest('.tcheck, .nbtn, .pkcheck') ? { id: row.dataset.id, key: instKey(row), t: now, x: e.clientX, y: e.clientY, cid: e.target.closest('.pkitem')?.dataset.cid } : null;
+  lastRowDown = row && !row.closest('.tdone') && !e.target.closest('.tcheck, .nbtn, .pkcheck, .tclp') ? { id: row.dataset.id, key: instKey(row), t: now, x: e.clientX, y: e.clientY, cid: e.target.closest('.pkitem')?.dataset.cid } : null;
 }, true);
 app.addEventListener('dblclick', (e) => {
   if (editing() || suppressDbl) return;
-  const row = e.target.closest('.task:not(.open)'); if (!row || e.target.closest('.tcheck, .nbtn, .pkcheck')) return;
+  const row = e.target.closest('.task:not(.open)'); if (!row || e.target.closest('.tcheck, .nbtn, .pkcheck, .tclp')) return;
   e.preventDefault(); clearTaskSel(); openAt[row.dataset.id] = instKey(row); openTask(row.dataset.id, 'title');
   const pk = e.target.closest('.pkitem'); if (pk) clFocus(row.dataset.id, pk.dataset.cid);
 });
@@ -9593,6 +9672,7 @@ function taskMenu(row, x, y) {
   items.push({ label: ic(I.today, allToday ? 'Nicht mehr für heute' : 'Für heute vormerken', 'Strg+T'), run: () => { recordUndo('op'); list.forEach((z) => { setFlag(z, 'today', !allToday); touch(z); }); tasksRestructured(); renderTasks(); flash(allToday ? 'Nicht mehr für heute' : 'Für heute vorgemerkt'); } });
   if (movable.length) items.push({ label: ic(I.backlog, !multi && flagOf(t, 'backlog') ? `Backlog<span class="mhint">Platz ${blPos(t)}</span>` : 'Backlog'), sub: backlogItems(movable) });
   items.push({ label: ic(I.pin, allPinned ? 'Nicht mehr anpinnen' : 'Anpinnen', 'Strg+P'), run: () => { recordUndo('op'); list.forEach((z) => { setFlag(z, 'pinned', !allPinned); touch(z); }); tasksRestructured(); renderTasks(); flash(allPinned ? 'Nicht mehr angepinnt' : 'Angepinnt'); } });
+  { const cc = list.filter((z) => !z.head && (!z.done || pendingDone.has(z.id))); if (cc.length) items.push({ label: ic(I.close, cc.every((z) => z.canceled) ? 'Wieder öffnen' : multi ? `${cc.length} Aufgaben abbrechen` : 'Abbrechen', 'Strg+Alt+K'), run: () => cancelTasks(cc) }); }
   if (movable.length) items.push({ label: ic(I.quick, multi ? `Schnell planen<span class="mhint">${movable.length} nacheinander</span>` : 'Schnell planen …', 'Q'), run: () => qpStart(movable.map((z) => z.id)) });
   items.push({ sep: true });
   if (!multi) items.push(t.open ? { label: ic(I.chevUp, 'Zuklappen', 'Strg+Enter'), run: () => closeAndSelect(id) } : { label: ic(I.chev, 'Öffnen', 'Enter'), run: () => { openAt[id] = instKey(row); openTask(id, 'title'); } });
@@ -9640,6 +9720,10 @@ function secRename(id) {
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') { e.preventDefault(); finish(false); } e.stopPropagation(); });
   inp.addEventListener('blur', () => finish(true));
 }
+app.addEventListener('contextmenu', (e) => {
+  const h = e.target.closest && e.target.closest('#navtitle .nvlog'); if (!h) return;
+  e.preventDefault(); e.stopImmediatePropagation(); logMenu(e.clientX, e.clientY);
+}, true);
 app.addEventListener('dblclick', (e) => { const s = e.target.closest('.tsec'); if (!s || editing() || s.querySelector('input')) return; e.preventDefault(); secRename(s.dataset.id); });
 app.addEventListener('contextmenu', (e) => {
   const s = e.target.closest('.tsec'); if (!s || editing()) return;
@@ -10605,7 +10689,7 @@ app.addEventListener('click', (e) => {
       clearTaskSel(); selectedTasks.add(tid); lastSel = tid; lastSelKey = instKey(b.closest('.task')); selInst[tid] = lastSelKey; paintSel(); b.focus(); return;
     }
     case 'taskClose': return closeTask(tid);
-    case 'taskCheck': return toggleTask(tid);
+    case 'taskCheck': return toggleTask(tid, false, e.shiftKey && !getTask(tid)?.canceled);
     case 'taskPop': return popTask(tid);
     case 'taskStamp': return insertStamp(tid, stampDefault());
     case 'taskMore': {
@@ -10678,14 +10762,9 @@ app.addEventListener('click', (e) => {
     case 'smartMore': smartExpand.add(b.dataset.g); return renderTasks();
     case 'searchMore': searchMore = !searchMore; return renderTasks();
     case 'smartLess': smartExpand.delete(b.dataset.g); return renderTasks();
-    case 'doneClear': {
-      const done = [...tasks.filter((t) => t.done && !pendingDone.has(t.id)), ...archive];
-      if (!confirm(`${done.length} erledigte Aufgabe${done.length === 1 ? '' : 'n'} endgültig löschen? Tipp: vorher ein Backup machen – es dient als Archiv für Rückblicke.`)) return;
-      recordUndo('op');
-      done.forEach((t) => deletedIds.add(t.id));
-      const aIds = archive.map((a) => a.id); archive = []; archDel(aIds).then(archNotify).catch(() => {});
-      tasks = tasks.filter((t) => !done.includes(t)); tasksRestructured(); return renderTasks();
-    }
+    case 'logMore': { const k = b.dataset.k; logLim[k] = (logLim[k] || LOG_STEP) + LOG_STEP; return renderTasks(); }
+    case 'logMenu': { const r = b.getBoundingClientRect(); return logMenu(r.left, r.bottom + 4); }
+    case 'doneClear': return doneClearAll();
     case 'toggleTrash': data.collapsed.trash = !data.collapsed.trash; save(); return renderTrash();
     case 'trashRestore': return restoreTask(b.closest('.trow').dataset.id);
     case 'trashKill': {
@@ -11092,6 +11171,8 @@ const FEATURES = [
   ['Aufgaben', ['Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Sofort-Notiz mit Datum und Uhrzeit als Titel (Uhr-Knopf oder <kbd>Umschalt</kbd>+<kbd>N</kbd>), als Meeting-Notiz im eigenen Fenster mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
+    'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
+    'Abbrechen statt erledigen: <kbd>Umschalt</kbd>+Klick ins Kästchen, <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> oder Rechtsklick › Abbrechen – das Kästchen zeigt ein rotes X, der Titel ist durchgestrichen; ein Klick aufs X (oder die Taste nochmal) öffnet sie wieder. Abgebrochene landen wie erledigte im Logbuch',
     'Checkliste unter einer markierten Aufgabe einblenden: <kbd>→</kbd> klappt die Punkte auf (ohne Notizen), <kbd>←</kbd> wieder zu; <kbd>↑</kbd>/<kbd>↓</kbd> laufen durch Aufgaben und Punkte, <kbd>Strg</kbd>+<kbd>K</kbd> hakt den Punkt ab, <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> oder Ziehen verschiebt ihn innerhalb seiner Aufgabe, <kbd>Enter</kbd> oder Doppelklick öffnet die Aufgabe mit dem Cursor im Punkt',
     'Bestehenden Punkt direkt bearbeiten, ohne die Aufgabe zu öffnen: <kbd>Umschalt</kbd>+<kbd>Enter</kbd> oder <kbd>F2</kbd> auf dem Punkt – Cursor am Ende, <kbd>Enter</kbd> speichert (der Punkt bleibt im Fokus), <kbd>Esc</kbd> verwirft, Klick daneben speichert; ein verknüpfter Punkt öffnet die Aufgabe',
     'In der Checklisten-Ansicht nach dem letzten Punkt noch einmal <kbd>↓</kbd>: ein leeres Feld für einen neuen Punkt erscheint – <kbd>Enter</kbd> fügt hinzu (das Feld bleibt für den nächsten), <kbd>↓</kbd> oder <kbd>Esc</kbd> auf dem leeren Feld lässt es wieder verschwinden; bei einer Aufgabe ohne Checkliste erscheint das Feld schon mit <kbd>→</kbd>',
@@ -11118,7 +11199,8 @@ const FEATURES = [
     'In der Listengruppe (und in den Abschnitten von „Heute“) hat jede Liste rechts ein ⋯: sortieren, nach Datum und Backlog gruppieren, Überschrift, umbenennen – gilt für die Liste selbst, also gleich in Gruppen- und Listenansicht',
     'Inbox mit Aufgaben: Zahl in der Seitenleiste und am Titel auf gelbem Grund – Ziel ist die leere Inbox',
     '„Inbox“ hat unter der Liste „Planen“ (ab zwei Aufgaben): geht die Inbox mit dem Schnellplaner durch; daneben „im Planungsmodus“',
-    'Eine Listengruppe zeigt ihre Listen untereinander (einzeln auf- und zuklappbar); „Ungeplant“ zeigt alles ohne Datum, Backlog-Platz und Warten – nach Liste gegliedert, nach Priorität sortiert; „Logbuch“ die erledigten Aufgaben',
+    'Eine Listengruppe zeigt ihre Listen untereinander (einzeln auf- und zuklappbar); „Ungeplant“ zeigt alles ohne Datum, Backlog-Platz und Warten – nach Liste gegliedert, nach Priorität sortiert; „Logbuch“ die beendeten Aufgaben',
+    'Logbuch als Verlauf: zuletzt erledigte und abgebrochene Aufgaben oben, je 25 – „Weitere 25 anzeigen“ lädt nach. Über ⋯ oder Rechtsklick auf „Logbuch“ nach Erledigt und Abgebrochen gruppieren (gespeichert, Gruppen klappbar, je Gruppe nachladen) und alle endgültig löschen',
     'In Ansichten wie Heute, Geplant und Backlog steht die Liste klein unter dem Titel der Aufgabe',
     'Aufgaben auf einen Eintrag der Seitenleiste ziehen: in eine Liste verschieben, nach Heute, Angepinnt, Backlog oder Warten auf legen – auf „Logbuch“ gezogen sind sie erledigt; auch mehrere markierte',
     'Neue Aufgaben landen in der gezeigten Liste bzw. Ansicht (in „Heute“ für heute, im Backlog im Backlog); Schrägstrich-Befehle haben Vorrang',
@@ -11294,6 +11376,7 @@ function keysHtml() {
       [K('↑', '/', '↓'), I.updown, 'Markierung wechseln – auch auf die Listenüberschriften'],
       [K('Leertaste'), I.plus, 'Neue Aufgabe direkt darunter in derselben Liste'],
       [K('Strg', '+', 'K'), I.check, 'Erledigen (in Notizen: Link setzen)'],
+      [K('Strg', '+', 'Alt', '+', 'K'), I.close, 'Abbrechen (Umschalt+Klick ins Kästchen)'],
       [K('Strg', '+', 'T'), I.today, 'Für heute vormerken bzw. herausnehmen (auch Alt+T)'],
       [K('Strg', '+', 'P'), I.pin, 'Anpinnen bzw. lösen (auch Alt+P)'],
       [K('Alt', '+', 'B'), I.backlog, 'In den Backlog (nach Priorität einsortiert) bzw. wieder heraus'],
@@ -11387,7 +11470,7 @@ function kpopMainHtml() {
       [K('Strg', '+', 'Umschalt', '+', 'P'), 'Planungsmodus öffnen'], [K('Tab'), 'Von Bereich zu Bereich'], [K('Strg', '+', 'Z', '/', 'Y'), 'Rückgängig / Wiederholen'],
       ...(navOn() ? [[K('Alt', '+', '1', '…', '8'), 'Ansicht wechseln: Inbox … Logbuch'], [K('Strg', '+', 'Umschalt', '+', 'L'), 'Seitenleiste ein- / ausklappen']] : [])])}
     ${kpSec('Markierte Aufgabe', [[K('↑', '/', '↓'), 'Markierung wechseln'], [K('Enter'), 'Aufklappen'], [K('Leertaste'), 'Neue Aufgabe darunter'],
-      [K('Strg', '+', 'K'), 'Erledigen'], [K('Strg', '+', 'T'), 'Heute an / aus'], [K('1', '/', '2', '/', '3'), 'Priorität (0 entfernt)'], [K('Q'), 'Schnellplaner'],
+      [K('Strg', '+', 'K'), 'Erledigen'], [K('Strg', '+', 'Alt', '+', 'K'), 'Abbrechen'], [K('Strg', '+', 'T'), 'Heute an / aus'], [K('1', '/', '2', '/', '3'), 'Priorität (0 entfernt)'], [K('Q'), 'Schnellplaner'],
       [K('Strg', '+', 'D'), 'Datum planen'], [K('Alt', '+', 'B'), 'Backlog an / aus'], [K('Strg', '+', 'Umschalt', '+', 'M'), 'In Liste verschieben'],
       [K('Alt', '+', '↑', '/', '↓'), 'Nach oben / unten schieben'], [K('Entf'), 'Löschen']])}
     ${kpSec('In einer Aufgabe', [[K('Strg', '+', 'Enter'), 'Zuklappen'], [K('Strg', '+', 'L'), 'Cursor ans Ende des Titels'], ['<kbd>/</kbd>', 'Befehle: im Titel Liste, Priorität, Datum – in den Notizen Formate, Blöcke, Tabelle'],
