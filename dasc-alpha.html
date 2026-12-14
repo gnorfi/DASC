@@ -1315,6 +1315,9 @@ body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
              transform:rotate(.6deg) scale(1.02);transition:none}
 .tplace{border-radius:12px;margin:2px 0;background:color-mix(in srgb, var(--accent) 10%, transparent);
         border:1px dashed color-mix(in srgb, var(--accent) 55%, transparent)}
+.tplace.tplacem{background:none;border:none;border-radius:0;margin:0}
+.tplacem .tpslot{border-radius:12px;margin:2px 0;background:color-mix(in srgb, var(--accent) 10%, transparent);
+        border:1px dashed color-mix(in srgb, var(--accent) 55%, transparent)}
 
 .clitem.tfloat{background:var(--card);border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
                transform:rotate(.5deg) scale(1.02)}
@@ -1853,6 +1856,7 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .searchmore button svg{width:12px;height:12px;transition:transform .15s}
 .searchmore button[aria-expanded="false"] svg{transform:rotate(-90deg)}
 .task.tmulti{opacity:.4}
+.tdragging .task.tmulti{display:none}   /* mitgezogene Aufgaben: ihr Platz steckt in den gestrichelten Flächen */
 .tfloat .mcount{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent-strong);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 /* Ansichten: kein doppelter Hinweis – in Angepinnt keine Stecknadel, in Heute kein Kalender, unter „Morgen“ kein Datum */
 [data-list="g:pinned"] > .task:not(.open) > .thead .nbtn.pin,[data-list="g:today"] > .task:not(.open) > .thead .nbtn.todaybtn,.ptomorrow > .task:not(.open) .twhen,.pdaylist > .task:not(.open) .twhen{display:none!important}   /* Datum steht schon in der Überschrift */
@@ -7150,7 +7154,31 @@ function setListGroup(g, mode) {
   setDateGroup(g, mode === 'date');
 }
 const GROUP_MODES = { none: 'Ohne', date: 'Nach Datum und Backlog', prio: 'Nach Priorität' };
+/* Ungeplant: Gruppieren (Liste, Priorität, keine) und Sortieren getrennt wählbar – gespeichert in data.unplGroup / data.unplSort */
+const UNPL_GROUPS = { list: 'Nach Liste', prio: 'Nach Priorität', none: 'Keine' };
+const UNPL_SORTS = { prio: 'Nach Priorität', inbox: 'Inbox zuerst', alpha: 'Alphabetisch (A–Z)', updated: 'Zuletzt geändert', created: 'Zuletzt erstellt' };
+const unplGroup = () => (UNPL_GROUPS[data.unplGroup] ? data.unplGroup : 'list');
+const unplSort = () => (UNPL_SORTS[data.unplSort] ? data.unplSort : 'prio');
+function unplRule() {
+  const m = unplSort(), inb = (t) => (groupOf(t) === 'inbox' ? 0 : 1), pr = (t) => prioOf(t) || 9;
+  if (m === 'inbox') return (a, b) => inb(a) - inb(b) || pr(a) - pr(b);
+  if (m === 'alpha') return (a, b) => (labelOf(a) || '').localeCompare(labelOf(b) || '', 'de', { numeric: true, sensitivity: 'base' });
+  if (m === 'updated') return (a, b) => (b.updated || 0) - (a.updated || 0);
+  if (m === 'created') return (a, b) => (b.created || 0) - (a.created || 0);
+  return (a, b) => pr(a) - pr(b);
+}
+function unplGroupItems() {
+  const cur = unplGroup(), GI = { list: I.list || I.inbox, prio: '<span class="pdig">1</span>', none: I.close };
+  return Object.entries(UNPL_GROUPS).map(([k, label]) => ({ label: `<span class="micon">${GI[k]}</span>${label}${k === cur ? '<span class="mcheck">✓</span>' : ''}`,
+    run: () => { if (k === cur) return; data.unplGroup = k; save(); renderTasks(); flash(k === 'none' ? 'Gruppierung aufgehoben' : `Gruppiert: ${label}`); } }));
+}
+function unplSortItems() {
+  const cur = unplSort(), SI = { prio: '<span class="pdig">1</span>', inbox: I.inbox, alpha: I.sortAlpha, updated: I.clock, created: I.plus };
+  return Object.entries(UNPL_SORTS).map(([k, label]) => ({ label: `<span class="micon">${SI[k]}</span>${label}${k === cur ? '<span class="mcheck">✓</span>' : ''}`,
+    run: () => { if (k === cur) return; data.unplSort = k; save(); renderTasks(); flash(`Sortiert: ${label}`); } }));
+}
 function listGroupMenu(g, x, y) {
+  if (g === 'unpl') return showMenu(x, y, 'Gruppieren: „Ungeplant“', unplGroupItems());
   if (g === 'wait') return showMenu(x, y, 'Gruppieren: „Warten auf“', waitGroupItems());
   const mi = (svg, text, on) => `<span class="micon">${svg}</span>${text}${on ? '<span class="mcheck">✓</span>' : ''}`, cur = listGroupMode(g);
   const modes = g === 'backlog' ? ['none', 'prio'] : ['none', 'date', 'prio'];
@@ -7158,6 +7186,7 @@ function listGroupMenu(g, x, y) {
     run: () => { if (m === cur) return; setListGroup(g, m); renderTasks(); flash(m === 'prio' ? 'Nach Priorität gruppiert – Ziehen unter eine Priorität ändert sie' : m === 'date' ? 'Gruppiert: mit Datum, Backlog, ohne Datum' : 'Gruppierung aufgehoben'); } })));
 }
 function listSortMenu(g, x, y) {
+  if (g === 'unpl') return showMenu(x, y, 'Sortieren: „Ungeplant“', unplSortItems());
   if (g === 'wait') return showMenu(x, y, 'Sortieren: „Warten auf“', waitSortItems());
   const cur = sortMode(g), SICON = { manual: I.grip, alpha: I.sortAlpha, updated: I.clock, created: I.plus, prio: '<span class="pdig">1</span>', when: I.planned };
   showMenu(x, y, `Sortieren: „${listName(g)}“`, Object.entries(SORTS).map(([k, label]) => ({ label: `<span class="micon">${SICON[k]}</span>${label}${k === cur ? '<span class="mcheck">✓</span>' : ''}`,
@@ -7390,12 +7419,17 @@ function renderTasks0() {
       gridHtml = `<div class="gblock lgroupblk navgrp">${shown.map(block).join('') || '<p class="gempty">Noch keine Listen in dieser Gruppe</p>'}<button class="lgadd" data-act="lgAdd" data-lg="${nv}" title="Neue Liste in „${esc(grp.name)}“">${I.plus}<span>Liste hinzufügen</span></button></div>`;
     } else if (nv === 'unpl') {
       // Ungeplant: alles ohne Datum, ohne Backlog-Platz und ohne Warten – nach Liste gegliedert, innerhalb nach Priorität
-      const items = stepItems('todo', open), order = GR();
-      const by = new Map(); items.slice().sort((a, b) => (prioOf(a) || 9) - (prioOf(b) || 9)).forEach((t) => { const g = groupOf(t); if (!by.has(g)) by.set(g, []); by.get(g).push(t); });
-      const keys = [...by.keys()].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      // Gruppieren (Liste, Priorität, keine) und Sortieren über die Knöpfe im Titel
+      const items = stepItems('todo', open).slice().sort(unplRule()), order = GR(), ug = unplGroup();
+      const by = new Map(), keyOf = (t) => (ug === 'prio' ? prioOf(t) || 0 : ug === 'list' ? groupOf(t) : '');
+      items.forEach((t) => { const k = keyOf(t); if (!by.has(k)) by.set(k, []); by.get(k).push(t); });
+      const keys = [...by.keys()].sort(ug === 'prio' ? (a, b) => (a || 9) - (b || 9) : (a, b) => order.indexOf(a) - order.indexOf(b));
+      const rows = (l) => l.map((t) => taskHtml(t, { open: !!t.open })).join('');
       navHeadHtml = `<div class="tgroup navhead nvstatic">${I.unpl}<span>Ungeplant</span><span class="gcount">${items.length || ''}</span></div>`;
-      gridHtml = items.length ? `<div class="gblock g-unpl"><div class="tasklist smartlist" data-list="s:__unpl">${keys.map((g) => shHead('u|' + g, esc(listName(g)), by.get(g).length, by.get(g), { cls: 'dsep tdsep' })
-        + (shShut('u|' + g, by.get(g)) ? '' : by.get(g).map((t) => taskHtml(t, { open: !!t.open })).join(''))).join('')}</div></div>`
+      gridHtml = items.length ? `<div class="gblock g-unpl"><div class="tasklist smartlist" data-list="s:__unpl">${ug === 'none' ? rows(items) : keys.map((g) => {
+        const sk = ug === 'prio' ? 'up|' + g : 'u|' + g, lab = ug === 'prio' ? (g ? `Priorität ${g}` : 'Ohne Priorität') : esc(listName(g));
+        return shHead(sk, lab, by.get(g).length, by.get(g), { cls: 'dsep tdsep' }) + (shShut(sk, by.get(g)) ? '' : rows(by.get(g)));
+      }).join('')}</div></div>`
         : '<p class="gempty">Alles eingeplant – jede offene Aufgabe hat ein Datum, einen Platz im Backlog oder wartet.</p>';
     } else if (nv === 'log') {
       navHeadHtml = `<div class="tgroup navhead nvstatic nvlog" title="Rechtsklick oder ⋯: gruppieren, alle löschen">${I.logbook}<span>Logbuch</span><span class="gcount">${done.length || ''}</span></div><button class="icon navmore" data-act="logMenu" title="Weitere Optionen: gruppieren, alle löschen" aria-label="Weitere Optionen für das Logbuch" aria-haspopup="menu">${I.more}</button>`;
@@ -7414,7 +7448,8 @@ function renderTasks0() {
     const own = []; const hd = navHeadHtml.replace(/<button class="icon navmore"[\s\S]*?<\/button>/g, (m) => { own.push(m); return ''; });
     const plan = nv === 'inbox' && !BRD && !query && realN('inbox') > 1
       ? `<span class="nvplanhd"><button class="nvplan" data-act="navInboxPlan" title="Inbox der Reihe nach einordnen: Liste › Priorität › Wann (Schnellplaner)">${I.quick}<span>Planen</span></button><button class="nvplan2" data-act="navInboxPlanWin" title="Planungsmodus öffnen, Schritt ① Einsortieren">im Planungsmodus</button></span>` : '';
-    nt.innerHTML = NAV ? `<div class="navttl">${hd}${plan}<span class="navtools">${tools}${own.join('')}${real ? `<button class="icon navmore" data-act="navMore" title="Weitere Optionen" aria-label="Weitere Optionen für diese Ansicht">${I.more}</button>` : ''}</span></div>` : '';
+    const utools = nv === 'unpl' && !BRD ? `<button class="icon navtool${unplSort() !== 'prio' ? ' on' : ''}" data-act="navSort" title="Sortieren: ${esc(UNPL_SORTS[unplSort()])}" aria-label="Sortieren" aria-haspopup="menu">${I.sortAlpha}</button><button class="icon navtool${unplGroup() !== 'list' ? ' on' : ''}" data-act="navGroup" title="Gruppieren: ${esc(UNPL_GROUPS[unplGroup()])}" aria-label="Gruppieren" aria-haspopup="menu">${I.group}</button>` : '';
+    nt.innerHTML = NAV ? `<div class="navttl">${hd}${plan}<span class="navtools">${tools}${utools}${own.join('')}${real ? `<button class="icon navmore" data-act="navMore" title="Weitere Optionen" aria-label="Weitere Optionen für diese Ansicht">${I.more}</button>` : ''}</span></div>` : '';
     nt.querySelectorAll('[title]').forEach((x) => { x.dataset.tip = x.getAttribute('title'); x.removeAttribute('title'); });
   }
   qDateN = 0;
@@ -9565,7 +9600,8 @@ app.addEventListener('contextmenu', (e) => {
   e.preventDefault(); e.stopImmediatePropagation();
   const v = it.dataset.nv;
   if (v === 'dash') { e.preventDefault(); return todayPop(); }
-  if (v === 'log' || v === 'unpl') return;
+  if (v === 'log') return;
+  if (v === 'unpl') { if (navCur() !== v || query) navTo(v); return showMenu(e.clientX, e.clientY, 'Ungeplant', [{ label: `<span class="micon">${I.group}</span>Gruppieren`, sub: unplGroupItems() }, { label: `<span class="micon">${I.sortAlpha}</span>Sortieren`, sub: unplSortItems() }]); }
   if (navCur() !== v || query) navTo(v);
   const hd = app.querySelector('#navtitle .navhead[data-g], #navtitle .navhead[data-lg]');
   if (hd) hd.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY }));
@@ -9821,6 +9857,11 @@ function beginTaskDrag(row, e, gx, gy) {
   }
   const r = el.getBoundingClientRect();
   const ph = document.createElement('div'); ph.className = 'tplace'; ph.style.height = r.height + 'px';
+  if (multi.length > 1) {   // mehrere: je Aufgabe eine gestrichelte Fläche in ihrer Höhe
+    const hOf = (x) => { const re = x === id ? row : (row.parentElement?.querySelector(`:scope > .task[data-id="${x}"]`) || app.querySelector(`.task[data-id="${x}"]:not(.open)`)); const h = re ? re.getBoundingClientRect().height : 0; return h > 8 && h < 400 ? h : r.height; };
+    ph.classList.add('tplacem'); ph.style.height = '';
+    ph.innerHTML = multi.map((x) => `<div class="tpslot" style="height:${hOf(x)}px"></div>`).join('');
+  }
   el.before(ph);
   el.classList.add('tfloat');
   Object.assign(el.style, { position: 'fixed', left: (e.clientX - gx) + 'px', top: (e.clientY - gy) + 'px', width: r.width + 'px', margin: '0', zIndex: '60', pointerEvents: 'none' });
@@ -12720,7 +12761,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Sofort-Notiz mit Datum und Uhrzeit als Titel (Uhr-Knopf oder <kbd>Umschalt</kbd>+<kbd>N</kbd>), als Meeting-Notiz im eigenen Fenster mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
