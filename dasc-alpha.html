@@ -132,6 +132,9 @@ body.resizing{cursor:row-resize;user-select:none}
 .menu{position:fixed;z-index:20;min-width:180px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;
       background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .menu[hidden]{display:none}
+.wask{padding:4px 4px 6px}
+.wask .waskin{display:block;width:240px;max-width:100%;margin:2px 4px 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;outline:none}
+.wask .waskin:focus{border-color:var(--accent)}
 .pdig{width:14px;height:14px;border-radius:3.5px;border:1.3px solid var(--muted);display:grid;place-items:center;font-size:9.5px;font-weight:700;line-height:1;color:var(--ink)}
 .pdig.none{border-color:color-mix(in srgb, var(--muted) 55%, transparent)}
 .menu .mtitle{font-size:11px;color:var(--muted);padding:4px 8px 2px;white-space:pre-line;line-height:1.45}
@@ -6612,8 +6615,31 @@ function waitItems(list, x, y) {
   }
   waitNames().slice(0, 10).forEach((nm) => items.push({ label: ic(I.wait, esc(nm) + ck(nm)), run: () => waitSet(list, nm) }));
   items.push({ label: ic(I.wait, 'Ohne Namen' + ck('')), run: () => waitSet(list, '') });
-  if (one) items.push({ label: ic(I.edit, 'Anderer Name …'), run: () => waitAskName(one) });
+  items.push({ label: ic(I.edit, 'Anderer Name …'), run: () => (one ? waitAskName(one) : waitAskMulti(list, x, y)) });
   return items;
+}
+/* Mehrere markierte Aufgaben: kleines Feld für einen neuen Namen (Enter übernimmt für alle, Esc oder Klick daneben bricht ab) */
+function waitAskMulti(list, x, y) {
+  document.querySelector('.wask')?.remove();
+  const back = document.activeElement;
+  const el = document.createElement('div'); el.className = 'menu wask';
+  el.innerHTML = `<div class="mtitle">${list.length} Aufgaben warten auf …</div><input class="waskin" type="text" maxlength="40" placeholder="Name eintippen, Enter" aria-label="Name der Person" autocomplete="off" spellcheck="false">`;
+  document.body.append(el);
+  const r = el.getBoundingClientRect();
+  el.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
+  el.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+  const inp = el.querySelector('input'); let done = false;
+  const close = (focusBack) => { if (done) return; done = true; window.removeEventListener('keydown', onKey, true); el.remove(); if (focusBack && back && back.isConnected) back.focus({ preventScroll: true }); };
+  // vor allen übrigen Tastenkürzeln (Enter öffnet sonst die Multitasking-Ansicht, Strg+A markiert alles …)
+  const onKey = (e) => {
+    if (e.target !== inp) return;
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') { e.preventDefault(); close(true); }
+    else if (e.key === 'Enter') { e.preventDefault(); const v = inp.value.trim(); close(true); if (v) { waitSet(list, v); list.forEach((t) => selectedTasks.add(t.id)); paintSel(); } }
+  };
+  window.addEventListener('keydown', onKey, true);
+  inp.addEventListener('blur', () => setTimeout(() => close(false), 0));
+  inp.focus();
 }
 // Name eintippen: im Titel der Aufgabe „/w84 “ vorbereiten – die Vorschläge erscheinen wie gewohnt
 function waitAskName(t) {
@@ -12784,7 +12810,7 @@ const FEATURES = [
     'Welche Listen links stehen, über das Augen-Symbol oder Rechtsklick auf eine Überschrift wählen',
     'Zwischenüberschriften der Listen sind auch hier sichtbar und lassen sich einfügen; planen lassen sie sich nicht']],
   ['Warten auf', ['Für Aufgaben, bei denen du auf jemanden wartest (Kollegin, Kunde, Freigabe): Die Aufgabe bleibt in ihrer Themenliste, verlässt „Heute“ und steht in der eigenen Ansicht „Warten auf“',
-    'Setzen: <code>/w84 Philipp</code> in der Schnelleingabe oder im Titel (bekannte Namen werden vorgeschlagen, ein neuer Name wird einfach dahinter getippt), <kbd>Alt</kbd>+<kbd>W</kbd> oder Rechtsklick → „Warten auf …“, Ziehen auf „Warten auf“ in der Ablageleiste',
+    'Setzen: <code>/w84 Philipp</code> in der Schnelleingabe oder im Titel (bekannte Namen werden vorgeschlagen, ein neuer Name wird einfach dahinter getippt), <kbd>Alt</kbd>+<kbd>W</kbd> oder Rechtsklick → „Warten auf …“ (dort „Anderer Name …“ für eine neue Person – bei mehreren markierten Aufgaben als kleines Eingabefeld für alle), Ziehen auf „Warten auf“ in der Ablageleiste',
     'An der Zeile – in allen Listen – stehen Name und Wartezeit; in der geöffneten Aufgabe zeigt ein Statusfeld unter dem Titel Person, Wartezeit und Nachhak-Termin – Klick darauf öffnet das Warten-Menü, „Antwort da“ beendet das Warten',
     'Die Ansicht steht in der breiten Darstellung direkt unter „Heute“; Gruppieren (ohne, nach Person, Priorität oder Wartezeit) und Sortieren (nach Wartezeit – Standard –, Priorität, Datum, A–Z, zuletzt geändert oder erstellt) unabhängig voneinander – über die Symbole an der Überschrift oder per Rechtsklick',
     'Nach Person gruppiert: eine Aufgabe unter einen Namen ziehen weist ihr diese Person zu (z. B. eine Aufgabe ohne Namen); nach Priorität gruppiert setzt Ziehen die Priorität',
