@@ -16,6 +16,7 @@
   --c-std:#0E9F84;   --c-std-s:#0B8570;
   --c-inbox:#D19A00; --c-inbox-s:#B08200;
   --c-list:#DB3B31;  --c-list-s:#BC2F26;
+  --c-lock:color-mix(in srgb, var(--c-list) 88%, var(--ink));   /* geschützte Aufgaben: Schloss etwas gedämpfter als die Listenfarbe */
   --c-smart:#6A3FE0; --c-smart-s:#5832C4;
 }
 @media (prefers-color-scheme: dark){
@@ -25,6 +26,7 @@
          --c-std:#22C3A5;   --c-std-s:#1BA88E;
          --c-inbox:#F2BE2C; --c-inbox-s:#D9A61A;
          --c-list:#EF5A50;  --c-list-s:#D6463C;
+         --c-lock:color-mix(in srgb, var(--c-list) 72%, var(--bg));
          --c-smart:#B394FF; --c-smart-s:#9A78F0; }
 }
 *{box-sizing:border-box}
@@ -1046,12 +1048,12 @@ body.presizing *{cursor:col-resize!important}
 
 .task.done .tcheck{background:transparent;border-color:var(--accent);color:var(--accent)}
 /* Geschützte Aufgabe (laufende Aufgabe): Kästchen als Vorhängeschloss in Ziegelrot – Priorität bleibt sichtbar, Abhaken gesperrt */
-.task.locked:not(.done) > .thead > .tcheck{position:relative;overflow:visible;cursor:default;color:var(--c-list)!important;border-color:var(--c-list)!important}
+.task.locked:not(.done) > .thead > .tcheck{position:relative;overflow:visible;cursor:default;color:var(--c-lock)!important;border-color:var(--c-lock)!important;border-width:1.15px}
 .task.locked:is(.p1,.p2,.p3):not(.done) > .thead > .tcheck{border-color:transparent!important}
-.task.locked:is(.p1,.p2,.p3):not(.done) > .thead > .tcheck::before{color:var(--c-list)!important;opacity:1!important}
+.task.locked:is(.p1,.p2,.p3):not(.done) > .thead > .tcheck::before{color:var(--c-lock)!important;opacity:1!important}
 .task.locked:not(.done) > .thead > .tcheck::after{content:"";position:absolute;left:50%;bottom:100%;width:7px;height:5px;transform:translateX(-50%);
-  border:1.3px solid var(--c-list);border-bottom:none;border-radius:4px 4px 0 0;pointer-events:none}
-.task.locked:not(.done) > .thead > .tcheck:hover{background:color-mix(in srgb, var(--c-list) 10%, transparent)}
+  border:1.15px solid var(--c-lock);border-bottom:none;border-radius:4px 4px 0 0;pointer-events:none}
+.task.locked:not(.done) > .thead > .tcheck:hover{background:color-mix(in srgb, var(--c-lock) 10%, transparent)}
 .task.done .tcheck svg{opacity:1}
 .tlabel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:none;background:transparent;color:var(--ink);
         font-size:14px;text-align:left;padding:5px 0;cursor:pointer}
