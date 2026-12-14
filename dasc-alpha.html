@@ -77,6 +77,8 @@ button.sechead:hover{color:var(--ink)}
 .empty{font-size:12px;color:var(--muted)}
 .chip.multi{display:inline-flex;align-items:center;gap:5px}
 .chip.multi svg{width:12px;height:12px;flex:0 0 12px;color:var(--muted)}
+.chip.fdoc{max-width:220px;cursor:grab}.chip.fdoc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsize{font-size:11px;color:var(--muted);flex-shrink:0;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
 /* Texte in den Einstellungen: mehrzeilig, wächst mit dem Inhalt */
 .row textarea.tval{flex:1;min-width:0;min-height:30px;max-height:320px;field-sizing:content;resize:vertical;border:1px solid var(--line);border-radius:6px;
   padding:5px 8px;background:var(--bg);color:inherit;font:inherit;font-size:13px;line-height:1.45;overflow-y:auto}
@@ -634,7 +636,7 @@ body.nresizing *{cursor:col-resize!important}
 .tltop{display:flex;align-items:baseline;gap:6px}
 .tltot{white-space:nowrap;display:inline-flex;align-items:baseline;gap:4px;border:0;background:none;color:inherit;font:inherit;padding:2px 4px;margin:0 -4px;border-radius:5px;cursor:pointer;min-width:0}
 .tltot:hover{background:color-mix(in srgb, var(--ink) 8%, transparent)}
-.tltot{flex:0 1 auto;overflow:hidden}.tltotv{min-width:0;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:baseline}.tldetchev{flex-shrink:0}.tlday{flex-shrink:0}
+.tltot{flex:0 1 auto;overflow:hidden;min-width:0}.tltotv{flex-shrink:0;display:inline-flex;align-items:baseline}.tltl{display:flex;flex-wrap:wrap;gap:2px;min-width:0}.tltools > .tlcopy{margin-left:auto;flex-shrink:0}.tldetchev{flex-shrink:0}.tlday{flex-shrink:0}
 .tl.win .tltot{cursor:default}.tl.win .tltot:hover{background:none}
 .tltot b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .tl.win .tltot b{font-size:19px;font-weight:700}
@@ -655,13 +657,24 @@ body.nresizing *{cursor:col-resize!important}
 .tlnav svg{width:13px;height:13px}
 .tlbar{height:4px;border-radius:3px;background:color-mix(in srgb, var(--ink) 12%, transparent);margin:6px 0 5px;overflow:hidden}
 .tlbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
-.tlsub{color:var(--muted);font-size:11.5px;margin-top:6px}
+.tlsub{color:var(--muted);font-size:11.5px;margin-top:6px}.tlsub[hidden]{display:none}
 .tlweek{color:var(--muted);font-size:11.5px;margin-top:3px}.tlweek[hidden]{display:none}
 .tlweek b{font-weight:600;color:var(--ink)}.tlweek b.neg{color:#E5484D}
 .tlq{margin-left:5px;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
 .tlq.full{color:var(--accent);font-weight:600}
+.tlrest{margin-left:6px;color:var(--muted);font-size:11.5px;font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.tl.win .tlrest{font-size:13px}
+/* Quote als Linie über die ganze Breite, Prozent rechts daneben – Rest der Linie gut sichtbar */
+.tlprog{display:flex;align-items:center;gap:8px;margin:5px 0 2px}
+.tlbar2{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb, var(--ink) 20%, transparent);overflow:hidden}
+.tlbar2 i{display:block;height:100%;border-radius:2px;background:var(--ink);opacity:.85;transition:width .3s}
+.tlprog.ok .tlbar2 i{background:var(--accent);opacity:1}
+.tlprog .tlq{margin-left:0;flex-shrink:0;min-width:34px;text-align:right}
+.tl.win .tlbar2{height:6px;border-radius:3px}
+.tl .tlday{display:flex;justify-content:flex-end;margin:6px 0 0}
 .tlmini{align-self:center;display:inline-block;width:38px;height:3px;margin-left:5px;border-radius:2px;background:color-mix(in srgb, var(--ink) 14%, transparent);overflow:hidden;flex-shrink:0}
-.tlmini i{display:block;height:100%;background:var(--accent);border-radius:2px;opacity:.8}
+.tlmini i{display:block;height:100%;background:var(--ink);border-radius:2px;opacity:.75}   /* bis zur Mindestquote neutral (im Dunkelmodus weiß) – kein Rot, das zieht zu viel Aufmerksamkeit */
+.tlmini.ok i{background:var(--accent);opacity:.9}
 .tl.win .tlmini{width:80px;height:4px}
 .tlrows{max-height:210px;overflow-y:auto;overflow-x:hidden;margin:0 -2px;padding:0 2px}
 .tltools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px;margin:0 0 3px}
@@ -1424,6 +1437,16 @@ body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
 .fmtbar button:hover{background:var(--hover)}
 .fmtbar button:disabled{opacity:.35;cursor:default;background:transparent}
 .fmtbar button.on{background:color-mix(in srgb, var(--focus) 22%, transparent);color:var(--ink)}
+/* Aufklappbarer Block: beim Darüberfahren darunter die Wahl des Titels (Text, Überschrift 1–3) */
+.ftgwrap{position:relative;display:inline-flex}
+.ftgsub{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:6px;z-index:2}
+.ftgwrap:hover .ftgsub{display:block}
+.ftgin{display:flex;flex-direction:column;gap:1px;min-width:150px;padding:4px;border-radius:9px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);
+  background:color-mix(in srgb, var(--surface) var(--glass), transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.fmtbar .ftgin button{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%;height:28px;padding:0 8px;font-size:13px;text-align:left}
+.fmtbar .ftgin button:hover{background:var(--m-hov)}
+.fmtbar .ftgin button.on{background:var(--m-sel)}
+.ftgin b{display:inline-block;min-width:20px;font-size:11px;font-weight:700;color:var(--muted)}
 .fsep{width:1px;height:18px;background:var(--line);margin:0 3px}
 /* Fokus auf einer Aufgabenzeile: kein eckiger Rahmen um den Titel, die Markierung über die ganze Breite genügt */
 .task .tlabel:focus-visible{outline:none}
@@ -1802,6 +1825,13 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .scond input[type="date"]{color-scheme:dark light}
 .secbar > .sechead{flex:1;min-width:0}
 .secpop{opacity:.55}
+.tlcompact{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px 0 5px;margin-left:2px;font-size:10.5px!important;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.tlcompact[hidden]{display:none}
+.sec[data-sec="time"] > .secbar{container-type:inline-size}
+@container (max-width: 270px){ .tlcompact span{display:none} .tlcompact{padding:0 5px} }   /* schmale Leiste: nur das Symbol, Name bleibt ganz lesbar */
+.secbar:has(.tlcompact:not([hidden])) .sechead > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlcompact:hover,.tlcompact:focus-visible{color:var(--ink);border-color:color-mix(in srgb, var(--focus) 60%, var(--line));outline:none}
+.tlcompact svg{width:11px;height:11px}
 .secbar:hover .secpop,.secpop:focus-visible{opacity:1}
 .minwin{padding:10px 12px}
 .minwin .twtitle{font-size:13px;color:var(--muted)}
@@ -1943,7 +1973,7 @@ body.clsweep .cl textarea, body.clsweep .cl .clflow{caret-color:transparent}
   <button type="button" class="lsonly" data-fmt="outdent" title="Ausrücken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M11 10h9M11 14h9M4 19h16"/><path d="M8 9.5 5 12l3 2.5"/></svg></button>
   <button type="button" class="lsonly" data-fmt="indent" title="Einrücken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M11 10h9M11 14h9M4 19h16"/><path d="M5 9.5 8 12l-3 2.5"/></svg></button>
   <button type="button" data-fmt="quote" title="Zitat">❝</button>
-  <button type="button" data-fmt="toggle" title="Aufklappbarer Block – erste Zeile wird der Titel, der Rest der Inhalt (-> am Zeilenanfang, /auf)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5 8.5 9 5 11.5z" fill="currentColor"/><path d="M12 9h8M9 15h11M9 19h7"/></svg></button>
+  <span class="ftgwrap"><button type="button" data-fmt="toggle" title="Aufklappbarer Block – Titel bleibt, wie er formatiert ist (-> am Zeilenanfang, /auf); beim Darüberfahren: Titel als Text oder Überschrift"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5 8.5 9 5 11.5z" fill="currentColor"/><path d="M12 9h8M9 15h11M9 19h7"/></svg></button><span class="ftgsub" role="menu" aria-label="Aufklappbarer Block mit …"><span class="ftgin"><button type="button" role="menuitem" data-fmt="toggle-p"><b>T</b>Text</button><button type="button" role="menuitem" data-fmt="toggle-h1"><b>H1</b>Überschrift 1</button><button type="button" role="menuitem" data-fmt="toggle-h2"><b>H2</b>Überschrift 2</button><button type="button" role="menuitem" data-fmt="toggle-h3"><b>H3</b>Überschrift 3</button></span></span></span>
   <button type="button" data-fmt="table" title="Tabelle einfügen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></svg></button>
   <button type="button" class="fnr" data-fmt="link" title="Link (Strg+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
   <span class="fsep fnr"></span>
@@ -1989,6 +2019,7 @@ const DEFAULTS = {
     { id: uid(), name: 'Weiß',      hex: '#FFFFFF' }
   ],
   graphics: [ { id: uid(), name: 'Logo', files: [] } ],
+  docs: [],
   texts: [
     { id: uid(), name: 'Website', entries: [{ id: uid(), label: '', value: 'https://www.beispiel.de' }] },
     { id: uid(), name: 'E-Mail',  entries: [{ id: uid(), label: 'Ich', value: 'vorname.nachname@beispiel.de' }] },
@@ -1998,6 +2029,7 @@ const DEFAULTS = {
 
 /* ---------- Speicher ---------- */
 function migrate(obj) {
+  obj.docs = Array.isArray(obj.docs) ? obj.docs.filter((d) => d && d.id && typeof d.data === 'string') : [];   // Dateien in der Palette (Dezember 2026)
   obj.texts = (obj.texts || []).map((t) => t.entries ? t
     : { id: t.id || uid(), name: t.label || 'Text', entries: [{ id: uid(), label: '', value: t.value || '' }] });
   delete obj.orientation; delete obj.tab;
@@ -3198,7 +3230,7 @@ const timerShown = () => data.timerShow !== false;
 const dockKeys = () => data.layout.filter((k) => k !== 'tasks' && (k !== 'timer' || timerShown()) && (k !== 'palette' || palShown()) && (k !== 'time' || data.timeShow === true) && (k !== 'abs' || absShown()));
 const SEC_LABEL = { timer: 'Timer', palette: 'Palette', time: 'Zeiterfassung', abs: 'Abwesenheit' }, SEC_ICON = () => ({ timer: I.clock, palette: I.paint, time: I.timelog, abs: I.absence });
 function navDockHtml() {
-  const sec = (k, label) => `<section class="sec${k === 'timer' ? ' timersec' : ''}" data-sec="${k}"><div class="secbar">${secToggle(k, `<span class="secic">${SEC_ICON()[k]}</span>${label}`)}<button class="nbtn secpop" data-act="popSec" data-sec="${k}" title="${label} in eigenem Fenster öffnen" aria-label="${label} in eigenem Fenster öffnen">${I.pop}</button></div>`
+  const sec = (k, label) => `<section class="sec${k === 'timer' ? ' timersec' : ''}" data-sec="${k}"><div class="secbar">${secToggle(k, `<span class="secic">${SEC_ICON()[k]}</span>${label}`)}${k === 'time' ? `<button class="tlcompact" data-act="tlCompact"${tlDet0() || tlAll0() ? '' : ' hidden'} title="Kennzahlen und erfasste Einträge auf einmal zuklappen" aria-label="Zeiterfassung kompakt">${TL_SHRINK}<span>Kompakt</span></button>` : ''}<button class="nbtn secpop" data-act="popSec" data-sec="${k}" title="${label} in eigenem Fenster öffnen" aria-label="${label} in eigenem Fenster öffnen">${I.pop}</button></div>`
     + (coll(k) ? '' : k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : k === 'time' ? '<div class="secbody timebody"><div id="timelog"></div></div>' : k === 'abs' ? '<div class="secbody absbody"><div id="abslog"></div></div>' : '<div class="secbody"><div id="pal"></div></div>') + '</section>';
   return (navRail() ? '' : `<div class="dnavdock">${dockKeys().map((k) => sec(k, SEC_LABEL[k])).join('')}</div>`)
     + `<div class="dnavdockr">${dockKeys().map((k) => `<button class="nav-it dockbtn${k === 'timer' && readTimer() ? ' run' : ''}" data-act="navDock" data-k="${k}" title="${SEC_LABEL[k]}" aria-haspopup="true"><span class="nic">${SEC_ICON()[k]}</span></button>`).join('')}</div>`;
@@ -3410,7 +3442,7 @@ function renderSections() {
   const sections = {
     timer: `<section class="sec timersec" data-sec="timer"><div class="secbar">${secToggle('timer', 'Timer')}<button class="nbtn secpop" data-act="popSec" data-sec="timer" title="Timer in eigenem Fenster öffnen" aria-label="Timer in eigenem Fenster öffnen">${I.pop}</button></div>${coll('timer') ? '' : '<div class="timerbody"><div id="timerbox"></div></div>'}</section>`,
     palette: `<section class="sec" data-sec="palette"><div class="secbar">${secToggle('palette', 'Palette')}<button class="nbtn secpop" data-act="popSec" data-sec="palette" title="Palette in eigenem Fenster öffnen" aria-label="Palette in eigenem Fenster öffnen">${I.pop}</button></div>${coll('palette') ? '' : '<div class="secbody"><div id="pal"></div></div>'}</section>`,
-    time: `<section class="sec" data-sec="time"><div class="secbar">${secToggle('time', 'Zeiterfassung')}<button class="nbtn secpop" data-act="popSec" data-sec="time" title="Zeiterfassung in eigenem Fenster öffnen" aria-label="Zeiterfassung in eigenem Fenster öffnen">${I.pop}</button></div>${coll('time') ? '' : '<div class="secbody timebody"><div id="timelog"></div></div>'}</section>`,
+    time: `<section class="sec" data-sec="time"><div class="secbar">${secToggle('time', 'Zeiterfassung')}<button class="tlcompact" data-act="tlCompact"${tlDet0() || tlAll0() ? '' : ' hidden'} title="Kennzahlen und erfasste Einträge auf einmal zuklappen" aria-label="Zeiterfassung kompakt">${TL_SHRINK}<span>Kompakt</span></button><button class="nbtn secpop" data-act="popSec" data-sec="time" title="Zeiterfassung in eigenem Fenster öffnen" aria-label="Zeiterfassung in eigenem Fenster öffnen">${I.pop}</button></div>${coll('time') ? '' : '<div class="secbody timebody"><div id="timelog"></div></div>'}</section>`,
     tasks: `<section class="sec tasksec" data-sec="tasks"><div class="secbar">
               <button class="sechead" data-act="toggleSec" data-sec="tasks" aria-expanded="${!coll('tasks')}"><span>Aufgaben<span class="secCount" id="taskCount">${openTasks || ''}</span></span></button>
               ${taskTools(true)}</div>
@@ -3844,6 +3876,9 @@ let timeDay = null, timeEdit = null;
 const TL_HIDE_KEY = 'dasc.time.hideDone';
 const tlHideDone = () => localStorage.getItem(TL_HIDE_KEY) === '1';   // Übertragene: standardmäßig sichtbar, auf Wunsch ausgeblendet (je Gerät)   // angezeigter Tag (null = heute), Übertragene zeigen, offene Bearbeitung { id, f }
 const TL_DET_KEY = 'dasc.time.details', TL_ALL_KEY = 'dasc.time.all';
+const tlDet0 = () => localStorage.getItem(TL_DET_KEY) === '1', tlAll0 = () => localStorage.getItem(TL_ALL_KEY) === '1';   // gewählt (ohne eigenes Fenster)
+const TL_SHRINK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
+function tlCompactPaint() { document.querySelectorAll('[data-act="tlCompact"]').forEach((b) => { b.hidden = !(tlDet0() || tlAll0()); }); }
 const tlDet = () => isTimeWin || localStorage.getItem(TL_DET_KEY) === '1';   // Kennzahlen (Soll, Urlaub, Feierabend, Konto): standardmäßig zugeklappt, im eigenen Fenster immer offen
 const tlAll = () => isTimeWin || localStorage.getItem(TL_ALL_KEY) === '1';   // heute nur die laufende bzw. letzte Tätigkeit – alle erst zum Übertragen
 const tDayCur = () => timeDay || todayStr();
@@ -3904,14 +3939,16 @@ function renderTimeLog0(force) {
   const tools = (hidN ? `<button class="tlmore" data-tlall title="Alle Einträge des Tages zeigen – z. B. zum Übertragen ins Zeiterfassungssystem">${I.eye}${hidN} erfasste einblenden${hidWarn ? '<span class="tldup">doppelt?</span>' : ''}</button>` : today && tlAll() && !isTimeWin && es.length > 1 ? `<button class="tlmore" data-tlall title="Nur die laufende bzw. letzte Tätigkeit zeigen">${I.eyeOff}Erfasste ausblenden</button>` : '')
     + (doneN && all ? `<button class="tlmore" data-tlshow title="${tlHideDone() ? 'Übertragene wieder einblenden' : 'Übertragene ausblenden – sie zählen weiter mit'}">${tlHideDone() ? I.eye : I.eyeOff}${tlHideDone() ? `${doneN} übertragene einblenden` : `Übertragene ausblenden (${doneN})`}</button>` : '');
   box.innerHTML = `<div class="tl${det ? ' det' : ''}${isTimeWin ? ' win' : ''}">
-    <div class="tlsum"><div class="tltop"><button class="tltot" ${isTimeWin ? 'tabindex="-1"' : 'data-tldet'} aria-expanded="${det}" title="${isTimeWin ? 'Heute erfasst' : det ? 'Soll, Urlaub, Feierabend und Konto ausblenden' : 'Soll, Urlaub, Feierabend und Konto zeigen'}"><span class="tltotv"></span>${isTimeWin ? '' : `<span class="tldetchev">${I.chev}</span>`}</button><span class="tlday"><button class="tlnav" data-tlday="-1" title="Tag davor" aria-label="Tag davor">${I.chevLeft}</button><span>${dayLab}</span><button class="tlnav" data-tlday="1" title="Tag danach" aria-label="Tag danach">${I.chevRight}</button>${es.length ? `<button class="tlnav tlcopy" data-tlcopyall title="Tag kopieren: alle Einträge als Tabelle (von, bis, Tätigkeit)" aria-label="Tag kopieren">${I.copy}</button>` : ''}</span></div>
+    <div class="tlsum"><div class="tltop"><button class="tltot" ${isTimeWin ? 'tabindex="-1"' : 'data-tldet'} aria-expanded="${det}" title="${isTimeWin ? 'Heute erfasst' : det ? 'Soll, Urlaub, Feierabend und Konto ausblenden' : 'Soll, Urlaub, Feierabend und Konto zeigen'}"><span class="tltotv"></span><span class="tlrest"></span>${isTimeWin ? '' : `<span class="tldetchev">${I.chev}</span>`}</button></div>
+      ${dayTarget(day) ? `<div class="tlprog"><span class="tlbar2"><i></i></span><span class="tlq"></span></div>` : ''}
+      ${det || !today ? `<div class="tlday"><button class="tlnav" data-tlday="-1" title="Tag davor" aria-label="Tag davor">${I.chevLeft}</button><span title="Klick: zurück zu heute">${dayLab}</span><button class="tlnav" data-tlday="1" title="Tag danach" aria-label="Tag danach">${I.chevRight}</button></div>` : ''}
       ${!det ? '' : isWorkday(day) ? `<span class="tlabs" role="group" aria-label="Abwesenheit">${[['vac', 1, 'Urlaub', 'Ganzer Tag Urlaub – zählt als voller Arbeitstag (100 %)'], ['half', 0.5, '½ Urlaub', 'Halber Tag Urlaub – die Hälfte der Sollzeit wird gutgeschrieben'], ['sick', 'sick', 'Krank', 'Krank – zählt als voller Arbeitstag (100 %)']].map(([k, v, l, tip]) => `<button class="tlvac${dayAbs(day) === k ? ' on' : ''} ab-${k}" data-tlvac="${v}" aria-pressed="${dayAbs(day) === k}" title="${tip} · nochmal klicken nimmt es wieder weg">${l}</button>`).join('')}</span>` : ''}
       ${det ? `<div class="tlsub"></div><div class="tlweek"></div><button class="tlacc" ${isTimeWin ? 'hidden' : 'data-act="popSec" data-sec="time"'} title="Übersicht mit allen Tagen, Quote und Stundenkonto im eigenen Fenster"></button>` : ''}</div>
-    ${tools ? `<div class="tltools">${tools}</div>` : ''}
+    ${tools || es.length ? `<div class="tltools"><span class="tltl">${tools}</span>${es.length ? `<button class="tlnav tlcopy" data-tlcopyall title="Tag kopieren: alle Einträge als Tabelle (von, bis, Tätigkeit)" aria-label="Tag kopieren">${I.copy}</button>` : ''}</div>` : ''}
     <div class="tlrows">${rows || (doneN || today ? '' : '<p class="tlempty">An diesem Tag nichts erfasst.</p>')}</div>
     <div class="tlnew"><span class="tlplus" aria-hidden="true">${I.plus}</span><input class="tlin tltime" data-tln="from" value="${sf !== null ? tStr(sf) : ''}" placeholder="von" aria-label="Beginn" inputmode="numeric" data-auto="1"><span class="tldash">–</span><input class="tlin tltime" data-tln="to" placeholder="bis" aria-label="Ende (darf leer bleiben)" inputmode="numeric"><input class="tlin tltext" data-tln="text" placeholder="Tätigkeit … Enter" aria-label="Tätigkeit" title="Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter"></div>
   </div>`;
-  paintTimeSum();
+  paintTimeSum(); tlCompactPaint();
   const fi = timeEdit && box.querySelector('[data-tle]'); if (fi) { fi.setSelectionRange(0, fi.value.length); fi.focus(); }   // erst markieren, dann fokussieren – select() holte sonst den Fokus aus dem großen Textfeld zurück
 }
 const decHs = (m) => (Math.round(m / 60 * 100) / 100).toLocaleString('de-DE', { maximumFractionDigits: 2 });   // 90 min → 1,5
@@ -3929,11 +3966,23 @@ function paintTimeSum0() {
   const run = today && dayEntries(list, day).some((e) => !e.to);
   // Kopfzeile: Stunden als Dezimalzahl, dazu die Erfassungsquote des Tages mit kleinem Balken (statt „von 6:24 h“)
   const q = tgt ? Math.floor(tot / tgt * 100) : null;
-  const t = box.querySelector('.tltotv'); if (t) t.innerHTML = `<b>${decHs(tot)} h</b>${q !== null ? `<span class="tlq${q >= 100 ? ' full' : ''}">${q} %</span><span class="tlmini${q >= 100 ? ' full' : ''}" aria-hidden="true"><i style="width:${Math.min(100, q)}%"></i></span>` : `<span>· ${esc(offLabel(day) || 'Wochenende')}</span>`}`;
+  const t = box.querySelector('.tltotv'); if (t) t.innerHTML = `<b>${decHs(tot)} h</b>`;
+  // daneben: wie lange noch und bis wann (heute) – darunter die Quote als Balken über die ganze Breite
+  const rs = box.querySelector('.tlrest');
+  if (rs) rs.textContent = !tgt ? (q === null ? '· ' + (offLabel(day) || 'Wochenende') : '') : !today ? (rest > 0 ? `· ${hm(rest)} h fehlen` : '· Soll erfüllt')
+    : wd && vac === 1 ? '· ' + (dayAbs(day) === 'sick' ? 'krank' : 'Urlaub') : rest > 0 ? `· noch ${hm(rest)} h bis ${tStr(tRound(nowMin() + rest))}` : rest < 0 ? `· +${hm(-rest)} h über Soll` : '· Soll erreicht';
+  const pg = box.querySelector('.tlprog');
+  if (pg && q !== null) {
+    const okq = q >= timeAcc().minQuote;
+    pg.classList.toggle('ok', okq); pg.title = `Erfassungsquote heute ${q} % · Mindestquote ${timeAcc().minQuote} % – ab da grün`;
+    pg.querySelector('i').style.width = Math.min(100, q) + '%';
+    const qq = pg.querySelector('.tlq'); qq.textContent = q + ' %'; qq.classList.toggle('full', q >= 100);
+  }
   const s = box.querySelector('.tlsub') || document.createElement('div');   // zugeklappt: Text landet im Tooltip der Summe
   if (s) s.textContent = wd && vac && xmasHalf(day) ? (dayAbs(day) === 'sick' ? 'Krank – halber Arbeitstag gedeckt' : '½ Urlaub – Tag frei (halber Arbeitstag)') : wd && dayAbs(day) === 'sick' ? 'Krank – zählt als voller Tag' : vac === 1 ? 'Urlaub – zählt als voller Tag' : !tgt ? (tot ? 'alles Plus' : '') : rest <= 0 ? `Soll erreicht${rest < 0 ? ` · ${hm(-rest)} h mehr` : ''}${vac ? ' · mit ½ Urlaub' : ''}`
     : today ? `noch ${hm(rest)} h · Feierabend ca. ${tStr(tRound(nowMin() + rest))} Uhr` : `${hm(rest)} h fehlen`;
   if (s && wd && dayAbsAuto(day)) { s.textContent += ' · Heiligabend/Silvester automatisch'; s.title = 'Gilt automatisch als ½ Urlaub – abschaltbar in den Einstellungen unter „Freie Tage“'; }
+  if (s.isConnected) s.hidden = !!rs && /^(noch |Feierabend|Soll )|h fehlen$/.test(s.textContent) && !/Urlaub|Krank/.test(s.textContent) && !dayAbsAuto(day);   // „noch … bis …“ steht schon oben – unten nur Abwesenheit und Hinweise
   const tb = box.querySelector('.tltot[data-tldet]'); if (tb) tb.title = (s.textContent ? s.textContent + '\n' : '') + (tlDet() ? 'Klick: Soll, Urlaub, Feierabend und Konto ausblenden' : 'Klick: Soll, Urlaub, Feierabend und Konto zeigen');
   const wk = box.querySelector('.tlweek');
   if (wk) {   // Woche bisher: Plus/Minus der Vortage dieser Woche – und wann heute Schluss wäre, wenn die Woche aufgehen soll
@@ -4628,7 +4677,8 @@ function renderPalette() {
   const ok = (t) => !query || matches(t);
   hits.palette = data.colors.filter((c) => ok(c.name + ' ' + c.hex)).length
     + data.graphics.filter((g) => ok(g.name + ' ' + g.files.map((f) => f.label).join(' '))).length
-    + data.texts.filter((t) => ok(t.name + ' ' + t.entries.map((e) => e.label + ' ' + e.value).join(' '))).length;
+    + data.texts.filter((t) => ok(t.name + ' ' + t.entries.map((e) => e.label + ' ' + e.value).join(' '))).length
+    + data.docs.filter((d) => ok(d.name)).length;
   if (coll('palette') && !isPalWin && !pal.closest('#navfly')) { pal.innerHTML = ''; pal.className = ''; return; }   // im eigenen Fenster und im Menü der schmalen Leiste immer sichtbar (zugeklappt gilt nur für den Bereich in der breiten Leiste)
   pal.className = 'pal';
   const colors = data.colors.map((c, i) => !ok(c.name + ' ' + c.hex) ? '' :
@@ -4648,8 +4698,10 @@ function renderPalette() {
     const tip = e ? prev + (t.entries.length > 1 ? `\n\n(Rechtsklick: ${t.entries.length} Einträge)` : multi ? '\n\n(Umschalt+Klick: formatiert kopieren)' : '') : 'Noch kein Eintrag';
     return `<button class="chip${multi ? ' multi' : ''}" data-kind="text" data-i="${i}" title="${esc(tip)}" aria-label="${esc(t.name)} kopieren">${multi ? I.list : ''}${multi ? `<span>${esc(t.name)}</span>` : esc(t.name)}</button>`;
   }).join('');
-  const rows = [colors, gfx, texts].filter(Boolean).map((r) => `<div class="prow">${r}</div>`).join('');
-  pal.innerHTML = rows || '<span class="empty">Noch leer. Über das Zahnrad Farben, Grafiken und Texte hinzufügen.</span>';
+  const docs = data.docs.map((d, i) => !ok(d.name) ? '' :
+    `<button class="chip multi fdoc" data-kind="doc" data-i="${i}" draggable="true" title="${esc(d.name)} · ${fmtSize(d.size)}\n${docIsText(d) ? 'Klick: Inhalt als Text kopieren' : docIsImg(d) ? 'Klick: als Bild kopieren' : 'Klick: Menü'} · Ziehen: als Datei nach Outlook, Teams oder in den Explorer · Rechtsklick: herunterladen" aria-label="Datei ${esc(d.name)}">${DOC_IC}<span>${esc(d.name)}</span></button>`).join('');
+  const rows = [colors, gfx, texts, docs].filter(Boolean).map((r) => `<div class="prow">${r}</div>`).join('');
+  pal.innerHTML = rows || '<span class="empty">Noch leer. Über das Zahnrad Farben, Grafiken, Texte und Dateien hinzufügen.</span>';
 }
 
 /* ---------- Markdown (kleine, sichere Teilmenge) ---------- */
@@ -5460,13 +5512,13 @@ function applyState(json) {
   tasks.forEach((t) => dirtyTasks.add(t.id)); tasksRestructured(); saveTrash();
   // gerade bearbeitetes Feld merken und nach dem Neuzeichnen wieder fokussieren
   const a = document.activeElement, row = a && a.closest && a.closest('.task');
-  const info = row ? { id: row.dataset.id, cls: a.classList.contains('tasktitle') ? 'tasktitle' : a.classList.contains('cltitle') ? 'cltitle' : 'ned', cid: a.dataset.cid } : null;
+  const info = row ? { id: row.dataset.id, cls: a.classList.contains('tasktitle') ? 'tasktitle' : a.classList.contains('cltitle') ? 'cltitle' : a.classList.contains('clflow') ? 'clflow' : 'ned', cid: a.dataset.cid } : null;
   suppressCleanup = true; if (row && a.blur) a.blur();
   taskWinId ? renderTaskWindow() : renderTasks();
   setTimeout(() => { suppressCleanup = false; }, 60);
   if (info) {
     const el = taskEl(info.id);
-    const f = info.cls === 'cltitle' ? el?.querySelector(`.cltitle[data-cid="${info.cid}"]`) : el?.querySelector(info.cls === 'tasktitle' ? '.tasktitle' : '.ned');
+    const f = info.cls === 'cltitle' || info.cls === 'clflow' ? (el?.querySelector(`.clflow[data-cid="${info.cid}"]`) || el?.querySelector(`.cltitle[data-cid="${info.cid}"]`)) : el?.querySelector(info.cls === 'tasktitle' ? '.tasktitle' : '.ned');
     if (f) focusEnd(f);
   }
 }
@@ -5638,7 +5690,7 @@ function slashPaint() {
 document.addEventListener('input', (e) => {
   const el = e.target;
   if (e.isComposing || e.inputType !== 'insertText' || (e.data !== '>' && e.data !== '-') || !el || !el.closest) return;
-  const field = el.closest('#qadd, .tasktitle, .cltitle, .ned'); if (!field || !app.contains(field) && !document.body.contains(field)) return;
+  const field = el.closest('#qadd, .tasktitle, .cltitle, .clafter, .clflow, .ned'); if (!field || !app.contains(field) && !document.body.contains(field)) return;
   if (el.matches && el.matches('input, textarea')) {
     const p = el.selectionStart; if (p !== el.selectionEnd || p < 3) return;
     const prev = el.value.slice(p - 3, p), arrow = prev === '-->' ? '→' : prev === '<--' ? '←' : null; if (!arrow) return;
@@ -6776,8 +6828,10 @@ const clBlank = (c, text) => !String(text ?? (c && c.title) ?? '').trim() && !(c
 const clLinked = (c) => !!(c && (c.ref || c.url));   // Punkt mit Verknüpfung: Aufgabe (ref) oder externer Link (url, label)
 const clUrlLabel = (c) => (c.label || '').trim() || String(c.url || '').replace(/^mailto:/, '').replace(/^https?:\/\//, '').replace(/[?#].*$/, '').replace(/\/$/, '');
 // Checklistenpunkt als Markdown bzw. HTML (Kopieren): externer Link als echter Link
-const clMd = (c) => (c.url ? [(c.title || '').trim(), `[${clUrlLabel(c).replace(/[\[\]]/g, '')}](${mdUrl(c.url)})`, (c.after || '').trim()].filter(Boolean).join(' ') : clText(c));
-const clHtmlText = (c) => (c.url ? [esc((c.title || '').trim()), `<a href="${esc(c.url)}">${esc(clUrlLabel(c))}</a>`, esc((c.after || '').trim())].filter(Boolean).join(' ') : esc(clText(c)));
+const clNl = (s, ind = '  ') => String(s).replace(/\n/g, '\n' + ind);   // mehrzeiliger Punkt: Folgezeilen eingerückt (Markdown-Fortsetzung)
+const clMd = (c) => clNl(clMd0(c));
+const clMd0 = (c) => (c.url ? [(c.title || '').trim(), `[${clUrlLabel(c).replace(/[\[\]]/g, '')}](${mdUrl(c.url)})`, (c.after || '').trim()].filter(Boolean).join(' ') : clText(c));
+const clHtmlText = (c) => (c.url ? [esc((c.title || '').trim()), `<a href="${esc(c.url)}">${esc(clUrlLabel(c))}</a>`, esc((c.after || '').trim())].filter(Boolean).join(' ') : esc(clText(c))).replace(/\n/g, '<br>');
 // Text eines Punkts: Text davor, verknüpfte Aufgabe, Text dahinter
 const clText = (c) => [(c.title || '').trim(), c.url ? clUrlLabel(c) : '', c.ref ? (() => { let r = null; try { r = getTask(c.ref); } catch (e) {} return '→ ' + (r ? labelOf(r) || 'Ohne Titel' : 'Aufgabe'); })() : '', clLinked(c) ? (c.after || '').trim() : ''].filter(Boolean).join(' ');
 
@@ -7600,7 +7654,7 @@ function clCancel(t, c) {
   if (reopen) subFollow(items, false);
   else { const subs = items.map((x) => clSub(x) && getTask(x.ref)).filter((x) => x && !x.head && (!x.done || !x.canceled)); if (subs.length) cancelTasks(subs); }
   if (t.hideDone) ids.forEach((cid) => { if (!reopen) clKeep.add(t.id + '|' + cid); else clKeep.delete(t.id + '|' + cid); });
-  const a = document.activeElement, cid = a && a.classList && a.classList.contains('cltitle') ? a.dataset.cid : null;
+  const a = document.activeElement, cid = a && a.classList && (a.classList.contains('cltitle') || a.classList.contains('clflow')) ? a.dataset.cid : null;
   redrawChecklist(t);
   if (cid) clFocus(t.id, cid);
   flash(reopen ? (items.length > 1 ? `${items.length} Punkte wieder offen` : 'Punkt wieder offen') : (items.length > 1 ? `${items.length} Punkte abgebrochen` : 'Punkt abgebrochen'));
@@ -7804,7 +7858,7 @@ function checklistToNotes(ed, xAbs) {
 /* Rücktaste/Entf bei mehreren markierten Checklistenpunkten: alle löschen */
 document.addEventListener('keydown', (e) => {
   if ((e.key !== 'Backspace' && e.key !== 'Delete') || e.ctrlKey || e.metaKey || e.altKey || clSel.ids.size < 2) return;
-  const a = document.activeElement; if (!a || !a.classList.contains('cltitle') || a.dataset.tid !== clSel.tid || !clSel.ids.has(a.dataset.cid)) return;
+  const a = document.activeElement; if (!a || !(a.classList.contains('cltitle') || a.classList.contains('clflow')) || a.dataset.tid !== clSel.tid || !clSel.ids.has(a.dataset.cid)) return;
   const t = getTask(clSel.tid); if (!t) return;
   e.preventDefault(); e.stopPropagation();
   recordUndo('op');
@@ -7820,7 +7874,7 @@ document.addEventListener('keydown', (e) => {
 /* Strg+C bei mehreren markierten Checklistenpunkten: alle als Checkliste kopieren */
 document.addEventListener('keydown', (e) => {
   if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'c' || clSel.ids.size < 2) return;
-  const a = document.activeElement; if (!a || !a.classList.contains('cltitle') || a.selectionStart !== a.selectionEnd) return;
+  const a = document.activeElement; if (!a || !(a.classList.contains('cltitle') ? a.selectionStart === a.selectionEnd : a.classList.contains('clflow') && getSelection().isCollapsed)) return;
   const t = getTask(clSel.tid); if (!t) return;
   e.preventDefault();
   const items = t.checklist.filter((c) => clSel.ids.has(c.id));
@@ -7962,6 +8016,11 @@ function closeAndSelect(id) {
 function clKeydown(e) {
   const inp = e.target, t = getTask(inp.dataset.tid); if (!t) return;
   const cl = t.checklist, idx = cl.findIndex((c) => c.id === inp.dataset.cid);
+  if (e.key === 'Enter' && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {   // Alt+Enter: Zeilenumbruch im Punkt
+    e.preventDefault(); e.stopPropagation();
+    if (cl[idx] && !cl[idx].head) document.execCommand('insertText', false, '\n');
+    return;
+  }
   if (e.key === 'Enter') {
     e.preventDefault();
     if (clBlank(cl[idx], inp.value)) { inp.blur(); return; }
@@ -8679,6 +8738,7 @@ function placeFmt() {
     if (['p', 'h1', 'h2', 'h3'].includes(f)) on = tag === f;
     else if (f === 'quote') on = tag === 'blockquote';
     else if (f === 'toggle') on = isTgT(block);
+    else if (f.startsWith('toggle-')) on = isTgT(block) && tag === f.slice(7);
     else if (f === 'ul') on = tag === 'ul'; else if (f === 'ol') on = tag === 'ol';
     else if (f !== 'link') { try { on = document.queryCommandState(f); } catch (e) {} }
     b.classList.toggle('on', on);
@@ -8690,6 +8750,7 @@ fmtbar.addEventListener('mousedown', (e) => e.preventDefault());   // Markierung
 function applyFmt(ed, f) {
   ed.focus();
   if (f === 'toggle') { recordUndo('notes:' + ed.dataset.id); hideFmt(); tgMake(ed, ''); return; }
+  if (f.startsWith('toggle-')) { recordUndo('notes:' + ed.dataset.id); hideFmt(); tgMake(ed, f.slice(7)); return; }   // Block mit Titel als Text bzw. Überschrift 1–3 (nochmal dieselbe Wahl hebt ihn auf)
   if (['p', 'h1', 'h2', 'h3', 'quote'].includes(f)) {
     const block = caretBlock(ed), cur = block && block.nodeType === 1 ? block.tagName.toLowerCase() : '';
     const tag = f === 'quote' ? 'blockquote' : f;
@@ -8759,6 +8820,7 @@ document.addEventListener('keydown', (e) => {
     id = row.dataset.id;
     if (a.classList.contains('tasktitle')) focus = { focus: 'title', pos: a.selectionStart };
     else if (a.classList.contains('cltitle')) focus = { focus: 'cl', cid: a.dataset.cid, pos: a.selectionStart };
+    else if (a.classList.contains('clflow')) focus = { focus: 'cl', cid: a.dataset.cid };
     else if (a.classList.contains('ned')) focus = { focus: 'notes', pos: a.tagName === 'TEXTAREA' ? a.selectionStart : caretOffsetIn(a) };
   } else if (selectedTasks.size) id = [...selectedTasks][0];
   else if (row) id = row.dataset.id;
@@ -8920,7 +8982,7 @@ function toggleModeOf(id) {
 const lastCaret = {};
 document.addEventListener('focusout', (e) => {
   const t = e.target, task = t && t.closest && t.closest('.task'); if (!task) return;
-  const ned = t.closest('.ned');
+  const ned = t.closest('.ned, .clflow');
   if (ned && ned.tagName !== 'TEXTAREA') { const sel = getSelection(); if (sel.rangeCount && ned.contains(sel.anchorNode)) lastCaret[task.dataset.id] = { el: ned, range: sel.getRangeAt(0).cloneRange() }; return; }
   if (t.matches('input, textarea')) lastCaret[task.dataset.id] = { el: t, cid: t.dataset.cid, cls: t.classList.contains('ned') ? 'ned' : t.classList.contains('cltitle') ? 'cltitle' : '', a: t.selectionStart, b: t.selectionEnd };
 }, true);
@@ -8939,7 +9001,7 @@ function insertStamp(id, fmt) {
   const el = taskEl(id); if (!el) return;
   const a = document.activeElement;
   // dort einfügen, wo der Cursor steht oder zuletzt stand (Titel, Notizen, Checkliste), sonst am Ende der Notizen
-  if (!(a && el.contains(a) && (a.matches('input, textarea') || a.closest('.ned'))) && !restoreCaret(id, el)) {
+  if (!(a && el.contains(a) && (a.matches('input, textarea') || a.closest('.ned, .clflow'))) && !restoreCaret(id, el)) {
     const ed = el.querySelector('.ned'); if (!ed) return; focusEnd(ed);
     // am Ende der Notizen: Zeitstempel in eine neue Zeile setzen
     const t = getTask(id);
@@ -10093,12 +10155,12 @@ document.addEventListener('keydown', (e) => {
   if (!isK && !isT) return;
   const a = document.activeElement;
   // in Notizen gilt Strg+K weiter für Links, in Eingabefeldern außerhalb der Aufgaben nichts abfangen
-  if (isK && a && a.classList?.contains('cltitle')) {   // in der Checkliste: Punkt (bzw. markierte Punkte) erledigen
+  if (isK && a && (a.classList?.contains('cltitle') || a.classList?.contains('clflow'))) {   // in der Checkliste: Punkt (bzw. markierte Punkte) erledigen – auch mit Verknüpfung
     e.preventDefault(); e.stopPropagation();
     a.closest('.clitem')?.querySelector('.clcheck')?.click(); a.focus(); return;
   }
   const inCard = a && a.closest?.('.task.open');
-  if (a && !(isT && inCard) && (a.closest?.('.ned') || a.classList?.contains('cltitle') || a.id === 'q' || a.id === 'qadd' || a.classList?.contains('tmin') || linkbox.contains(a))) return;
+  if (a && !(isT && inCard) && (a.closest?.('.ned') || a.classList?.contains('cltitle') || a.classList?.contains('clflow') || a.id === 'q' || a.id === 'qadd' || a.classList?.contains('tmin') || linkbox.contains(a))) return;
   const list = isT && inCard ? [getTask(inCard.dataset.id)].filter(Boolean) : targetTasks(); if (!list.length) return;
   e.preventDefault(); e.stopPropagation();
   if (isK) {
@@ -11461,9 +11523,49 @@ async function doPaletteHtml(v) {
     flash('Formatiert kopiert: ' + txtFirst(v, 40));
   } catch (e) { flash((await copyText(plain)) ? 'Kopiert (ohne Formatierung): ' + txtFirst(v, 40) : 'Kopieren fehlgeschlagen'); }
 }
+/* ---------- Dateien in der Palette ----------
+   Der Browser kann keine Datei als Datei in die Zwischenablage legen. Deshalb: Textdateien (Markdown, TXT, CSV …) kopiert ein Klick
+   als Inhalt, Bilder als Bild; als Datei geht es per Ziehen (Outlook, Teams, Explorer, Desktop) oder Herunterladen. */
+const DOC_IC = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+const DOC_MAX = 1.5 * 1024 * 1024;   // der Browser-Speicher ist klein (rund 5 MB für alles)
+const docExt = (d) => (/\.([a-z0-9]{1,8})$/i.exec(d.name || '') || [, ''])[1].toLowerCase();
+const docIsText = (d) => /^text\//.test(d.type || '') || /json|xml|javascript|yaml|csv|markdown/.test(d.type || '') || ['md', 'markdown', 'txt', 'csv', 'tsv', 'json', 'xml', 'html', 'htm', 'yml', 'yaml', 'log', 'ini', 'ics', 'vcf', 'css', 'js', 'ps1', 'sql', 'svg'].includes(docExt(d));
+const docIsImg = (d) => /^image\/(png|jpeg|webp|gif)$/.test(d.type || '');
+const fmtSize = (n) => (n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round((n || 0) / 1024)) + ' KB');
+function docBlob(d) { return dataUrlToBlob(d.data); }
+async function docText(d) { return await docBlob(d).text(); }
+function docDownload(d) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(docBlob(d)); a.download = d.name || 'Datei'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  flash('Heruntergeladen: ' + d.name);
+}
+async function doDoc(d, how) {
+  if (how === 'download') return docDownload(d);
+  if (how !== 'file' && docIsText(d)) return flash((await copyText(await docText(d))) ? `Inhalt kopiert: ${d.name}` : 'Kopieren fehlgeschlagen');
+  if (docIsImg(d)) return flash((await copyFile({ type: d.type, data: d.data })) ? `Als Bild kopiert: ${d.name}` : 'Kopieren fehlgeschlagen');
+  flash('Als Datei geht es per Ziehen (z. B. in eine Mail) oder per Rechtsklick → Herunterladen', 3600);
+}
+document.addEventListener('dragstart', (e) => {   // Datei aus der Palette ziehen = echte Datei (Edge/Chrome: „DownloadURL“)
+  const b = e.target && e.target.closest && e.target.closest('.pal button[data-kind="doc"]'); if (!b || !e.dataTransfer) return;
+  const d = data.docs[+b.dataset.i]; if (!d) return;
+  e.dataTransfer.effectAllowed = 'copy';
+  // Datenadresse statt blob: – eine blob-Adresse aus einer lokalen Datei (file://) gehört zu keinem Ursprung, die Datenadresse lädt Edge immer
+  e.dataTransfer.setData('DownloadURL', `${(d.type || 'application/octet-stream').replace(/:/g, '')}:${String(d.name || 'Datei').replace(/:/g, '_')}:${d.data}`);
+});
 async function doFile(f) { flash((await copyFile(f)) ? 'Kopiert: ' + f.label : 'Kopieren fehlgeschlagen'); }
 
 function paletteMenu(kind, i, x, y) {
+  if (kind === 'doc') {
+    const d = data.docs[i]; if (!d) return;
+    const mi = (ic, text, extra = '') => `<span class="micon">${ic}</span>${text}${extra}`;
+    return showMenu(x, y, `${d.name} · ${fmtSize(d.size)}`, [
+      ...(docIsText(d) ? [{ label: mi(I.copy, 'Inhalt als Text kopieren', '<span class="mhint">z. B. Markdown</span>'), run: () => doDoc(d) }] : []),
+      ...(docIsImg(d) ? [{ label: mi(I.copy, 'Als Bild kopieren'), run: () => doDoc(d) }] : []),
+      { label: mi(I.mdexp, 'Herunterladen'), run: () => doDoc(d, 'download') },
+      { sep: true },
+      { label: mi(DOC_IC, 'Als Datei: aus der Palette ziehen', '<span class="mhint">Outlook, Teams, Explorer</span>'), disabled: true },
+      { label: mi(I.paint, 'Dateien verwalten …'), run: openSettings }
+    ]);
+  }
   if (kind === 'color') {
     const c = data.colors[i]; const [r, g, b] = rgb(c.hex);
     showMenu(x, y, c.name, [
@@ -11814,8 +11916,8 @@ function openSettings() {
 app.addEventListener('mousedown', (e) => {
   if (editing()) return;
   const row = e.target.closest('.task');
-  const ci = e.target.closest('.cltitle'), act0 = document.activeElement;
-  if (ci && e.shiftKey && act0 && act0.classList.contains('cltitle') && act0.dataset.tid === ci.dataset.tid) {
+  const ci = e.target.closest('.cltitle, .clflow'), act0 = document.activeElement;
+  if (ci && e.shiftKey && act0 && (act0.classList.contains('cltitle') || act0.classList.contains('clflow')) && act0.dataset.tid === ci.dataset.tid) {
     e.preventDefault();
     const t = getTask(ci.dataset.tid), order = t ? t.checklist.map((c) => c.id) : [];
     const from = clSel.tid === ci.dataset.tid && clSel.anchor && order.includes(clSel.anchor) ? clSel.anchor : act0.dataset.cid;
@@ -11857,7 +11959,7 @@ function flowParts(fl) {
   const chip = fl.querySelector('.clref'); if (!chip) return null;
   const r1 = document.createRange(); r1.setStart(fl, 0); r1.setEndBefore(chip);
   const r2 = document.createRange(); r2.setStartAfter(chip); r2.setEnd(fl, fl.childNodes.length);
-  const clean = (x) => x.replace(/ /g, ' ').replace(/[\r\n]+/g, ' ');
+  const clean = (x) => x.replace(/ /g, ' ').replace(/\u200b/g, '').replace(/\r\n?/g, '\n');   // Zeilenumbrüche (Alt+Enter) bleiben
   return { title: clean(r1.toString()), after: clean(r2.toString()) };
 }
 function flowCaret(fl, part, off) {   // Cursor in den Text vor (title) bzw. hinter (after) der Pille an Stelle off
@@ -11876,7 +11978,7 @@ app.addEventListener('input', (e) => {
   recordUndo('cl:' + c.id);
   const p = flowParts(fl);
   if (!p) {   // Pille gelöscht: normaler Punkt mit dem Text
-    c.title = fl.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim(); delete c.ref; delete c.url; delete c.label; delete c.after;
+    c.title = fl.textContent.replace(/ /g, ' ').replace(/\u200b/g, '').replace(/[^\S\n]+/g, ' ').trim(); delete c.ref; delete c.url; delete c.label; delete c.after;
     touch(t); redrawChecklist(t); clFocus(t.id, c.id); return;
   }
   c.title = p.title.replace(/\s+$/, ''); const a = p.after.replace(/^\s+/, ''); if (a) c.after = a; else delete c.after;
@@ -11898,6 +12000,20 @@ function flowCaretRect() {
 app.addEventListener('keydown', (e) => {
   const fl = e.target.closest && e.target.closest('.clitem.cllnk .clflow'); if (!fl || e.target !== fl) return;
   const f = flowItem(fl); if (!f) return; const { t, c } = f, cl = t.checklist, idx = cl.indexOf(c);
+  if (e.key === 'Enter' && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {   // Alt+Enter: Zeilenumbruch – auch im Punkt mit Verknüpfung
+    e.preventDefault(); e.stopImmediatePropagation();
+    const sel = getSelection(); if (!sel.rangeCount || !fl.contains(sel.anchorNode)) return;
+    const r = sel.getRangeAt(0); if (fl.querySelector('.clref, .xlink')?.contains(r.startContainer)) return;
+    r.deleteContents();
+    const nl = document.createTextNode('\n'); r.insertNode(nl);
+    let nx = nl.nextSibling; while (nx && nx.nodeType === 3 && !nx.data) nx = nx.nextSibling;
+    const atEnd = !nx || (nx.nodeType === 1 && !nx.textContent && !nx.nextSibling);
+    const r2 = document.createRange(); r2.setStartAfter(nl); r2.collapse(true);
+    if (atEnd) { const z = document.createTextNode('\u200b'); r2.insertNode(z); r2.setStart(z, 1); r2.collapse(true); }   // leere letzte Zeile sichtbar machen
+    sel.removeAllRanges(); sel.addRange(r2);
+    fl.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertLineBreak' }));
+    return;
+  }
   if (e.key === 'Enter' && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopImmediatePropagation(); clAdd(t.id, c.id); return; }
   if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (clSel.ids.size) { clearClSel(); return; } closeAndSelect(t.id); return; }
   if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
@@ -12022,6 +12138,7 @@ app.addEventListener('click', (e) => {
       clearTaskSel(); selectedTasks.add(tid); lastSel = tid; lastSelKey = instKey(b.closest('.task')); selInst[tid] = lastSelKey; paintSel(); b.focus(); return;
     }
     case 'taskClose': return closeTask(tid);
+    case 'tlCompact': { try { localStorage.setItem(TL_DET_KEY, '0'); localStorage.setItem(TL_ALL_KEY, '0'); } catch (err) {} timeEdit = null; renderTimeLog(true); tlCompactPaint(); return; }
     case 'taskCheck': return toggleTask(tid, false, e.shiftKey && !getTask(tid)?.canceled);
     case 'taskPop': return popTask(tid);
     case 'taskStamp': return insertStamp(tid, stampDefault());
@@ -12117,6 +12234,7 @@ app.addEventListener('click', (e) => {
   if (b.dataset.kind === 'color') return doText(data.colors[i].hex);
   if (b.dataset.kind === 'text') { const t = data.texts[i]; return t.entries[0] ? (e.shiftKey ? doPaletteHtml(t.entries[0].value) : doPaletteText(t.entries[0].value)) : openSettings(); }
   if (b.dataset.kind === 'gfx') { const g = data.graphics[i]; return g.files[0] ? doFile(g.files[0]) : openSettings(); }
+  if (b.dataset.kind === 'doc') { const d = data.docs[i]; if (!d) return; if (!docIsText(d) && !docIsImg(d)) { const r = b.getBoundingClientRect(); return paletteMenu('doc', i, r.left, r.bottom + 4); } return doDoc(d); }
 });
 app.addEventListener('contextmenu', (e) => {
   if (editing()) return;
@@ -12147,7 +12265,9 @@ app.addEventListener('input', (e) => {
   if (el.classList.contains('cltitle')) {
     recordUndo('cl:' + el.dataset.cid);
     const t = getTask(el.dataset.tid), c = t?.checklist.find((x) => x.id === el.dataset.cid);
-    if (/\n/.test(el.value)) { const p0 = el.selectionStart; el.value = el.value.replace(/\r?\n/g, ' '); el.setSelectionRange(p0, p0); }
+    // Zeilenumbrüche (Alt+Enter, hineingezogener Text) bleiben – nur Windows-Zeilenenden vereinheitlichen
+    if (/\r/.test(el.value)) { const p0 = el.selectionStart; el.value = el.value.replace(/\r\n?/g, '\n'); el.setSelectionRange(p0, p0); }
+    if (c && c.head && /\n/.test(el.value)) { const p0 = el.selectionStart; el.value = el.value.replace(/\r?\n/g, ' '); el.setSelectionRange(p0, p0); }   // Überschrift bleibt einzeilig
     autosize(el);
     if (c && !c.head && /^#{1,3} /.test(el.value)) {
       c.head = true; delete c.done; c.title = el.value.replace(/^#{1,3} /, ''); touch(t); redrawChecklist(t); clFocus(t.id, c.id, true); return;
@@ -12233,15 +12353,20 @@ app.addEventListener('paste', (e) => {
   if (e.target.classList && e.target.classList.contains('cltitle')) {
     // mehrere Zeilen in die Checkliste einfügen: jede Zeile wird ein eigener Punkt
     const raw = e.clipboardData.getData('text/plain');
-    const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    if (lines.length < 2) return;
+    // eingerückte Zeile ohne Aufzählungszeichen direkt unter einem Punkt = Fortsetzung dieses Punkts (Zeilenumbruch, so kopiert DASC mehrzeilige Punkte)
+    const lines = [];
+    raw.split(/\r?\n/).forEach((l) => { if (!l.trim()) return; if (lines.length && /^(\s{2,}|\t)\S/.test(l) && !/^\s*([-*+•]|\d+[.)]|#{1,6})\s/.test(l)) lines[lines.length - 1] += '\n' + l.trim(); else lines.push(l.trim()); });
+    if (lines.length < 2) {
+      if (/[\r\n]/.test(raw) && lines.length === 1) { e.preventDefault(); document.execCommand('insertText', false, lines[0]); }   // eine Zeile (evtl. mehrzeiliger Punkt): Text ohne angehängtes Zeilenende
+      return;
+    }
     e.preventDefault();
     const inp = e.target, t = getTask(inp.dataset.tid); if (!t) return;
     recordUndo('op');
     const parse = (l) => { const hm = l.match(/^#{1,6}\s+(.*)$/); if (hm) return { title: hm[1], done: false, head: true };
-      const m = l.replace(/^([-*+•]|\d+[.)])\s+/, '').match(/^\[([ xX]?)\]\s*(.*)$/), x = m ? { title: m[2], done: /x/i.test(m[1]) } : { title: l.replace(/^([-*+•]|\d+[.)])\s+/, ''), done: false };
+      const m = l.replace(/^([-*+•]|\d+[.)])\s+/, '').match(/^\[([ xX]?)\]\s*([\s\S]*)$/), x = m ? { title: m[2], done: /x/i.test(m[1]) } : { title: l.replace(/^([-*+•]|\d+[.)])\s+/, ''), done: false };
       // Verweis auf eine Aufgabe (z. B. aus Alt+L mit mehreren markierten): der Punkt bekommt die Verknüpfung, Text davor und danach bleibt
-      const rm = x.title.match(/^(.*?)\[([^\]]*)\]\(task:([A-Za-z0-9_-]+)\)(.*)$/);
+      const rm = x.title.match(/^([\s\S]*?)\[([^\]]*)\]\(task:([A-Za-z0-9_-]+)\)([\s\S]*)$/);
       if (rm) { x.title = rm[1].trim(); x.ref = rm[3]; const a = rm[4].trim(); if (a) x.after = a; if (!x.title && !a) { const lx = getTask(rm[3]); if (lx) x.done = !!lx.done; } }
       return x; };
     const mk = (x) => ({ id: uid(), title: x.title, done: x.done, ...(x.head ? { head: true } : {}), ...(x.ref ? { ref: x.ref } : {}), ...(x.after ? { after: x.after } : {}) });
@@ -12525,7 +12650,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Sofort-Notiz mit Datum und Uhrzeit als Titel (Uhr-Knopf oder <kbd>Umschalt</kbd>+<kbd>N</kbd>), als Meeting-Notiz im eigenen Fenster mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
@@ -12668,7 +12793,7 @@ const FEATURES = [
     'Bei ausgeblendeten Erledigten bleiben frisch abgehakte Punkte stehen (nichts verrutscht beim Abhaken mehrerer); unter der Checkliste blendet „2 ausblenden“ sie mit einem Klick aus, spätestens beim Schließen der Aufgabe verschwinden sie',
     'Markierte Aufgabe: Leertaste legt darunter an, Entf löscht, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>M</kbd> verschiebt in eine Liste, <kbd>Strg</kbd>+<kbd>P</kbd> pinnt an, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>F</kbd> öffnet im eigenen Fenster',
     'Markierte Aufgaben mit <kbd>Strg</kbd>+<kbd>K</kbd> erledigen, mit <kbd>Strg</kbd>+<kbd>T</kbd> für heute vormerken (und wieder herausnehmen)']],
-  ['Notizen', ['Kopieren und Ausschneiden sauber: im Text bleibt eine Leerzeile eine (früher doppelt), HTML für Loop, Outlook und Teams ohne Farben und Schriften, Verweise auf Aufgaben als Name; in DASC eingefügt kommt alles 1:1 an (Absätze, Formatierung, Blöcke, Verweise)',
+  ['Notizen', ['Aufklappbarer Block aus markiertem Text (Formatierungsleiste): Klick übernimmt den Titel so, wie er formatiert ist; beim Darüberfahren erscheinen darunter Text, Überschrift 1, 2 und 3 – damit lässt sich die Titel-Formatierung gleich mit festlegen oder bei einem bestehenden Block ändern (aktuelle Wahl markiert, dieselbe Wahl nochmal hebt den Block auf)', 'Kopieren und Ausschneiden sauber: im Text bleibt eine Leerzeile eine (früher doppelt), HTML für Loop, Outlook und Teams ohne Farben und Schriften, Verweise auf Aufgaben als Name; in DASC eingefügt kommt alles 1:1 an (Absätze, Formatierung, Blöcke, Verweise)',
     'Markierten Text auf „Leer – Enter schreibt hinein“ eines aufklappbaren Blocks ziehen: die Fläche leuchtet grün, der Text wird Inhalt des Blocks – aus derselben Notiz verschoben, von außen (andere Aufgabe, Outlook, Loop) kopiert; Strg+Z macht es rückgängig', 'Schönansicht mit Formatierung beim Tippen oder Markdown-Quelltext (über „⋯“ in der Fußleiste)',
     'Schrägstrich-Befehle im Notizfeld: <kbd>/</kbd> am Zeilenanfang oder nach einem Leerzeichen öffnet ein Menü – Text, Überschrift 1–3, aufklappbarer Block (auch als Überschrift), Aufzählung, nummerierte Liste, Zitat, Trennlinie, Tabelle, Link, fett, kursiv, unterstrichen, durchgestrichen, Code und Zeitstempel; weitertippen filtert (<code>/h2</code>, <code>/auf</code> oder <code>/redu</code>, <code>/zitat</code>), <kbd>Enter</kbd> übernimmt, <kbd>Esc</kbd> schließt. Mitten im Wort (und/oder, Adressen) passiert nichts',
     'Tabellen: über die Formatierungsleiste, „⋯“ oder <code>/tabelle</code> – Größe im Raster wählen (auch mit den Pfeiltasten), rechts daneben Kopfzeile und Kopfspalte an- oder ausschalten (<kbd>Tab</kbd> wechselt dorthin, <kbd>Leertaste</kbd> schaltet); das Raster zeigt die Kopfzellen gleich hervorgehoben, <kbd>Enter</kbd> fügt ein. Die Wahl bleibt für das nächste Mal gemerkt',
@@ -12683,7 +12808,7 @@ const FEATURES = [
     'Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter – der Beginn ist vorgeschlagen (jetzt auf 15 Minuten gerundet bzw. das Ende des letzten Eintrags); eine laufende Tätigkeit endet, wenn die nächste beginnt',
     'Klick auf die Tätigkeit kopiert sie, Rechtsklick bearbeitet (dort auch Löschen), Klick auf „läuft“ trägt das Ende ein; Haken links = übertragen, zählt weiter mit, über der Liste ausblendbar',
     'Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten im 15-Minuten-Raster, der Vorschlag auf Höhe des Felds – Mausrad oder ↑/↓ dreht, Klick übernimmt und springt weiter',
-    'Oben schlank die erfasste Zeit als Dezimalzahl (1,5 h) mit der Erfassungsquote des Tages und kleinem Balken – ab 100 % grün hervorgehoben (Mausüber: „noch …“ und „Feierabend ca. …“); Klick darauf klappt Urlaub/½ Urlaub/Krank, Feierabend, „Woche bisher“ (Plus/Minus der Vortage dieser Woche und wann heute Schluss wäre, damit die Woche aufgeht) und Konto auf und zu (gemerkt je Gerät, im eigenen Fenster immer offen); Lücken, Überschneidungen und doppelte Einträge werden angezeigt; „Tag kopieren“ als Tabelle über das Symbol neben dem Tag',
+    'Oben schlank die erfasste Zeit als Dezimalzahl (5,4 h) und daneben, wie lange noch und bis wann (z. B. „noch 0:59 h bis 14:45“, später „+0:20 h über Soll“); darunter die Quote als Linie über die ganze Breite mit Prozent rechts – bis zur Mindestquote neutral (im Dunkelmodus weiß), ab da grün; Tageswechsel (‹ Heute ›) erst aufgeklappt oder an anderen Tagen, „Tag kopieren“ rechts neben „erfasste einblenden“; Klick auf die Summe klappt Urlaub/½ Urlaub/Krank, „Woche bisher“ (Plus/Minus der Vortage dieser Woche und wann heute Schluss wäre, damit die Woche aufgeht) und Konto auf und zu; „Kompakt“ neben der Überschrift klappt Kennzahlen und erfasste Einträge auf einmal zu (nur sichtbar, solange etwas aufgeklappt ist)',
     'Heute nur das Nötige: die laufende Tätigkeit (läuft nichts: die letzte als Anschluss) und die Eingabezeile – „n erfasste einblenden“ zeigt alle zum Übertragen, „Erfasste ausblenden“ wieder nur die aktuelle; andere Tage zeigen immer alles',
     'Tätigkeit schreiben: ein größeres Feld schwebt über der Zeile und bricht um – Enter speichert, Esc geht zurück, Klick daneben behält den Text (bzw. übernimmt die Bearbeitung)',
     'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %, feine Linie bei 100 %) und Stundenkonto ab einem eingetragenen Stand; Monate aufklappbar mit Kalenderwochen, Kacheln für KW, Monat, Quartal und Jahr, „Monat kopieren“ für die Excel-Liste',
@@ -12705,7 +12830,7 @@ const FEATURES = [
     '← auf einer Aufgabe ohne offene Checkliste springt zu ihrer Listenüberschrift',
     'Palette: Pfeiltasten laufen durch Farben, Grafiken und Texte; Enter zeigt alle Varianten (Pfeile wählen, Enter kopiert, Esc schließt – der Fokus bleibt in der Palette), Leertaste kopiert direkt wie ein Klick',
     'Gilt im Hauptfenster, im Companion und im Listenfenster; in einer geöffneten Aufgabe bleibt Tab wie gewohnt (Titel › Notizen › Checkliste)']],
-  ['Kopieren', ['Einzelne Aufgabe oder alle offenen Aufgaben komplett kopieren – formatiert für Word, Outlook, Teams und Loop',
+  ['Kopieren', ['Palette › Dateien (Einstellungen › Palette, höchstens 1,5 MB je Datei, in jeder Sicherung): Klick kopiert Textdateien wie Markdown als Inhalt und Bilder als Bild; als Datei per Ziehen aus der Palette in eine Mail, einen Teams-Chat oder einen Ordner oder per Rechtsklick → Herunterladen (eine Datei als Datei in die Zwischenablage legen kann der Browser nicht)', 'Einzelne Aufgabe oder alle offenen Aufgaben komplett kopieren – formatiert für Word, Outlook, Teams und Loop',
     'Als Markdown exportieren (über „⋯“ in der geöffneten Aufgabe oder Rechtsklick): Titel als Überschrift und die Notizen ohne Checkliste als .md-Datei, Speicherort im Dialog wählen – lesbar für Markdown-Apps und KI. Verweise auf andere Aufgaben werden zu [Titel], aufklappbare Blöcke bleiben &lt;details&gt;',
     'Markierte Aufgaben mit <kbd>Strg</kbd>+<kbd>C</kbd>',
     'Verweise zwischen Aufgaben: Rechtsklick „Link zur Aufgabe kopieren“ und in Notizen oder Checkliste einfügen; in der Checkliste sitzt die Verknüpfung wie ein Zeichen im Text (Text davor und dahinter, ← und → springen darüber), bei erledigtem Punkt ausgegraut; Rechtsklick auf die Verknüpfung: öffnen, eigenes Fenster, Link kopieren, entfernen; der Pfeil mit Zahl unten in der Aufgabe zeigt beim Darüberfahren, wo sie verlinkt ist (Einträge anklickbar), ein Klick heftet die Liste an', 'Palette: Farben, Logos und Texte per Klick in die Zwischenablage, Varianten per Rechtsklick',
@@ -12805,6 +12930,7 @@ function keysData() {
       [K('Rücktaste'), I.trash, 'Leeren Punkt löschen'],
       [K('`# ', '+', 'Text'), I.heading, 'Zwischenüberschrift (ohne Haken) – Rücktaste ganz vorne macht wieder einen Punkt daraus'],
       [K('Strg', '+', 'V'), I.copy, 'Mehrere Zeilen einfügen = mehrere Punkte (- [x] gilt als erledigt)'],
+      [K('Alt', '+', 'Enter'), I.notes, 'Zeilenumbruch im Checklistenpunkt'],
       [K('Umschalt', '+', '↑', '/', '↓'), I.updown, 'Weitere Punkte mitmarkieren – gemeinsam abhaken'],
       [K('Alt', '+', '↑', '/', '↓'), I.grip, 'Punkt oder markierte Gruppe verschieben'],
       [K('~Klick unter der Liste'), I.eye, 'Erledigte aus- oder einblenden']]],
@@ -13130,6 +13256,14 @@ function renderSettings() {
         <label class="addfile">+ Datei hinzufügen<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" multiple data-add="${i}"></label>
       </div>
     </div>`).join('');
+  const docs = data.docs.map((d, i) => `
+    <div class="row dnd">
+      ${handle(d.name)}
+      <span class="badge">${esc((docExt(d) || '?').toUpperCase())}</span>
+      <input type="text" value="${esc(d.name)}" data-f="docs.${i}.name" aria-label="Dateiname">
+      <span class="dsize">${fmtSize(d.size)}</span>
+      ${del('docs', i)}
+    </div>`).join('');
   const texts = data.texts.map((t, i) => `
     <div class="gfx dnd">
       <div class="row">${handle(t.name)}<input type="text" value="${esc(t.name)}" data-f="texts.${i}.name" aria-label="Name der Gruppe">${del('texts', i)}</div>
@@ -13145,7 +13279,7 @@ function renderSettings() {
       </div>
     </div>`).join('');
 
-  const LAYOUT_LABELS = { palette: 'Palette (Farben, Grafiken, Texte)', tasks: 'Aufgaben', timer: 'Timer (Countdown)', time: 'Zeiterfassung', abs: 'Abwesenheit (Urlaub, Krank)' };
+  const LAYOUT_LABELS = { palette: 'Palette (Farben, Grafiken, Texte, Dateien)', tasks: 'Aufgaben', timer: 'Timer (Countdown)', time: 'Zeiterfassung', abs: 'Abwesenheit (Urlaub, Krank)' };
   const LAY_SW = { timer: ['timerShow', timerShown()], time: ['timeShow', data.timeShow === true], abs: ['absShow', absShown()], palette: ['palShow', palShown()] };
   const layout = data.layout.map((k, i) => `
     <div class="row dnd layoutRow${LAY_SW[k] && !LAY_SW[k][1] ? ' off' : ''}">${handle(LAYOUT_LABELS[k])}<span>${LAYOUT_LABELS[k]}</span>${LAY_SW[k]
@@ -13219,12 +13353,14 @@ function renderSettings() {
       ${offList().length ? (() => { const past = offList().filter((x) => x.to < todayStr()), showPast = !!data.offShowPast, vis = offList().filter((x) => showPast || x.to >= todayStr());
         return (past.length ? `<div class="offpast"><button class="btn small" data-act="offPast" aria-expanded="${showPast}">${I.eye} ${showPast ? 'Vergangene ausblenden' : `Vergangene einblenden (${past.length})`}</button></div>` : '')
           + (vis.length ? `<div class="offlist">${vis.map((x) => `<div class="poffrow"><span class="pofflab">${esc(x.label || 'Frei')}</span>${offKindSel(`data-offkind="${x.id}"`, offKind(x))}<span class="poffd">${offRangeTxt(x)}${x.to < todayStr() ? ' · vorbei' : ''}</span><button class="nbtn" data-act="offDel" data-id="${x.id}" title="Eintrag entfernen" aria-label="Eintrag entfernen">${I.close}</button></div>`).join('')}</div>` : '<p class="hint">Keine kommenden Einträge.</p>'); })() : ''}`) },
-    palette: { label: 'Palette', icon: I.paint, desc: 'Farben, Grafiken und Texte für den schnellen Zugriff per Klick.',
+    palette: { label: 'Palette', icon: I.paint, desc: 'Farben, Grafiken, Texte und Dateien für den schnellen Zugriff per Klick.',
       body: card('Palette anzeigen', `<label class="row toggle"><span><b>Palette in der Seitenleiste</b><br><small>Farben, Grafiken und Texte, die du oft brauchst – ein Klick kopiert sie. Praktisch z. B. für Adresse, E-Mail-Signatur oder Markenfarben. Bei neuen Nutzern zunächst aus.</small></span>
       <input type="checkbox" data-setting="palShow"${palShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>`) + card('Farben', `<div class="list" data-list="colors">${colors}</div><button class="btn" data-act="addColor">Farbe hinzufügen</button>`) + card('Grafiken', `<div class="list" data-list="graphics">${gfx}</div><button class="btn" data-act="addGfx">Grafik hinzufügen</button>
     <p class="hint">Klick kopiert die oberste Datei einer Grafik. Per Rechtsklick wählst du eine andere.</p>`) + card('Texte', `<div class="list" data-list="texts">${texts}</div><button class="btn" data-act="addText">Textgruppe hinzufügen</button>
     <p class="hint">Klick kopiert den obersten Eintrag einer Gruppe. Per Rechtsklick wählst du einen anderen.</p>
-    <p class="hint">Einträge dürfen mehrzeilig sein (Enter = neue Zeile), z. B. für Prompts in Markdown. Ein Klick kopiert den Text genau so, wie er dasteht – Markdown bleibt Markdown, ideal für Claude oder ChatGPT. Umschalt+Klick oder Rechtsklick → „Formatiert kopieren“ wandelt Überschriften, Listen und **fett** in echte Formatierung für Word, Outlook und Teams.</p>`)
+    <p class="hint">Einträge dürfen mehrzeilig sein (Enter = neue Zeile), z. B. für Prompts in Markdown. Ein Klick kopiert den Text genau so, wie er dasteht – Markdown bleibt Markdown, ideal für Claude oder ChatGPT. Umschalt+Klick oder Rechtsklick → „Formatiert kopieren“ wandelt Überschriften, Listen und **fett** in echte Formatierung für Word, Outlook und Teams.</p>`) + card('Dateien', `<div class="list" data-list="docs">${docs || '<p class="hint" style="margin:0 0 8px">Noch keine Dateien.</p>'}</div><label class="btn addfile">Datei hinzufügen<input type="file" multiple data-adddoc="1"></label>
+    <p class="hint">Für Dateien, die du öfter weitergibst – z. B. eine Markdown-Vorlage. Klick in der Palette kopiert Textdateien (Markdown, TXT, CSV …) als Inhalt und Bilder als Bild. Als Datei geht es per Ziehen aus der Palette in eine Mail, einen Teams-Chat oder einen Ordner – oder per Rechtsklick → Herunterladen. Eine Datei als Datei in die Zwischenablage legen kann der Browser leider nicht.</p>
+    <p class="hint">Höchstens 1,5 MB je Datei – der Speicher im Browser ist klein (rund 5 MB für alles). Die Dateien stecken in jeder Sicherung.</p>`)
         + card('Zurücksetzen', '<p class="hint cardhint">Setzt nur die Palette auf die Grundwerte zurück. Aufgaben bleiben unberührt.</p><div class="btnrow"><button class="btn danger" data-act="reset">Palette zurücksetzen</button></div>', ' quiet') },
     data: { label: 'Daten & Sicherung', icon: I.save, desc: 'Sicherungen, Wiederherstellung und wo deine Daten liegen.',
       body: card('Sicherung', `<p class="hint cardhint">Letztes Backup: <b>${lb ? new Date(lb).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : 'noch keins'}</b></p><div class="btnrow">
@@ -13503,6 +13639,18 @@ app.addEventListener('change', async (e) => {
   if (!editing()) return;
   const el = e.target;
   if (el.dataset.f && el.dataset.f.endsWith('.hex')) { const [obj] = getRef(el.dataset.f); el.value = obj.hex; }
+  if (el.dataset.adddoc != null) {   // Dateien für die Palette
+    const big = [];
+    for (const file of el.files) {
+      if (file.size > DOC_MAX) { big.push(file.name); continue; }
+      const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+      data.docs.push({ id: uid(), name: file.name, type: file.type || 'application/octet-stream', size: file.size, data: url });
+    }
+    save();
+    if (saveError) { data.docs = data.docs.slice(0, data.docs.length - (el.files.length - big.length)); save(); saveError = 'Der Speicher im Browser ist voll – die Datei passt nicht mehr hinein. Entferne große Grafiken oder Dateien.'; }
+    if (big.length) flash(`Zu groß (höchstens 1,5 MB): ${big.join(', ')}`, 4000);
+    render(); return;
+  }
   if (el.dataset.add != null) {
     const g = data.graphics[+el.dataset.add];
     for (const file of el.files) {
