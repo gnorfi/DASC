@@ -1045,6 +1045,13 @@ body.presizing *{cursor:col-resize!important}
 .task:is(.p2,.p3):not(.done) .thead .tcheck:hover{color:var(--ink)}
 
 .task.done .tcheck{background:transparent;border-color:var(--accent);color:var(--accent)}
+/* Geschützte Aufgabe (laufende Aufgabe): Kästchen als Vorhängeschloss in Ziegelrot – Priorität bleibt sichtbar, Abhaken gesperrt */
+.task.locked:not(.done) > .thead > .tcheck{position:relative;overflow:visible;cursor:default;color:var(--c-list)!important;border-color:var(--c-list)!important}
+.task.locked:is(.p1,.p2,.p3):not(.done) > .thead > .tcheck{border-color:transparent!important}
+.task.locked:is(.p1,.p2,.p3):not(.done) > .thead > .tcheck::before{color:var(--c-list)!important;opacity:1!important}
+.task.locked:not(.done) > .thead > .tcheck::after{content:"";position:absolute;left:50%;bottom:100%;width:7px;height:5px;transform:translateX(-50%);
+  border:1.3px solid var(--c-list);border-bottom:none;border-radius:4px 4px 0 0;pointer-events:none}
+.task.locked:not(.done) > .thead > .tcheck:hover{background:color-mix(in srgb, var(--c-list) 10%, transparent)}
 .task.done .tcheck svg{opacity:1}
 .tlabel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:none;background:transparent;color:var(--ink);
         font-size:14px;text-align:left;padding:5px 0;cursor:pointer}
@@ -6881,10 +6888,10 @@ function taskHtml0(t, o = {}) {
   const open = o.win || (o.open !== undefined ? !!o.open : !!t.open);
   const drag = !o.win && !o.archived;
   const src = modeOf(t) === 'source';
-  return `<div class="task${drag ? ' dnd' : ''}${open ? ' open' : ''}${t.done ? ' done' : ''}${t.done && t.canceled ? ' cancel' : ''}${o.win ? ' win' : ''}${flagOf(t, 'pinned') ? ' pinned' : ''}${flagOf(t, 'today') ? ' istoday' : ''}${prioOf(t) ? ' p' + prioOf(t) : ''}" data-id="${t.id}">
+  return `<div class="task${drag ? ' dnd' : ''}${open ? ' open' : ''}${t.done ? ' done' : ''}${t.done && t.canceled ? ' cancel' : ''}${o.win ? ' win' : ''}${flagOf(t, 'pinned') ? ' pinned' : ''}${flagOf(t, 'today') ? ' istoday' : ''}${prioOf(t) ? ' p' + prioOf(t) : ''}${isLocked(t) ? ' locked' : ''}" data-id="${t.id}">
     <div class="thead">
       ${drag && open ? `<button class="nhandle" title="Zum Sortieren ziehen" aria-label="Aufgabe verschieben (ziehen oder Pfeiltasten)">${I.grip}</button>` : '<span class="nhspace"></span>'}
-      <button class="tcheck" data-act="taskCheck" role="checkbox" aria-checked="${!!t.done}" aria-label="${t.done && t.canceled ? 'Abgebrochen' : 'Erledigt'}" title="${t.done ? (t.canceled ? 'Abgebrochen – Klick: wieder öffnen' : 'Wieder öffnen (Strg+K)') : 'Erledigt (Strg+K) · Umschalt+Klick: abbrechen (Strg+Alt+K)'}${prioOf(t) && !t.done ? ' · Priorität ' + prioOf(t) : ''}">${t.done && t.canceled ? XMARK : CHECK}</button>
+      <button class="tcheck" data-act="taskCheck" role="checkbox" aria-checked="${!!t.done}" aria-label="${t.done && t.canceled ? 'Abgebrochen' : 'Erledigt'}" title="${t.done ? (t.canceled ? 'Abgebrochen – Klick: wieder öffnen' : 'Wieder öffnen (Strg+K)') : isLocked(t) ? 'Geschützt – lässt sich nicht abhaken oder abbrechen (Rechtsklick: Schutz aufheben)' : 'Erledigt (Strg+K) · Umschalt+Klick: abbrechen (Strg+Alt+K)'}${prioOf(t) && !t.done ? ' · Priorität ' + prioOf(t) : ''}">${t.done && t.canceled ? XMARK : CHECK}</button>
       ${open
         ? `<textarea class="tasktitle" data-id="${t.id}" rows="1" placeholder="Neue Aufgabe" aria-label="Titel der Aufgabe" autocomplete="off">${esc(t.title)}</textarea>`
         : `<button class="tlabel" data-act="taskOpen"${t.title.trim() ? ` title="${esc(t.title)}"` : ""}>${isNewToday(t) ? '<span class="tnew" aria-label="Heute neu dazugekommen"></span>' : ''}<span class="ttext">${esc(t.title) || '<span class="ph">Neue Aufgabe</span>'}</span>${metaHtml(t, o)}${!o.inBl && !t.done && flagOf(t, 'backlog') ? `<span class="tbl tchip" data-chip="bl" title="Im Backlog auf Platz ${blPos(t)}${blAge(t)} – Klick: Backlog-Menü">${I.backlog}</span>` : ''}${o.smart ? `<span class="sfrom tchip g-${['pinned', 'today', 'inbox'].includes(groupOf(t)) ? groupOf(t) : 'custom'}" data-chip="move" title="Klick: in eine andere Liste verschieben">${listIcon(groupOf(t))}${esc(listName(groupOf(t)))}</span>` : ''}</button>`}
@@ -7646,7 +7653,9 @@ function subFollow(items, state) {
    nochmal öffnet ihn wieder. Mit Markierung gilt es für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen. */
 function clCancel(t, c) {
   const ids = clSel.tid === t.id && clSel.ids.size > 1 && clSel.ids.has(c.id) ? [...clSel.ids] : [c.id];
-  const items = t.checklist.filter((x) => ids.includes(x.id) && !x.head); if (!items.length) return;
+  const items0 = t.checklist.filter((x) => ids.includes(x.id) && !x.head), items = items0.filter((x) => !clLocked(x));
+  if (items.length < items0.length) lockNote(items0.length - items.length);
+  if (!items.length) return;
   const isCx = (x) => { const lx = clSub(x) ? getTask(x.ref) : null; return !!(x.done && (lx ? lx.done && lx.canceled : x.canceled)); };
   const reopen = items.every(isCx);
   items.forEach((x) => { if (reopen) { x.done = false; delete x.canceled; } else { x.done = true; x.canceled = true; } });
@@ -7659,9 +7668,22 @@ function clCancel(t, c) {
   if (cid) clFocus(t.id, cid);
   flash(reopen ? (items.length > 1 ? `${items.length} Punkte wieder offen` : 'Punkt wieder offen') : (items.length > 1 ? `${items.length} Punkte abgebrochen` : 'Punkt abgebrochen'));
 }
+/* Geschützte Aufgaben (laufende Aufgaben, die immer weiter vorgeschoben werden): lassen sich nicht erledigen oder abbrechen,
+   nur bearbeiten. Schützen und Schutz aufheben über das Kontextmenü. Feld „locked“ an der Aufgabe. */
+function isLocked(t) { return !!(t && t.locked && !t.done && !t.head); }
+const clLocked = (c) => clSub(c) && isLocked(getTask(c.ref));
+function lockNote(n) { flash(n > 1 ? `${n} Aufgaben sind geschützt – Schutz per Rechtsklick aufheben` : 'Geschützte Aufgabe – Schutz per Rechtsklick aufheben', 2200); }
+function lockSet(list, on) {
+  const l = list.filter((t) => t && !t.head && !t.done); if (!l.length) return;
+  recordUndo('op');
+  l.forEach((t) => { if (on) t.locked = true; else delete t.locked; touch(t); taskChanged(t.id); });
+  flushTasks(); renderTasks();
+  flash(l.length > 1 ? `${l.length} Aufgaben ${on ? 'geschützt' : 'nicht mehr geschützt'}` : (on ? 'Geschützt – lässt sich nicht mehr abhaken' : 'Schutz aufgehoben'));
+}
 /* cancel: abbrechen statt erledigen (Umschalt+Klick, Strg+Alt+K) – die Aufgabe ist beendet wie eine erledigte, trägt aber canceled */
 function toggleTask(id, noUndo, cancel) {
   const t = getTask(id); if (!t) return;
+  if (isLocked(t) && !pendingDone.has(id)) { lockNote(1); return; }
   if (!noUndo) recordUndo('op');
   if (pendingDone.has(id)) {
     if (cancel && !t.canceled) { t.canceled = true; taskChanged(id); flushTasks(); replaceTask(t); return; }   // frisch erledigt → abgebrochen
@@ -9920,12 +9942,14 @@ function tdragEnd() {
     return;
   }
   if (d.toLog) {                     // auf „Logbuch“ gezogen: erledigt
-    const group = (d.multi && d.multi.length > 1 ? d.multi.map(getTask) : [t]).filter((x) => x && !x.done && !x.head);
+    const group0 = (d.multi && d.multi.length > 1 ? d.multi.map(getTask) : [t]).filter((x) => x && !x.done && !x.head);
+    const group = group0.filter((x) => !isLocked(x));
     d.el.querySelector('.mcount')?.remove(); app.querySelectorAll('.tmulti').forEach((r) => r.classList.remove('tmulti'));
     unfloat(d.el); if (d.ph.parentNode) d.ph.replaceWith(d.el); else d.el.remove(); tdrag = null;
     document.querySelectorAll('.nav-it.droptarget').forEach((x) => x.classList.remove('droptarget'));
     renderTasks(); group.forEach((x) => toggleTask(x.id));
-    if (group.length > 1) flash(`${group.length} Aufgaben erledigt`);
+    if (group.length < group0.length) lockNote(group0.length - group.length);
+    else if (group.length > 1) flash(`${group.length} Aufgaben erledigt`);
     return;
   }
   if (d.header) g = d.header;
@@ -10099,6 +10123,8 @@ document.addEventListener('keydown', (e) => { if (cdrag && e.key === 'Escape') {
 
 /* Abbrechen: beendet wie erledigt, aber mit rotem X und durchgestrichen; sind alle schon abgebrochen, öffnet es sie wieder */
 function cancelTasks(list) {
+  const nL = list.filter(isLocked).length; list = list.filter((t) => !isLocked(t));
+  if (!list.length) { if (nL) lockNote(nL); return; }
   const allC = list.every((t) => t.done && t.canceled), ids = list.map((t) => t.id);
   recordUndo('op');
   list.forEach((t) => { if (allC) toggleTask(t.id, true); else if (!t.canceled) toggleTask(t.id, true, true); });
@@ -10161,9 +10187,11 @@ document.addEventListener('keydown', (e) => {
   }
   const inCard = a && a.closest?.('.task.open');
   if (a && !(isT && inCard) && (a.closest?.('.ned') || a.classList?.contains('cltitle') || a.classList?.contains('clflow') || a.id === 'q' || a.id === 'qadd' || a.classList?.contains('tmin') || linkbox.contains(a))) return;
-  const list = isT && inCard ? [getTask(inCard.dataset.id)].filter(Boolean) : targetTasks(); if (!list.length) return;
+  let list = isT && inCard ? [getTask(inCard.dataset.id)].filter(Boolean) : targetTasks(); if (!list.length) return;
   e.preventDefault(); e.stopPropagation();
   if (isK) {
+    const nL = list.filter(isLocked).length;
+    if (nL) { list = list.filter((t) => !isLocked(t)); if (!list.length) { lockNote(nL); return; } }
     const allDone = list.every((t) => t.done);       // auch noch „frisch abgehakte“ zählen – zweimal Strg+K macht es rückgängig
     const ids = list.map((t) => t.id);
     list.forEach((t) => { if (allDone || !t.done) toggleTask(t.id); });
@@ -10537,6 +10565,7 @@ function pkRefresh(t, row, cid) {
 }
 function pkToggle(row, cid) {
   const t = getTask(row.dataset.id), c = t && (t.checklist || []).find((x) => x.id === cid); if (!c || c.head) return;
+  if (!c.done && clLocked(c)) { lockNote(1); return; }
   recordUndo('op');
   c.done = !c.done;
   if (c.done) pkKeep.add(t.id + '|' + cid);
@@ -10928,7 +10957,8 @@ function taskMenu(row, x, y) {
   items.push({ label: ic(I.today, allToday ? 'Nicht mehr für heute' : 'Für heute vormerken', 'Strg+T'), run: () => { recordUndo('op'); list.forEach((z) => { setFlag(z, 'today', !allToday); touch(z); }); tasksRestructured(); renderTasks(); flash(allToday ? 'Nicht mehr für heute' : 'Für heute vorgemerkt'); } });
   if (movable.length) items.push({ label: ic(I.backlog, !multi && flagOf(t, 'backlog') ? `Backlog<span class="mhint">Platz ${blPos(t)}</span>` : 'Backlog'), sub: backlogItems(movable) });
   items.push({ label: ic(I.pin, allPinned ? 'Nicht mehr anpinnen' : 'Anpinnen', 'Strg+P'), run: () => { recordUndo('op'); list.forEach((z) => { setFlag(z, 'pinned', !allPinned); touch(z); }); tasksRestructured(); renderTasks(); flash(allPinned ? 'Nicht mehr angepinnt' : 'Angepinnt'); } });
-  { const cc = list.filter((z) => !z.head && (!z.done || pendingDone.has(z.id))); if (cc.length) items.push({ label: ic(I.close, cc.every((z) => z.canceled) ? 'Wieder öffnen' : multi ? `${cc.length} Aufgaben abbrechen` : 'Abbrechen', 'Strg+Alt+K'), run: () => cancelTasks(cc) }); }
+  { const cc = list.filter((z) => !z.head && !isLocked(z) && (!z.done || pendingDone.has(z.id))); if (cc.length) items.push({ label: ic(I.close, cc.every((z) => z.canceled) ? 'Wieder öffnen' : multi ? `${cc.length} Aufgaben abbrechen` : 'Abbrechen', 'Strg+Alt+K'), run: () => cancelTasks(cc) }); }
+  if (movable.length) { const allL = movable.every((z) => z.locked); items.push({ label: ic(I.lock, allL ? 'Schutz aufheben' : multi ? `${movable.length} Aufgaben schützen` : 'Schützen<span class="mhint">nicht abhakbar</span>'), run: () => lockSet(movable, !allL) }); }
   if (movable.length) items.push({ label: ic(I.quick, multi ? `Schnell planen<span class="mhint">${movable.length} nacheinander</span>` : 'Schnell planen …', 'Q'), run: () => qpStart(movable.map((z) => z.id)) });
   items.push({ sep: true });
   if (!multi) items.push(t.open ? { label: ic(I.chevUp, 'Zuklappen', 'Strg+Enter'), run: () => closeAndSelect(id) } : { label: ic(I.chev, 'Öffnen', 'Enter'), run: () => { openAt[id] = instKey(row); openTask(id, 'title'); } });
@@ -12170,7 +12200,8 @@ app.addEventListener('click', (e) => {
       if (e.shiftKey) return clCancel(t, c);
       const state = !c.done;
       // gehört der Punkt zu einer Markierung, werden alle markierten Punkte gleich gesetzt
-      const ids = clSel.tid === tid && clSel.ids.size > 1 && clSel.ids.has(c.id) ? [...clSel.ids] : [c.id];
+      let ids = clSel.tid === tid && clSel.ids.size > 1 && clSel.ids.has(c.id) ? [...clSel.ids] : [c.id];
+      if (state) { const n0 = ids.length; ids = ids.filter((cid) => !clLocked(t.checklist.find((x) => x.id === cid))); if (ids.length < n0) { lockNote(n0 - ids.length); if (!ids.length) return; } }   // Teilaufgabe geschützt: Punkt bleibt offen
       t.checklist.forEach((x) => { if (ids.includes(x.id) && !x.head) { x.done = state; delete x.canceled; } });
       touch(t);
       subFollow(t.checklist.filter((x) => ids.includes(x.id)), state);
@@ -12650,7 +12681,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Sofort-Notiz mit Datum und Uhrzeit als Titel (Uhr-Knopf oder <kbd>Umschalt</kbd>+<kbd>N</kbd>), als Meeting-Notiz im eigenen Fenster mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
