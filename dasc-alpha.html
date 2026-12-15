@@ -140,7 +140,7 @@ body.resizing{cursor:row-resize;user-select:none}
 .menu .mtitle{font-size:11px;color:var(--muted);padding:4px 8px 2px;white-space:pre-line;line-height:1.45}
 .menu .opt{display:block;width:100%;text-align:left;border:none;background:transparent;border-radius:6px;padding:7px 8px;font-size:13px;
            white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu .opt:hover{background:var(--hover)}
+.menu .opt:hover{background:var(--m-hov)}
 .menu .opt.dis{opacity:.45;cursor:default}
 .menu .opt.dis:hover{background:transparent}
 .menu .opt.ind{padding-left:26px}
@@ -1122,7 +1122,7 @@ body.presizing *{cursor:col-resize!important}
 .clcheck svg{width:7px;height:7px}
 .clhead{padding-top:10px;padding-left:29px}
 .cl > .clhead:first-child{padding-top:3.5px}
-.clhead .cltitle{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.clhead .cltitle{font-size:11.5px;font-weight:600;color:var(--c-std);letter-spacing:.02em}   /* Zwischenüberschrift der Checkliste im Grün der Icons (in jeder Liste gleich) */
 .clitem .clhandle{width:20px;height:20px;flex-shrink:0;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;padding:0;border-radius:6px}
 .cltitle::placeholder{color:var(--muted)}
 .clitem.done .cltitle,.clitem.done .clafter{color:var(--muted);text-decoration:none}
@@ -1492,7 +1492,7 @@ body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
 .pkitem.done .pkcheck svg{opacity:1}
 .pkitem.done .pktext{color:var(--muted)}
 .pktext{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pkhead{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted);padding:7px 7px 2px}
+.pkhead{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--c-std);padding:7px 7px 2px}
 .clpeek > .pkhead:first-child{padding-top:3px}
 .pkmore{font-size:11.5px;color:var(--muted);padding:3px 7px 2px}
 .pkedit{flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--ink);font:inherit;font-size:13px;padding:0}
@@ -1684,7 +1684,7 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .menu .msep{height:1px;background:var(--line);margin:4px 6px}
 .menu .opt.hassub{display:flex;align-items:center;gap:10px}
 .menu .msubarr{margin-left:auto;padding-left:14px;color:var(--muted);display:grid;place-items:center}
-.menu .opt.open{background:var(--hover)}
+
 .menu .mhint{margin-left:8px;font-size:11px;color:var(--muted)}
 .menu .opt.hassub .mkey{margin-left:auto}
 .menu .opt.hassub .mkey + .msubarr{margin-left:0;padding-left:8px}
@@ -1749,6 +1749,11 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .tlabel .twait .twn{max-width:120px}
 .gblock.g-wait:has(.wsep) .twait .twn{display:none}   /* nach Person gruppiert: der Name steht schon darüber */
 .dsep.wsep svg{width:11px;height:11px;margin-right:5px;vertical-align:-1px;color:var(--c-std)}
+.dsep.wsep{cursor:grab}
+.wsghost{position:fixed;z-index:60;pointer-events:none;background:var(--card);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:.95}
+.wsline{position:fixed;z-index:59;height:2px;border-radius:1px;background:var(--accent);pointer-events:none}
+.wsfrom{opacity:.35}
+body.wsdragging,body.wsdragging *{cursor:grabbing!important;user-select:none}
 /* Hinweis in der geöffneten Aufgabe: kein Text, sondern ein Statusfeld mit Knöpfen */
 .waitbar{display:inline-flex;align-self:flex-start;align-items:stretch;max-width:100%;margin:2px 0 10px -9px;border-radius:9px;background:color-mix(in srgb, var(--c-std) 11%, transparent);border:1px solid color-mix(in srgb, var(--c-std) 30%, transparent);font-size:12px;line-height:1.3;color:var(--ink);user-select:none}
 .waitbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;font:inherit;padding:4px 9px;cursor:pointer;white-space:nowrap;min-width:0}
@@ -1876,6 +1881,10 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .tnewall{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:1px 8px 1px 6px;border-radius:999px;font-size:10.5px;font-weight:600;
          letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer;
          background:color-mix(in srgb, #E8C31B 16%, transparent);border:1px solid color-mix(in srgb, #E8C31B 45%, transparent)}
+.tnewsep .tntake{margin-left:auto;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:600;color:var(--muted);opacity:0;cursor:pointer;transition:opacity .12s}
+.tnewsep:hover .tntake,.tnewsep .tntake:focus-visible{opacity:1}
+.tnewsep .tntake:hover,.tnewsep .tntake:focus-visible{background:var(--m-sel);color:var(--ink);outline:none}
+.tnewsep .shlab::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#E8C31B;margin-right:6px;vertical-align:middle;position:relative;top:-1px}
 .tnewall::before{content:"";width:6px;height:6px;border-radius:50%;background:#E8C31B}
 .tnewall:hover,.tnewall:focus-visible{background:color-mix(in srgb, #E8C31B 28%, transparent);outline:none}
 .tsec{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding:10px 8px 3px 28px;margin:0 0 1px;border-bottom:1px solid color-mix(in srgb, var(--muted) 22%, transparent);cursor:grab;user-select:none;position:relative}
@@ -1932,9 +1941,13 @@ table.mdt.noh.hcol tr:first-child th:first-child{background:color-mix(in srgb, v
 :is(.menu,.kpop,.linkbox,.slash,.tpk,.spop,.cal,.tpick,.tbar,.fmtbar,.pomo[role="dialog"]){background:color-mix(in srgb, var(--surface) var(--glass), transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .navfly{background:color-mix(in srgb, var(--card) var(--glass), transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 @media (prefers-reduced-transparency: reduce){:root{--glass:100%;--glass-blur:none}}
-/* Menüs einheitlich (Kontextmenü, /-Befehle, Schnellplaner, Datumsvorschläge, Tabellenauswahl): Mausüber dezent grau,
-   Auswahl per Tastatur leicht grün – auf dem Glas in Hell und Dunkel gut zu sehen */
-:root{--m-hov:color-mix(in srgb, var(--ink) 9%, transparent);--m-sel:color-mix(in srgb, var(--accent) 24%, transparent)}
+/* Menüs einheitlich (Kontextmenü, Untermenüs, /-Befehle, Schnellplaner, Datumsvorschläge, Tabellenauswahl, Formatleiste):
+   der aktive Eintrag ist leicht grün – mit der Maus wie per Tastatur; der Eintrag mit offenem Untermenü bleibt blasser grün */
+:root{--m-sel:color-mix(in srgb, var(--accent) 24%, transparent);--m-hov:var(--m-sel);--m-open:color-mix(in srgb, var(--accent) 13%, transparent)}
+.menu .opt.open{background:var(--m-open)}
+.menu .opt.open:hover,.menu .opt.open:focus-visible{background:var(--m-sel)}
+.menu.kbnav .opt:hover:not(:focus){background:transparent}   /* mit den Pfeiltasten unterwegs: nur der Tastatur-Eintrag ist grün, bis die Maus sich bewegt */
+.menu.kbnav .opt.open:hover:not(:focus){background:var(--m-open)}
 .menu .opt:hover,.slash .sopt:hover,.csug button:hover,.tpopt:hover{background:var(--m-hov)}
 .menu .opt:focus-visible,.slash .sopt.on,.csug button.on,.tpopt.foc{background:var(--m-sel);background-image:none}
 .menu .opt.dis:hover{background:transparent}
@@ -5369,6 +5382,10 @@ function tgKeydown(ed, e) {
     e.preventDefault(); recordUndo('notes:' + ed.dataset.id);
     const d = tgD(b), nx = b.nextElementSibling, hasKids = !!nx && tgD(nx) > d;
     if (tgEmpty(b) && !hasKids) { tgUnmake(b); tgPaint(ed); setCaret(b, 0); commitRich(ed); return true; }
+    if (atStart && !tgEmpty(b)) {   // Cursor ganz vorne im Titel: leere Zeile darüber einschieben, der Block bleibt unverändert
+      const p = document.createElement('p'); p.innerHTML = '<br>'; tgSetD(p, d); b.before(p);
+      tgPaint(ed); setCaret(b, 0); commitRich(ed); return true;
+    }
     const r = sel.getRangeAt(0); r.deleteContents();
     const tail = document.createRange(); tail.setStart(r.endContainer, r.endOffset); tail.setEnd(b, b.childNodes.length);
     const rest = tail.extractContents();
@@ -5682,7 +5699,12 @@ function slashToken(inp) {
   if (/^\s/.test(q) || /\s\s/.test(q) || q.includes('/') && !/^\d{1,2}\/\d{0,2}$/.test(q) || q.length > 24) return null;
   return { start: i, end: c, q };
 }
-function slashCmds(q, forTask) {
+/* Datum und Uhrzeit als Text einfügen: /heute → 15.12.26 · /jetzt → 15.12.26, 17:15 · /uhrzeit → 17:15 (mit Leerzeichen dahinter) –
+   in Notizen, Checklistenpunkten und im Titel einer geöffneten Aufgabe; in der Schnelleingabe plant /heute weiter für heute */
+function stampText(k) { const d = new Date(), dd = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${String(d.getFullYear()).slice(2)}`, hh = `${pad(d.getHours())}:${pad(d.getMinutes())}`; return k === 'date' ? dd : k === 'time' ? hh : `${dd}, ${hh}`; }
+const INS_CMDS = [['date', ['heute', 'datum heute', 'heute einfügen'], 'Datum einfügen'], ['now', ['jetzt', 'datum und uhrzeit'], 'Datum und Uhrzeit einfügen'], ['time', ['uhrzeit', 'zeit'], 'Uhrzeit einfügen']];
+function insCmds(hit, add) { INS_CMDS.forEach(([k, keys, label]) => { const sc = hit(keys); if (sc < 99) add(sc, { icon: k === 'date' ? I.calendar : I.clock, label, hint: stampText(k), set: { ins: stampText(k) } }); }); }
+function slashCmds(q, forTask, onlyIns) {
   const n = sNorm(q), out = [];
   const add = (score, o) => out.push({ score, ord: out.length, ...o });
   const hit = (keys, fuzzy) => {
@@ -5694,6 +5716,8 @@ function slashCmds(q, forTask) {
       if (sc < best) best = sc; });
     return best;
   };
+  if (onlyIns) { insCmds((k) => hit(k), add); return out.filter((o) => o.score < 99).sort((a, b) => a.score - b.score || a.ord - b.ord); }
+  if (forTask && n) insCmds((k) => hit(k), add);   // Titel einer geöffneten Aufgabe: Einfügen steht vorn (/heute fügt das Datum ein)
   const dig = (p) => `<span class="pdig${p ? '' : ' none'}">${p || ''}</span>`;
   [1, 2, 3].forEach((p) => add(hit([String(p), 'p' + p, 'prio ' + p, 'prio' + p, 'priorität ' + p]), { icon: dig(p), label: 'Priorität ' + p, hint: 'Priorität', set: { prio: p } }));
   if (forTask ? prioOf(forTask) : qProps.prio) add(n ? hit(['keine priorität', 'prio 0', '0', 'prio keine']) : 6, { icon: dig(0), label: 'Keine Priorität', hint: 'Priorität', set: { prio: 0 } });
@@ -5745,6 +5769,7 @@ function slashCmds(q, forTask) {
       names.slice(0, 8).forEach((x) => add(1, { icon: I.wait, label: wl(x), hint: 'Warten auf', set: { wait: x } }));
     }
   } else add(hit(['warten auf', 'w84', 'wait']), { icon: I.wait, label: 'Warten auf …', hint: '/w84 Name', set: { wait: '' } });
+  if (!forTask && n) insCmds((k) => (k.includes('heute') ? 99 : hit(k)), add);   // Schnelleingabe: /jetzt und /uhrzeit fügen ein, /heute plant
   return out.filter((o) => o.score < 99).sort((a, b) => a.score - b.score || a.ord - b.ord).slice(0, 14);
 }
 function slashPaint() {
@@ -5783,14 +5808,14 @@ function caretOnLastLine(el) {
 }
 function slashClose() { if (!slash) return; slash = null; slashEl.hidden = true; }
 function slashUpdate(inp) {
-  const isQ = inp.id === 'qadd', isTitle = inp.classList.contains('tasktitle') && !inp.classList.contains('inline');
-  if (!isQ && !isTitle) return slashClose();
+  const isQ = inp.id === 'qadd', isTitle = inp.classList.contains('tasktitle') && !inp.classList.contains('inline'), isCl = inp.tagName === 'TEXTAREA' && inp.classList.contains('cltitle');
+  if (!isQ && !isTitle && !isCl) return slashClose();
   const t = isTitle ? getTask(inp.dataset.id) : null;
   if (isTitle && (!t || t.done || inArchive(t.id))) return slashClose();
   const tok = slashToken(inp);
   if (!tok) { slashOff = null; return slashClose(); }
   if (slashOff && slashOff.inp === inp && slashOff.start === tok.start) return slashClose();
-  const items = slashCmds(tok.q, t);
+  const items = isCl ? (tok.q ? slashCmds(tok.q, null, true) : []) : slashCmds(tok.q, t);   // Checkliste: nur Datum/Uhrzeit einfügen
   if (!items.length) return slashClose();
   slash = { inp, start: tok.start, end: tok.end, items, i: 0, task: t };
   slashEl.hidden = false; slashPaint();
@@ -5832,6 +5857,7 @@ function nslashCmds(q, ed) {
     return best; };
   const add = (keys, o) => { const sc = hit(keys); if (sc < 99) out.push({ score: sc, ord: out.length, ...o }); };
   const blk = caretBlock(ed), inTitle = isTgT(blk);
+  if (n) INS_CMDS.forEach(([k, keys, label]) => add(keys, { icon: k === 'date' ? I.calendar : I.clock, label, hint: stampText(k), run: () => document.execCommand('insertText', false, stampText(k) + ' ') }));   // /heute, /jetzt, /uhrzeit
   add(['text', 'absatz', 'fliesstext', 'fließtext', 'normal', 'p'], { icon: NI.txt, label: 'Text', hint: 'Fließtext', run: () => applyFmt(ed, 'p') });
   [1, 2, 3].forEach((k) => add(['überschrift ' + k, 'ueberschrift ' + k, 'h' + k, 'ü' + k, 'titel ' + k, 'heading ' + k], { icon: NI.h(k), label: 'Überschrift ' + k, hint: '#'.repeat(k), run: () => applyFmt(ed, 'h' + k) }));
   add(['aufklappbar', 'aufklappen', 'auf', 'klappen', 'toggle', 'zuklappbar', 'einklappbar', 'ausklappbar', 'reduziert', 'reduzierbar', 'block'], { icon: NI.tg, label: inTitle ? 'Aufklappbar aufheben' : 'Aufklappbarer Block', hint: inTitle ? 'wieder Text' : '->', run: () => tgMake(ed, '') });
@@ -5903,6 +5929,12 @@ function slashApply(i) {
   if (slash.rich) return nslashApply(i);
   const { inp, start, task } = slash, o = slash.items[i]; if (!o) return slashClose();
   const tok = slashToken(inp), end = tok && tok.start === start ? tok.end : slash.end;
+  if (o.set && 'ins' in o.set) {   // Datum/Uhrzeit: Befehl durch den Text ersetzen, Leerzeichen dahinter
+    const before = inp.value.slice(0, start), after = inp.value.slice(end).replace(/^ /, ''), ins = o.set.ins + ' ';
+    slashClose(); slashOff = null;
+    inp.value = before + ins + after; const pos = before.length + ins.length; inp.setSelectionRange(pos, pos);
+    inp.dispatchEvent(new Event('input', { bubbles: true })); slashClose(); return;
+  }
   // Befehl aus dem Text nehmen – übrig bleibt nur der Titel
   const before = inp.value.slice(0, start), after = inp.value.slice(end);
   const v = (before.replace(/\s+$/, '') + (after.trim() ? ' ' + after.replace(/^\s+/, '') : before.trim() ? ' ' : '')).replace(/^\s+/, '');
@@ -5938,7 +5970,7 @@ function slashApply(i) {
     ti.value = ti.value.replace(/\s+$/, '') + ' '; ti.setSelectionRange(ti.value.length, ti.value.length);
   }
 }
-document.addEventListener('input', (e) => { const el = e.target; if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && (el.id === 'qadd' || el.classList.contains('tasktitle'))) slashUpdate(el);
+document.addEventListener('input', (e) => { const el = e.target; if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && (el.id === 'qadd' || el.classList.contains('tasktitle') || (el.tagName === 'TEXTAREA' && el.classList.contains('cltitle')))) slashUpdate(el);
   else if (el && el.classList && el.classList.contains('ned') && el.classList.contains('rich') && !editing()) setTimeout(() => { if (document.activeElement === el) nslashUpdate(el); }, 0);
   else if (slash) slashClose(); }, true);
 document.addEventListener('keydown', (e) => {
@@ -6467,7 +6499,15 @@ const rankOf = (t, g) => (g === 'wait' ? (t.waitSince || 0) : t[g + 'Rank'] !== 
 const isNewToday = (t) => !t.done && !!t.when && t.when <= todayStr() && t.todaySeen !== t.when;
 function markSeen(list) {
   list = list.filter(isNewToday); if (!list.length) return false;
-  list.forEach((t) => { t.todaySeen = t.when; taskChanged(t.id); });
+  list.forEach((t) => { t.todaySeen = t.when; t.todayHold = t.when; taskChanged(t.id); });   // angesehen: der gelbe Punkt geht, die Aufgabe bleibt in „Neu“
+  return true;
+}
+/* Gruppe „Neu“ unten in „Heute“: per Datum angekommene Aufgaben, bis man sie nach oben zieht oder „Alle übernehmen“ klickt.
+   todayHold merkt sich (auch nach dem Ansehen), dass eine Aufgabe noch in „Neu“ steht; ist die Gruppe leer, verschwindet sie */
+const inNewToday = (t) => !t.head && !t.done && flagOf(t, 'today') && !!t.when && t.when <= todayStr() && (isNewToday(t) || t.todayHold === t.when);
+function todayTake(list) {   // aus „Neu“ in den normalen Teil von „Heute“ übernehmen (ans Ende)
+  list = list.filter(inNewToday); if (!list.length) return false;
+  list.forEach((t) => { t.todaySeen = t.when; delete t.todayHold; touch(t); taskChanged(t.id); });
   return true;
 }
 function setFlag(t, g, on) {
@@ -6553,14 +6593,15 @@ function backlogPull() {
 function backlogItems(list) {
   const kb = (k) => `<span class="mkey">${k.split('+').map((x) => `<kbd>${x}</kbd>`).join('+')}</span>`;
   const ic = (svg, text, key) => `<span class="micon">${svg}</span>${text}${key ? kb(key) : ''}`;
-  const any = list.some((t) => t.backlog);
-  return [
-    { label: ic('<span class="pdig">1</span>', 'Einsortieren nach Priorität', 'Alt+B'), run: () => backlogSet(list) },
-    { label: ic(I.chevUp, 'Ganz oben'), run: () => backlogSet(list, 'top') },
-    { label: ic(I.chev, 'Ganz unten'), run: () => backlogSet(list, 'bottom') },
-    ...(any ? [{ sep: true }, { label: ic(I.close, 'Aus dem Backlog nehmen'), run: () => backlogSet(list, 'out') }] : [])
-  ];
+  const all = list.length && list.every((t) => flagOf(t, 'backlog'));
+  return [all ? { label: ic(I.close, 'Aus dem Backlog nehmen', 'Alt+B'), run: () => backlogSet(list, 'out') }
+    : { label: ic(I.backlog, 'In den Backlog<span class="mhint">nach Priorität</span>', 'Alt+B'), run: () => backlogSet(list) }];
 }
+/* Kontextmenü: ein einziger Eintrag – im Backlog „Aus dem Backlog nehmen“, sonst „In den Backlog“ (nach Priorität einsortiert).
+   Die Stelle im Backlog bestimmt man danach per Ziehen */
+const backlogItem = (list, mk) => { const all = list.length && list.every((t) => flagOf(t, 'backlog')), kb = '<span class="mkey"><kbd>Alt</kbd>+<kbd>B</kbd></span>';
+  return all ? { label: mk(I.backlog, `Aus dem Backlog nehmen${list.length === 1 ? `<span class="mhint">Platz ${blPos(list[0])}</span>` : ''}${kb}`), run: () => backlogSet(list, 'out') }
+    : { label: mk(I.backlog, `In den Backlog<span class="mhint">nach Priorität</span>${kb}`), run: () => backlogSet(list) }; };
 /* ---------- Warten auf: die Aufgabe bleibt in ihrer Liste, verlässt „Heute“ und steht in der Ansicht „Warten auf“ ----------
    waitSince (Zeitpunkt) und optional waitFor (Name). Ein Datum heißt hier „nachhaken am“: Ist es erreicht, erscheint die
    Aufgabe wieder in „Heute“ – weiter als wartend markiert. „Antwort da“ beendet das Warten und holt sie nach „Heute“. */
@@ -6748,9 +6789,52 @@ function waitGrouped(g, items, row) {
   // nach Person: alphabetisch, „Ohne Namen“ zuletzt; darin nach der gewählten Sortierung. Ziehen unter einen Namen weist ihn zu.
   const groups = new Map();
   items.forEach((t) => { const k = sNorm(t.waitFor); if (!groups.has(k)) groups.set(k, { name: (t.waitFor || '').trim(), list: [] }); groups.get(k).list.push(t); });
-  return [...groups.values()].sort((a, b) => (!a.name) - (!b.name) || a.name.localeCompare(b.name, 'de', { sensitivity: 'base' }))
-    .map((gr) => `${shHead('w|' + sNorm(gr.name), esc(gr.name || 'Ohne Namen'), gr.list.length, gr.list, { cls: 'dsep wsep', attrs: ` data-who="${esc(gr.name)}" title="Klick: auf- und zuklappen · Aufgabe hierher ziehen: wartet auf ${esc(gr.name || 'niemand Bestimmten')}"` })}${shShut('w|' + sNorm(gr.name), gr.list) ? '' : gr.list.sort(cmp).map(row).join('')}`).join('');
+  const ord = Array.isArray(data.waitWhoOrder) ? data.waitWhoOrder : [], oi = (n) => { const i = ord.indexOf(sNorm(n)); return i < 0 ? 1e6 : i; };
+  return [...groups.values()].sort((a, b) => oi(a.name) - oi(b.name) || (!a.name) - (!b.name) || a.name.localeCompare(b.name, 'de', { sensitivity: 'base' }))   // eigene Reihenfolge (per Ziehen), sonst alphabetisch
+    .map((gr) => `${shHead('w|' + sNorm(gr.name), esc(gr.name || 'Ohne Namen'), gr.list.length, gr.list, { cls: 'dsep wsep', attrs: ` data-who="${esc(gr.name)}" title="Klick: auf- und zuklappen · an der Überschrift ziehen: Reihenfolge ändern · Aufgabe hierher ziehen: wartet auf ${esc(gr.name || 'niemand Bestimmten')}"` })}${shShut('w|' + sNorm(gr.name), gr.list) ? '' : gr.list.sort(cmp).map(row).join('')}`).join('');
 }
+/* Personengruppen in „Warten auf“ (nach Person gruppiert) an der Überschrift ziehen: eigene Reihenfolge, gespeichert in data.waitWhoOrder.
+   Neue Namen erscheinen dahinter alphabetisch; Esc bricht ab */
+let wsDragEnd = 0, wsDrag = null;
+app.addEventListener('mousedown', (e) => {
+  const h = e.button === 0 && !e.ctrlKey && !e.shiftKey && !e.metaKey && e.target.closest && e.target.closest('.wsep'); if (!h) return;
+  wsDrag = { h, x: e.clientX, y: e.clientY, on: false };
+});
+document.addEventListener('mousemove', (e) => {
+  const d = wsDrag; if (!d) return;
+  if (!d.on) {
+    if (Math.abs(e.clientY - d.y) < 5 && Math.abs(e.clientX - d.x) < 5) return;
+    d.on = true; d.list = d.h.parentElement; d.heads = [...d.list.querySelectorAll(':scope > .wsep')];
+    if (d.heads.length < 2) { wsDrag = null; return; }
+    const r = d.h.getBoundingClientRect();
+    d.ghost = d.h.cloneNode(true); d.ghost.classList.add('wsghost'); d.ghost.style.width = r.width + 'px'; d.off = e.clientY - r.top; document.body.appendChild(d.ghost);
+    d.line = document.createElement('div'); d.line.className = 'wsline'; document.body.appendChild(d.line);
+    d.h.classList.add('wsfrom'); document.body.classList.add('wsdragging'); getSelection().removeAllRanges();
+  }
+  e.preventDefault();
+  const lr = d.list.getBoundingClientRect();
+  d.ghost.style.left = lr.left + 'px'; d.ghost.style.top = (e.clientY - d.off) + 'px';
+  // Ziel: vor der Personengruppe, deren Überschrift unter bzw. unter dem Zeiger liegt; ganz unten ans Ende
+  let at = d.heads.length;
+  for (let i = 0; i < d.heads.length; i++) { const hr = d.heads[i].getBoundingClientRect(), nx = d.heads[i + 1] ? d.heads[i + 1].getBoundingClientRect().top : lr.bottom; if (e.clientY < hr.top + (nx - hr.top) / 2) { at = i; break; } }
+  d.at = at;
+  const y = at < d.heads.length ? d.heads[at].getBoundingClientRect().top : lr.bottom;
+  Object.assign(d.line.style, { left: lr.left + 'px', width: lr.width + 'px', top: (y - 1) + 'px' });
+});
+function wsStop(apply) {
+  const d = wsDrag; wsDrag = null; if (!d || !d.on) return;
+  d.ghost.remove(); d.line.remove(); d.h.classList.remove('wsfrom'); document.body.classList.remove('wsdragging'); wsDragEnd = performance.now();
+  if (!apply || d.at === undefined) return;
+  const names = d.heads.map((x) => sNorm(x.dataset.who || '')), me = sNorm(d.h.dataset.who || ''), from = names.indexOf(me);
+  const next = names.filter((n) => n !== me); next.splice(d.at > from ? d.at - 1 : d.at, 0, me);
+  if (next.every((n, i) => n === names[i])) return;
+  recordUndo('op');
+  const old = Array.isArray(data.waitWhoOrder) ? data.waitWhoOrder.filter((n) => !next.includes(n)) : [];
+  data.waitWhoOrder = [...next, ...old].slice(0, 200); save(); renderTasks();
+  flash(`„${d.h.dataset.who || 'Ohne Namen'}“ verschoben`);
+}
+document.addEventListener('mouseup', () => wsStop(true));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wsDrag && wsDrag.on) { e.preventDefault(); e.stopPropagation(); wsStop(false); } }, true);
 // Alt+W: Warten-Menü für die markierten Aufgaben bzw. die geöffnete Aufgabe
 document.addEventListener('keydown', (e) => {
   if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.code !== 'KeyW' || editing() || !menuEl.hidden) return;
@@ -7210,7 +7294,7 @@ function shHead(k, label, n, list, o = {}) {
 const blPrioGroup = () => !!data.blGroupPrio;
 /* Gruppieren je Liste: ohne, nach Datum und Backlog, nach Priorität (wie im Backlog) – z. B. um in einer Liste Prioritäten neu zu vergeben */
 const listPrioOn = (g) => (g === 'backlog' ? blPrioGroup() : !!(data.listPrio && data.listPrio[g]));
-const listGroupable = (g) => !['today', 'planned', 'wait'].includes(g);
+const listGroupable = (g) => !['planned', 'wait'].includes(g);   // „Heute“: nach Priorität (den Tag grob ordnen – erst alles mit 1)
 const listGroupMode = (g) => (listPrioOn(g) ? 'prio' : dateGroupOn(g) ? 'date' : 'none');
 function setListGroup(g, mode) {
   if (g === 'backlog') { if (mode === 'prio') data.blGroupPrio = true; else delete data.blGroupPrio; save(); return; }
@@ -7247,7 +7331,7 @@ function listGroupMenu(g, x, y) {
   if (g === 'unpl') return showMenu(x, y, 'Gruppieren: „Ungeplant“', unplGroupItems());
   if (g === 'wait') return showMenu(x, y, 'Gruppieren: „Warten auf“', waitGroupItems());
   const mi = (svg, text, on) => `<span class="micon">${svg}</span>${text}${on ? '<span class="mcheck">✓</span>' : ''}`, cur = listGroupMode(g);
-  const modes = g === 'backlog' ? ['none', 'prio'] : ['none', 'date', 'prio'];
+  const modes = g === 'backlog' || g === 'today' ? ['none', 'prio'] : ['none', 'date', 'prio'];
   showMenu(x, y, `Gruppieren: „${listName(g)}“`, modes.map((m) => ({ label: mi(m === 'prio' ? '<span class="pdig">1</span>' : m === 'date' ? I.planned : I.close, GROUP_MODES[m], m === cur),
     run: () => { if (m === cur) return; setListGroup(g, m); renderTasks(); flash(m === 'prio' ? 'Nach Priorität gruppiert – Ziehen unter eine Priorität ändert sie' : m === 'date' ? 'Gruppiert: mit Datum, Backlog, ohne Datum' : 'Gruppierung aufgehoben'); } })));
 }
@@ -7432,7 +7516,10 @@ function renderTasks0() {
         + (more > 0 ? `<button class="moredone" data-act="smartMore" data-g="${g}">Alle ${smartTotal[g]} anzeigen</button>` : smartExpand.has(g) && smartRule(rule).limit && smartTotal[g] > smartRule(rule).limit ? `<button class="moredone" data-act="smartLess" data-g="${g}">Wieder nur ${smartRule(rule).limit} anzeigen</button>` : '')
         + (!items.length ? `<p class="gempty">${smartRule(rule).conds.some(condActive) ? 'Keine passenden Aufgaben.' : `Noch keine Regel. <button class="linkbtn" data-act="smartPop" data-g="${g}">Regeln festlegen …</button>`}</p>` : '')) + '</div>';
     }
-    return `<div class="gblock g-${isCustom(g) ? 'custom' : g}${NAV && navDrawer && g === 'backlog' ? ' g-drawer' : ''}${NAV && navPinTop && g === 'pinned' ? ' g-pintop' : ''}">` + head + (closed ? '' : `<div class="tasklist list" data-list="g:${g}">${(g === 'wait' ? waitGrouped : listPrioOn(g) ? prioGrouped : dateGrouped)(g, items, (t) => (t.head ? secHtml(t) : taskHtml(t, { smart: isView(g), inBl: g === 'backlog', open: !!t.open && openKey[t.id] === 'g:' + g })))}</div>`
+    return `<div class="gblock g-${isCustom(g) ? 'custom' : g}${NAV && navDrawer && g === 'backlog' ? ' g-drawer' : ''}${NAV && navPinTop && g === 'pinned' ? ' g-pintop' : ''}">` + head + (closed ? '' : `<div class="tasklist list" data-list="g:${g}">${(g === 'wait' ? waitGrouped : listPrioOn(g) ? prioGrouped : dateGrouped)(g, g === 'today' && !query ? items.filter((t) => !inNewToday(t)) : items, (t) => (t.head ? secHtml(t) : taskHtml(t, { smart: isView(g), inBl: g === 'backlog', open: !!t.open && openKey[t.id] === 'g:' + g })))}${
+        g === 'today' && !query ? (() => { const nl = items.filter(inNewToday); if (!nl.length) return ''; const shut = shShut('tn|today', nl);
+          return shHead('tn|today', 'Neu', nl.length, nl, { cls: 'dsep tdsep tnewsep' }).replace(/<\/div>$/, `<span class="tntake" role="button" tabindex="0" title="Alle in den normalen Teil von „Heute“ übernehmen – einzelne einfach nach oben ziehen">Alle übernehmen</span></div>`)
+            + (shut ? '' : nl.map((t) => taskHtml(t, { smart: true, open: !!t.open && openKey[t.id] === 'g:today' })).join('')); })() : ''}</div>`
       + (g === 'today' && !realN(g) && !query && nextBl ? `<button class="tnext" data-act="pullNext" title="Klick: für heute holen (Alt+Umschalt+B)">${I.backlog}<span>Als Nächstes:</span><b>${esc(labelOf(nextBl) || 'Ohne Titel')}</b></button>`
         : !realN(g) && !items.length ? `<p class="gempty">${g === 'pinned' ? 'Leer – zum Anpinnen hierher ziehen' : g === 'today' ? 'Leer – für heute hierher ziehen' : g === 'backlog' ? 'Leer – Aufgaben hierher ziehen, die als Nächstes drankommen' : g === 'wait' ? 'Niemand, auf den du wartest' : 'Leer – Aufgaben hierher ziehen'}</p>` : '')) + '</div>';
   };
@@ -7627,7 +7714,7 @@ function rebaseUndo(oldList, fresh) {
 }
 /* Was die Anordnung der Listen bestimmt: Liste, Ansichten (Angepinnt, Heute, Backlog) samt Reihenfolge, Datum –
    ändert sich davon etwas in einem anderen Fenster, wird hier alles neu gezeichnet statt nur die Zeile ersetzt */
-const structSig = (t) => [groupOf(t), flagOf(t, 'pinned'), flagOf(t, 'today'), flagOf(t, 'backlog'), t.waitSince || '', t.waitFor || '', t.pinnedRank, t.todayRank, t.backlogRank, t.when || '', t.plannedRank, t.hv || ''].join('|');
+const structSig = (t) => [t.todayHold || '', t.todaySeen || '', groupOf(t), flagOf(t, 'pinned'), flagOf(t, 'today'), flagOf(t, 'backlog'), t.waitSince || '', t.waitFor || '', t.pinnedRank, t.todayRank, t.backlogRank, t.when || '', t.plannedRank, t.hv || ''].join('|');
 function syncTasks() {
   const fresh = readJson(TASKS_KEY) || [];
   rebaseUndo(tasks.filter((t) => !dirtyTasks.has(t.id)), fresh);   // nur fremde Änderungen übernehmen, eigene ungespeicherte bleiben
@@ -10019,6 +10106,8 @@ app.addEventListener('click', (e) => {
   if (gp) { e.preventDefault(); e.stopImmediatePropagation(); if (gp.dataset.plan === 'q') return qpStart(['_'], { inbox: true }); planCfg().view = 'sort'; save(); return openPlan(); }
   const gm = e.target.closest('.gmore');
   if (gm) { e.preventDefault(); e.stopImmediatePropagation(); const hd = gm.closest('.tgroup'), r = gm.getBoundingClientRect(); hd?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left, clientY: r.bottom + 4 })); return; }
+  const take = e.target.closest('.tntake');
+  if (take) { e.preventDefault(); e.stopImmediatePropagation(); recordUndo('op'); if (todayTake(tasks.slice())) { flushTasks(); renderTasks(); flash('In „Heute“ übernommen'); } return; }
   const all = e.target.closest('.tnewall');
   if (all) { e.preventDefault(); e.stopImmediatePropagation(); if (markSeen(tasks.slice())) { flushTasks(); renderTasks(); } return; }
   const row = e.target.closest('.task'); if (!row) return;
@@ -10029,7 +10118,7 @@ app.addEventListener('click', (e) => {
     if (pill) { if (n) pill.textContent = n + ' neu'; else pill.remove(); }
   }
 }, true);
-app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('tnewall')) { e.preventDefault(); e.stopPropagation(); e.target.click(); } }, true);
+app.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && (e.target.classList?.contains('tnewall') || e.target.classList?.contains('tntake'))) { e.preventDefault(); e.stopPropagation(); e.target.click(); } }, true);
 // nach dem Ziehen keinen Klick auslösen
 app.addEventListener('click', (e) => { if (suppressClick) { suppressClick = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 function tdragMove(e) {
@@ -10200,10 +10289,16 @@ function tdragEnd() {
       unfloat(d.el); if (d.ph.parentNode) d.ph.replaceWith(d.el); else d.el.remove(); tdrag = null; renderTasks(); taskEl(d.id)?.classList.add('arrive'); return;
     }
     group.forEach((x) => { if (!x.head && !flagOf(x, g)) setFlag(x, g, true); });
+    if (g === 'today') {   // Gruppe „Neu“: unterhalb ihrer Überschrift abgelegt bleibt neu, darüber ist übernommen
+      let el = d.header || !d.ph.parentNode ? null : d.ph.previousElementSibling, below = false;
+      for (; el; el = el.previousElementSibling) if (el.classList.contains('tnewsep')) { below = true; break; }
+      group.forEach((x) => { if (x.head) return; if (below && x.when && x.when <= todayStr()) x.todayHold = x.when; else if (x.todayHold || isNewToday(x)) { delete x.todayHold; if (x.when) x.todaySeen = x.when; } });
+    }
     let newPrio = null;
-    if (g === 'backlog' && blPrioGroup() && !d.header && d.ph.parentNode) {   // nach Priorität gruppiert: unter einer Priorität abgelegt = diese Priorität
-      let sep = d.ph.previousElementSibling; while (sep && sep.dataset.prio === undefined) sep = sep.previousElementSibling;
-      if (!sep) { sep = d.ph.nextElementSibling; while (sep && sep.dataset.prio === undefined) sep = sep.nextElementSibling; }
+    if ((g === 'backlog' ? blPrioGroup() : g === 'today' && listPrioOn('today')) && !d.header && d.ph.parentNode) {   // nach Priorität gruppiert: unter einer Priorität abgelegt = diese Priorität
+      let sep = d.ph.previousElementSibling; while (sep && sep.dataset.prio === undefined && !sep.classList.contains('tnewsep')) sep = sep.previousElementSibling;
+      if (sep && sep.classList.contains('tnewsep')) sep = null;   // in „Neu“ abgelegt: Priorität bleibt
+      else if (!sep) { sep = d.ph.nextElementSibling; while (sep && sep.dataset.prio === undefined) sep = sep.nextElementSibling; }
       if (sep) { newPrio = +sep.dataset.prio; group.forEach((x) => { if (!x.head && prioOf(x) !== newPrio) { if (newPrio) x.prio = newPrio; else delete x.prio; } }); }
     }
     const target = groupOpen(g).filter((x) => !gIds.has(x.id));
@@ -11141,7 +11236,7 @@ function taskMenu(row, x, y) {
   if (movable.length) items.push({ label: ic(I.wait, !multi && t.waitSince ? `Warten auf<span class="mhint">${esc(t.waitFor || 'ohne Namen')}</span>` : 'Warten auf …', 'Alt+W'), sub: waitItems(movable, x, y) });
   items.push({ sep: true });
   items.push({ label: ic(I.today, allToday ? 'Nicht mehr für heute' : 'Für heute vormerken', 'Strg+T'), run: () => { recordUndo('op'); list.forEach((z) => { setFlag(z, 'today', !allToday); touch(z); }); tasksRestructured(); renderTasks(); flash(allToday ? 'Nicht mehr für heute' : 'Für heute vorgemerkt'); } });
-  if (movable.length) items.push({ label: ic(I.backlog, !multi && flagOf(t, 'backlog') ? `Backlog<span class="mhint">Platz ${blPos(t)}</span>` : 'Backlog'), sub: backlogItems(movable) });
+  if (movable.length) items.push(backlogItem(movable, (svg, txt) => ic(svg, txt)));
   items.push({ label: ic(I.pin, allPinned ? 'Nicht mehr anpinnen' : 'Anpinnen', 'Strg+P'), run: () => { recordUndo('op'); list.forEach((z) => { setFlag(z, 'pinned', !allPinned); touch(z); }); tasksRestructured(); renderTasks(); flash(allPinned ? 'Nicht mehr angepinnt' : 'Angepinnt'); } });
   { const cc = list.filter((z) => !z.head && !isLocked(z) && (!z.done || pendingDone.has(z.id))); if (cc.length) items.push({ label: ic(I.close, cc.every((z) => z.canceled) ? 'Wieder öffnen' : multi ? `${cc.length} Aufgaben abbrechen` : 'Abbrechen', 'Strg+Alt+K'), run: () => cancelTasks(cc) }); }
   if (movable.length) { const allL = movable.every((z) => z.locked); items.push({ label: ic(I.lock, allL ? 'Schutz aufheben' : multi ? `${movable.length} Aufgaben schützen` : 'Schützen<span class="mhint">nicht abhakbar</span>'), run: () => lockSet(movable, !allL) }); }
@@ -11639,6 +11734,17 @@ function hideMenu() {
     setTimeout(back, 0); setTimeout(back, 250);   // Kopieren läuft asynchron und kann den Fokus kurz wegnehmen
   }
 }
+/* Maus und Tastatur teilen sich eine Markierung: der Eintrag unter der Maus übernimmt den Fokus – so ist nie mehr als einer grün */
+document.addEventListener('keydown', (e) => {
+  if (menuEl.hidden || !/^Arrow(Up|Down)$/.test(e.key)) return;
+  [menuEl, subEl, sub2El].forEach((m) => m.classList.add('kbnav'));
+  if (!subEl.hidden && !subEl.contains(document.activeElement) && !sub2El.contains(document.activeElement)) closeSub();   // im Hauptmenü weiter: per Maus geöffnetes Untermenü schließen
+}, true);
+[menuEl, subEl, sub2El].forEach((m) => m.addEventListener('mousemove', () => [menuEl, subEl, sub2El].forEach((x) => x.classList.remove('kbnav'))));
+[menuEl, subEl, sub2El].forEach((m) => m.addEventListener('mousemove', (e) => {
+  const b = e.target.closest('.opt'); if (!b || b.classList.contains('dis') || b.disabled || document.activeElement === b || performance.now() - touchAt < 1500) return;
+  if (m.contains(document.activeElement) || menuEl.contains(document.activeElement) || subEl.contains(document.activeElement) || sub2El.contains(document.activeElement)) b.focus({ preventScroll: true });
+}));
 menuEl.addEventListener('mouseover', (e) => {
   const b = e.target.closest('.opt'); if (!b || performance.now() - touchAt < 1500) return;   // Finger: Untermenüs per Tipp, nicht per nachgereichtem Mausereignis
   if (b.classList.contains('hassub')) { if (subFor !== +b.dataset.opt) openSub(+b.dataset.opt, b, false); }
@@ -12154,8 +12260,9 @@ app.addEventListener('mousedown', (e) => {
   if (e.target.closest('[data-act="taskStamp"], [data-act="taskMore"]')) e.preventDefault();   // Cursor bleibt, wo er ist
 });
 app.addEventListener('click', (e) => {
-  const h = e.target.closest && e.target.closest('.sh'); if (!h || e.button || e.ctrlKey || e.shiftKey || e.metaKey) return;
+  const h = e.target.closest && e.target.closest('.sh'); if (!h || e.button || e.ctrlKey || e.shiftKey || e.metaKey || e.target.closest('.tntake')) return;
   e.preventDefault(); e.stopImmediatePropagation();
+  if (performance.now() - wsDragEnd < 300) return;   // gerade eine Personengruppe gezogen: kein Auf-/Zuklappen
   shToggle(h);
 }, true);
 function shToggle(h) {
@@ -12370,7 +12477,7 @@ app.addEventListener('click', (e) => {
         { label: mi(I.taskref, 'Link zur Aufgabe kopieren'), run: () => copyTaskLink(t) },
         { label: mi(I.mdexp, 'Als Markdown exportieren …'), run: () => exportTaskMd(t) },
         ...(!t.done ? [{ label: mi(`<span class="pdig">${prioOf(t) || ''}</span>`, 'Priorität'), sub: prioItems([t]) }] : []),
-        ...(!t.done ? [{ label: mi(I.backlog, 'Backlog', flagOf(t, 'backlog') ? `<span class="mhint">Platz ${blPos(t)}</span>` : ''), sub: backlogItems([t]) }] : []),
+        ...(!t.done ? [backlogItem([t], (svg, txt) => mi(svg, txt))] : []),
         { sep: true },
         { label: mi(I.trash, 'Aufgabe löschen …'), run: () => deleteTasks([t]) }
       ]);
@@ -12962,7 +13069,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['Wartende Aufgabe in den Backlog (Rechtsklick › Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['„Heute“: per Datum angekommene Aufgaben stehen unten in der Gruppe „Neu“ (gelber Punkt) – auch nach dem Ansehen, bis du sie nach oben ziehst oder „Alle übernehmen“ klickst; ist „Neu“ leer, verschwindet die Gruppe', '„Heute“ (auch im Dashboard) nach Priorität gruppieren: Gruppieren-Knopf rechts im Titel – erst alles mit 1 erledigen; Ziehen unter eine Priorität setzt sie', '„Warten auf“ nach Person gruppiert: die Personengruppen an der Überschrift ziehen – eigene Reihenfolge, gespeichert (neue Namen dahinter alphabetisch); Esc bricht ab', '/heute, /jetzt und /uhrzeit fügen Datum und Uhrzeit als Text ein (15.12.26 · 15.12.26, 17:15 · 17:15, mit Leerzeichen dahinter) – in Notizen, Checklistenpunkten und im Titel einer geöffneten Aufgabe; in der Schnelleingabe plant /heute weiter für heute', 'Menüs: der aktive Eintrag ist überall leicht grün – mit der Maus wie per Tastatur, immer nur einer', 'Aufklappbarer Block: Enter ganz vorne im Titel schiebt eine leere Zeile darüber ein, der Block bleibt', 'Checklisten-Zwischenüberschriften im Grün der Icons', 'Wartende Aufgabe in den Backlog (Rechtsklick › In den Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Sofort-Notiz mit Datum und Uhrzeit als Titel (Uhr-Knopf oder <kbd>Umschalt</kbd>+<kbd>N</kbd>), als Meeting-Notiz im eigenen Fenster mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
@@ -13072,7 +13179,7 @@ const FEATURES = [
     'Smarte Listen kennen die Bedingung „Warten auf“ (wartet, wartet auf Person, wartet nicht); die Suche findet auch den Namen']],
   ['Backlog', ['Nach Priorität gruppieren (⋯ bzw. Rechtsklick auf „Backlog“): Priorität 1, 2, 3 und ohne als Gruppen, darin die Reihenfolge des Backlogs; eine Aufgabe unter eine andere Priorität ziehen ändert ihre Priorität (Strg+Z nimmt es zurück)', 'Ergänzung zur Tagesplanung: Das Datum sagt „wann“, der Backlog „was als Nächstes“ – eine Reihenfolge über alle Themenlisten hinweg',
     'Eigene Ansicht „Backlog“ wie „Geplant“: erscheint, sobald etwas drin ist, im breiten Fenster direkt unter „Geplant“; an jeder Aufgabe steht ihre Liste; in allen anderen Listen trägt eine Backlog-Aufgabe ein kleines grünes Symbol (Klick: Backlog-Menü); Reihenfolge per Ziehen oder <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>, gliedern mit Überschriften (z. B. „Diese Woche“, „Später“)',
-    'Hineinlegen: <kbd>Alt</kbd>+<kbd>B</kbd> auf markierten Aufgaben (nochmal: wieder heraus), Rechtsklick → „Backlog“ (nach Priorität, ganz oben, ganz unten, herausnehmen), <code>/backlog</code> in der Schnelleingabe oder im Titel, Ziehen auf die Ansicht oder auf „Backlog“ in der Ablageleiste',
+    'Hineinlegen: <kbd>Alt</kbd>+<kbd>B</kbd> auf markierten Aufgaben (nochmal: wieder heraus), Rechtsklick → „In den Backlog“ (immer nach Priorität einsortiert; die genaue Stelle danach per Ziehen) bzw. im Backlog „Aus dem Backlog nehmen“, <code>/backlog</code> in der Schnelleingabe oder im Titel, Ziehen auf die Ansicht oder auf „Backlog“ in der Ablageleiste',
     'Einsortieren nach Priorität: hinter die letzte Aufgabe mit gleicher oder höherer Priorität – Priorität 1 steht damit vor allen mit 2 und 3, ohne Priorität ans Ende. Danach gilt nur noch die eigene Reihenfolge; an eine bestimmte Stelle gezogen landet die Aufgabe genau dort',
     'Das Datum hat Vorrang: Bekommt eine Aufgabe aus dem Backlog ein Datum oder kommt sie nach „Heute“, verschwindet sie aus dem Backlog; ihr Platz bleibt gemerkt. Ohne Datum steht sie wieder dort, direkt hinter ihrem Vorgänger',
     'Ist „Heute“ leer, zeigt es dezent die nächste Aufgabe aus dem Backlog – ein Klick holt sie; jederzeit mit <kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>B</kbd> oder per Rechtsklick auf „Heute“ → „Nächste aus dem Backlog holen“ (ans Ende von „Heute“)',
@@ -13637,7 +13744,7 @@ function renderSettings() {
       <label class="row toggle"><span><b>Zeitstempel-Knopf</b><br><small>Was ein Klick auf die Uhr unten in einer geöffneten Aufgabe einfügt. Per Rechtsklick lässt sich jedes Format einzeln wählen.</small></span>
       <select data-stampfmt aria-label="Standardformat des Zeitstempels">${Object.entries(STAMP_FMTS).map(([k, [f, g]]) => `<option value="${k}"${k === stampDefault() ? ' selected' : ''}>${g}: ${f}</option>`).join('')}</select></label>
       <label class="row toggle"><span><b>Durchsehen-Rhythmus</b><br><small>Planungsmodus ⑤ Durchsehen zeigt Aufgaben in Themenlisten (ohne Datum, Backlog und Warten), die so lange weder bearbeitet noch als „passt so“ bestätigt wurden.</small></span>
-      <select data-revweeks aria-label="Durchsehen-Rhythmus">${[1, 2, 3, 4, 6, 8, 12].map((n) => `<option value="${n}"${n === reviewWeeks() ? ' selected' : ''}>alle ${n === 1 ? 'Woche' : n + ' Wochen'}</option>`).join('')}</select></label>
+      <select data-revweeks aria-label="Durchsehen-Rhythmus">${[1, 2, 3, 4, 6, 8, 12].map((n) => `<option value="${n}"${n === reviewWeeks() ? ' selected' : ''}>${n === 1 ? 'jede Woche' : 'alle ' + n + ' Wochen'}</option>`).join('')}</select></label>
       <label class="row toggle"><span><b>Backlog-Grenze</b><br><small>Liegen mehr Aufgaben im Backlog, färbt sich die Zahl an der Überschrift dezent – Zeit zum Ausmisten. Was länger nicht drankam, zurück in die Themenliste. Beliebige Zahl eintragen, 0 schaltet den Hinweis aus.</small></span>
       <span class="blwrap"><input type="number" min="0" max="999" step="1" inputmode="numeric" data-bllimit value="${blLimit()}" aria-label="Backlog-Grenze (Anzahl Aufgaben, 0 = aus)"><span>${blLimit() ? 'Aufgaben' : 'aus'}</span></span></label>`)
         + (navPref() ? '' : card('Companion-Fenster', `<p class="hint cardhint">Schlankes Alltagsfenster neben der Arbeit: nur die gewählten Listen, dazu Schnelleingabe und Suche. Die Suche findet trotzdem alle Aufgaben – auch aus Listen, die hier ausgeblendet sind. Öffnen über das Fenster-Symbol neben „Planen“; im Companion selbst über das Augen-Symbol oben umschalten.</p>
