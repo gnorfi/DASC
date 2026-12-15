@@ -254,6 +254,11 @@ body.sdragging .settings .lgnest{min-height:30px}
 .md hr{border:none;border-top:1px solid currentColor;opacity:.35;margin:.5em 0}
 .md blockquote{margin:.2em 0;padding-left:10px;border-left:3px solid currentColor;opacity:.85}
 .md code{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:rgba(128,128,128,.22);padding:0 4px;border-radius:4px}
+/* Codeblock: Festbreitenschrift auf leicht getönter Fläche, Sprache klein oben rechts, lange Zeilen scrollen waagerecht */
+.md pre{position:relative;font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:12.5px;line-height:1.5;white-space:pre;overflow-x:auto;tab-size:4;
+  margin:.35em 0;padding:8px 12px;border-radius:8px;background:color-mix(in srgb, var(--ink) 6%, transparent);border:1px solid color-mix(in srgb, var(--ink) 10%, transparent)}
+.md pre[data-lang]:not([data-lang=""])::after{content:attr(data-lang);position:absolute;top:4px;right:8px;font:11px/1 inherit;font-family:inherit;color:var(--muted);opacity:.8;pointer-events:none;user-select:none;text-transform:capitalize}
+.md pre[data-lang]:not([data-lang=""]){padding-right:84px}
 .md a{color:var(--link);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--link) 55%, transparent);text-underline-offset:2px}
 .md a:hover{text-decoration-color:var(--link)}
 /* Aufklappbare Blöcke: Titel mit Pfeil, Inhalt eingerückt (flach gespeichert: data-tgd = Ebene) */
@@ -614,7 +619,9 @@ body.nresizing *{cursor:col-resize!important}
 .tdq b{font-weight:600;font-size:12px} .tdq.qlow b{color:#E5484D} .tdq em{font-style:normal;color:var(--muted);font-size:11.5px}
 .tdb{color:var(--muted)}
 
-.tlabs{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.tlabs{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;align-items:center}
+.tl .tlday .tlabsbtn{margin-right:auto;font-size:11px;padding:1px 8px}
+.tlabs .tlabsx{width:20px;height:20px}.tlabs .tlabsx svg{width:11px;height:11px}
 .tlvac{display:inline-flex;align-items:center;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:11.5px;border-radius:999px;padding:2px 9px;cursor:pointer}
 .tlvac:hover{color:var(--ink);border-color:color-mix(in srgb, var(--c-inbox) 60%, transparent)}
 .tlvac.on{color:#1A1A1A;background:var(--c-inbox);border-color:var(--c-inbox);font-weight:600}
@@ -842,6 +849,8 @@ body.nresizing *{cursor:col-resize!important}
 .navm .tsub{margin-top:6px}
 /* Liste unter dem Titel wie in Things (in Ansichten wie Heute, Geplant, Backlog) */
 .navm .task:not(.open) .tlabel:has(.sfrom){flex-wrap:wrap;row-gap:0}
+/* langer Titel: kürzen statt umbrechen – Hinweise rechts (Warten, Datum …) bleiben in der Titelzeile, keine Lücke zur Liste darunter */
+.navm .task:not(.open) .tlabel:has(.sfrom) > .ttext{flex:1 1 0;min-width:0;max-width:max-content}
 .navm .task:not(.open) .tlabel .sfrom{order:20;flex-basis:100%;margin:0;padding:0;background:transparent;font-size:11.5px;height:auto;line-height:1.3}
 /* eingeklappt: nur Icons mit Anzahl */
 .main.navm.rail .dnav{width:56px}
@@ -1842,6 +1851,7 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .secpop{opacity:.55}
 .tlcompact{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px 0 5px;margin-left:2px;font-size:10.5px!important;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .tlcompact[hidden]{display:none}
+.secbar:has(.sechead[aria-expanded="false"]) .tlcompact{display:none}   /* Bereich zugeklappt: Kompakt ergibt keinen Sinn */
 .sec[data-sec="time"] > .secbar{container-type:inline-size}
 @container (max-width: 270px){ .tlcompact span{display:none} .tlcompact{padding:0 5px} }   /* schmale Leiste: nur das Symbol, Name bleibt ganz lesbar */
 .secbar:has(.tlcompact:not([hidden])) .sechead > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3894,6 +3904,7 @@ const tlHideDone = () => localStorage.getItem(TL_HIDE_KEY) === '1';   // Übertr
 const TL_DET_KEY = 'dasc.time.details', TL_ALL_KEY = 'dasc.time.all';
 const tlDet0 = () => localStorage.getItem(TL_DET_KEY) === '1', tlAll0 = () => localStorage.getItem(TL_ALL_KEY) === '1';   // gewählt (ohne eigenes Fenster)
 const TL_SHRINK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
+let tlAbsOpen = '';   // Tag, an dem die Abwesenheits-Knöpfe aufgeklappt sind (nur im Speicher)
 function tlCompactPaint() { document.querySelectorAll('[data-act="tlCompact"]').forEach((b) => { b.hidden = !(tlDet0() || tlAll0()); }); }
 const tlDet = () => isTimeWin || localStorage.getItem(TL_DET_KEY) === '1';   // Kennzahlen (Soll, Urlaub, Feierabend, Konto): standardmäßig zugeklappt, im eigenen Fenster immer offen
 const tlAll = () => isTimeWin || localStorage.getItem(TL_ALL_KEY) === '1';   // heute nur die laufende bzw. letzte Tätigkeit – alle erst zum Übertragen
@@ -3954,11 +3965,14 @@ function renderTimeLog0(force) {
   const det = tlDet(), hidWarn = hidN && es.some((e) => !keep.has(e.id) && seen.get(dupKey(e)) > 1);
   const tools = (hidN ? `<button class="tlmore" data-tlall title="Alle Einträge des Tages zeigen – z. B. zum Übertragen ins Zeiterfassungssystem">${I.eye}${hidN} erfasste einblenden${hidWarn ? '<span class="tldup">doppelt?</span>' : ''}</button>` : today && tlAll() && !isTimeWin && es.length > 1 ? `<button class="tlmore" data-tlall title="Nur die laufende bzw. letzte Tätigkeit zeigen">${I.eyeOff}Erfasste ausblenden</button>` : '')
     + (doneN && all ? `<button class="tlmore" data-tlshow title="${tlHideDone() ? 'Übertragene wieder einblenden' : 'Übertragene ausblenden – sie zählen weiter mit'}">${tlHideDone() ? I.eye : I.eyeOff}${tlHideDone() ? `${doneN} übertragene einblenden` : `Übertragene ausblenden (${doneN})`}</button>` : '');
+  // Abwesenheit selten gebraucht: ein Knopf „Abwesend“ links neben ‹ Heute › – die drei Möglichkeiten erscheinen erst nach Klick (oder wenn eine gesetzt ist)
+  const absRow = det && isWorkday(day) && (!!dayAbs(day) || tlAbsOpen === day);
+  const absBtn = det && isWorkday(day) && !absRow ? `<button class="tlvac tlabsbtn" data-tlabsopen title="Urlaub, ½ Urlaub oder Krank für diesen Tag eintragen">Abwesend …</button>` : '';
   box.innerHTML = `<div class="tl${det ? ' det' : ''}${isTimeWin ? ' win' : ''}">
     <div class="tlsum"><div class="tltop"><button class="tltot" ${isTimeWin ? 'tabindex="-1"' : 'data-tldet'} aria-expanded="${det}" title="${isTimeWin ? 'Heute erfasst' : det ? 'Soll, Urlaub, Feierabend und Konto ausblenden' : 'Soll, Urlaub, Feierabend und Konto zeigen'}"><span class="tltotv"></span><span class="tlrest"></span>${isTimeWin ? '' : `<span class="tldetchev">${I.chev}</span>`}</button></div>
       ${dayTarget(day) ? `<div class="tlprog"><span class="tlbar2"><i></i></span><span class="tlq"></span></div>` : ''}
-      ${det || !today ? `<div class="tlday"><button class="tlnav" data-tlday="-1" title="Tag davor" aria-label="Tag davor">${I.chevLeft}</button><span title="Klick: zurück zu heute">${dayLab}</span><button class="tlnav" data-tlday="1" title="Tag danach" aria-label="Tag danach">${I.chevRight}</button></div>` : ''}
-      ${!det ? '' : isWorkday(day) ? `<span class="tlabs" role="group" aria-label="Abwesenheit">${[['vac', 1, 'Urlaub', 'Ganzer Tag Urlaub – zählt als voller Arbeitstag (100 %)'], ['half', 0.5, '½ Urlaub', 'Halber Tag Urlaub – die Hälfte der Sollzeit wird gutgeschrieben'], ['sick', 'sick', 'Krank', 'Krank – zählt als voller Arbeitstag (100 %)']].map(([k, v, l, tip]) => `<button class="tlvac${dayAbs(day) === k ? ' on' : ''} ab-${k}" data-tlvac="${v}" aria-pressed="${dayAbs(day) === k}" title="${tip} · nochmal klicken nimmt es wieder weg">${l}</button>`).join('')}</span>` : ''}
+      ${det || !today ? `<div class="tlday">${absBtn}<button class="tlnav" data-tlday="-1" title="Tag davor" aria-label="Tag davor">${I.chevLeft}</button><span title="Klick: zurück zu heute">${dayLab}</span><button class="tlnav" data-tlday="1" title="Tag danach" aria-label="Tag danach">${I.chevRight}</button></div>` : ''}
+      ${!absRow ? '' : `<span class="tlabs" role="group" aria-label="Abwesenheit">${[['vac', 1, 'Urlaub', 'Ganzer Tag Urlaub – zählt als voller Arbeitstag (100 %)'], ['half', 0.5, '½ Urlaub', 'Halber Tag Urlaub – die Hälfte der Sollzeit wird gutgeschrieben'], ['sick', 'sick', 'Krank', 'Krank – der Tag gilt als erfüllt (100 %); schon gearbeitete Zeit zählt, Krank deckt nur den Rest']].map(([k, v, l, tip]) => `<button class="tlvac${dayAbs(day) === k ? ' on' : ''} ab-${k}" data-tlvac="${v}" aria-pressed="${dayAbs(day) === k}" title="${tip} · nochmal klicken nimmt es wieder weg">${l}</button>`).join('')}${dayAbs(day) ? '' : `<button class="tlnav tlabsx" data-tlabsclose title="Ohne Auswahl wieder zuklappen" aria-label="Zuklappen">${I.close}</button>`}</span>`}
       ${det ? `<div class="tlsub"></div><div class="tlweek"></div><button class="tlacc" ${isTimeWin ? 'hidden' : 'data-act="popSec" data-sec="time"'} title="Übersicht mit allen Tagen, Quote und Stundenkonto im eigenen Fenster"></button>` : ''}</div>
     ${tools || es.length ? `<div class="tltools"><span class="tltl">${tools}</span>${es.length ? `<button class="tlnav tlcopy" data-tlcopyall title="Tag kopieren: alle Einträge als Tabelle (von, bis, Tätigkeit)" aria-label="Tag kopieren">${I.copy}</button>` : ''}</div>` : ''}
     <div class="tlrows">${rows || (doneN || today ? '' : '<p class="tlempty">An diesem Tag nichts erfasst.</p>')}</div>
@@ -3978,15 +3992,15 @@ function paintTimeSum() { try { paintTimeSum0(); } catch (err) { console.error('
 function paintTimeSum0() {
   const box = document.getElementById('timelog'); if (!box) return;
   const list = timeLoad(), day = tDayCur(), today = day === todayStr(), c = timeCfg(), wd = isWorkday(day), vac = wd ? dayVac(day) : 0;
-  const tgt = dayTarget(day), tot = timeTotals(list, day) + vac * tgt, rest = tgt - tot;
+  const tgt = dayTarget(day), act0 = timeTotals(list, day), tot = act0 + (wd ? absCredit(day, act0, tgt) : 0), rest = tgt - tot;
   const run = today && dayEntries(list, day).some((e) => !e.to);
   // Kopfzeile: Stunden als Dezimalzahl, dazu die Erfassungsquote des Tages mit kleinem Balken (statt „von 6:24 h“)
   const q = tgt ? Math.floor(tot / tgt * 100) : null;
   const t = box.querySelector('.tltotv'); if (t) t.innerHTML = `<b>${decHs(tot)} h</b>`;
   // daneben: wie lange noch und bis wann (heute) – darunter die Quote als Balken über die ganze Breite
   const rs = box.querySelector('.tlrest');
-  if (rs) rs.textContent = !tgt ? (q === null ? '· ' + (offLabel(day) || 'Wochenende') : '') : !today ? (rest > 0 ? `· ${hm(rest)} h fehlen` : '· Soll erfüllt')
-    : wd && vac === 1 ? '· ' + (dayAbs(day) === 'sick' ? 'krank' : 'Urlaub') : rest > 0 ? `· noch ${hm(rest)} h bis ${tStr(tRound(nowMin() + rest))}` : rest < 0 ? `· +${hm(-rest)} h über Soll` : '· Soll erreicht';
+  if (rs) rs.textContent = !tgt ? (q === null ? '· ' + (offLabel(day) || 'Wochenende') : '') : !today ? (rest > 0 ? `· ${dur(rest)} fehlen` : '· Soll erfüllt')
+    : wd && vac === 1 ? '· ' + (dayAbs(day) === 'sick' ? 'krank' : 'Urlaub') : rest > 0 ? `· noch ${dur(rest)} bis ${tStr(tRound(nowMin() + rest))}` : rest < 0 ? `· +${dur(-rest)} über Soll` : '· Soll erreicht';
   const pg = box.querySelector('.tlprog');
   if (pg && q !== null) {
     const okq = q >= timeAcc().minQuote;
@@ -3995,8 +4009,8 @@ function paintTimeSum0() {
     const qq = pg.querySelector('.tlq'); qq.textContent = q + ' %'; qq.classList.toggle('full', q >= 100);
   }
   const s = box.querySelector('.tlsub') || document.createElement('div');   // zugeklappt: Text landet im Tooltip der Summe
-  if (s) s.textContent = wd && vac && xmasHalf(day) ? (dayAbs(day) === 'sick' ? 'Krank – halber Arbeitstag gedeckt' : '½ Urlaub – Tag frei (halber Arbeitstag)') : wd && dayAbs(day) === 'sick' ? 'Krank – zählt als voller Tag' : vac === 1 ? 'Urlaub – zählt als voller Tag' : !tgt ? (tot ? 'alles Plus' : '') : rest <= 0 ? `Soll erreicht${rest < 0 ? ` · ${hm(-rest)} h mehr` : ''}${vac ? ' · mit ½ Urlaub' : ''}`
-    : today ? `noch ${hm(rest)} h · Feierabend ca. ${tStr(tRound(nowMin() + rest))} Uhr` : `${hm(rest)} h fehlen`;
+  if (s) s.textContent = wd && vac && xmasHalf(day) ? (dayAbs(day) === 'sick' ? 'Krank – halber Arbeitstag gedeckt' : '½ Urlaub – Tag frei (halber Arbeitstag)') : wd && dayAbs(day) === 'sick' ? (act0 > 0 ? `Krank – ${dur(act0)} gearbeitet, der Rest gilt als krank (Tag ausgeglichen)` : 'Krank – zählt als voller Tag') : vac === 1 ? 'Urlaub – zählt als voller Tag' : !tgt ? (tot ? 'alles Plus' : '') : rest <= 0 ? `Soll erreicht${rest < 0 ? ` · ${hm(-rest)} h mehr` : ''}${vac ? ' · mit ½ Urlaub' : ''}`
+    : today ? `noch ${dur(rest)} · Feierabend ca. ${tStr(tRound(nowMin() + rest))} Uhr` : `${dur(rest)} fehlen`;
   if (s && wd && dayAbsAuto(day)) { s.textContent += ' · Heiligabend/Silvester automatisch'; s.title = 'Gilt automatisch als ½ Urlaub – abschaltbar in den Einstellungen unter „Freie Tage“'; }
   if (s.isConnected) s.hidden = !!rs && /^(noch |Feierabend|Soll )|h fehlen$/.test(s.textContent) && !/Urlaub|Krank/.test(s.textContent) && !dayAbsAuto(day);   // „noch … bis …“ steht schon oben – unten nur Abwesenheit und Hinweise
   const tb = box.querySelector('.tltot[data-tldet]'); if (tb) tb.title = (s.textContent ? s.textContent + '\n' : '') + (tlDet() ? 'Klick: Soll, Urlaub, Feierabend und Konto ausblenden' : 'Klick: Soll, Urlaub, Feierabend und Konto zeigen');
@@ -4004,11 +4018,16 @@ function paintTimeSum0() {
   if (wk) {   // Woche bisher: Plus/Minus der Vortage dieser Woche – und wann heute Schluss wäre, wenn die Woche aufgehen soll
     const w = timeWeek(list, day), restW = rest - (w ? w.diff : 0);
     wk.hidden = !w;
-    if (w) wk.innerHTML = `Woche bisher <b class="${w.diff < 0 ? 'neg' : 'pos'}">${sgn(w.diff)} h</b>${today && tgt && !(wd && vac === 1) ? (restW > 0 ? ` · ausgeglichen ca. ${tStr(tRound(nowMin() + restW))} Uhr` : ' · Woche ausgeglichen') : ''}`;
+    if (w) wk.innerHTML = `Woche bisher <b class="${w.diff < 0 ? 'neg' : 'pos'}">${sgnD(w.diff)}</b>${today && tgt && !(wd && vac === 1) ? (restW > 0 ? ` · ausgeglichen ca. ${tStr(tRound(nowMin() + restW))} Uhr` : ' · Woche ausgeglichen') : ''}`;
     wk.title = w ? `Montag bis gestern: ${w.days} ${w.days === 1 ? 'Tag' : 'Tage'} mit Einträgen, gearbeitet ${hm(w.worked)} h, Soll ${hm(w.target)} h` : '';
   }
   const acc = box.querySelector('.tlacc');
-  if (acc) { const b = timeBalance(list); acc.hidden = isTimeWin || b === null; if (b !== null) { acc.innerHTML = `Konto <b class="${b < 0 ? 'neg' : 'pos'}">${sgn(b)} h</b>`; } }
+  // Konto: heute der Stand bis gestern; an einem früheren Tag der Stand am Ende genau dieses Tages
+  if (acc) {
+    const past = day < todayStr(), b = past ? timeBalanceAt(list, day) : timeBalance(list);
+    acc.hidden = isTimeWin || b === null;
+    if (b !== null) { acc.innerHTML = `${past ? 'Konto am Tagesende' : 'Konto'} <b class="${b < 0 ? 'neg' : 'pos'}">${sgnD(b)}</b>`; acc.title = past ? `Stundenkonto nach ${(() => { const x = parseD(day); return `${WDS[x.getDay()]} ${pad(x.getDate())}.${pad(x.getMonth() + 1)}.`; })()} – mit diesem Stand endete der Tag` : 'Stundenkonto bis gestern – heute zählt erst morgen mit'; }
+  }
   box.querySelectorAll('.tlrow.run .tldur').forEach((d) => { const e = list.find((x) => x.id === d.closest('.tlrow').dataset.tl); if (e) d.textContent = hm(Math.max(0, nowMin() - tMin(e.from))); });
 }
 setInterval(() => { if (document.getElementById('timelog')) { const n = document.querySelector('#timelog [data-tln="from"]'); if (n && n.dataset.auto && document.activeElement !== n) { const sf = timeSuggestFrom(timeLoad(), tDayCur()); if (sf !== null) n.value = tStr(sf); } paintTimeSum(); } }, 30000);
@@ -4076,6 +4095,8 @@ app.addEventListener('click', async (e) => {
     flash((await copyText(txt)) ? `${es.length} Einträge kopiert (von, bis, Tätigkeit – tabulatorgetrennt)` : 'Kopieren fehlgeschlagen', 2400); return;
   }
   const nav = e.target.closest('[data-tlday]');
+  if (e.target.closest('[data-tlabsopen]')) { tlAbsOpen = tDayCur(); renderTimeLog(true); document.querySelector('#timelog .tlabs .tlvac, .tl .tlabs .tlvac')?.focus(); return; }
+  if (e.target.closest('[data-tlabsclose]')) { tlAbsOpen = ''; renderTimeLog(true); return; }
   if (nav) { const d = dstr(addDays(new Date(tDayCur() + 'T12:00'), +nav.dataset.tlday)); timeDay = d === todayStr() ? null : d; timeEdit = null; renderTimeLog(true); return; }
   const ab = e.target.closest('[data-tlvac]'); if (ab) { const d = tDayCur(), v = ab.dataset.tlvac === 'sick' ? 'sick' : +ab.dataset.tlvac, k = v === 'sick' ? 'sick' : v === 1 ? 'vac' : 'half'; setVac(d, dayAbs(d) === k ? 0 : v); return; }
   if (e.target.closest('.tlday > span')) { timeDay = null; timeEdit = null; renderTimeLog(true); }
@@ -4304,6 +4325,10 @@ const dayAbs = (day) => { const v = timeAcc().vac[day]; return v === 'none' ? ''
 const dayAbsAuto = (day) => { const v = timeAcc().vac[day]; return v === undefined && isWorkday(day) && !absEntryKind(day) && xmasHalf(day); };   // nur Heiligabend/Silvester
 const dayVac = (day) => (dayAbs(day) && xmasHalf(day) ? 1 : { vac: 1, sick: 1, half: 0.5 }[dayAbs(day)] || 0);   // Anteil am Soll des Tages; an Heiligabend/Silvester deckt jeder Urlaub den halben Arbeitstag   // gutgeschriebener Anteil des Solls
 const ABS_LAB = { vac: 'Urlaub', half: '½ Urlaub', sick: 'Krank' };
+/* Gutgeschriebene Minuten für Abwesenheit. Krank deckt nur den Rest des Solls: Wer erst arbeitet und dann krank geschrieben wird,
+   behält die gearbeitete Zeit, der Rest gilt als krank – der Tag ist ausgeglichen (±0, 100 %), es entsteht weder Minus noch Plus.
+   Urlaub zählt wie bisher voll (oder halb), Arbeit an einem Urlaubstag ist Plus */
+const absCredit = (day, actual, target) => { const v = target ? dayVac(day) : 0; if (!v) return 0; return dayAbs(day) === 'sick' ? Math.max(0, Math.round(v * target) - Math.round(actual)) : Math.round(v * target); };
 function monthSoll(k) { let n = 0; const [y, m] = k.split('-').map(Number); for (let d = new Date(y, m - 1, 1); d.getMonth() === m - 1; d = addDays(d, 1)) if (isWorkday(dstr(d))) n += xmasHalf(dstr(d)) ? 0.5 : 1; return n * timeCfg().target; }
 const monthQuote = (k) => { const q = +timeAcc().mq[k]; return Number.isFinite(q) && q > 0 ? q : null; };   // von Hand eingetragene Monatsquote
 /* Arbeitstage vom 1. Januar bis zum Stichtag (ohne Wochenenden, Feiertage und eingetragene freie Tage) */
@@ -4316,14 +4341,23 @@ function timeDays(list) {   // je erfasstem Tag: gearbeitet, Soll, Differenz, Qu
   const days = [...new Set([...list.map((e) => e.day), ...Object.keys(a.vac).filter((d) => dayVac(d)), ...auto])].sort();
   let bal = a.startBal;
   return days.map((day) => {
-    const target = dayTarget(day), vac = target ? dayVac(day) : 0, actual = Math.round(timeTotals(list, day)), worked = actual + Math.round(vac * target), diff = worked - target;
+    const target = dayTarget(day), vac = target ? dayVac(day) : 0, actual = Math.round(timeTotals(list, day)), worked = actual + absCredit(day, actual, target), diff = worked - target;
     const counts = day < today && (!a.startDay || day > a.startDay);
     if (counts) bal += diff;
     return { day, worked, actual, vac, abs: target ? dayAbs(day) : '', target, diff, quote: target ? Math.round(worked / target * 100) : null, today: day === today, counts, bal: counts ? bal : null, open: list.some((e) => e.day === day && !e.to) };
   });
 }
+/* Stand am Ende eines früheren Tages: letzter gezählter Tag bis einschließlich day; am Starttag der eingetragene Stand, davor keiner */
+function timeBalanceAt(list, day) {
+  const a = timeAcc(), last = [...timeDays(list)].reverse().find((d) => d.counts && d.day <= day);
+  if (last) return last.bal;
+  return a.startDay && a.startDay <= day ? a.startBal : null;
+}
 function timeBalance(list) { const ds = timeDays(list), last = [...ds].reverse().find((d) => d.counts); const a = timeAcc(); return last ? last.bal : a.startDay ? a.startBal : null; }
 const sgn = (m) => (m > 0 ? '+' : m < 0 ? '−' : '±') + hm(Math.abs(m));
+/* Lesbare Dauer für Fließtext (Kopfzeile, Woche bisher, Konto): 51 min · 1 h · 1 h 15 min – Tabellen und Kopien bleiben h:mm */
+const dur = (m) => { m = Math.round(Math.abs(m)); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r} min` : `${h} h`) : `${r} min`; };
+const sgnD = (m) => (m > 0 ? '+' : m < 0 ? '−' : '±') + dur(m);
 const decH = (m) => (m / 60).toFixed(2).replace('.', ',');
 const qCls = (q) => (q === null ? 'qfree' : q >= 100 ? 'qtop' : q >= timeAcc().minQuote ? 'qok' : 'qlow');
 const qTxt = (q, dec) => (q === null ? '' : (dec ? (Math.round(q * 10) / 10).toFixed(1).replace('.', ',') : Math.round(q)) + ' %');
@@ -4370,7 +4404,7 @@ function renderTimeDash() {
   const lastBal = (days) => { const x = days.find((d) => d.bal !== null); return x ? x.bal : null; };   // Tage sind absteigend: der erste mit Konto ist der letzte Stand
   box.innerHTML = `<div class="td">
     <div class="tdkpis">
-      <div class="tdk${bal !== null && bal < 0 ? ' neg' : ''}"><span>Stundenkonto</span><b>${bal !== null ? sgn(bal) + ' h' : '–'}</b><small>${bal !== null ? `bis gestern${a.startDay ? ` · Stand ${dLab(a.startDay)} ${sgn(a.startBal)}` : ''}` : 'Stand eintragen ↓'}</small></div>
+      <div class="tdk${bal !== null && bal < 0 ? ' neg' : ''}"><span>Stundenkonto</span><b>${bal !== null ? sgnD(bal) : '–'}</b><small>${bal !== null ? `bis gestern${a.startDay ? ` · Stand ${dLab(a.startDay)} ${sgn(a.startBal)}` : ''}` : 'Stand eintragen ↓'}</small></div>
       ${kpi('KW ' + isoWeek(now), wk)}${kpi(MONS[now.getMonth()], mo)}${kpi(`Q${Math.floor(now.getMonth() / 3) + 1} ${now.getFullYear()}`, qu)}${kpi(String(now.getFullYear()), yr)}
     </div>
     <div class="tdbar"><button class="tlmore" data-tdsetup aria-expanded="${tdSetup}">${I.gear}Stand und Mindestquote</button><span class="tdlegend"><i class="qlow"></i>unter ${a.minQuote} % <i class="qok"></i>ab ${a.minQuote} % <i class="qtop"></i>ab 100 % <s></s>100 %</span></div>
@@ -4784,6 +4818,10 @@ function tgShift(html, k) {
   [...tp.content.children].forEach((c) => c.setAttribute('data-tgd', String((+c.getAttribute('data-tgd') || 0) + k)));
   return tp.innerHTML;
 }
+/* Codeblöcke: ```sprache … ``` – im Editor ein <pre data-lang> mit reinem Text */
+const CODE_FENCE_RE = /^\s*```\s*([^\s`]*)\s*$/, CODE_END_RE = /^\s*```\s*$/;
+const preHtml = (code, lang) => `<pre data-lang="${esc(lang || '')}">\n${code ? esc(code) : ''}${code ? '' : '<br>'}</pre>`;
+const preText = (pre) => pre.textContent.replace(/\u200b/g, '').replace(/\u00a0/g, ' ').replace(/\n$/, '');
 function md(src) { return mdBlocks(String(src || '').split('\n')) || '<p><br></p>'; }
 function mdBlocks(lines) {
   let html = '';
@@ -4835,6 +4873,13 @@ function mdBlocks(lines) {
       continue;
     }
     if (TG_CLOSE_RE.test(line)) continue;   // verwaistes </details>
+    if ((m = line.match(CODE_FENCE_RE))) {   // Codeblock: ```sprache … ``` (wie GitHub) – Inhalt bleibt Wort für Wort
+      closeAll();
+      const code = []; let j = li + 1;
+      while (j < lines.length && !CODE_END_RE.test(lines[j])) code.push(lines[j++]);
+      html += preHtml(code.join('\n'), m[1]);
+      li = j; continue;
+    }
     if (/^\s*(-\s*){3,}$|^\s*(\*\s*){3,}$/.test(line)) { closeAll(); html += '<hr>'; continue; }
     if ((m = line.match(/^(#{1,3})\s+(.*)$/))) { closeAll(); const l = m[1].length; html += `<h${l}>${mdInline(m[2])}</h${l}>`; continue; }
     if ((m = line.match(/^(\s*)[-*+]\s+(.*)$/))) { item('ul', depthOf(m[1]), m[2]); continue; }
@@ -4880,7 +4925,7 @@ function inlineMd(node) {
     if (c.nodeType === 3) { out += c.nodeValue.replace(/\u00a0/g, ' ').replace(/\u200b/g, ''); return; }
     if (c.nodeType !== 1) return;
     const t = c.tagName;
-    if (t === 'INPUT' || t === 'UL' || t === 'OL') return;
+    if (t === 'INPUT' || t === 'UL' || t === 'OL' || t === 'PRE') return;
     if (t === 'BR') { out += '\n'; return; }
     const inner = inlineMd(c);
     if (!inner) return;
@@ -4936,6 +4981,8 @@ function toMd(root) {
   if (root.querySelector('details')) { root = root.cloneNode(true); tgFlatten(root); }
   const lines = [];
   const tgStack = [];   // offene <details>
+  const preIdx = new Set();   // Zeilen aus Codeblöcken – ein ``` als normaler Text bekommt davor ein unsichtbares Zeichen, damit beim Laden kein Codeblock daraus wird
+  const pushPre = (pre) => { const ls = ['```' + (pre.getAttribute('data-lang') || '').replace(/[\s`]/g, ''), ...preText(pre).split('\n'), '```']; ls.forEach((l) => { preIdx.add(lines.length); lines.push(l); }); };
   const tgClose = (d) => { while (tgStack.length > d) { tgStack.pop(); lines.push('', '</details>'); } };
   const walkList = (list, depth) => {
     let n = list.tagName === 'OL' ? (+list.getAttribute('start') || 1) : 0;
@@ -4944,6 +4991,8 @@ function toMd(root) {
       if (li.tagName !== 'LI') continue;
       const prefix = list.tagName === 'OL' ? `${n++}. ` : '- ';
       lines.push('  '.repeat(depth) + prefix + oneLine(inlineMd(li)).trimEnd());
+      // Codeblock in einem Listenpunkt (Copilot, ChatGPT): als eigener Block nach dem Punkt – die Nummerierung läuft danach weiter
+      li.querySelectorAll('pre').forEach(pushPre);
       li.querySelectorAll(':scope > ul, :scope > ol').forEach((sub) => walkList(sub, depth + 1));
     }
   };
@@ -4966,6 +5015,7 @@ function toMd(root) {
       lines.push(`<details${node.getAttribute('data-open') === '0' ? '' : ' open'}>`, `<summary>${h ? `<${h}>${txt}</${h}>` : txt}</summary>`, '');
       tgStack.push(1); return;
     }
+    if (t === 'PRE') { pushPre(node); return; }
     if (/^H[1-6]$/.test(t)) lines.push('#'.repeat(Math.min(3, +t[1])) + ' ' + oneLine(inlineMd(node)).trim());
     else if (t === 'UL' || t === 'OL') walkList(node, 0);
     else if (t === 'TABLE') tableMd(node).forEach((l) => lines.push(l));
@@ -4985,7 +5035,7 @@ function toMd(root) {
   flush();
   tgClose(0);
   while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
-  return lines.join('\n');
+  return lines.map((l, i) => (!preIdx.has(i) && CODE_FENCE_RE.test(l) ? '\u200b' + l : l)).join('\n');
 }
 
 /* ---------- Schönansicht: Eingaberegeln wie in Notion oder Obsidian ---------- */
@@ -5414,6 +5464,7 @@ function mdClip(m, forDrag) {   // Markdown → schlichtes HTML und reiner Text
   box.querySelectorAll('a[data-task]').forEach((a) => a.replaceWith(document.createTextNode(a.textContent)));   // Verweise auf Aufgaben: nur der Name
   box.querySelectorAll('svg').forEach((x) => x.remove());
   box.querySelectorAll('[data-tgd]').forEach((b) => { if (!forDrag) b.style.marginLeft = (tgD(b) * 18) + 'px'; });
+  if (!forDrag) box.querySelectorAll('pre').forEach((p) => { p.style.fontFamily = 'Consolas, monospace'; p.style.whiteSpace = 'pre'; });
   box.querySelectorAll('*').forEach((el) => { [...el.attributes].forEach((at) => { if (!['href', 'start', 'colspan', 'rowspan', ...(forDrag ? [] : ['style'])].includes(at.name)) el.removeAttribute(at.name); }); });
   const lines = [], walk = (root, ind) => {
     for (const c of root.children) {
@@ -5759,6 +5810,7 @@ const NI = {
   tg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5 8.5 9 5 11.5z" fill="currentColor"/><path d="M12 9h8M9 15h11M9 19h7"/></svg>',
   ol: '<span class="nsi">1.</span>', quote: '<span class="nsi">❝</span>',
   hr: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/></svg>',
+  codeb: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m9 10-2 2 2 2M15 10l2 2-2 2"/></svg>',
   b: '<span class="nsi"><b>B</b></span>', i: '<span class="nsi"><i>I</i></span>', u: '<span class="nsi"><u>U</u></span>', s: '<span class="nsi"><s>S</s></span>', code: '<span class="nsi" style="font-family:Consolas,monospace">&lt;&gt;</span>'
 };
 function nslashToken(ed) {
@@ -5795,6 +5847,7 @@ function nslashCmds(q, ed) {
   add(['unterstrichen', 'underline', 'u'], { icon: NI.u, label: 'Unterstrichen', hint: 'Strg+U', run: () => document.execCommand('underline') });
   add(['durchgestrichen', 'strike', 's'], { icon: NI.s, label: 'Durchgestrichen', hint: '~~', run: () => document.execCommand('strikeThrough') });
   add(['code'], { icon: NI.code, label: 'Code', hint: '`', run: () => nslashCode(ed) });
+  add(['codeblock', 'code block', 'programmcode', 'skript', 'script', 'befehl', 'powershell', '```'], { icon: NI.codeb, label: 'Codeblock', hint: '```', run: () => { const b = caretBlock(ed); if (b && b.nodeType === 1) preMake(ed, b, ''); } });
   add(['zeitstempel', 'datum', 'uhrzeit', 'jetzt', 'zeit'], { icon: I.clock, label: 'Zeitstempel', hint: nowStamp(), run: () => insertStamp(ed.dataset.id) });
   return out.sort((a, b) => a.score - b.score || a.ord - b.ord).slice(0, n ? 10 : 20);
 }
@@ -6101,7 +6154,7 @@ function qpApply() {
   if ('when' in s) {
     setWhen(t, s.when);
     parts.push(!s.when ? 'Datum entfernt' : s.when <= todayStr() ? 'Heute' : fmtWhen(s.when));
-  } else if (s.bl) { backlogFlag(t, true); parts.push(`Backlog, Platz ${blPos(t)}`); }
+  } else if (s.bl) { if (isWaiting(t)) { waitFlag(t, false); delete t.when; parts.push('Warten beendet'); } backlogFlag(t, true); parts.push(`Backlog, Platz ${blPos(t)}`); }
   else if ('wait' in s) { waitFlag(t, s.wait); if (s.wait) rememberWaitName(s.wait); parts.push(s.wait ? 'wartet auf ' + s.wait : 'wartet'); }
   touch(t); dirtyTasks.add(t.id); tasksRestructured();
   taskWinId ? renderTaskWindow() : renderTasks();
@@ -6462,10 +6515,23 @@ const blLimit = () => (data.blLimit === undefined ? 15 : Math.max(0, Math.round(
 const blOver = () => { const n = blLimit(); return n > 0 && groupOpen('backlog').filter((x) => !x.head).length > n; };
 const blAge = (t) => { if (!t.blSince) return ''; const d = Math.floor((Date.now() - t.blSince) / 864e5); return d < 1 ? ' · seit heute' : d === 1 ? ' · seit 1 Tag' : ` · seit ${d} Tagen`; };
 const blPos = (t) => { const l = groupOpen('backlog').filter((x) => !x.head); const i = l.indexOf(t); return i < 0 ? 0 : i + 1; };
+/* Wartende Aufgabe in den Backlog: erst nachfragen – der Backlog beendet das Warten (sonst bliebe sie unsichtbar in „Warten auf“).
+   blWaitAsk liefert die wartenden Aufgaben (leer: keine) oder null bei Abbruch; blWaitEnd beendet das Warten (nach recordUndo aufrufen) */
+function blWaitAsk(list) {
+  const w = list.filter((t) => t && !t.head && isWaiting(t)); if (!w.length) return [];
+  const names = [...new Set(w.map((t) => t.waitFor).filter(Boolean))];
+  const msg = w.length === 1
+    ? `„${labelOf(w[0]) || 'Aufgabe'}“ wartet gerade${w[0].waitFor ? ` auf ${w[0].waitFor}` : ''}.\n\nIn den Backlog legen beendet das Warten – die Aufgabe verlässt „Warten auf“${w[0].when ? ' und das Nachhak-Datum entfällt' : ''}.\n\nIn den Backlog verschieben?`
+    : `${w.length} der Aufgaben warten gerade${names.length ? ` (auf ${names.join(', ')})` : ''}.\n\nIn den Backlog legen beendet bei ihnen das Warten – sie verlassen „Warten auf“.\n\nIn den Backlog verschieben?`;
+  return confirm(msg) ? w : null;
+}
+function blWaitEnd(w) { (w || []).forEach((t) => { waitFlag(t, false); delete t.when; touch(t); }); }
 /* in den Backlog (nach Priorität, oben oder unten) bzw. heraus */
 function backlogSet(list, where) {
   list = list.filter((t) => t && !t.done && !t.head && !inArchive(t.id)); if (!list.length) return;
+  const wl = where === 'out' ? [] : blWaitAsk(list); if (wl === null) return;
   recordUndo('op');
+  blWaitEnd(wl);
   if (where === 'out') list.forEach((t) => { backlogFlag(t, false); touch(t); });
   else (where === 'top' ? list.slice().reverse() : list).forEach((t) => { backlogFlag(t, true, where || (flagOf(t, 'backlog') ? null : undefined)); touch(t); });
   if (where !== 'out' && data.collapsed.g_backlog && !isPlanWin) { data.collapsed.g_backlog = false; save(); }
@@ -8531,8 +8597,54 @@ function newParaAfter(ed, block) {
   commitRich(ed); return p;
 }
 const isHeadBlock = (b) => !!b && b.nodeType === 1 && /^(H1|H2|H3)$/.test(b.tagName);
+/* Codeblock im Editor: Enter = neue Zeile im Code, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an,
+   Rücktaste im leeren Block macht wieder Text daraus. Der Inhalt ist reiner Text (Formatierung gibt es darin nicht) */
+const preOf = (ed) => { const b = caretBlock(ed); return b && b.nodeType === 1 && b.tagName === 'PRE' ? b : null; };
+function preSet(pre, text, caret) {
+  pre.textContent = text || ''; if (!text) pre.innerHTML = '<br>';
+  const n = pre.firstChild; if (n && n.nodeType === 3) setCaret(n, Math.min(caret, n.length)); else setCaret(pre, 0);
+}
+function preKeydown(ed, e) {
+  const pre = preOf(ed); if (!pre) return false;
+  const sel = getSelection(); if (!sel.rangeCount) return false;
+  const plain = !e.ctrlKey && !e.altKey && !e.metaKey;
+  if (e.key === 'Enter' && plain) {
+    e.preventDefault(); recordUndo('notes:' + ed.dataset.id);
+    if (!sel.isCollapsed) sel.getRangeAt(0).deleteContents();
+    const t = pre.textContent.replace(/\u200b/g, ''), off = textBefore(pre).length;
+    const atEnd = off >= t.length || (off === t.length - 1 && t.endsWith('\n'));
+    if (atEnd && (off === 0 ? false : t.slice(0, off).endsWith('\n')) && !e.shiftKey) {   // leere letzte Zeile: Codeblock verlassen
+      preSet(pre, t.slice(0, off - 1), 0);
+      const p = newParaAfter(ed, pre); setCaret(p, 0); commitRich(ed); return true;
+    }
+    if (atEnd) preSet(pre, t.slice(0, off) + '\n\n', off + 1);   // am Ende: zweites Zeilenende, damit die neue Zeile sichtbar ist
+    else preSet(pre, t.slice(0, off) + '\n' + t.slice(off), off + 1);
+    commitRich(ed); return true;
+  }
+  if (e.key === 'ArrowDown' && !e.shiftKey && plain && !pre.nextElementSibling) {
+    const t = pre.textContent, off = textBefore(pre).length;
+    if (!t.slice(off).replace(/\n$/, '').includes('\n')) { e.preventDefault(); recordUndo('notes:' + ed.dataset.id); newParaAfter(ed, pre); return true; }
+  }
+  if (e.key === 'Backspace' && plain && sel.isCollapsed && !preText(pre).length) {
+    e.preventDefault(); recordUndo('notes:' + ed.dataset.id);
+    const p = retag(pre, 'P'); p.removeAttribute('data-lang'); p.innerHTML = '<br>'; setCaret(p, 0); commitRich(ed); return true;
+  }
+  return false;
+}
+function preMake(ed, block, lang) {   // Absatz (leer oder ```sprache) wird zum Codeblock, Cursor hinein
+  const pre = document.createElement('pre'); pre.setAttribute('data-lang', lang || ''); pre.innerHTML = '<br>';
+  const d = isTgT(block) ? tgD(block) + 1 : tgD(block); tgSetD(pre, d);
+  if (['P', 'DIV'].includes(block.tagName) && !isTgT(block) && (tgEmpty(block) || CODE_FENCE_RE.test(block.textContent.replace(/\u200b/g, '')))) block.replaceWith(pre);
+  else { block.after(pre); if (isTgT(block)) block.setAttribute('data-open', '1'); }
+  setCaret(pre, 0); return pre;
+}
 function richKeydown(e) {
   const ed = e.target.closest('.ned');
+  if (preKeydown(ed, e)) return;
+  if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {   // ```sprache + Enter: Codeblock
+    const b = caretBlock(ed), m = b && b.nodeType === 1 && ['P', 'DIV'].includes(b.tagName) && !isTgT(b) && b.textContent.replace(/\u200b/g, '').match(CODE_FENCE_RE);
+    if (m) { e.preventDefault(); recordUndo('notes:' + ed.dataset.id); preMake(ed, b, m[1]); commitRich(ed); return; }
+  }
   if (tgKeydown(ed, e)) return;
   // Umschalt+Enter in einer Überschrift: kein Zeilenumbruch in der Überschrift, sondern neue Textzeile
   if (e.key === 'Enter' && e.shiftKey && isHeadBlock(caretBlock(ed))) {
@@ -10051,7 +10163,10 @@ function tdragEnd() {
   if (!d.header && d.ph.parentNode) { let n = d.ph.nextElementSibling; while (n && (!(n.classList.contains('task') || n.classList.contains('tsec')) || n === d.el || gIds.has(n.dataset.id))) n = n.nextElementSibling; domNext = n ? getTask(n.dataset.id) : null; }
   if (t && g && isView(g)) {                  // in Angepinnt/Heute: markieren, Aufgabe bleibt in ihrer Liste
     const added = group.some((x) => !x.head && !flagOf(x, g));
+    const wl = g === 'backlog' ? blWaitAsk(group) : [];   // wartende in den Backlog: nachfragen
+    if (wl === null) { d.el.querySelector('.mcount')?.remove(); app.querySelectorAll('.tmulti').forEach((r) => r.classList.remove('tmulti')); unfloat(d.el); if (d.ph.parentNode) d.ph.replaceWith(d.el); else d.el.remove(); tdrag = null; renderTasks(); return; }
     recordUndo('op');
+    blWaitEnd(wl);
     if (!d.header) materialize(g);
     // Position relativ zu den übrigen (nicht mitgezogenen) Aufgaben bestimmen
     const anchor = d.header ? null : domNext;
@@ -12502,13 +12617,20 @@ app.addEventListener('paste', (e) => {
       e.preventDefault(); document.execCommand('insertText', false, '\n' + tableMd(box.firstChild).join('\n') + '\n'); return;
     }
   }
-  if (e.target.tagName === 'TEXTAREA' && e.target.classList.contains('ned') && html && /<a\s|<(b|strong|i|em|u|s|del|code|h[1-3]|li)\b/i.test(html)) {
+  if (e.target.tagName === 'TEXTAREA' && e.target.classList.contains('ned') && html && (/<a\s|<(b|strong|i|em|u|s|del|code|pre|h[1-3]|li)\b/i.test(html) || MONO_RE.test(html))) {
     const m = htmlToMd(html); if (m) { e.preventDefault(); document.execCommand('insertText', false, m); }
     return;
   }
   const ed = e.target.closest && e.target.closest('.ned.rich'); if (!ed) return;
   e.preventDefault();
   tgSnap(ed);
+  { const pre = preOf(ed), sel = getSelection();   // im Codeblock: immer reiner Text, Zeilen bleiben Zeilen
+    if (pre && sel.rangeCount) {
+      recordUndo('notes:' + ed.dataset.id);
+      if (!sel.isCollapsed) sel.getRangeAt(0).deleteContents();
+      const ins = (e.clipboardData.getData('text/plain') || '').replace(/\r/g, '').replace(/\u00a0/g, ' '), t = pre.textContent.replace(/\u200b/g, ''), off = textBefore(pre).length;
+      preSet(pre, t.slice(0, off) + ins + t.slice(off) + (off >= t.length && ins.endsWith('\n') ? '\n' : ''), off + ins.length); commitRich(ed); return;
+    } }
   { const sel = getSelection(), cell = sel.rangeCount ? cellOf(sel.anchorNode) : null;
     if (cell) { const rows = clipRows(e.clipboardData); if (rows && rows.length) { pasteIntoTable(cell, rows); return; } document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s*\n\s*/g, ' ')); return; } }
   { const dm = e.clipboardData.getData(DASC_MD);   // aus DASC kopiert: Markdown 1:1 (Absätze, Leerzeilen, Blöcke, Verweise)
@@ -12517,8 +12639,10 @@ app.addEventListener('paste', (e) => {
     if (ls.length >= 2 && ls.filter((l) => l.includes('\t')).length >= Math.max(2, ls.length - 1) && !/<table[\s>]/i.test(e.clipboardData.getData('text/html'))) {   // Tab-getrennt (Excel, Claude): als Tabelle
       document.execCommand('insertHTML', false, tgMark(tableHtml(ls.map((l) => l.split('\t'))) + '<p><br></p>')); tgAdopt(ed); tgPaint(ed); commitRich(ed); return;
     } }
+  { const txt = (e.clipboardData.getData('text/plain') || '').replace(/\r/g, '');
+    if (!html && /^\s*```/m.test(txt) && txt.split('\n').filter((l) => CODE_FENCE_RE.test(l)).length >= 2) { document.execCommand('insertHTML', false, tgMark(md(txt))); ensureBlocks(ed); tgAdopt(ed); tgPaint(ed); commitRich(ed); return; } }
   // Schönansicht: Links (und einfache Formatierung) beim Einfügen behalten – über den Umweg Markdown, damit kein fremdes Styling hereinkommt
-  if (html && /<a\s|<(b|strong|i|em|u|s|del|code|h[1-3]|li|table)\b/i.test(html)) {
+  if (html && (/<a\s|<(b|strong|i|em|u|s|del|code|pre|h[1-3]|li|table)\b/i.test(html) || MONO_RE.test(html) || /class="[^"]*code|role="code"|data-language=/i.test(html))) {
     const m = htmlToMd(html);
     if (m) {
       const lines = m.split('\n');
@@ -12529,6 +12653,82 @@ app.addEventListener('paste', (e) => {
   document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
   tgAdopt(ed); tgPaint(ed); commitRich(ed);
 });
+/* Strg+Alt+Umschalt+V in den Notizen: Inhalt der Zwischenablage als Quelltext einfügen (HTML und Text je als Codeblock) –
+   zum Prüfen, was eine App wirklich kopiert, z. B. wenn Code aus Copilot nicht als Codeblock ankommt */
+document.addEventListener('keydown', async (e) => {
+  if (!((e.ctrlKey || e.metaKey) && e.altKey && e.shiftKey && e.code === 'KeyV')) return;
+  const ed = e.target.closest && e.target.closest('.ned.rich'); if (!ed) return;
+  e.preventDefault(); e.stopPropagation();
+  let h0 = '', t0 = '';
+  try {
+    const items = await navigator.clipboard.read();
+    for (const it of items) {
+      if (it.types.includes('text/html')) h0 = await (await it.getType('text/html')).text();
+      if (it.types.includes('text/plain')) t0 = await (await it.getType('text/plain')).text();
+    }
+  } catch (err) { flash('Zwischenablage nicht lesbar – Edge muss den Zugriff erlauben (Schloss-Symbol in der Adresszeile)', 4000); return; }
+  ed.focus(); recordUndo('notes:' + ed.dataset.id);
+  const src = (h0 || '').replace(/<!--(Start|End)Fragment-->/g, '').replace(/>\s*</g, '>\n<').trim();
+  document.execCommand('insertHTML', false, tgMark(`<p>Zwischenablage – HTML (${h0.length} Zeichen):</p>${preHtml(src || '(kein HTML)', 'html')}<p>Text:</p>${preHtml(t0 || '(kein Text)', 'text')}<p><br></p>`));
+  ensureBlocks(ed); tgAdopt(ed); tgPaint(ed); commitRich(ed); flash('Zwischenablage als Quelltext eingefügt');
+}, true);
+/* Codeblöcke aus fremdem HTML (Copilot, ChatGPT, Claude, GitHub, Webseiten) erkennen: <pre>, Blöcke in Festbreitenschrift,
+   alleinstehendes <code> mit Zeilen. Zeilennummern, Sprach-Überschrift („PowerShell“) und „Kopieren“-Knöpfe fallen weg */
+const CODE_LANGS = /^(powershell|pwsh|bash|shell|sh|zsh|cmd|batch|bat|python|py|javascript|js|typescript|ts|jsx|tsx|json|html|xml|css|scss|sql|yaml|yml|toml|ini|c#|csharp|c\+\+|cpp|c|java|kotlin|swift|go|rust|php|ruby|r|dax|power query|m|kql|markdown|md|plaintext|text|txt|code|dockerfile|vb|vba|vbnet|graphql|regex|diff)$/i;
+const MONO_RE = /monospace|consolas|courier|menlo|monaco|cascadia|jetbrains|lucida console|mono\b|mono["' ,;]|sfmono|source code|fira code/i;   // Schriftnamen (font-family)
+function pasteCode(root, doc) {
+  const fontOf = (el) => { const m = ((el.getAttribute && el.getAttribute('style')) || '').match(/font-family\s*:\s*([^;]+)/i); return m ? m[1] : ''; };
+  // Festbreitenschrift laut Stil, <code>, oder Klassen und Rollen, wie sie Code-Ansichten verwenden (Copilot, GitHub, highlight.js, Prism …)
+  const CODE_CLS = /(^|[\s_-])(code(block|-block|_block|view|-view|cell|-line|line|content|-content)?|hljs|highlight|syntax|prism|shiki|monaco|cm-line|cm-content|token-line|sourcecode|source-code)([\s_-]|$)/i;
+  const isMono = (el) => el.tagName === 'CODE' || MONO_RE.test(fontOf(el)) || CODE_CLS.test((el.getAttribute && el.getAttribute('class')) || '') || /^code$/i.test((el.getAttribute && el.getAttribute('role')) || '') || !!(el.getAttribute && el.getAttribute('data-language'));
+  // 1) Blöcke (div/p) ganz in Festbreitenschrift und ohne weitere Blöcke darin: als <pre>
+  root.querySelectorAll('div, p').forEach((b) => {
+    if (b.closest('pre') || b.querySelector('div, p, table, ul, ol, pre, h1, h2, h3')) return;
+    const txt = b.textContent; if (!txt.trim()) return;
+    // fast der ganze Text steht in Festbreitenschrift (Stil am Block selbst, an Spans darin oder <code>)
+    let all = 0, mono = 0; const w = doc.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { const l = n.nodeValue.trim().length; if (!l) continue; all += l; for (let x = n.parentElement; x; x = x === b ? null : x.parentElement) { if (isMono(x)) { mono += l; break; } } }
+    mono = all && mono >= all * 0.9;
+    if (!mono) return;
+    const pre = doc.createElement('pre'); pre.innerHTML = b.innerHTML.replace(/<br\s*\/?>/gi, '\n'); b.replaceWith(pre);
+  });
+  // aufeinanderfolgende Festbreiten-Zeilen zu einem Block zusammenfassen
+  root.querySelectorAll('pre + pre').forEach((pr) => { const a = pr.previousElementSibling; if (a && a.tagName === 'PRE' && a.isConnected && !a.dataset.cl) { a.append('\n', ...pr.childNodes); pr.remove(); } });
+  root.querySelectorAll('pre').forEach((pre) => {
+    pre.querySelectorAll('[class*="line-number" i], [class*="linenumber" i], [class*="line-numbers" i], [class*="gutter" i], button').forEach((x) => x.remove());
+    pre.querySelectorAll('br').forEach((x) => x.replaceWith('\n'));
+    // Zeilen als einzelne Blöcke (div je Zeile, so liefern manche Seiten Code)
+    pre.querySelectorAll('div').forEach((d) => { if (!d.querySelector('div')) d.append('\n'); });
+    let lang = pre.getAttribute('data-lang') || '';
+    const cc = pre.querySelector('code[class*="language-"], [class*="language-"]') || pre;
+    const lm = ((cc.getAttribute('class') || '') + ' ' + (pre.getAttribute('class') || '')).match(/(?:language|lang)-([\w#+.-]+)/i); if (!lang && lm) lang = lm[1];
+    let lines = pre.textContent.replace(/\u00a0/g, ' ').replace(/\r/g, '').split('\n');
+    while (lines.length && !lines[0].trim()) lines.shift();
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    // Zeilennummern als eigene Zeilen (1, Code, 2, Code …) oder vorne an der Zeile (1  Code, 2  Code …)
+    if (lines.length >= 2 && lines.filter((_, i) => i % 2 === 0).every((l, i) => l.trim() === String(i + 1))) lines = lines.filter((_, i) => i % 2 === 1);
+    else if (lines.length >= 2 && lines.every((l, i) => new RegExp('^\\s*' + (i + 1) + '(\\s|$)').test(l))) lines = lines.map((l, i) => l.replace(new RegExp('^\\s*' + (i + 1) + '\\s?'), ''));
+    // Sprache bzw. „Kopieren“ als erste Zeile im Block selbst
+    while (lines.length >= 2 && /^(kopieren|copy|code kopieren|copy code)$/i.test(lines[0].trim())) lines.shift();
+    if (lines.length >= 2 && CODE_LANGS.test(lines[0].trim().replace(/\s*(kopieren|copy)$/i, ''))) { if (!lang) lang = lines[0].trim().replace(/\s*(kopieren|copy)$/i, '').toLowerCase().replace(/\s+/g, ''); lines.shift(); }
+    // Überschrift mit der Sprache und „Kopieren“ direkt davor (Copilot, ChatGPT): als Sprache übernehmen bzw. weglassen
+    for (let k = 0; k < 3; k++) {
+      let prev = pre.previousElementSibling, up = pre;
+      while (!prev && up.parentElement && up.parentElement !== root) { up = up.parentElement; prev = up.previousElementSibling; }
+      const leaves = prev ? [...prev.querySelectorAll('*')].filter((x) => !x.children.length).map((x) => x.textContent) : [];
+      const pt = prev ? (leaves.length ? leaves.join(' ') : prev.textContent).replace(/\s+/g, ' ').trim() : '';
+      if (!prev || prev.querySelector('pre, table, ul, ol')) break;
+      const words = pt.split(' ').filter((w) => !/^(kopieren|copy|code kopieren|copy code|bearbeiten|edit|ausführen|run)$/i.test(w));
+      if (!pt || /^(kopieren|copy|code kopieren|copy code)$/i.test(pt)) { prev.remove(); continue; }
+      if (pt.length <= 30 && words.length && CODE_LANGS.test(words.join(' '))) { if (!lang) lang = words.join(' ').toLowerCase().replace(/\s+/g, ''); prev.remove(); continue; }
+      break;
+    }
+    if (!lang) { const dl = pre.getAttribute('data-language') || pre.querySelector('[data-language]')?.getAttribute('data-language') || pre.closest('[data-language]')?.getAttribute('data-language'); if (dl) lang = dl; }
+    const np = doc.createElement('pre'); if (lang) np.setAttribute('data-lang', lang.toLowerCase());
+    np.textContent = lines.join('\n'); np.dataset.cl = '1'; pre.replaceWith(np);
+  });
+  // eine Sprach-Überschrift kann auch im selben Wrapper stehen wie der Code: der Wrapper wird später aufgelöst, die Sprache bleibt
+}
 /* fremdes HTML (Word, Outlook, Teams, Browser, eigene Notizen) bereinigen und in Markdown umwandeln */
 function htmlToMd(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html'), root = doc.body;
@@ -12539,6 +12739,7 @@ function htmlToMd(html) {
     if (/font-weight:\s*(bold|[6-9]00)/i.test(st)) { const b = doc.createElement('b'); b.innerHTML = sp.innerHTML; sp.replaceWith(b); }
     else if (/font-style:\s*italic/i.test(st)) { const i = doc.createElement('i'); i.innerHTML = sp.innerHTML; sp.replaceWith(i); }
   });
+  pasteCode(root, doc);
   // nur sichere Links behalten
   root.querySelectorAll('a').forEach((a) => { const h = a.getAttribute('href') || ''; if (!/^(https?:|mailto:|task:)/i.test(h)) a.replaceWith(...a.childNodes); });
   // Hüllen (div, section …) um Blöcke auflösen, damit Tabellen, Absätze und Überschriften als solche erkannt werden
@@ -12761,7 +12962,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['Wartende Aufgabe in den Backlog (Rechtsklick › Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Sofort-Notiz mit Datum und Uhrzeit als Titel (Uhr-Knopf oder <kbd>Umschalt</kbd>+<kbd>N</kbd>), als Meeting-Notiz im eigenen Fenster mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
@@ -12919,11 +13120,11 @@ const FEATURES = [
     'Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter – der Beginn ist vorgeschlagen (jetzt auf 15 Minuten gerundet bzw. das Ende des letzten Eintrags); eine laufende Tätigkeit endet, wenn die nächste beginnt',
     'Klick auf die Tätigkeit kopiert sie, Rechtsklick bearbeitet (dort auch Löschen), Klick auf „läuft“ trägt das Ende ein; Haken links = übertragen, zählt weiter mit, über der Liste ausblendbar',
     'Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten im 15-Minuten-Raster, der Vorschlag auf Höhe des Felds – Mausrad oder ↑/↓ dreht, Klick übernimmt und springt weiter',
-    'Oben schlank die erfasste Zeit als Dezimalzahl (5,4 h) und daneben, wie lange noch und bis wann (z. B. „noch 0:59 h bis 14:45“, später „+0:20 h über Soll“); darunter die Quote als Linie über die ganze Breite mit Prozent rechts – bis zur Mindestquote neutral (im Dunkelmodus weiß), ab da grün; Tageswechsel (‹ Heute ›) erst aufgeklappt oder an anderen Tagen, „Tag kopieren“ rechts neben „erfasste einblenden“; Klick auf die Summe klappt Urlaub/½ Urlaub/Krank, „Woche bisher“ (Plus/Minus der Vortage dieser Woche und wann heute Schluss wäre, damit die Woche aufgeht) und Konto auf und zu; „Kompakt“ neben der Überschrift klappt Kennzahlen und erfasste Einträge auf einmal zu (nur sichtbar, solange etwas aufgeklappt ist)',
+    'Oben schlank die erfasste Zeit als Dezimalzahl (5,4 h) und daneben, wie lange noch und bis wann (z. B. „noch 59 min bis 14:45“, später „+20 min über Soll“; Woche bisher und Konto ebenso als „+51 min“ bzw. „−3 h 21 min“ – Tabellen und Kopien bleiben h:mm); darunter die Quote als Linie über die ganze Breite mit Prozent rechts – bis zur Mindestquote neutral (im Dunkelmodus weiß), ab da grün; Tageswechsel (‹ Heute ›) erst aufgeklappt oder an anderen Tagen, „Tag kopieren“ rechts neben „erfasste einblenden“; Klick auf die Summe klappt Abwesenheit (ein Knopf „Abwesend …“ links neben ‹ Heute › – Urlaub, ½ Urlaub und Krank erscheinen erst nach Klick oder wenn eines gesetzt ist; × klappt ohne Auswahl zu), „Woche bisher“ (Plus/Minus der Vortage dieser Woche und wann heute Schluss wäre, damit die Woche aufgeht) und Konto auf und zu; „Kompakt“ neben der Überschrift klappt Kennzahlen und erfasste Einträge auf einmal zu (nur sichtbar, solange etwas aufgeklappt ist und der Bereich selbst offen ist)',
     'Heute nur das Nötige: die laufende Tätigkeit (läuft nichts: die letzte als Anschluss) und die Eingabezeile – „n erfasste einblenden“ zeigt alle zum Übertragen, „Erfasste ausblenden“ wieder nur die aktuelle; andere Tage zeigen immer alles',
     'Tätigkeit schreiben: ein größeres Feld schwebt über der Zeile und bricht um – Enter speichert, Esc geht zurück, Klick daneben behält den Text (bzw. übernimmt die Bearbeitung)',
     'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %, feine Linie bei 100 %) und Stundenkonto ab einem eingetragenen Stand; Monate aufklappbar mit Kalenderwochen, Kacheln für KW, Monat, Quartal und Jahr, „Monat kopieren“ für die Excel-Liste',
-    'Urlaub, halber Tag Urlaub und Krank je Tag (Knöpfe links oder Rechtsklick) – Urlaub und Krank zählen als voller Tag (100 %); Erfassungsquote je Monat von Hand eintragbar (etwa aus Power BI) – Quartal und Jahr gewichten mit dem Soll des Monats; Soll Montag bis Freitag, Wochenenden und Feiertage 0']],
+    'Urlaub, halber Tag Urlaub und Krank je Tag (Knöpfe links oder Rechtsklick) – Urlaub und Krank zählen als voller Tag (100 %) – wer erst arbeitet und dann krank geschrieben wird, behält die gearbeitete Zeit, Krank deckt nur den Rest (Tag ausgeglichen, kein Plus); Konto: heute der Stand bis gestern, an einem früheren Tag (‹) der Stand am Ende genau dieses Tages („Konto am Tagesende“); Erfassungsquote je Monat von Hand eintragbar (etwa aus Power BI) – Quartal und Jahr gewichten mit dem Soll des Monats; Soll Montag bis Freitag, Wochenenden und Feiertage 0']],
   ['Timer', ['Countdown per Klick: Stunden, Minuten, Sekunden mit Enter durchgehen, Enter im Sekundenfeld startet',
     'Bei 0 ein deutlich hörbarer Ton und rotes Blinken – die Zeit läuft ins Minus weiter, bis man klickt',
     'Fokus-Intervalle (Pomodoro) per Rechtsklick: Vorlagen 25/5, 15/3, 50/10 oder eigene Werte für Fokus, Pause, Runden und lange Pause – Fokus grün, Pause gelb, eigener Ton bei jedem Wechsel, ein versehentlicher Klick bricht nichts ab',
