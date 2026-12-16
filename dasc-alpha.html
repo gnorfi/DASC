@@ -1015,6 +1015,24 @@ body.presizing *{cursor:col-resize!important}
 .qsegpop .qprows{max-height:min(268px,calc(100vh - 160px));overflow:auto}
 .qsegpop .qpnone{font-size:12px;color:var(--muted);padding:8px}
 .qsegpop .micon.g-inbox{color:var(--c-inbox)}.qsegpop .micon.g-custom{color:var(--c-list)}
+.lnote{position:relative;margin:-2px 0 10px 31px}   /* bündig mit dem Text des Titels */
+.lnote .ned.rich.lned{padding:2px 0 4px;min-height:20px;color:var(--ink);font-size:13.5px;line-height:1.45;border-radius:6px}
+.lnote .ned.rich.lned.leer::before{content:"Notizen zur Liste …";left:0;top:2px;right:0;color:var(--muted);opacity:0;transition:opacity .12s}
+.lnote.leer .ned.rich.lned{min-height:18px;padding:0}
+.lnote.leer{margin-top:-6px;margin-bottom:4px}
+.lnote.leer:hover .ned.rich.lned.leer::before{opacity:.55}
+.lnote.leer.foc .ned.rich.lned.leer::before{opacity:.8}
+.lnote.leer.foc .ned.rich.lned{min-height:22px;padding:2px 0 4px}
+.lnote.clip .lned{max-height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%, transparent);mask-image:linear-gradient(#000 70%, transparent)}
+.lnmore{border:none;background:none;color:var(--muted);font:inherit;font-size:12px;padding:2px 0;cursor:pointer}
+.lnmore:hover{color:var(--ink);text-decoration:underline}
+.g-lnhit{margin-bottom:12px}
+.lnhit{display:flex;align-items:baseline;gap:7px;width:100%;text-align:left;border:none;background:none;color:var(--ink);font:inherit;font-size:13px;padding:5px 6px;border-radius:7px;cursor:pointer}
+.lnhit:hover,.lnhit:focus-visible{background:var(--hover);outline:none}
+.lnhit svg{width:14px;height:14px;flex:0 0 auto;align-self:center;color:var(--c-list)}
+.lnhit b{font-weight:600;white-space:nowrap}
+.lnsnip{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnsnip mark{background:color-mix(in srgb, #F5C04A 55%, transparent);color:inherit;border-radius:2px}
 .tasksbody > .qbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:5px 2px 3px}
 .tasksbody > .qbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;
   background:linear-gradient(var(--bg),color-mix(in srgb, var(--bg) 0%, transparent))}
@@ -3504,7 +3522,7 @@ function renderMain() {   // Hauptfenster: Seitenleiste wie in Things
 function renderSections() {
   const sc = document.getElementById('scroll'); if (!sc) return;
   const keep = sc.querySelector('.tasksbody')?.scrollTop || 0;
-  sc.innerHTML = `<section class="sec tasksec" data-sec="tasks"><div class="secbody tasksbody"><div id="navtitle"></div>${qaddHtml()}<div id="tasks"></div><div id="trash"></div></div></section>`
+  sc.innerHTML = `<section class="sec tasksec" data-sec="tasks"><div class="secbody tasksbody">${qaddHtml()}<div id="navtitle"></div><div id="lnote" class="lnote" hidden></div><div id="tasks"></div><div id="trash"></div></div></section>`
     + '<p class="nohits" hidden>Keine Treffer.</p>';
   app.querySelector('.main')?.classList.toggle('searching', !!query);
   renderPalette(); renderTasks(); renderTimer();
@@ -3513,7 +3531,84 @@ function renderSections() {
     sc.querySelector('.nohits').hidden = hits.palette + hits.tasks > 0;
   }
   if (keep) { const b = sc.querySelector('.tasksbody'); if (b) b.scrollTop = keep; }
+  const tb = sc.querySelector('.tasksbody'); if (tb) { qbarRO.disconnect(); qbarRO.observe(tb); const nm = app.querySelector('.nmain'); if (nm) qbarRO.observe(nm); }
+  qbarAlign();
 }
+/* ---------- Notizen zur Liste ----------
+   Eigene Listen (nicht Inbox, smarte Listen, Gruppen oder Ansichten) haben ein optionales Notizfeld unter dem Titel – derselbe
+   Editor wie in den Aufgaben (Formatierung, /-Befehle, Blöcke, Tabellen, Links), ohne Checkliste und Eigenschaften.
+   Gespeichert bei der Liste (data.customLists[].notes) und damit in jeder Sicherung. Leer ist es nur eine schmale Zeile, die beim
+   Darüberfahren „Notizen zur Liste …“ zeigt; lange Notizen sind auf einige Zeilen gekürzt („Mehr anzeigen“). */
+const lnList = (id) => data.customLists.find((c) => c.id === id && !c.smart);
+function lnCur() { if (!navOn() || query || taskWinId || isPlanWin || isListWin) return null; const v = navCur(); return v && v !== 'inbox' && lnList(v) ? v : null; }
+let lnSaveT = 0, lnForce = false;
+function lnFlush() { if (lnSaveT) { clearTimeout(lnSaveT); lnSaveT = 0; save(); } }
+window.addEventListener('pagehide', lnFlush); window.addEventListener('beforeunload', lnFlush);
+function lnSet(id, text) {
+  const c = lnList(id); if (!c) return;
+  const v = String(text || '').replace(/\s+$/, '');
+  if ((c.notes || '') === v) return;
+  if (v.trim()) c.notes = v; else delete c.notes;
+  clearTimeout(lnSaveT); lnSaveT = setTimeout(() => { lnSaveT = 0; save(); }, 400);
+}
+const LN_OPEN_KEY = 'dasc.lnote.open';   // je Gerät: welche langen Listennotizen ausgeklappt sind
+const lnOpenGet = () => { try { return JSON.parse(localStorage.getItem(LN_OPEN_KEY) || '{}') || {}; } catch (e) { return {}; } };
+function lnOpenSet(id, on) { const o = lnOpenGet(); if (on) o[id] = 1; else delete o[id]; try { localStorage.setItem(LN_OPEN_KEY, JSON.stringify(o)); } catch (e) {} }
+function lnoteRender(force) {
+  const box = document.getElementById('lnote'); if (!box) return;
+  force = force || lnForce; lnForce = false;
+  const id = lnCur();
+  if (!id) { if (box.dataset.ln) { lnFlush(); box.innerHTML = ''; delete box.dataset.ln; } box.hidden = true; return; }
+  const c = lnList(id), text = c.notes || '', ed = box.querySelector('.lned');
+  const focused = !!(ed && ed.contains(document.activeElement));
+  if (ed && box.dataset.ln === id && !box.hidden && (focused || (!force && ed.dataset.src === text))) { lnoteClip(box); return; }
+  box.hidden = false; box.dataset.ln = id;
+  box.innerHTML = `<div class="ned rich md lned" data-id="ln:${esc(id)}" data-ln="${esc(id)}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Notizen zur Liste ${esc(c.name)}" spellcheck="true"></div><button type="button" class="lnmore" data-act="lnMore" hidden></button>`;
+  const e2 = box.firstElementChild; e2.dataset.src = text;
+  fillEditor(e2, { notes: text });
+  lnoteClip(box);
+}
+function lnoteClip(box) {
+  const ed = box.querySelector('.lned'), b = box.querySelector('.lnmore'); if (!ed || !b) return;
+  box.classList.toggle('leer', ed.classList.contains('leer'));
+  const foc = ed.contains(document.activeElement), open = !!lnOpenGet()[box.dataset.ln];
+  box.classList.remove('clip'); const long = ed.scrollHeight > 170;
+  box.classList.toggle('clip', long && !open && !foc);
+  b.hidden = !long || foc; b.textContent = open ? 'Weniger anzeigen' : 'Mehr anzeigen';
+}
+function lnFocus() { const ed = document.querySelector('#lnote .lned'); if (ed) { ed.closest('.lnote').classList.remove('clip'); focusEnd(ed); } }
+document.addEventListener('focusin', (e) => { const ed = e.target.closest && e.target.closest('.lned'); if (ed) { const box = ed.closest('.lnote'); box.classList.add('foc'); lnoteClip(box); } });
+document.addEventListener('focusout', (e) => {
+  const ed = e.target.closest && e.target.closest('.lned'); if (!ed) return;
+  setTimeout(() => { const box = ed.closest('.lnote'); if (!box || ed.contains(document.activeElement)) return; box.classList.remove('foc'); lnFlush(); lnoteClip(box); }, 0);
+});
+document.addEventListener('keydown', (e) => {   // Esc verlässt die Listennotiz
+  const ed = e.target.closest && e.target.closest('.lned'); if (!ed || e.key !== 'Escape' || document.querySelector('.slash:not([hidden]), .menu, .fmtbar:not([hidden])')?.offsetParent) return;
+  e.preventDefault(); e.stopImmediatePropagation(); ed.blur(); getSelection().removeAllRanges();
+}, true);
+/* Suche: Treffer in Listennotizen erscheinen oben als eigener Abschnitt – Klick öffnet die Liste */
+function lnHitsHtml() {
+  if (!query) return '';
+  const hits = data.customLists.filter((c) => !c.smart && c.notes && matches(c.notes));
+  if (!hits.length) return '';
+  const w = qWords()[0] || '';
+  const snip = (txt) => {
+    const plain = String(txt).replace(/<[^>]+>/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_~`>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const i = Math.max(0, plain.toLowerCase().indexOf(w)), a = Math.max(0, i - 40), part = plain.slice(a, a + 140);
+    return (a ? '… ' : '') + esc(part).replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (m) => `<mark>${m}</mark>`) + (a + 140 < plain.length ? ' …' : '');
+  };
+  hitsLn = hits.length;
+  return `<div class="gblock g-lnhit"><div class="tgroup qdhead">${I.notes}<span>Notizen zur Liste</span><span class="gcount">${hits.length}</span></div>`
+    + hits.map((c) => `<button type="button" class="lnhit" data-act="lnGo" data-g="${esc(c.id)}">${listIcon(c.id)}<b>${esc(c.name)}</b><span class="lnsnip">${snip(c.notes)}</span></button>`).join('') + '</div>';
+}
+let hitsLn = 0;
+/* Schnelleingabe bündig unter der Suche: das Eingabefeld endet genau mit der Suchleiste, der Uhr-Knopf füllt den Platz unter den Knöpfen daneben */
+function qbarAlign() {
+  const sr = app.querySelector('.ntop .search'), qb = app.querySelector('.tasksbody > .qbar'), st = qb && qb.querySelector('.qstampx'); if (!sr || !st) return;
+  const cs = getComputedStyle(qb), w = Math.round(qb.getBoundingClientRect().right - parseFloat(cs.paddingRight || 0) - sr.getBoundingClientRect().right - parseFloat(cs.columnGap || 8));
+  st.style.width = w >= 40 && w <= 260 ? w + 'px' : '';
+}
+const qbarRO = new ResizeObserver(() => qbarAlign());
 window.addEventListener('resize', () => {
   app.querySelectorAll('textarea.cltitle, textarea.clafter, textarea.ned').forEach(autosize);
   if (navOn() && navNarrowNow !== null) { if (navNarrow() !== navNarrowNow) { navNarrowNow = navNarrow(); navOpenNarrow = false; renderNavFull(); } navFlyHide(); }
@@ -4158,7 +4253,8 @@ function tpkCenter(inp) {
 function tpkOpen(inp) {
   tpkClose();
   const step = timeCfg().round || 5, c = tpkCenter(inp);
-  const lo = Math.max(0, Math.floor((c - 240) / step) * step), hi = Math.min(24 * 60, c + 180);
+  // immer mindestens 6:00 bis 17:00, bei früheren oder späteren Zeiten entsprechend mehr
+  const lo = Math.max(0, Math.floor(Math.min(6 * 60, c - 240) / step) * step), hi = Math.min(24 * 60, Math.max(17 * 60, c + 180));
   const items = []; for (let m = lo; m <= hi; m += step) items.push(m);
   if (!items.includes(c)) { items.push(c); items.sort((a, b) => a - b); }
   const el = document.createElement('div');
@@ -4174,6 +4270,17 @@ function tpkOpen(inp) {
   tpk.line = cy - top;   // Höhe der Auswahl im Rad = Höhe des Felds
   el.querySelectorAll('.tpkpad').forEach((p) => { p.style.height = Math.max(TPK_H, H) + 'px'; });
   tpkShow(tpk.i, false);
+  // Mausrad: eine Raste = eine Zeit weiter (statt mehrerer); Touchpads sammeln erst etwas Weg, bevor es weitergeht
+  let acc = 0, accT = 0;
+  el.addEventListener('wheel', (e) => {
+    e.preventDefault(); if (!tpk || tpk.el !== el) return;
+    const now = Date.now(); if (now - accT > 250) acc = 0; accT = now;
+    acc += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+    const TH = 50, n = Math.trunc(acc / TH); if (!n) return;
+    acc -= n * TH;
+    const j = Math.max(0, Math.min(items.length - 1, tpk.i + Math.sign(n)));   // höchstens eine Zeit je Ereignis
+    if (j !== tpk.i) tpkShow(j, true, true);
+  }, { passive: false });
   let st = 0;
   el.addEventListener('scroll', () => {   // Rad: nach dem Drehen rastet die nächste Zeit auf Höhe des Felds ein und steht im Feld
     if (tpk && tpk.silent) return;
@@ -5506,7 +5613,7 @@ document.addEventListener('drop', (e) => {
    Schritten zusammengefasst, sobald man kurz innehält. */
 const undoStack = [], redoStack = [];
 let lastUndoT = 0, lastUndoKey = '', suppressCleanup = false;
-const snapState = () => JSON.stringify({ tasks, trash });
+const snapState = () => JSON.stringify({ tasks, trash, ln: Object.fromEntries(data.customLists.filter((c) => !c.smart).map((c) => [c.id, c.notes || ''])) });
 function recordUndo(key = 'op') {
   const now = Date.now();
   if (key === 'op' || key !== lastUndoKey || now - lastUndoT > 900) {
@@ -5520,6 +5627,11 @@ function applyState(json) {
   pendingDone.forEach((h) => clearTimeout(h)); pendingDone.clear();
   { const keep = new Set(st.tasks.map((t) => t.id)); tasks.forEach((t) => { if (!keep.has(t.id) && localMade.has(t.id)) deletedIds.add(t.id); }); }
   tasks = st.tasks; trash = st.trash;
+  if (st.ln) {   // Notizen zur Liste mit zurücknehmen
+    let ch = false;
+    data.customLists.forEach((c) => { if (c.smart || !(c.id in st.ln)) return; const v = st.ln[c.id]; if ((c.notes || '') !== v) { if (v) c.notes = v; else delete c.notes; ch = true; } });
+    if (ch) { clearTimeout(lnSaveT); lnSaveT = 0; save(); lnForce = true; }
+  }
   { const ids = new Set(tasks.map((t) => t.id)); const back = archive.filter((a) => ids.has(a.id)).map((a) => a.id); if (back.length) { archive = archive.filter((a) => !ids.has(a.id)); archDel(back).then(archNotify).catch(() => {}); } }
   tasks.forEach((t) => dirtyTasks.add(t.id)); tasksRestructured(); saveTrash();
   // gerade bearbeitetes Feld merken und nach dem Neuzeichnen wieder fokussieren
@@ -5732,6 +5844,64 @@ qsegEl.addEventListener('mousemove', (e) => { const b = e.target.closest('.sopt'
 document.addEventListener('mousedown', (e) => { if (qseg && !qsegEl.contains(e.target) && !e.target.closest('.qseg')) qsegClose(false); }, true);
 window.addEventListener('resize', () => qsegPlace());
 const qaddHtml = () => `<div class="qbar"><div class="qadd"><span class="qplus">${I.plus}</span><input id="qadd" type="text" placeholder="Neue Aufgabe … (N)" aria-label="Neue Aufgabe schnell anlegen. Enter legt an und öffnet, Umschalt+Enter legt an und bleibt in der Zeile. Schrägstrich schlägt Liste, Priorität und Datum vor." autocomplete="off"><span class="qchips" id="qchips">${qChipsHtml()}</span><span class="qseg" role="group" aria-label="Liste, Priorität und Wann für die neue Aufgabe – Tab">${qSegHtml()}</span></div><button class="qstamp qstampx" data-act="quickStamp" title="Neue Notiz mit Datum und Uhrzeit als Titel – öffnet im eigenen Fenster (Umschalt+N)" aria-label="Neue Notiz mit Datum und Uhrzeit im eigenen Fenster">${I.clock}${I.arrowR}</button></div>`;
+/* ---------- Aufgaben aus Claude übernehmen (Format „DASC-AUFGABE“) ----------
+   Der Skill „dasc-aufgabe“ liefert einen Codeblock zum Kopieren; Strg+V in der Schnelleingabe (oder ohne Textfeld im Fokus)
+   legt daraus vollständige Aufgaben in der Inbox an – Titel, Notizen (Markdown) und Checkliste.
+     DASC-AUFGABE
+     Titel: MSFT/Beispiel
+     Notizen:
+     Kurzer Kontext …
+     Checkliste:
+     # Phase 1
+     Erster Schritt (Mi 16.12.)
+   Mehrere Aufgaben: jede beginnt mit „DASC-AUFGABE“. Eine schon offene, gleich lautende Aufgabe wird nicht doppelt angelegt. */
+const dascImpLooks = (text) => /^﻿?\s*DASC-AUFGABE[ \t]*(\r?\n|$)/i.test(String(text || ''));
+function dascImpParse(text) {
+  const out = []; let cur = null, sec = '';
+  String(text || '').replace(/^﻿/, '').split(/\r?\n/).forEach((raw) => {
+    const l = raw.replace(/\s+$/, '');
+    if (/^\s*DASC-AUFGABE\s*$/i.test(l)) { cur = { title: '', notes: [], cl: [] }; out.push(cur); sec = ''; return; }
+    if (!cur) return;
+    let m;
+    if (sec !== 'notes' && sec !== 'cl' && (m = l.match(/^\s*Titel:\s*(.*)$/i))) { cur.title = m[1].trim(); sec = 'title'; return; }
+    if ((m = l.match(/^\s*Notizen:\s*(.*)$/i)) && sec !== 'cl') { sec = 'notes'; if (m[1].trim()) cur.notes.push(m[1]); return; }
+    if (/^\s*Checkliste:\s*$/i.test(l)) { sec = 'cl'; return; }
+    if (sec === 'title' && l.trim() && !cur.title) { cur.title = l.trim(); return; }
+    if (sec === 'notes') cur.notes.push(raw.replace(/\r$/, ''));
+    else if (sec === 'cl' && l.trim()) cur.cl.push(l.trim());
+  });
+  return out.filter((x) => x.title).map((x) => {
+    while (x.notes.length && !x.notes[0].trim()) x.notes.shift();
+    while (x.notes.length && !x.notes[x.notes.length - 1].trim()) x.notes.pop();
+    const checklist = x.cl.map((l) => {
+      const hm = l.match(/^#{1,6}\s+(.*)$/); if (hm) return { id: uid(), title: hm[1].trim(), done: false, head: true };
+      const b = l.replace(/^([-*+•]|\d+[.)])\s+/, ''), cm = b.match(/^\[([ xX]?)\]\s*([\s\S]*)$/);
+      const c = { id: uid(), title: cm ? cm[2] : b, done: !!(cm && /x/i.test(cm[1])) };
+      const lm = c.title.match(/^([\s\S]*?)\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)([\s\S]*)$/);   // externer Link: wird ein Punkt mit Link
+      if (lm) { c.title = lm[1].trim(); c.url = lm[3]; if (lm[2].trim()) c.label = lm[2].trim(); const a = lm[4].trim(); if (a) c.after = a; }
+      return c;
+    });
+    return { title: x.title, notes: x.notes.join('\n'), checklist };
+  });
+}
+const dascImpKey = (x) => JSON.stringify([x.title.trim(), String(x.notes || '').trim(), (x.checklist || []).map((c) => (c.head ? '#' : '') + (c.title || '') + (c.url || ''))]);
+function dascImport(text) {
+  const items = dascImpParse(text);
+  if (!items.length) { flash('Nichts übernommen – es fehlt mindestens eine Zeile „Titel: …“'); return []; }
+  const have = new Set(tasks.filter((t) => !t.done && !t.head).map(dascImpKey));
+  const fresh = items.filter((x) => !have.has(dascImpKey(x))), dup = items.length - fresh.length;
+  if (!fresh.length) { flash(dup > 1 ? `Alle ${dup} Aufgaben gibt es schon – nichts doppelt angelegt` : 'Diese Aufgabe gibt es schon – nicht doppelt angelegt'); return []; }
+  recordUndo('op');
+  const now = Date.now(), mode = tasks[0] ? modeOf(tasks[0]) : 'rich';
+  const created = fresh.map((x, i) => ({ id: uid(), title: x.title, notes: x.notes, checklist: x.checklist, done: false, open: false, mode, created: now - i, updated: now, list: 'inbox' }));
+  created.forEach((t) => dirtyTasks.add(t.id));
+  tasks = [...created, ...tasks];
+  if (data.collapsed.g_inbox) { data.collapsed.g_inbox = false; save(); }
+  tasksRestructured(); arriveId = created[0].id; renderTasks();
+  created.forEach((t) => taskEl(t.id)?.classList.add('arrive'));
+  flash((created.length > 1 ? `${created.length} Aufgaben in der Inbox angelegt` : `In der Inbox angelegt: ${created[0].title}`) + (dup ? ` · ${dup} schon vorhanden` : ''));
+  return created;
+}
 function quickAdd(lines, openIt) {
   let today = qToday, props = qProps;
   if (navOn() && !query) {   // Seitenleiste: neue Aufgaben landen in der gezeigten Liste bzw. Ansicht
@@ -7669,6 +7839,13 @@ function touch(t) {
   waitBarsSoon();
 }
 function commitRich(ed) {
+  if (ed.dataset.ln) {   // Notizen zur Liste
+    const text = toMd(ed);
+    ed.classList.toggle('leer', !text.trim() && !ed.querySelector('ul,ol,hr,h1,h2,h3,blockquote,table,pre'));
+    ed.dataset.src = text.replace(/\s+$/, ''); lnSet(ed.dataset.ln, text);
+    ed.closest('.lnote')?.classList.toggle('leer', ed.classList.contains('leer'));
+    return;
+  }
   const t = getTask(ed.dataset.id); if (!t) return;
   const text = toMd(ed);
   ed.classList.toggle('leer', !text.trim() && !ed.querySelector('ul,ol,hr,h1,h2,h3,blockquote'));
@@ -8142,12 +8319,14 @@ function renderTasks0() {
     nt.innerHTML = NAV ? `<div class="navttl">${hd}${plan}<span class="navtools">${tools}${utools}${own.join('')}${real ? `<button class="icon navmore" data-act="navMore" title="Weitere Optionen" aria-label="Weitere Optionen für diese Ansicht">${I.more}</button>` : ''}</span></div>` : '';
     nt.querySelectorAll('[title]').forEach((x) => { x.dataset.tip = x.getAttribute('title'); x.removeAttribute('title'); });
   }
+  lnoteRender();
   qDateN = 0;
   if (query) {
     // Suche: zuerst die Listen, in denen die Aufgaben wirklich liegen (Inbox und eigene Listen), Ansichten und smarte Listen darunter, eingeklappt
     const prim = shown.filter((g) => !isSmart(g) && !isView(g) && g !== 'planned'), sec = shown.filter((g) => !prim.includes(g));
     const secCount = sec.reduce((n, g) => n + byG[g].length, 0);
-    gridHtml = prim.map(block).join('')
+    hitsLn = 0; const lnHits = lnHitsHtml(); hits.tasks += hitsLn;
+    gridHtml = lnHits + prim.map(block).join('')
       + (sec.length ? `<div class="searchmore"><button data-act="searchMore" aria-expanded="${searchMore}">${I.chev}<span>Auch in Ansichten und smarten Listen</span><span class="gcount">${secCount}</span></button></div>` + (searchMore ? sec.map(block).join('') : '') : '');
     const sd = searchDate();
     if (sd) {   // Datum gesucht: nach den Texttreffern, was an diesem Tag bearbeitet, angelegt oder erledigt wurde
@@ -9945,9 +10124,11 @@ app.addEventListener('contextmenu', (e) => {
     // kompakt als Checkliste – praktisch für Rückblicke und Zusammenfassungen
     const dd = (ts) => new Date(ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
     const lines = list.map((t) => t.head ? `\r\n### ${t.title}` : `- [${t.done ? 'x' : ' '}] ${labelOf(t) || 'Ohne Titel'}${t.waitSince && !t.done ? ` (wartet${t.waitFor ? ' auf ' + t.waitFor : ''} seit ${new Date(t.waitSince).toLocaleDateString('de-DE')})` : ''}${t.done && t.doneAt ? ` (${t.canceled ? 'abgebrochen' : 'erledigt'} ${dd(t.doneAt)})` : isPlanned(t) ? ` (geplant ${fmtWhen(t.when)})` : ''}`);
-    const text = `## ${listName(g)}\r\n` + lines.join('\r\n');
+    const ln = lnList(g)?.notes;   // Notizen zur Liste kommen oben mit
+    const text = `## ${listName(g)}\r\n` + (ln && ln.trim() ? ln.trim().replace(/\r?\n/g, '\r\n') + '\r\n\r\n' : '') + lines.join('\r\n');
     navigator.clipboard.writeText(text).then(() => flash(`${list.filter((t) => !t.head).length} Aufgaben kopiert`)).catch(() => flash('Kopieren nicht möglich'));
   } });
+  if (c && !c.smart && lnCur() === g) opts.push({ label: mi(I.notes, c.notes ? 'Notizen zur Liste bearbeiten' : 'Notizen zur Liste hinzufügen'), run: () => lnFocus() });
   if (c && c.smart) opts.push({ label: mi(I.spark, 'Regeln bearbeiten …'), run: () => smartPop(g) });
   if (g !== 'wait') opts.push({ label: mi(I.sortAlpha, 'Aufgaben sortieren'), sub: Object.entries(SORTS).map(([k, label]) => ({
     label: mi(SICON[k], label, k === cur ? '<span class="mcheck">✓</span>' : ''),
@@ -10019,9 +10200,11 @@ function selMenu(ctx, x, y) {
   menuEl.querySelector('.mrb.mend:not(:disabled)')?.focus();
 }
 function selToTask(ctx) {
-  const title = ctx.text.replace(/\s+/g, ' ').trim().slice(0, 300), host = getTask(ctx.tid); if (!title || !host) return;
+  const title = ctx.text.replace(/\s+/g, ' ').trim().slice(0, 300), host = getTask(ctx.tid);
+  const ln = ctx.kind === 'rich' && ctx.el && ctx.el.dataset && ctx.el.dataset.ln && lnList(ctx.el.dataset.ln) ? ctx.el.dataset.ln : null;   // aus den Notizen zur Liste: neue Aufgabe in dieser Liste
+  if (!title || (!host && !ln)) return;
   recordUndo('op');
-  const now = Date.now(), nt = { id: uid(), title, notes: '', checklist: [], done: false, open: false, mode: 'rich', created: now, updated: now };
+  const now = Date.now(), nt = { id: uid(), title, notes: '', checklist: [], done: false, open: false, mode: 'rich', created: now, updated: now, ...(ln ? { list: ln } : {}) };
   tasks.unshift(nt); dirtyTasks.add(nt.id);
   if (ctx.kind === 'rich') {
     const ed = ctx.el, r = ctx.range; r.deleteContents();
@@ -10042,9 +10225,9 @@ function selToTask(ctx) {
     c.ref = nt.id; if (clSub(c)) c.done = false;
     touch(host); redrawChecklist(host);
   }
-  touch(host); tasksRestructured();
+  if (host) touch(host); tasksRestructured();
   if (!taskWinId) { renderNav(); renderTasks(); }
-  flash(`Neue Aufgabe in der Inbox: „${title.length > 40 ? title.slice(0, 39) + '…' : title}“ – verknüpft`, 3000);
+  flash(`Neue Aufgabe in ${ln ? `„${listName(ln)}“` : 'der Inbox'}: „${title.length > 40 ? title.slice(0, 39) + '…' : title}“ – verknüpft`, 3000);
 }
 document.addEventListener('contextmenu', (e) => {
   if (editing() || !e.target.closest) return;
@@ -10183,8 +10366,10 @@ async function deleteList(id, dest) {
   const mine = c.smart ? [] : tasks.filter((t) => t.list === id), n = mine.filter((t) => !t.head).length;
   const aufg = n === 1 ? 'Die Aufgabe darin' : `Die ${n} Aufgaben darin`;
   const msg = c.smart ? `Smarte Liste „${c.name}“ löschen?\n\nDie Aufgaben bleiben in ihren Listen.`
-    : `Liste „${c.name}“ löschen?` + (!n ? '' : dest === '__del' ? `\n\n${aufg} ${n === 1 ? 'kommt' : 'kommen'} in den Papierkorb (Logbuch › Gelöscht).` : `\n\n${aufg} ${n === 1 ? 'wandert' : 'wandern'} nach „${listName(dest)}“.`);
+    : `Liste „${c.name}“ löschen?` + (!n ? '' : dest === '__del' ? `\n\n${aufg} ${n === 1 ? 'kommt' : 'kommen'} in den Papierkorb (Logbuch › Gelöscht).` : `\n\n${aufg} ${n === 1 ? 'wandert' : 'wandern'} nach „${listName(dest)}“.`)
+    + (c.notes && c.notes.trim() ? '\n\nDie Notizen zur Liste werden mitgelöscht.' : '');
   if (!confirm(msg)) return;
+  lnFlush();
   if (dest === '__del') mine.forEach((t) => { t.list = 'inbox'; removeTask(t.id, !t.head); });
   else {
     mine.forEach((t) => { t.list = dest; dirtyTasks.add(t.id); });
@@ -11302,7 +11487,14 @@ function tabStops() {
     : document.activeElement && document.activeElement.closest && document.activeElement.closest('.nmain') ? 'main' : navZone;
   return [...app.querySelectorAll((navOn() ? '#dnavlist .nav-it.on, #dnav .dnavnew .nav-it, #dnav .dnavplan .nav-it, #dnav .dnavfoot button, ' : '') + '#qadd, .qstamp, ' + HEAD_SEL + ', .sechead[aria-expanded="false"], .tmbtn:not(.editing), .pal .prow, .nvplan')]
     .filter((x) => x.getClientRects().length && !x.closest('.task.open'))
-    .filter((x) => !z || (z === 'side') === !!x.closest('#dnav'));   // Seitenleiste: Tab bleibt im Bereich, in dem man zuletzt war
+    .filter((x) => !z || (z === 'side') === !!x.closest('#dnav'))   // Seitenleiste: Tab bleibt im Bereich, in dem man zuletzt war
+    .reduce((out, x, i, all) => {   // Kopf der Ansicht vor der Schnelleingabe, obwohl sie darüber steht
+      const q = all.findIndex((y) => y.closest('.qbar'));
+      if (q < 0) { out.push(x); return out; }
+      if (x.closest('#navtitle')) return out;
+      if (i === q) out.push(...all.filter((y) => y.closest('#navtitle')));
+      out.push(x); return out;
+    }, []);
 }
 function tabFocus(st) {
   if (!st) return;
@@ -11319,6 +11511,8 @@ document.addEventListener('keydown', (e) => {
   const S = tabStops(); if (!S.length) return;
   e.preventDefault(); e.stopImmediatePropagation();
   if (a === document.body) return tabFocus(e.shiftKey ? S[S.length - 1] : S[0]);
+  const ix = S.findIndex((x) => x === a || x.contains(a));
+  if (ix >= 0) return tabFocus(S[(ix + (e.shiftKey ? -1 : 1) + S.length) % S.length]);
   const after = (x) => x !== a && !x.contains(a) && !!(a.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
   const before = (x) => x !== a && !x.contains(a) && !!(a.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_PRECEDING);
   tabFocus(e.shiftKey ? (S.filter(before).pop() || S[S.length - 1]) : (S.find(after) || S[0]));
@@ -12637,7 +12831,7 @@ if (IS_MAC) {
 
 /* ---------- Backup in Unterordner „Backup“ ---------- */
 function exportObj() {
-  flushTasks();
+  flushTasks(); lnFlush();   // auch eine eben getippte Listennotiz
   const act = readJson(TASKS_KEY) || [], ids = new Set(act.map((t) => t.id));
   return { app: 'dasc-alpha', version: 4, exported: new Date().toISOString(), palette: load(), tasks: [...act, ...archive.filter((a) => !ids.has(a.id))], trash: loadTrash(), time: timeLoad() };
 }
@@ -13058,6 +13252,8 @@ app.addEventListener('click', (e) => {
     case 'searchMore': searchMore = !searchMore; return renderTasks();
     case 'smartLess': smartExpand.delete(b.dataset.g); return renderTasks();
     case 'keysAll': { try { localStorage.setItem('dscboard.settingsTab', 'keys'); localStorage.setItem('dasc.keysQ', b.dataset.q || ''); } catch (err) {} sTab = 'keys'; return openSettings(); }
+    case 'lnMore': { const box = b.closest('.lnote'); if (box) { lnOpenSet(box.dataset.ln, !lnOpenGet()[box.dataset.ln]); lnoteClip(box); } return; }
+    case 'lnGo': { const g = b.dataset.g; clearSearch(); navTo(g); setTimeout(() => { const box = document.getElementById('lnote'); if (box && box.dataset.ln === g) { lnOpenSet(g, true); lnoteClip(box); box.scrollIntoView({ block: 'nearest' }); } }, 30); return; }
     case 'logWeekTog': { lwPvHide(); logWeekOpen = !logWeekOpen; return renderTasks(); }
     case 'logWeekNav': { lwPvHide(); logWeek = Math.min(0, logWeek + +b.dataset.d); logWeekOpen = true; return renderTasks(); }
     case 'logWeekCopy': { const n = weekDone(logWeek).filter((t) => !t.canceled).length; copyText(weekText(logWeek)).then((ok) => flash(ok ? `Wochenrückblick kopiert – ${n} erledigt` : 'Kopieren hat nicht geklappt')); return; }
@@ -13132,15 +13328,25 @@ app.addEventListener('input', (e) => {
     if (c) { if (el.value) c.after = el.value; else delete c.after; touch(t); } return;
   }
   const ed = el.closest && el.closest('.ned'); if (!ed) return;
-  const t = getTask(ed.dataset.id); if (!t) return;
-  recordUndo('notes:' + t.id);
-  if (ed.tagName === 'TEXTAREA') { t.notes = ed.value; autosize(ed); touch(t); return; }
+  const t = getTask(ed.dataset.id); if (!t && !ed.dataset.ln) return;   // Notizen zur Liste: gleicher Editor, gespeichert bei der Liste
+  recordUndo('notes:' + ed.dataset.id);
+  if (t && ed.tagName === 'TEXTAREA') { t.notes = ed.value; autosize(ed); touch(t); return; }
   if (e.inputType === 'insertText' && e.data === ' ') blockRule(ed);
   else if (e.inputType === 'insertText' && /[*_~`]/.test(e.data || '')) inlineRule();
   ensureBlocks(ed);
   tgAdopt(ed); tgPaint(ed);
   commitRich(ed);
 });
+// Format „DASC-AUFGABE“ aus Claude: in der Schnelleingabe oder ohne Textfeld im Fokus einfügen → Aufgaben in der Inbox
+document.addEventListener('paste', (e) => {
+  const t = e.target, inField = t && t.closest && t.closest('input, textarea, [contenteditable="true"], [contenteditable=""]');
+  if (inField && t.id !== 'qadd') return;
+  const text = e.clipboardData && e.clipboardData.getData('text/plain');
+  if (!dascImpLooks(text)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (t.id === 'qadd') t.value = '';
+  dascImport(text);
+}, true);
 app.addEventListener('paste', (e) => {
   if (editing()) return;
   if (e.target.id === 'qadd') {
@@ -13528,6 +13734,12 @@ app.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey && el.closest && el.closest('.ned.rich') && tgTab(el.closest('.ned.rich'), e.shiftKey)) { e.preventDefault(); return; }
+  if (el.closest && el.closest('.lned')) {   // Notizen zur Liste: wie die Notizen einer Aufgabe, nur ohne Sprung in Titel oder Checkliste
+    const ed = el.closest('.lned');
+    if (e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); return; }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); openLinkDialog(ed); return; }
+    richKeydown(e); return;
+  }
   if (e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey && taskTab(e)) { e.preventDefault(); return; }
   if (el.classList.contains('cltitle')) return clKeydown(e);
   if (el.classList.contains('clafter')) return claKeydown(e);
@@ -13595,7 +13807,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['„Heute“: per Datum angekommene Aufgaben stehen unten in der Gruppe „Neu“ (gelber Punkt) – auch nach dem Ansehen, bis du sie nach oben ziehst oder „Alle übernehmen“ klickst; ist „Neu“ leer, verschwindet die Gruppe', '„Heute“ (auch im Dashboard) nach Priorität gruppieren: Gruppieren-Knopf rechts im Titel – erst alles mit 1 erledigen; Ziehen unter eine Priorität setzt sie', '„Warten auf“ nach Person gruppiert: die Personengruppen an der Überschrift ziehen – eigene Reihenfolge, gespeichert (neue Namen dahinter alphabetisch); Esc bricht ab', 'Schnelleingabe mit Pille rechts im Feld: Liste › Priorität › Wann als Symbole, vorbelegt aus der gezeigten Ansicht. Titel tippen, Tab – die Auswahl der Liste klappt darunter auf (tippen filtert, ↑↓), Enter oder Tab weiter zur Priorität (1 2 3 0) und zu „Wann“ (T heute, B Backlog, W warten, Datum tippen, Kein Datum). Enter in „Wann“ legt an und öffnet, Umschalt+Enter legt an und bleibt in der leeren Zeile; Umschalt+Tab zurück, Esc schließt ohne anzulegen; Klick auf ein Symbol öffnet seine Auswahl. Enter direkt im Titel legt wie bisher an. Schrägstrich-Befehle füllen dieselben Felder. Der frühere „Heute“-Knopf im Feld entfällt', 'Liste fehlt noch? In der Listenauswahl der Pille und im Schnellplaner den Namen tippen – passt keine Liste genau, steht unten „Neue Liste „…“ anlegen“; Enter legt sie an (ohne Gruppe, sofort in der Seitenleiste) und wählt sie gleich aus', '/heute, /jetzt und /uhrzeit fügen Datum und Uhrzeit als Text ein (15.12.26 · 15.12.26, 17:15 · 17:15, mit Leerzeichen dahinter) – in Notizen und Checklistenpunkten; im Titel und in der Schnelleingabe steht bei /heute „für heute planen“ vorn, das Datum an zweiter Stelle', 'Rechtsklick auf eine Aufgabe aufgeräumt: kein „Öffnen“ mehr (Doppelklick oder Enter), „Überschrift darüber einfügen“ steht über „Im eigenen Fenster öffnen“', 'Menüs: der aktive Eintrag ist überall leicht grün – mit der Maus wie per Tastatur, immer nur einer', 'Aufklappbarer Block: Enter ganz vorne im Titel schiebt eine leere Zeile darüber ein, der Block bleibt', 'Checklisten-Zwischenüberschriften im Grün der Icons', 'Wartende Aufgabe in den Backlog (Rechtsklick › In den Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['Die Schnelleingabe steht oben direkt unter der Suche, gleich breit und bündig – der Uhr-Knopf (Notiz mit Zeitstempel) daneben unter den Knöpfen; darunter Titel der Ansicht und Aufgaben. Mit Tab kommt weiterhin zuerst der Kopf der Ansicht, dann die Schnelleingabe', 'Aufgaben aus Claude übernehmen: Der Skill „dasc-aufgabe“ liefert einen Codeblock, der mit „DASC-AUFGABE“ beginnt (Titel, Notizen, Checkliste). In Claude kopieren, in DASC Strg+V in der Schnelleingabe oder einfach ohne Textfeld im Fokus – die Aufgaben landen vollständig in der Inbox, egal welche Ansicht offen ist; mehrere auf einmal gehen auch. Überschriften (# …), erledigte Punkte (- [x]) und Links ([Text](Adresse)) in der Checkliste werden übernommen; eine schon offene gleiche Aufgabe wird nicht doppelt angelegt, Strg+Z nimmt den Import zurück', '„Heute“: per Datum angekommene Aufgaben stehen unten in der Gruppe „Neu“ (gelber Punkt) – auch nach dem Ansehen, bis du sie nach oben ziehst oder „Alle übernehmen“ klickst; ist „Neu“ leer, verschwindet die Gruppe', '„Heute“ (auch im Dashboard) nach Priorität gruppieren: Gruppieren-Knopf rechts im Titel – erst alles mit 1 erledigen; Ziehen unter eine Priorität setzt sie', '„Warten auf“ nach Person gruppiert: die Personengruppen an der Überschrift ziehen – eigene Reihenfolge, gespeichert (neue Namen dahinter alphabetisch); Esc bricht ab', 'Schnelleingabe mit Pille rechts im Feld: Liste › Priorität › Wann als Symbole, vorbelegt aus der gezeigten Ansicht. Titel tippen, Tab – die Auswahl der Liste klappt darunter auf (tippen filtert, ↑↓), Enter oder Tab weiter zur Priorität (1 2 3 0) und zu „Wann“ (T heute, B Backlog, W warten, Datum tippen, Kein Datum). Enter in „Wann“ legt an und öffnet, Umschalt+Enter legt an und bleibt in der leeren Zeile; Umschalt+Tab zurück, Esc schließt ohne anzulegen; Klick auf ein Symbol öffnet seine Auswahl. Enter direkt im Titel legt wie bisher an. Schrägstrich-Befehle füllen dieselben Felder. Der frühere „Heute“-Knopf im Feld entfällt', 'Liste fehlt noch? In der Listenauswahl der Pille und im Schnellplaner den Namen tippen – passt keine Liste genau, steht unten „Neue Liste „…“ anlegen“; Enter legt sie an (ohne Gruppe, sofort in der Seitenleiste) und wählt sie gleich aus', '/heute, /jetzt und /uhrzeit fügen Datum und Uhrzeit als Text ein (15.12.26 · 15.12.26, 17:15 · 17:15, mit Leerzeichen dahinter) – in Notizen und Checklistenpunkten; im Titel und in der Schnelleingabe steht bei /heute „für heute planen“ vorn, das Datum an zweiter Stelle', 'Rechtsklick auf eine Aufgabe aufgeräumt: kein „Öffnen“ mehr (Doppelklick oder Enter), „Überschrift darüber einfügen“ steht über „Im eigenen Fenster öffnen“', 'Menüs: der aktive Eintrag ist überall leicht grün – mit der Maus wie per Tastatur, immer nur einer', 'Aufklappbarer Block: Enter ganz vorne im Titel schiebt eine leere Zeile darüber ein, der Block bleibt', 'Checklisten-Zwischenüberschriften im Grün der Icons', 'Wartende Aufgabe in den Backlog (Rechtsklick › In den Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Notiz mit Datum und Uhrzeit als Titel, gleich im eigenen Fenster – z. B. für Meetings: Uhr-Knopf rechts neben der Schnelleingabe oder <kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
@@ -13721,7 +13933,7 @@ const FEATURES = [
     'Smarte Listen: Bedingung „Backlog – Aufgabe steht (nicht) im Backlog“ und „Im Backlog seit mehr als / höchstens … Tagen“ – z. B. eine Liste „Liegt zu lange“ für alles, was seit mehr als 21 Tagen im Backlog wartet',
     'DASC merkt sich, seit wann eine Aufgabe im Backlog steht; das Backlog-Menü (Klick auf das Backlog-Symbol) zeigt es, z. B. „Platz 3 · seit 12 Tagen“. Für Aufgaben, die schon vorher drin waren, zählt es ab der ersten Nutzung dieser Fassung',
     'Backlog-Grenze (Einstellungen › Allgemein, Standard 15, beliebige Zahl, 0 = aus): Liegen mehr Aufgaben im Backlog, färbt sich die Zahl an der Überschrift dezent ocker – Zeit zum Ausmisten']],
-  ['Listen', ['Angepinnt, Heute, Inbox und beliebig viele eigene Listen', 'Überschriften als Trenner in Inbox, eigenen Listen, Heute und Angepinnt: Rechtsklick auf die Listenüberschrift oder eine Aufgabe, ziehen zum Verschieben, Doppelklick zum Umbenennen (nur bei eigener Reihenfolge sichtbar)', 'Neue Aufgaben landen in der Inbox oder direkt in „Heute“ – das Eingabefeld bleibt beim Scrollen oben stehen',
+  ['Listen', ['Angepinnt, Heute, Inbox und beliebig viele eigene Listen', 'Notizen zur Liste: Eigene Listen haben unter dem Titel ein optionales Notizfeld – z. B. für Ziel, Ansprechpartner und Links, wenn eine Liste ein Projekt ist. Leer ist es nur eine schmale, unsichtbare Zeile; beim Darüberfahren steht dort „Notizen zur Liste …“, ein Klick schreibt hinein (auch über ⋯ › „Notizen zur Liste hinzufügen“). Derselbe Editor wie in den Aufgaben: Formatierung, /-Befehle, aufklappbare Blöcke, Tabellen, Links, Verweise auf Aufgaben (markierter Text › „+“ legt die neue Aufgabe gleich in dieser Liste an) – ohne Checkliste und Eigenschaften. Esc verlässt die Notiz, Strg+Z nimmt Änderungen zurück. Lange Notizen sind auf einige Zeilen gekürzt („Mehr anzeigen“, gemerkt). Die Suche findet sie (Abschnitt „Notizen zur Liste“ ganz oben, Klick öffnet die Liste), „Alle Aufgaben der Liste kopieren“ nimmt sie oben mit, beim Löschen der Liste gehen sie mit. Gespeichert bei der Liste und damit in jeder Sicherung; nicht für Inbox, smarte Listen, Listengruppen und Ansichten', 'Überschriften als Trenner in Inbox, eigenen Listen, Heute und Angepinnt: Rechtsklick auf die Listenüberschrift oder eine Aufgabe, ziehen zum Verschieben, Doppelklick zum Umbenennen (nur bei eigener Reihenfolge sichtbar)', 'Neue Aufgaben landen in der Inbox oder direkt in „Heute“ – das Eingabefeld bleibt beim Scrollen oben stehen',
     'Schnell-Knöpfe: Anpinnen, Heute, In Liste verschieben', 'Farben (gedämpft): Grünblau für Angepinnt, Heute und Geplant, Ocker für die Inbox, Ziegelrot für eigene Listen, Lila für smarte Listen',
     'Listen an der Überschrift greifen und verschieben – währenddessen sind alle kurz zugeklappt',
     'Rechtsklick auf eine Listenüberschrift: alphabetisch, zuletzt geändert, zuletzt erstellt oder benutzerdefiniert sortieren – die eigene Reihenfolge bleibt gespeichert',
@@ -13757,7 +13969,7 @@ const FEATURES = [
   ['Zeiterfassung', ['Urlaub, ½ Urlaub und Krank kommen aus der Abwesenheit, Heiligabend und Silvester zählen automatisch als ½ Urlaub (abschaltbar). „Abwesend …“ neben ‹ Heute › (Urlaub, ½ Urlaub, Krank) schreibt in die Abwesenheit; „Normaler Arbeitstag“ nimmt den Tag heraus und teilt dafür einen Zeitraum', 'Heiligabend und Silvester sind halbe Arbeitstage (halbes Soll); der halbe Urlaubstag macht sie ganz frei, „Normaler Arbeitstag“ heißt dort halbes Soll arbeiten', 'Einschalten unter Einstellungen › Zeit & Abwesenheit: Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem übertragen',
     'Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter – der Beginn ist vorgeschlagen (jetzt auf 15 Minuten gerundet bzw. das Ende des letzten Eintrags); eine laufende Tätigkeit endet, wenn die nächste beginnt',
     'Klick auf die Tätigkeit kopiert sie, Rechtsklick bearbeitet (dort auch Löschen), Klick auf „läuft“ trägt das Ende ein; Haken links = übertragen, zählt weiter mit, über der Liste ausblendbar',
-    'Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten im 15-Minuten-Raster, der Vorschlag auf Höhe des Felds – Mausrad oder ↑/↓ dreht, Klick übernimmt und springt weiter',
+    'Uhrzeit-Rad: Klick ins Zeitfeld zeigt die Zeiten im 15-Minuten-Raster (immer mindestens 6:00 bis 17:00), der Vorschlag auf Höhe des Felds – Mausrad oder ↑/↓ dreht, eine Raste = eine Zeit weiter (kein Überschießen), Klick übernimmt und springt weiter',
     'Oben schlank die erfasste Zeit als Dezimalzahl (5,4 h) und daneben, wie lange noch und bis wann (z. B. „noch 59 min bis 14:45“, später „+20 min über Soll“; Woche bisher und Konto ebenso als „+51 min“ bzw. „−3 h 21 min“ – Tabellen und Kopien bleiben h:mm); darunter die Quote als Linie über die ganze Breite mit Prozent rechts – bis zur Mindestquote neutral (im Dunkelmodus weiß), ab da grün; Tageswechsel (‹ Heute ›) erst aufgeklappt oder an anderen Tagen, „Tag kopieren“ rechts neben „erfasste einblenden“; Klick auf die Summe klappt Abwesenheit (ein Knopf „Abwesend …“ links neben ‹ Heute › – Urlaub, ½ Urlaub und Krank erscheinen erst nach Klick oder wenn eines gesetzt ist; × klappt ohne Auswahl zu), „Woche bisher“ (Plus/Minus der Vortage dieser Woche und wann heute Schluss wäre, damit die Woche aufgeht) und Konto auf und zu; „Kompakt“ neben der Überschrift klappt Kennzahlen und erfasste Einträge auf einmal zu (nur sichtbar, solange etwas aufgeklappt ist und der Bereich selbst offen ist)',
     'Heute nur das Nötige: die laufende Tätigkeit (läuft nichts: die letzte als Anschluss) und die Eingabezeile – „n erfasste einblenden“ zeigt alle zum Übertragen, „Erfasste ausblenden“ wieder nur die aktuelle; andere Tage zeigen immer alles',
     'Tätigkeit schreiben: ein größeres Feld schwebt über der Zeile und bricht um – Enter speichert, Esc geht zurück, Klick daneben behält den Text (bzw. übernimmt die Bearbeitung)',
@@ -13817,7 +14029,7 @@ function keysData() {
       [K('Enter'), I.plus, 'Anlegen und öffnen, Cursor im Titel'],
       [K('Umschalt', '+', 'Enter'), I.list, 'Anlegen und für die nächste in der Zeile bleiben'],
       [K('Tab', '»', 'Enter'), I.today, '„Heute“ einschalten, danach zurück ins Eingabefeld'],
-      [K('Strg', '+', 'V'), I.copy, 'Mehrere Zeilen einfügen = mehrere Aufgaben'],
+      [K('Strg', '+', 'V'), I.copy, 'Mehrere Zeilen einfügen = mehrere Aufgaben; ein Block „DASC-AUFGABE“ aus Claude = vollständige Aufgaben in der Inbox'],
       ['<kbd>/</kbd>', I.list, 'Befehle: Liste, Priorität, Datum oder Backlog vorschlagen lassen (z. B. /yt, /1, /morgen, /backlog) – auch im Titel einer geöffneten Aufgabe; eine Tageszahl (/23, /09) schlägt gleich die nächsten passenden Tage vor'],
       [K('Alt', '+', 'Enter'), I.quick, 'Anlegen und gleich mit dem Schnellplaner einordnen (auch /q), danach zurück in die Zeile'],
       [K('Rücktaste'), I.close, 'Im leeren Feld: letzte gewählte Marke wieder entfernen']]],
