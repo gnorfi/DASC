@@ -568,6 +568,58 @@ body.nresizing *{cursor:col-resize!important}
 .tdlegend{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);flex-wrap:wrap}
 .tdlegend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-left:4px}
 .tdlegend i.qlow,.tdq.qlow i{background:#E5484D} .tdlegend i.qok,.tdq.qok i{background:color-mix(in srgb, var(--accent) 65%, transparent)} .tdlegend i.qtop,.tdq.qtop i{background:var(--accent)}
+/* Anfasser überall gleich: sechs Punkte, dezent grau, beim Darüberfahren dunkler */
+:is(.nhandle,.handle,.tpgrip,.nbgrip) svg{width:14px;height:14px}
+:is(.task .nhandle,.clitem .clhandle,.handle,.tpgrip){color:color-mix(in srgb, var(--muted) 72%, transparent)}
+:is(.task .nhandle,.clitem .clhandle,.handle):hover{color:var(--ink);background:var(--hover)}
+/* Blöcke in den Notizen verschieben */
+.nbgrip{position:fixed;z-index:60;width:18px;height:22px;border:0;padding:0;margin:0;border-radius:4px;background:transparent;color:color-mix(in srgb, var(--muted) 72%, transparent);display:grid;place-items:center;cursor:grab;touch-action:none}
+.nbgrip:hover,.nbgrip.nbopen{background:var(--hover);color:var(--ink)}
+.nbgrip[hidden],.nbline[hidden],.nbzone[hidden]{display:none}
+.nbline{position:fixed;z-index:61;height:3px;border-radius:2px;background:var(--accent);pointer-events:none}
+.nbzone{position:fixed;z-index:59;pointer-events:none;border-radius:8px;background:color-mix(in srgb, var(--accent) 7%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent)}
+.nbzone.into{background:color-mix(in srgb, var(--accent) 16%, transparent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.nbghost{position:fixed;z-index:62;pointer-events:none;opacity:.75;max-height:150px;overflow:hidden;background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:13px;box-sizing:border-box}
+.nbghost > *{margin:0 0 4px!important} .nbghost table{width:100%}
+.md .nbsrc{opacity:.3}
+.md .nbmoved{animation:nbflash .9s ease}
+@keyframes nbflash{from{background:color-mix(in srgb, var(--accent) 22%, transparent)}to{background:transparent}}
+body.nbdragging,body.nbdragging *{cursor:grabbing!important;user-select:none!important}
+.tdtabs{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.tdseg{display:inline-flex;padding:2px;border-radius:8px;background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.tdseg button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:3px 10px;border-radius:6px;cursor:pointer}
+.tdseg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tdact{display:inline-flex;gap:2px} .tdact .tlmore.on{color:var(--ink);background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.tdrng,.tdichs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:8px}
+.tdchip{border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:11.5px;padding:2px 8px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tdchip:hover{color:var(--ink)} .tdchip.on{color:var(--ink);border-color:color-mix(in srgb, var(--accent) 60%, var(--line));background:color-mix(in srgb, var(--accent) 12%, transparent)}
+.tdkw input{width:2.4em;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:0 2px;text-align:center}
+.tdkw input:focus{outline:none;border-color:var(--accent)}
+.tdft{display:inline-flex;align-items:center;gap:4px;margin-left:4px;color:var(--muted);font-size:11.5px}
+.tdft input{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:11.5px;border-radius:6px;padding:1px 4px}
+.tdft.on input{border-color:color-mix(in srgb, var(--accent) 60%, var(--line))}
+.tdrev{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px}
+.tdrev p{margin:0} .tdrevsum{font-size:12px;color:var(--muted)} .tdrevsum b{color:var(--ink);font-weight:600}
+.tdrevrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px} .tdrevrow label{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}
+.tdrev .hint{font-size:11.5px}
+.tdids{font-variant-numeric:tabular-nums}
+.tdirow{display:grid;grid-template-columns:14px minmax(110px,1fr) 56px 38px 96px 84px;align-items:center;column-gap:8px;width:100%;border:0;background:none;color:var(--ink);font:inherit;padding:4px 8px;border-radius:6px;text-align:left;min-height:26px;box-sizing:border-box}
+button.tdirow{cursor:pointer} button.tdirow:hover{background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.tdirow > span:nth-child(3),.tdirow > span:nth-child(4){text-align:right} .tdirow > span:nth-child(5){color:var(--muted);font-size:11.5px}
+.tdirow svg{width:12px;height:12px;transition:transform .15s;transform:rotate(-90deg);color:var(--muted)} .tdit.open > .tdirow svg{transform:none}
+.tdirow b{font-weight:600}
+.tdihead{font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);border-radius:0;padding-bottom:4px;min-height:0}
+.tdihead > span:last-child{text-align:right} .tdihead .tlcopy{margin-left:auto}
+.tdiken{font-size:12px;color:var(--ink);padding-top:2px;padding-bottom:0;min-height:22px} .tdiken > span:nth-child(2){padding-left:10px}
+.tdibar{display:block;height:6px;border-radius:3px;background:color-mix(in srgb, var(--ink) 8%, transparent)} .tdibar i{display:block;height:100%;border-radius:3px;background:color-mix(in srgb, var(--accent) 65%, transparent)}
+.tdient{display:grid;grid-template-columns:76px 40px 1fr;column-gap:8px;padding:1px 8px 1px 40px;font-size:11.5px;color:var(--muted)}
+.tdient > span:nth-child(2){text-align:right} .tdient > span:nth-child(3){color:var(--ink);overflow-wrap:anywhere}
+.tdit.open{padding-bottom:6px;border-bottom:1px dashed color-mix(in srgb, var(--ink) 12%, transparent)}
+.tdisum{font-size:11.5px;color:var(--muted);margin:8px 8px 0}
+.revprow{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:10px 12px} .revprow > span b{font-size:13px;font-weight:600} .revprow > span small{font-size:11.5px;color:var(--muted)}
+.revprompt{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--ink);font:12px/1.45 ui-monospace,Consolas,monospace;border-radius:8px;padding:8px 10px;resize:vertical}
+.revprompt:focus{outline:none;border-color:var(--accent)}
+.revprow .btn{align-self:flex-start}
 .tdsetup{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px}
 .tdsetup label{display:flex;align-items:center;gap:6px;font-size:12px}
 .tdsetup input{box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:6px;padding:4px 6px;width:96px}
@@ -1140,7 +1192,7 @@ body.presizing *{cursor:col-resize!important}
 .clhead{padding-top:10px;padding-left:29px}
 .cl > .clhead:first-child{padding-top:3.5px}
 .clhead .cltitle{font-size:11.5px;font-weight:600;color:var(--c-std);letter-spacing:.02em}   /* Zwischenüberschrift der Checkliste im Grün der Icons (in jeder Liste gleich) */
-.clitem .clhandle{width:20px;height:20px;flex-shrink:0;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;padding:0;border-radius:6px}
+.clitem .clhandle{position:absolute;left:-19px;top:4px;width:16px;height:20px;flex-shrink:0;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;padding:0;border-radius:4px}
 .cltitle::placeholder{color:var(--muted)}
 .clitem.done .cltitle,.clitem.done .clafter{color:var(--muted);text-decoration:none}
 .clitem .clhandle{opacity:0}
@@ -2571,6 +2623,7 @@ const I = {
   inboxFill:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.1 4h7.8a2.6 2.6 0 0 1 2.5 1.8l2.4 7.3c.1.3.2.6.2.9v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4c0-.3.1-.6.2-.9l2.4-7.3A2.6 2.6 0 0 1 8.1 4zm0 2.2a.6.6 0 0 0-.6.4L5.6 12.4h3.1c.4 0 .8.2.9.6l.7 1.4h3.4l.7-1.4c.2-.4.5-.6.9-.6h3.1l-1.9-5.8a.6.6 0 0 0-.6-.4z"/></svg>',
   sparkFill:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.5 4.9 3.6 8 8.5 8.5v1c-4.9.5-8 3.6-8.5 8.5h-1c-.5-4.9-3.6-8-8.5-8.5v-1c4.9-.5 8-3.6 8.5-8.5z" transform="translate(.5 .5)"/></svg>',
   plus:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  status: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/></svg>',
   save:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>',
   gear:   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   chev:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -2623,7 +2676,7 @@ const I = {
   copy:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
   extlink: '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg>',
   pop:    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>',
-  grip:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
+  grip:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
   unpl:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="3.4 3.1" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>',
   logbook:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM10.16 15.64 L10.52 15.88 L10.95 15.95 L11.36 15.84 L11.70 15.58 L16.60 9.78 L16.80 9.42 L16.85 9.01 L16.73 8.62 L16.48 8.30 L16.12 8.10 L15.71 8.05 L15.32 8.17 L15.00 8.42 L10.84 13.35 L8.94 11.46 L8.60 11.23 L8.20 11.15 L7.80 11.23 L7.46 11.46 L7.23 11.80 L7.15 12.20 L7.23 12.60 L7.46 12.94z"/></svg>',   // Haken mittig im Kästchen
   rail:   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg>',
@@ -4492,11 +4545,12 @@ function renderTimeDash() {
       <div class="tdmq"><b>Erfassungsquote je Monat ${tdYear} <span class="tdyr"><button class="tlnav" data-tdyr="-1" aria-label="Jahr davor">${I.chevLeft}</button><button class="tlnav" data-tdyr="1" aria-label="Jahr danach"${tdYear >= now.getFullYear() ? ' disabled' : ''}>${I.chevRight}</button></span></b>
         <small>Von Hand eingetragen ersetzt sie den Monat – etwa aus Power BI für Monate vor DASC. Leer: aus den erfassten Tagen berechnet. Quartal und Jahr gewichten jeden Monat mit seinem Soll (Arbeitstage × ${hm(timeCfg().target)} h).</small>
         <div class="tdmqg">${MONS.map((n, i) => { const k = `${tdYear}-${pad(i + 1)}`, mq = monthQuote(k), cs = tSum(ds.filter((d) => d.day.slice(0, 7) === k && d.day < today)); return `<label><span>${n.slice(0, 3)}</span><input data-tdmq="${k}" value="${mq !== null ? String(mq).replace('.', ',') : ''}" placeholder="${cs.quote !== null ? qTxt(cs.quote, true).replace(' %', '') : ''}" inputmode="decimal"${k > today.slice(0, 7) ? ' disabled' : ''}></label>`; }).join('')}</div></div></div>` : ''}
-    <div class="tdhead"><span>Tag</span><span>Gearbeitet</span><span>Plus/Minus</span><span>Quote</span><span>Konto</span></div>
+    ${tdToolsHtml()}
+    ${tdTab() === 'ids' ? tdIdsHtml() : `<div class="tdhead"><span>Tag</span><span>Gearbeitet</span><span>Plus/Minus</span><span>Quote</span><span>Konto</span></div>
     ${months.map((m) => { const all = m.weeks.flatMap((w) => w.days), [y, mm] = m.k.split('-'), open = tdIsOpen(m.k), mq = monthQuote(m.k);
       const s = periodSum(ds, m.k + '-01', dstr(new Date(+y, +mm, 1))), nd = all.filter((d) => d.day < today).length;
       return `<div class="tdmon${open ? '' : ' shut'}${mq !== null ? ' man' : ''}"><div class="tdmh"><button class="tdmt" data-tdmon="${m.k}" aria-expanded="${open}"${all.length ? '' : ' disabled'}>${all.length ? I.chev : '<span class="tdnochev"></span>'}<b>${MONS[+mm - 1]} ${y}</b><span>${mq !== null ? `Quote von Hand${nd ? ` · ${nd} ${nd === 1 ? 'Tag' : 'Tage'} erfasst` : ''}` : `${nd} ${nd === 1 ? 'Tag' : 'Tage'}`}</span></button><button class="tlmore tlcopy" data-tdcopy="${m.k}" title="Monat kopieren – für die Excel-Liste: Wochentag, Datum, Stunden, Dezimal, Plus/Minus, Quote" aria-label="Monat kopieren">${I.copy}</button></div>${sumRow('tdms', 'Monat', s, lastBal(all))}`
-        + (open && all.length ? m.weeks.map((w) => sumRow('tdwk', 'KW ' + w.kw, tSum(w.days.filter((d) => d.day < today)), lastBal(w.days)) + w.days.map(row).join('')).join('') : '') + '</div>'; }).join('') || '<p class="tlempty">Noch keine Tage erfasst.</p>'}
+        + (open && all.length ? m.weeks.map((w) => sumRow('tdwk', 'KW ' + w.kw, tSum(w.days.filter((d) => d.day < today)), lastBal(w.days)) + w.days.map(row).join('')).join('') : '') + '</div>'; }).join('') || '<p class="tlempty">Noch keine Tage erfasst.</p>'}`}
   </div>`;
 }
 app.addEventListener('click', async (e) => {
@@ -4512,6 +4566,269 @@ app.addEventListener('click', async (e) => {
     flash((await copyText(txt)) ? `${ds.length} Tage kopiert – Wochentag, Datum, Stunden, Dezimal, Plus/Minus, Quote` : 'Kopieren fehlgeschlagen', 2600);
   }
 });
+/* ---------- Rückblick, Auswertung nach Beitrag und aktueller Stand ----------
+   IDs aus dem Redaktionsplan in der Tätigkeit: Thema 26-005, Beitrag 26-005-Blog, 26-005-YT-LF, 26-005-YT-SF1, 26-005-LI-PST2,
+   Newsletter NL-26-01 und Webinar WEB-26-01 (eigene Zählung, kein Thema). DASC rechnet Stunden je Thema und Beitrag selbst –
+   die Kopie für Copilot enthält sie fertig, Copilot formuliert nur noch. Mehrere IDs in einem Eintrag teilen sich die Zeit. */
+const RID_RE = /(?<![\w-])(?:(NL|WEB)-(\d{2})-(\d{2})(?!\d)|(\d{2})-(\d{3})(?!\d)((?:-[A-Za-z][A-Za-z0-9]*){0,2}))(?!\w)/gi;
+function ridParse(text) {
+  const out = [], seen = new Set(), s = String(text || ''); let m;
+  RID_RE.lastIndex = 0;
+  while ((m = RID_RE.exec(s))) {
+    let r;
+    if (m[1]) { const k = `${m[1].toUpperCase()}-${m[2]}-${m[3]}`; r = { topic: k, ken: k, ch: m[1].toUpperCase() }; }
+    else {
+      const topic = `${m[4]}-${m[5]}`, segs = (m[6] || '').split('-').filter(Boolean).map((x, i) => (i === 0 && /^blog$/i.test(x) ? 'Blog' : x.toUpperCase()));
+      r = { topic, ken: [topic, ...segs].join('-'), ch: segs[0] || '' };
+    }
+    if (!seen.has(r.ken)) { seen.add(r.ken); out.push(r); }
+  }
+  RID_RE.lastIndex = 0;
+  return out;
+}
+const ridStrip = (text) => String(text || '').replace(RID_RE, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s:–—\-|·,;/]+|[\s:–—\-|·,;/]+$/g, '').trim();
+const tEntMin = (e) => { const d = tDur(e); if (d !== null) return d; const a = tMin(e.from); return e.day === todayStr() && a !== null ? Math.max(0, Math.round(nowMin()) - a) : 0; };
+const fullD = (d) => `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+const shortD = (d) => `${d.slice(8)}.${d.slice(5, 7)}.`;
+const nTage = (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`;
+const lastReview = () => (/^\d{4}-\d\d-\d\d$/.test((data.time || {}).lastReview || '') ? data.time.lastReview : '');
+/* Einträge eines Zeitraums [from, to] (beide einschließlich) zusammenrechnen */
+function tdAgg(from, to) {
+  const list = timeLoad().filter((e) => e.day >= from && e.day <= to).sort((a, b) => (a.day + (a.from || '') < b.day + (b.from || '') ? -1 : 1));
+  const topics = new Map(), plain = new Map(), dayMin = new Map(); let all = 0, withId = 0, nPlain = 0;
+  list.forEach((e) => {
+    const m = tEntMin(e); if (!m) return;
+    all += m; dayMin.set(e.day, (dayMin.get(e.day) || 0) + m);
+    const ids = ridParse(e.text), txt = ids.length > 1 ? String(e.text || '').trim() : ridStrip(e.text);   // mehrere IDs: ganzer Text, sonst bliebe „Abstimmung und“
+    if (!ids.length) {
+      if (!plain.has(e.day)) plain.set(e.day, new Map());
+      const pm = plain.get(e.day), key = String(e.text || '').trim() || 'ohne Text'; pm.set(key, (pm.get(key) || 0) + m); nPlain++; return;
+    }
+    withId += m; const part = m / ids.length;
+    ids.forEach((r) => {
+      let tp = topics.get(r.topic); if (!tp) topics.set(r.topic, tp = { id: r.topic, min: 0, days: new Set(), kens: new Map() });
+      tp.min += part; tp.days.add(e.day);
+      let k = tp.kens.get(r.ken); if (!k) tp.kens.set(r.ken, k = { id: r.ken, ch: r.ch, min: 0, days: new Set(), texts: new Map(), ents: [] });
+      k.min += part; k.days.add(e.day); if (txt) k.texts.set(txt, (k.texts.get(txt) || 0) + part); k.ents.push({ e, min: part, txt });
+    });
+  });
+  return { from, to, topics: [...topics.values()].sort((x, y) => y.min - x.min), plain, dayMin, all, withId, nPlain };
+}
+function absBetween(from, to) {   // Abwesenheit an Arbeitstagen im Zeitraum (bis heute): Tag → Art
+  const out = new Map(), end = to < todayStr() ? to : todayStr();
+  for (let d = parseD(from); dstr(d) <= end; d = addDays(d, 1)) { const k = dstr(d); if (isWorkday(k) && dayAbs(k)) out.set(k, dayAbs(k)); }
+  return out;
+}
+function doneBetween(from, to) {   // im Zeitraum erledigte Aufgaben (ohne Abgebrochene), älteste zuerst
+  const a = +parseD(from), b = +addDays(parseD(to), 1), seen = new Map();
+  [...tasks.filter((t) => t.done && !t.head), ...archive].forEach((t) => { if (t && !t.head && !t.canceled && t.doneAt >= a && t.doneAt < b && !seen.has(t.id)) seen.set(t.id, t); });
+  return [...seen.values()].sort((x, y) => x.doneAt - y.doneAt);
+}
+const taskListOf = (t) => listName(GR().includes(t.list) ? t.list : 'inbox');
+const taskLine = (t, d) => `- ${d ? d + ' ' : ''}${labelOf(t) || 'Ohne Titel'} (${taskListOf(t)})`;
+const kenTexts = (k, n = 6) => { const xs = [...k.texts].sort((a, b) => b[1] - a[1]); return xs.slice(0, n).map((x) => x[0]).join('; ') + (xs.length > n ? ' …' : ''); };
+const daySpan = (days) => { const s = [...days].sort(); return !s.length ? '' : s.length === 1 ? dLab(s[0]) : `${shortD(s[0])}–${shortD(s[s.length - 1])}`; };
+/* Prompts für Copilot – in den Einstellungen änderbar (leer = Standard) */
+const REV_PROMPT0 = `Du bekommst unten meine Zeiterfassung und meine erledigten Aufgaben für einen Zeitraum. Ich arbeite im Marketing der WYSA GmbH (Microsoft-Beratung).
+
+Aufgabe: Erstelle einen Rückblick, was ich in diesem Zeitraum erledigt habe, z. B. als Antwort an die Geschäftsführung.
+
+Regeln:
+- Nutze ausschließlich die Daten unten. Erfinde nichts und schmücke nichts aus.
+- „Zeit nach Thema“ ist bereits berechnet. Übernimm Stunden und Tage so und rechne nicht selbst. Für Bereiche ohne ID keine Stunden ausrechnen.
+- IDs aus dem Redaktionsplan: 26-005 ist ein Thema; 26-005-Blog (Blogbeitrag), 26-005-YT-LF (Video), 26-005-YT-SF1 (Short) und 26-005-LI-PST (LinkedIn-Post, Profil) sind Beiträge dazu. NL-26-01 ist eine Newsletter-Ausgabe, WEB-26-01 ein Webinar. Nenne die IDs mit, damit man sie im Redaktionsplan findet.
+- Ordne die Tätigkeiten ohne ID passenden Bereichen zu (z. B. LinkedIn, Website, SEO, SEA, Blog, YouTube, Newsletter, CI und Vorlagen), Unklares unter „Sonstiges“.
+- Fasse zusammengehörige Einträge zu Ergebnissen zusammen und formuliere ergebnisorientiert im Präteritum, nicht als Tätigkeitsprotokoll.
+
+Ausgabe:
+1. Drei bis fünf Highlights (je ein Satz)
+2. Je Thema bzw. Bereich: Stunden laut Daten (nur mit ID), darunter 2–6 Stichpunkte
+3. Laufende Themen, die noch nicht abgeschlossen sind
+4. Auffälligkeiten (z. B. viel Zeit, wenig Ergebnis), sachlich und kurz`;
+const STAT_PROMPT0 = `Du bekommst unten den aktuellen Stand meiner Arbeit (Marketing, WYSA GmbH): woran ich zuletzt gearbeitet habe (aus der Zeiterfassung), was kürzlich erledigt wurde, was als Nächstes ansteht und was im Backlog liegt.
+
+Schreibe daraus einen kurzen Stand in 5–10 Zeilen, z. B. als Antwort auf „Woran arbeitest du gerade?“:
+- Aktuell: die 2–4 Themen mit der meisten Zeit zuletzt
+- Kürzlich abgeschlossen: das Wichtigste
+- Als Nächstes: was geplant ist
+
+Nutze ausschließlich die Daten unten und erfinde nichts. IDs (z. B. 26-005-Blog) mit nennen, keine Stunden ausrechnen.`;
+const revPrompt = (k) => { const v = (data.revPrompts || {})[k]; return typeof v === 'string' && v.trim() ? v : k === 'status' ? STAT_PROMPT0 : REV_PROMPT0; };
+const REV_OPT_KEY = 'dasc.rev.opts';
+function revOpts() { let o = {}; try { o = JSON.parse(localStorage.getItem(REV_OPT_KEY) || '{}') || {}; } catch (e) {} return { log: o.log !== false, prompt: o.prompt !== false }; }
+function revOptSet(k, v) { const o = { ...revOpts(), [k]: !!v }; try { localStorage.setItem(REV_OPT_KEY, JSON.stringify(o)); } catch (e) {} }
+const withPrompt = (txt, k) => (revOpts().prompt ? `${revPrompt(k).trim()}\n\n---\n\n${txt}` : txt);
+/* Rückblick als Text (Markdown) */
+function reviewText(from, to, withLog = revOpts().log) {
+  const A = tdAgg(from, to), span = from.slice(0, 4) !== to.slice(0, 4), dl = (d) => dLab(d) + (span ? d.slice(0, 4) : '');
+  const kw1 = isoWeek(parseD(from)), kw2 = isoWeek(parseD(to)), abs = absBetween(from, to);
+  const out = [`# Rückblick ${fullD(from)} – ${fullD(to)} (${kw1 === kw2 ? 'KW ' + kw1 : `KW ${kw1}–${kw2}`})`];
+  out.push(`Erfasst: ${nTage(A.dayMin.size)} · ${hm(Math.round(A.all))} h${A.withId ? ` · davon ${hm(Math.round(A.withId))} h mit ID (${Math.round(A.withId / A.all * 100)} %)` : ''}`);
+  if (abs.size) { const c = { vac: 0, half: 0, sick: 0 }; abs.forEach((k) => { c[k]++; }); const v = c.vac + c.half / 2;
+    out.push('Abwesend: ' + [v ? `${String(v).replace('.', ',')} ${v === 1 ? 'Tag' : 'Tage'} Urlaub` : '', c.sick ? `${nTage(c.sick)} krank` : ''].filter(Boolean).join(', ')); }
+  if (A.topics.length) {
+    out.push('', '## Zeit nach Thema (von DASC aus der Zeiterfassung berechnet)');
+    A.topics.forEach((tp) => {
+      out.push(`- ${tp.id} · ${hm(Math.round(tp.min))} h · ${nTage(tp.days.size)} (${daySpan(tp.days)})`);
+      const kens = [...tp.kens.values()].sort((a, b) => b.min - a.min), only = kens.length === 1 && kens[0].id === tp.id;
+      kens.forEach((k) => { const tx = kenTexts(k); if (only) { if (tx) out[out.length - 1] += ` – ${tx}`; } else out.push(`  - ${k.id} · ${hm(Math.round(k.min))} h${tx ? ' – ' + tx : ''}`); });
+    });
+  }
+  const days = [...new Set([...A.plain.keys(), ...abs.keys()])].sort();
+  if (days.length) {
+    out.push('', A.topics.length ? '## Weitere Tätigkeiten je Tag (ohne ID)' : '## Tätigkeiten je Tag');
+    days.forEach((d) => {
+      out.push(`### ${dl(d)}${abs.has(d) ? ' – ' + ABS_LAB[abs.get(d)] : ''}`);
+      (A.plain.has(d) ? [...A.plain.get(d)] : []).forEach(([t, m]) => out.push(`- ${hm(Math.round(m))} ${t}`));
+    });
+  }
+  if (withLog) { const dn = doneBetween(from, to); if (dn.length) out.push('', `## Erledigte Aufgaben (Logbuch, ${dn.length})`, ...dn.map((t) => taskLine(t, dl(dstr(new Date(t.doneAt)))))); }
+  if (!A.all && !(withLog && doneBetween(from, to).length)) out.push('', 'Im Zeitraum ist nichts erfasst.');
+  return out.join('\n');
+}
+/* Aktueller Stand: zuletzt gearbeitet (10 Arbeitstage), kürzlich erledigt (2 Wochen), als Nächstes (Heute, 2 Wochen geplant), Warten auf, Backlog */
+const STAT_DAYS = 10, STAT_DONE = 14, STAT_NEXT = 14;
+function statusText() {
+  const t0 = todayStr(), has = new Set(timeLoad().map((e) => e.day)); let n = 0, from = t0;
+  for (let d = parseD(t0), i = 0; i < 90 && n < STAT_DAYS; i++, d = addDays(d, -1)) { const k = dstr(d); if (isWorkday(k) || has.has(k)) { n++; from = k; } }
+  const A = tdAgg(from, t0), items = [];
+  A.topics.forEach((tp) => tp.kens.forEach((k) => items.push({ lab: k.id, min: k.min, last: [...k.days].sort().pop(), tx: kenTexts(k, 4) })));
+  const pl = new Map(); A.plain.forEach((m, d) => m.forEach((min, t) => { const x = pl.get(t) || { lab: t, min: 0, last: d }; x.min += min; if (d > x.last) x.last = d; pl.set(t, x); }));
+  items.push(...pl.values()); items.sort((a, b) => b.min - a.min);
+  const top = items.slice(0, 20), rest = items.slice(20), restMin = rest.reduce((s, x) => s + x.min, 0);
+  const out = [`# Aktueller Stand – ${dLab(t0)}${t0.slice(0, 4)}`, '', `## Zuletzt gearbeitet (Zeiterfassung, ${shortD(from)}–${shortD(t0)}, nach Zeit sortiert)`];
+  if (top.length) out.push(...top.map((x) => `- ${x.lab} · ${hm(Math.round(x.min))} h · zuletzt ${dLab(x.last)}${x.tx ? ' – ' + x.tx : ''}`));
+  else out.push('- In diesem Zeitraum nichts erfasst');
+  if (rest.length) out.push(`- … und ${rest.length} weitere (${hm(Math.round(restMin))} h)`);
+  const dn = doneBetween(dstr(addDays(parseD(t0), -(STAT_DONE - 1))), t0).reverse();
+  out.push('', `## Kürzlich erledigt (seit ${shortD(dstr(addDays(parseD(t0), -(STAT_DONE - 1))))})`, ...(dn.length ? dn.map((t) => taskLine(t, dLab(dstr(new Date(t.doneAt))))) : ['- nichts abgehakt']));
+  const open = tasks.filter((t) => !t.head && !t.hv && !t.done), lim = dstr(addDays(parseD(t0), STAT_NEXT));
+  const today = open.filter((t) => flagOf(t, 'today')).sort((a, b) => rankOf(a, 'today') - rankOf(b, 'today'));
+  const plan = open.filter((t) => isPlanned(t) && t.when <= lim).sort((a, b) => (a.when < b.when ? -1 : a.when > b.when ? 1 : 0));
+  const wait = open.filter((t) => t.waitSince).sort((a, b) => (a.waitSince || 0) - (b.waitSince || 0));
+  const bl = open.filter((t) => flagOf(t, 'backlog')).sort((a, b) => rankOf(a, 'backlog') - rankOf(b, 'backlog'));
+  out.push('', '## Als Nächstes');
+  if (!today.length && !plan.length) out.push('- nichts geplant');
+  if (today.length) out.push('### Heute', ...today.map((t) => taskLine(t)));
+  if (plan.length) out.push(`### Geplant bis ${shortD(lim)}`, ...plan.map((t) => taskLine(t, dLab(t.when))));
+  if (wait.length) out.push('', '## Warten auf', ...wait.map((t) => taskLine(t)));
+  if (bl.length) out.push('', `## Backlog (${bl.length})`, ...bl.map((t) => taskLine(t)));
+  return out.join('\n');
+}
+async function copyStatus() {
+  const ok = await copyText(withPrompt(statusText(), 'status'));
+  flash(ok ? `Aktueller Stand kopiert${revOpts().prompt ? ' – mit Prompt für Copilot' : ''}` : 'Kopieren hat nicht geklappt', 2600);
+}
+/* Zeitraum in der Übersicht (Rückblick und „Nach Beitrag“): je Gerät gemerkt */
+const TD_RANGE_KEY = 'dasc.time.range', TD_TAB_KEY = 'dasc.time.tab';
+let tdRev = false, tdIdCh = '';
+const tdIdOpen = new Set();
+const tdTab = () => { try { return localStorage.getItem(TD_TAB_KEY) === 'ids' ? 'ids' : 'days'; } catch (e) { return 'days'; } };
+function tdRngGet() {
+  let r = null; try { r = JSON.parse(localStorage.getItem(TD_RANGE_KEY) || 'null'); } catch (e) {}
+  if (!r || !r.k) r = { k: lastReview() ? 'since' : 'quarter' };
+  if (r.k === 'since' && !lastReview()) r = { k: 'quarter' };
+  return r;
+}
+function tdRngSet(r) { try { localStorage.setItem(TD_RANGE_KEY, JSON.stringify(r)); } catch (e) {} }
+const kwMonday = (y, n) => { const j4 = new Date(y, 0, 4); return addDays(j4, -((j4.getDay() + 6) % 7) + (n - 1) * 7); };
+function tdRangeOf(r) {
+  const now = new Date(), t = todayStr(), mon = addDays(now, -((now.getDay() + 6) % 7)), iso = /^\d{4}-\d\d-\d\d$/;
+  switch (r.k) {
+    case 'kw': return [dstr(mon), t];
+    case 'lastkw': return [dstr(addDays(mon, -7)), dstr(addDays(mon, -1))];
+    case 'month': return [t.slice(0, 8) + '01', t];
+    case 'lastmonth': return [dstr(new Date(now.getFullYear(), now.getMonth() - 1, 1)), dstr(addDays(new Date(now.getFullYear(), now.getMonth(), 1), -1))];
+    case 'quarter': return [dstr(new Date(now.getFullYear(), Math.floor(now.getMonth() / 3) * 3, 1)), t];
+    case 'year': return [t.slice(0, 4) + '-01-01', t];
+    case 'sincekw': { const cur = isoWeek(now), n = Math.min(53, Math.max(1, Math.round(+r.kw) || cur)); const y = n > cur ? now.getFullYear() - 1 : now.getFullYear(); return [dstr(kwMonday(y, n)), t]; }
+    case 'since': return [lastReview() || t, t];
+    default: { const a = iso.test(r.from || '') ? r.from : t, b = iso.test(r.to || '') ? r.to : t; return a <= b ? [a, b] : [b, a]; }
+  }
+}
+const TD_RNG = [['kw', 'Diese KW'], ['lastkw', 'Letzte KW'], ['month', 'Dieser Monat'], ['lastmonth', 'Letzter Monat'], ['quarter', 'Quartal'], ['year', 'Jahr']];
+function tdRngHtml() {
+  const r = tdRngGet(), [a, b] = tdRangeOf(r), lr = lastReview(), on = (k) => (r.k === k ? ' on' : '');
+  return `<div class="tdrng" role="group" aria-label="Zeitraum">${TD_RNG.map(([k, l]) => `<button class="tdchip${on(k)}" data-tdrng="${k}" aria-pressed="${r.k === k}">${l}</button>`).join('')}`
+    + `<label class="tdchip tdkw${on('sincekw')}" title="Seit Beginn einer Kalenderwoche bis heute – Nummer eintippen, Enter">seit KW <input data-tdkw value="${r.k === 'sincekw' ? esc(String(r.kw || '')) : ''}" placeholder="${Math.max(1, isoWeek(new Date()) - 4)}" inputmode="numeric" maxlength="2" aria-label="seit Kalenderwoche"></label>`
+    + (lr ? `<button class="tdchip${on('since')}" data-tdrng="since" aria-pressed="${r.k === 'since'}" title="Ab dem Tag, an dem du zuletzt einen Rückblick kopiert oder gespeichert hast (einschließlich)">seit letztem Rückblick · ${lr === todayStr() ? 'heute' : dLab(lr)}</button>` : '')
+    + `<span class="tdft${on('custom')}"><input type="date" data-tdft="from" value="${a}" aria-label="Von"><span>–</span><input type="date" data-tdft="to" value="${b}" aria-label="Bis"></span></div>`;
+}
+function tdToolsHtml() {
+  const tab = tdTab();
+  return `<div class="tdtabs"><span class="tdseg" role="tablist" aria-label="Ansicht"><button role="tab" data-tdtab="days" aria-selected="${tab === 'days'}">Tage</button><button role="tab" data-tdtab="ids" aria-selected="${tab === 'ids'}" title="Stunden je Thema und Beitrag – aus den IDs des Redaktionsplans in den Tätigkeiten (26-005-Blog, 26-013-LI-WYSA, NL-26-01 …)">Nach Beitrag</button></span>`
+    + `<span class="tdact"><button class="tlmore${tdRev ? ' on' : ''}" data-tdrev aria-expanded="${tdRev}" title="Rückblick für einen Zeitraum kopieren oder als Datei speichern – z. B. für Copilot">${I.copy}Rückblick …</button>`
+    + `<button class="tlmore" data-tdstatus title="Aktueller Stand kopieren: zuletzt gearbeitet (Zeiterfassung), kürzlich erledigt, als Nächstes, Warten auf und Backlog – z. B. für Copilot">${I.status}Aktueller Stand</button></span></div>`
+    + (tab === 'ids' || tdRev ? tdRngHtml() : '') + (tdRev ? tdRevHtml() : '');
+}
+function tdRevHtml() {
+  const [a, b] = tdRangeOf(tdRngGet()), A = tdAgg(a, b), o = revOpts(), nLog = doneBetween(a, b).length;
+  return `<div class="tdrev"><p class="tdrevsum"><b>${fullD(a)} – ${fullD(b)}</b> · ${nTage(A.dayMin.size)} · ${hm(Math.round(A.all))} h · ${A.topics.length} ${A.topics.length === 1 ? 'Thema' : 'Themen'} mit ID · ${nLog} erledigt</p>`
+    + `<div class="tdrevrow"><label><input type="checkbox" data-revopt="log"${o.log ? ' checked' : ''}> Erledigte Aufgaben aus dem Logbuch</label><label><input type="checkbox" data-revopt="prompt"${o.prompt ? ' checked' : ''}> Prompt voranstellen</label></div>`
+    + `<div class="tdrevrow"><button class="btn small primary" data-revgo="copy">${I.copy} Kopieren</button><button class="btn small" data-revgo="file">${I.save} Als Datei speichern</button></div>`
+    + `<p class="hint">IDs aus dem Redaktionsplan rechnet DASC selbst zu Stunden je Thema und Beitrag zusammen, die übrigen Tätigkeiten stehen je Tag darunter. Lange Zeiträume besser als Datei an Copilot anhängen. Den Prompt änderst du unter Einstellungen › Zeit &amp; Abwesenheit.</p></div>`;
+}
+function tdIdRows(A) {
+  const fil = (k) => !tdIdCh || (k.ch || '–') === tdIdCh;
+  return A.topics.map((tp) => { const kens = [...tp.kens.values()].filter(fil).sort((x, y) => y.min - x.min); if (!kens.length) return null;
+    return { tp, kens, min: kens.reduce((n, k) => n + k.min, 0), days: new Set(kens.flatMap((k) => [...k.days])) }; }).filter(Boolean).sort((x, y) => y.min - x.min);
+}
+function tdIdsHtml() {
+  const [a, b] = tdRangeOf(tdRngGet()), A = tdAgg(a, b);
+  const chs = [...new Set(A.topics.flatMap((t) => [...t.kens.values()].map((k) => k.ch || '–')))].sort((x, y) => (x === '–') - (y === '–') || x.localeCompare(y));
+  if (tdIdCh && !chs.includes(tdIdCh)) tdIdCh = '';
+  const rows = tdIdRows(A), max = rows.reduce((m, r) => Math.max(m, r.min), 0) || 1;
+  const bar = (m) => `<span class="tdibar"><i style="width:${Math.max(2, m / max * 100)}%"></i></span>`;
+  const ent = (x) => `<div class="tdient"><span>${dLab(x.e.day)}</span><span>${hm(Math.round(x.min))}</span><span>${esc(x.txt || x.e.text || '')}</span></div>`;
+  const body = rows.map((r) => {
+    const open = tdIdOpen.has(r.tp.id), only = r.kens.length === 1 && r.kens[0].id === r.tp.id;
+    return `<div class="tdit${open ? ' open' : ''}"><button class="tdirow" data-tdidt="${esc(r.tp.id)}" aria-expanded="${open}">${I.chev}<b>${esc(r.tp.id)}</b><span>${hm(Math.round(r.min))}</span><span>${r.days.size}</span><span>${daySpan(r.days)}</span>${bar(r.min)}</button>`
+      + (open ? r.kens.map((k) => (only ? '' : `<div class="tdirow tdiken"><span></span><span>${esc(k.id)}</span><span>${hm(Math.round(k.min))}</span><span>${k.days.size}</span><span>${daySpan(k.days)}</span><span></span></div>`) + k.ents.map(ent).join('')).join('') : '') + '</div>';
+  }).join('');
+  const tot = rows.reduce((n, r) => n + r.min, 0);
+  return `<div class="tdids">${chs.length > 1 ? `<div class="tdichs" role="group" aria-label="Kanal"><button class="tdchip${tdIdCh ? '' : ' on'}" data-tdch="">Alle</button>${chs.map((c) => `<button class="tdchip${tdIdCh === c ? ' on' : ''}" data-tdch="${esc(c)}" title="${c === '–' ? 'Nur Thema, ohne Kanal (z. B. 26-005)' : 'Kanal ' + esc(c)}">${c === '–' ? 'ohne Kanal' : esc(c)}</button>`).join('')}</div>` : ''}`
+    + (rows.length ? `<div class="tdirow tdihead"><span></span><span>Thema · Beitrag</span><span>Stunden</span><span>Tage</span><span>Zeitraum</span><span><button class="tlmore tlcopy" data-tdidcopy title="Auswertung kopieren – Tabelle für Excel: Thema, Kennung, Kanal, Stunden, Dezimal, Tage, erster und letzter Tag" aria-label="Auswertung kopieren">${I.copy}</button></span></div>${body}`
+      + `<p class="tdisum">${tdIdCh ? `Kanal ${esc(tdIdCh === '–' ? 'ohne Kanal' : tdIdCh)}: ${hm(Math.round(tot))} h · ` : ''}Mit ID ${hm(Math.round(A.withId))} h von ${hm(Math.round(A.all))} h im Zeitraum${A.all ? ` (${Math.round(A.withId / A.all * 100)} %)` : ''}</p>`
+      : `<p class="tlempty">Im Zeitraum keine Einträge mit ID. Schreib die ID aus dem Redaktionsplan in die Tätigkeit, z. B. „26-005-Blog Entwurf überarbeiten“, „26-013-LI-WYSA“ oder „NL-26-01“ – dann rechnet DASC hier die Stunden je Thema und Beitrag.</p>`) + '</div>';
+}
+function tdIdTable() {
+  const [a, b] = tdRangeOf(tdRngGet()), rows = tdIdRows(tdAgg(a, b)), d = (x) => fullD(x);
+  const out = [['Thema', 'Kennung', 'Kanal', 'Stunden', 'Dezimal', 'Tage', 'Erster Tag', 'Letzter Tag'].join('\t')];
+  rows.forEach((r) => r.kens.forEach((k) => { const s = [...k.days].sort(); out.push([r.tp.id, k.id, k.ch || '', hm(Math.round(k.min)), decH(k.min), k.days.size, d(s[0]), d(s[s.length - 1])].join('\t')); }));
+  return { txt: out.join('\n'), n: out.length - 1 };
+}
+function downloadText(text, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + text.replace(/\r?\n/g, '\r\n')], { type: 'text/markdown;charset=utf-8' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function markReview() { data.time = { ...(data.time || {}), lastReview: todayStr() }; save(); }
+app.addEventListener('click', async (e) => {
+  if (!e.target.closest || !e.target.closest('#timedash')) return;
+  const q = (s) => e.target.closest(s);
+  let b;
+  if ((b = q('[data-tdtab]'))) { try { localStorage.setItem(TD_TAB_KEY, b.dataset.tdtab); } catch (err) {} renderTimeDash(); return; }
+  if (q('[data-tdrev]')) { tdRev = !tdRev; renderTimeDash(); return; }
+  if (q('[data-tdstatus]')) { copyStatus(); return; }
+  if ((b = q('[data-tdrng]'))) { tdRngSet({ k: b.dataset.tdrng }); renderTimeDash(); return; }
+  if ((b = q('[data-tdch]'))) { tdIdCh = b.dataset.tdch; renderTimeDash(); return; }
+  if ((b = q('[data-tdidt]'))) { const k = b.dataset.tdidt; if (tdIdOpen.has(k)) tdIdOpen.delete(k); else tdIdOpen.add(k); renderTimeDash(); return; }
+  if (q('[data-tdidcopy]')) { const t = tdIdTable(); flash((await copyText(t.txt)) ? `${t.n} ${t.n === 1 ? 'Beitrag' : 'Beiträge'} kopiert – Tabelle für Excel` : 'Kopieren hat nicht geklappt', 2400); return; }
+  if ((b = q('[data-revgo]'))) {
+    const [a, z] = tdRangeOf(tdRngGet()), txt = withPrompt(reviewText(a, z), 'review');
+    if (b.dataset.revgo === 'file') { downloadText(txt, `${todayStr()}_DASC Rückblick ${a} bis ${z}.md`); flash('Rückblick als Datei gespeichert – in Copilot anhängen', 2600); }
+    else flash((await copyText(txt)) ? `Rückblick ${shortD(a)}–${shortD(z)} kopiert${revOpts().prompt ? ' – mit Prompt für Copilot' : ''}` : 'Kopieren hat nicht geklappt', 2600);
+    markReview(); renderTimeDash(); return;
+  }
+  if (q('.tdkw') && !q('input')) { const inp = q('.tdkw').querySelector('input'); inp.focus(); inp.select(); }
+});
+app.addEventListener('change', (e) => {
+  const t = e.target; if (!t.closest || !t.closest('#timedash')) return;
+  if (t.dataset.revopt) { revOptSet(t.dataset.revopt, t.checked); t.blur(); renderTimeDash(); return; }
+  if (t.dataset.tdkw !== undefined) { const n = Math.round(+String(t.value).trim()); if (!(n >= 1 && n <= 53)) { if (String(t.value).trim()) flash('Kalenderwoche bitte als Zahl von 1 bis 53'); return; } tdRngSet({ k: 'sincekw', kw: n }); t.blur(); renderTimeDash(); return; }
+  if (t.dataset.tdft) { const [a, b] = tdRangeOf(tdRngGet()), v = t.value; if (!/^\d{4}-\d\d-\d\d$/.test(v)) return; tdRngSet({ k: 'custom', from: t.dataset.tdft === 'from' ? v : a, to: t.dataset.tdft === 'to' ? v : b }); t.blur(); renderTimeDash(); }
+});
+app.addEventListener('keydown', (e) => { const t = e.target; if (e.key === 'Enter' && t.closest && t.closest('#timedash') && (t.dataset.tdkw !== undefined || t.dataset.tdft)) { e.preventDefault(); t.dispatchEvent(new Event('change', { bubbles: true })); } });
 function parseSigned(s) {   // +3:15 · -1:30 · −2 · 1,5 → Minuten
   s = String(s || '').trim().replace('−', '-').replace(/\s*h$/i, ''); if (!s) return 0;
   const neg = s.startsWith('-'); s = s.replace(/^[+-]/, '');
@@ -5522,7 +5839,7 @@ function tgExport(html) {
    Der Browser schrieb für jede Leerzeile vier Umbrüche in den Text und hängte Farben und Schriften als Stil an
    (in Loop/Outlook doppelte Leerzeilen, dunkler Hintergrund). DASC legt stattdessen ab: reinen Text (eine Zeile je Absatz,
    eine Leerzeile bleibt eine), schlichtes HTML ohne Stile und das Markdown – damit kommt in DASC alles 1:1 wieder an. */
-const DASC_MD = 'text/x-dasc-md';
+const DASC_MD = 'text/x-dasc-md', LASTCLIP_KEY = 'dasc.lastclip';   // zuletzt aus DASC kopiert (Markdown), für „Darüber einfügen“ am Anfasser
 function richSelMd(ed) {
   const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return null;
   const r = sel.getRangeAt(0); if (!ed.contains(r.commonAncestorContainer)) return null;
@@ -5567,6 +5884,7 @@ function richClip(e, cut) {
   const c = mdClip(m);
   e.preventDefault();
   e.clipboardData.setData('text/plain', c.plain); e.clipboardData.setData('text/html', c.html); e.clipboardData.setData(DASC_MD, m);
+  try { localStorage.setItem(LASTCLIP_KEY, JSON.stringify({ plain: c.plain, md: m })); } catch (err) {}
   if (cut) document.execCommand('delete');
 }
 document.addEventListener('copy', (e) => richClip(e, false));
@@ -5631,6 +5949,357 @@ document.addEventListener('drop', (e) => {
   flash('In den Block gelegt');
 }, true);
 
+/* ---------- Blöcke in den Notizen verschieben (wie in Notion) ----------
+   Beim Darüberfahren erscheint links neben dem Block ein Anfasser (sechs Punkte). Er schwebt außerhalb des Editors – nichts davon
+   landet im Text. Ein Block ist ein Absatz, eine Überschrift, eine Leerzeile, Trennlinie, Tabelle, ein Zitat oder Codeblock; ein
+   aufklappbarer Block samt Inhalt; in Listen ein einzelner Punkt samt Unterpunkten. Liegt eine Markierung über mehreren Blöcken
+   (bzw. Punkten), wandern alle markierten mit. Ziehen zeigt eine Linie (eingerückt = im aufklappbaren Block, der Block ist dann
+   getönt); ein zugeklappter Block nimmt den Block wie ein Ordner auf. Klick auf den Anfasser: Menü (kopieren, ausschneiden,
+   duplizieren, darüber/darunter einfügen, löschen). Nur mit der Maus – bei Touch bleibt der Anfasser aus. */
+const NB_IND = 20;   // Einrückung je Ebene (wie .md [data-tgd])
+const nbGrip = document.createElement('button');
+nbGrip.type = 'button'; nbGrip.className = 'nbgrip'; nbGrip.tabIndex = -1; nbGrip.hidden = true; nbGrip.innerHTML = I.grip;
+nbGrip.setAttribute('aria-label', 'Block verschieben oder Menü öffnen'); nbGrip.dataset.tip = 'Ziehen: verschieben · Klick: Menü';
+document.body.appendChild(nbGrip);
+const nbLine = document.createElement('div'); nbLine.className = 'nbline'; nbLine.hidden = true; document.body.appendChild(nbLine);
+const nbZone = document.createElement('div'); nbZone.className = 'nbzone'; nbZone.hidden = true; document.body.appendChild(nbZone);
+let nbKeyHold = null, nbCur = null, nbHideT = 0, nbDrag = null, nbTouch = false, nbRaf = 0, nbLastXY = null;
+const nbVis = (b) => b && b.nodeType === 1 && !b.classList.contains('tgh') && b.getClientRects().length > 0;
+const nbIsList = (b) => b && (b.tagName === 'UL' || b.tagName === 'OL');
+function nbEdOk(ed) { return ed && ed.isContentEditable && !ed.closest('.lwpv') && ed.offsetParent !== null; }
+/* Block unter einer Höhe y: oberster Block, in Listen der Punkt */
+function nbUnitAt(ed, y) {
+  const kids = [...ed.children].filter(nbVis); if (!kids.length) return null;
+  let b = null, best = Infinity;
+  for (const k of kids) { const r = k.getBoundingClientRect(); const d = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0; if (d < best) { best = d; b = k; } if (d === 0) break; }
+  if (!b || best > 24) return null;
+  if (nbIsList(b)) {
+    let hit = null;
+    for (const li of b.querySelectorAll('li')) {
+      const r = li.getBoundingClientRect(), sub = li.querySelector(':scope > ul, :scope > ol'), bot = sub ? sub.getBoundingClientRect().top : r.bottom;
+      if (y >= r.top - 1 && y <= bot + 1) hit = li;   // der tiefste passende gewinnt (kommt später)
+    }
+    if (!hit) hit = [...b.querySelectorAll(':scope > li')].pop();
+    return hit ? { kind: 'li', nodes: [hit], ed } : null;
+  }
+  return { kind: 'blocks', nodes: isTgT(b) ? nbRange(b, tgEnd(b)) : [b], ed };
+}
+function nbRange(a, z) { const out = []; for (let n = a; n; n = n.nextElementSibling) { out.push(n); if (n === z) break; } return out; }
+/* Markierung über mehrere Blöcke bzw. Punkte: diese nehmen */
+function nbFromSel(u) {
+  const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return u;
+  const r = sel.getRangeAt(0); if (!u.ed.contains(r.commonAncestorContainer)) return u;
+  if (u.kind === 'li') {
+    const lis = [...u.nodes[0].parentElement.children].filter((li) => li.tagName === 'LI' && r.intersectsNode(li));
+    if (lis.length > 1 && lis.includes(u.nodes[0])) return { ...u, nodes: lis };
+  }
+  const top = [...u.ed.children].filter((k) => r.intersectsNode(k));
+  const own = u.kind === 'li' ? u.nodes[0].closest('.ned.rich > *') : u.nodes[0];
+  if (top.length < 2 || !top.includes(own)) return u;
+  const out = []; top.forEach((k) => { if (out.includes(k)) return; (isTgT(k) ? nbRange(k, tgEnd(k)) : [k]).forEach((n) => { if (!out.includes(n)) out.push(n); }); });
+  return { kind: 'blocks', nodes: out, ed: u.ed };
+}
+function nbPlace(u) {
+  const n = u.nodes[0], r = n.getBoundingClientRect(), cs = getComputedStyle(n);
+  let lh = parseFloat(cs.lineHeight); if (!(lh > 0)) lh = parseFloat(cs.fontSize) * 1.5 || 20;
+  let y;
+  if (n.tagName === 'HR') y = r.top + r.height / 2;
+  else if (n.tagName === 'TABLE') { const tr = n.querySelector('tr'); const q = (tr || n).getBoundingClientRect(); y = q.top + Math.min(q.height, 34) / 2; }
+  else y = r.top + (parseFloat(cs.paddingTop) || 0) + Math.min(lh, r.height) / 2;
+  let x = r.left - 22;
+  if (u.kind === 'li') x = r.left - 38;
+  else if (isTgT(n)) x = r.left - 20;
+  nbGrip.style.left = Math.round(x) + 'px'; nbGrip.style.top = Math.round(y - 11) + 'px';
+}
+function nbShow(u) { clearTimeout(nbHideT); nbCur = u; nbPlace(u); nbGrip.hidden = false; }
+function nbHide(now) { clearTimeout(nbHideT); if (now) { nbGrip.hidden = true; nbCur = null; return; } nbHideT = setTimeout(() => { if (!nbDrag && !nbGrip.matches(':hover')) { nbGrip.hidden = true; nbCur = null; } }, 160); }
+function nbHover(x, y, target) {
+  if (nbDrag || nbTouch || (typeof menuEl !== 'undefined' && !menuEl.hidden && nbGrip.classList.contains('nbopen'))) return;
+  if (target === nbGrip || nbGrip.contains(target)) { clearTimeout(nbHideT); return; }
+  let ed = target && target.closest && target.closest('.ned.rich');
+  if (!ed) {   // links neben den Notizen (Spalte des Anfassers)
+    for (const e of document.querySelectorAll('.ned.rich')) { const r = e.getBoundingClientRect(); if (x >= r.left - 46 && x < r.left + 4 && y >= r.top - 4 && y <= r.bottom + 4) { ed = e; break; } }
+  }
+  if (!nbEdOk(ed)) { nbHide(); return; }
+  const u = nbUnitAt(ed, y); if (!u) { nbHide(); return; }
+  nbShow(u);
+}
+document.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') { nbTouch = true; nbHide(true); return; }
+  nbTouch = false;
+  if (nbDrag) return;
+  if (nbKeyHold) { if (Math.hypot(e.clientX - nbKeyHold[0], e.clientY - nbKeyHold[1]) < 4) return; nbKeyHold = null; }   // nach dem Tippen erst wieder, wenn die Maus sich bewegt
+  nbLastXY = [e.clientX, e.clientY, e.target];
+  if (!nbRaf) nbRaf = requestAnimationFrame(() => { nbRaf = 0; if (nbLastXY) nbHover(...nbLastXY); });
+}, { passive: true });
+document.addEventListener('keydown', (e) => { if (nbDrag || (nbGrip.hidden && !nbRaf) || nbGrip.classList.contains('nbopen') || /^(Shift|Control|Alt|Meta)$/.test(e.key)) return; if (nbRaf) { cancelAnimationFrame(nbRaf); nbRaf = 0; } nbHide(true); nbKeyHold = nbLastXY ? [nbLastXY[0], nbLastXY[1]] : [0, 0]; }, true);   // beim Tippen weg
+document.addEventListener('scroll', () => { if (!nbDrag) nbHide(true); }, true);
+document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') nbTouch = true; }, true);
+/* ---------- Ziehen ---------- */
+function nbScrollerOf(el) { for (let n = el; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) return n; } return document.scrollingElement; }
+function nbTitleFor(A, d) {   // Titel des aufklappbaren Blocks, in dem ein Block der Ebene d hinter A läge
+  for (let n = A; n; n = n.previousElementSibling) { if (tgD(n) === d - 1 && isTgT(n)) return n; if (tgD(n) < d - 1) break; }
+  return null;
+}
+/* Ziele für Blöcke: Lücken zwischen sichtbaren obersten Blöcken (Ebene nach x), zugeklappte Blöcke als Ordner */
+function nbTargets(dr, px, py) {
+  const { ed, unit } = dr, M = new Set(unit.nodes), first = unit.nodes[0], last = unit.nodes[unit.nodes.length - 1];
+  const edr = ed.getBoundingClientRect(), base = edr.left + (parseFloat(getComputedStyle(ed).paddingLeft) || 0);
+  const vis = [...ed.children].filter((k) => nbVis(k) || M.has(k));
+  // Titel eines aufklappbaren Blocks: mittlere Zone = hinein
+  for (const k of vis) {
+    if (!isTgT(k) || M.has(k) || !nbVis(k)) continue;
+    const r = k.getBoundingClientRect(); if (py < r.top + r.height * 0.25 || py > r.bottom - r.height * 0.25) continue;
+    if (unit.kind === 'blocks' && unit.nodes.some((n) => n === k)) continue;
+    if (!tgOpenOf(k)) return { into: k };
+    const nx = k.nextElementSibling;
+    if (M.has(nx) && tgD(first) === tgD(k) + 1) return null;
+    return { ref: nx && M.has(nx) ? null : nx, A: k, depth: tgD(k) + 1, y: r.bottom + 1, title: k, after: k };
+  }
+  let best = null;
+  for (let i = 0; i <= vis.length; i++) {
+    const A = vis[i - 1] || null, B = vis[i] || null;
+    if (A && B && M.has(A) && M.has(B)) continue;   // mitten im verschobenen Block
+    const ra = A && nbVis(A) ? A.getBoundingClientRect() : null, rb = B && nbVis(B) ? B.getBoundingClientRect() : null;
+    if (!ra && !rb) continue;
+    const y = ra && rb ? (ra.bottom + rb.top) / 2 : ra ? ra.bottom + 3 : rb.top - 3;
+    const dist = Math.abs(py - y); if (best && dist >= best.dist) continue;
+    // A/B ohne die verschobenen Blöcke betrachten
+    let a = A; while (a && M.has(a)) a = a.previousElementSibling;
+    let b = B; while (b && M.has(b)) b = b.nextElementSibling;
+    if (a && a.classList.contains('tgh')) { let t = a; while (t && (t.classList.contains('tgh') || M.has(t))) t = t.previousElementSibling; a = t; }
+    const maxD = a ? (isTgT(a) && tgOpenOf(a) ? tgD(a) + 1 : tgD(a)) : 0;
+    const minD = b && !b.classList.contains('tgh') ? Math.min(tgD(b), maxD) : 0;
+    let d = Math.round((px - base) / NB_IND); d = Math.max(minD, Math.min(maxD, d));
+    if (unit.kind === 'blocks') {
+      const noop = (B === first || A === last || (M.has(A) && b === B) || (M.has(B) && a === A)) && d === tgD(first);
+      if (noop) { best = { dist, noop: true }; continue; }
+    }
+    // Einfügen vor dem nächsten nicht verschobenen Block (versteckter Inhalt eines zugeklappten Blocks bleibt dabei hinten dran)
+    let ref = B; while (ref && M.has(ref)) ref = ref.nextElementSibling;
+    best = { dist, ref, A: a, depth: d, y, after: a };
+  }
+  if (!best || best.noop) return null;
+  if (best.depth > 0) best.title = nbTitleFor(best.A, best.depth);
+  return best;
+}
+/* Ziele für Listenpunkte: Lücken zwischen Punkten (auch in Unterlisten) und die Lücken zwischen Blöcken (wird eine eigene Liste) */
+function nbLiTargets(dr, px, py) {
+  const { ed, unit } = dr, moved = unit.nodes, inMoved = (el) => moved.some((m) => m === el || m.contains(el));
+  const cands = [];
+  ed.querySelectorAll('ul, ol').forEach((l) => {
+    if (inMoved(l) || l.closest('.tgh') || !nbVis(l)) return;
+    const lis = [...l.children].filter((x) => x.tagName === 'LI');
+    lis.forEach((li, i) => { if (inMoved(li) && !moved.includes(li)) return; const r = li.getBoundingClientRect(); cands.push({ list: l, ref: li, y: i ? (lis[i - 1].getBoundingClientRect().bottom + r.top) / 2 : r.top - 1, x: r.left, prev: lis[i - 1] || null }); });
+    const lst = lis[lis.length - 1]; if (lst) { const r = lst.getBoundingClientRect(); cands.push({ list: l, ref: null, y: r.bottom + 1, x: r.left, prev: lst }); }
+  });
+  const ok = cands.filter((c) => !(moved.includes(c.ref) || (c.prev && moved.includes(c.prev) && (c.ref === null || moved.includes(c.ref) || moved[moved.length - 1].nextElementSibling === c.ref))));
+  const lo = ok.reduce((m, c) => Math.min(m, Math.abs(py - c.y)), Infinity);
+  const near = ok.filter((c) => Math.abs(py - c.y) <= lo + 4);
+  let pick = null;
+  if (near.length) { const fit = near.filter((c) => c.x <= px + 16).sort((a, b) => b.x - a.x); pick = fit[0] || near.sort((a, b) => a.x - b.x)[0]; }
+  const blk = nbTargets({ ed, unit: { kind: 'blocks', nodes: [moved[0].closest('.ned.rich > *')] } }, px, py);
+  const blkOk = blk && !blk.into && !(blk.ref && nbIsList(blk.ref)) && !(blk.A && nbIsList(blk.A));   // direkt an einer Liste: lieber als Punkt in die Liste
+  if (pick && (!blkOk || Math.abs(py - pick.y) <= Math.abs(py - blk.y) + 2)) return { li: true, ...pick };
+  if (blk && blk.into) return blk;
+  return blkOk ? blk : pick ? { li: true, ...pick } : null;
+}
+function nbPaint(t) {
+  if (!t) { nbLine.hidden = true; nbZone.hidden = true; return; }
+  const ed = nbDrag.ed, edr = ed.getBoundingClientRect();
+  if (t.into) {
+    const r = t.into.getBoundingClientRect();
+    nbLine.hidden = true; nbZone.hidden = false; nbZone.className = 'nbzone into';
+    Object.assign(nbZone.style, { left: (r.left - 4) + 'px', top: (r.top - 2) + 'px', width: (edr.right - r.left + 8) + 'px', height: (r.height + 4) + 'px' });
+    return;
+  }
+  const base = edr.left + (parseFloat(getComputedStyle(ed).paddingLeft) || 0);
+  const x = t.li ? t.x - 4 : base + t.depth * NB_IND;
+  nbLine.hidden = false; Object.assign(nbLine.style, { left: x + 'px', top: (t.y - 1) + 'px', width: Math.max(40, edr.right - x) + 'px' });
+  const T = t.title;
+  if (T) {
+    let r0 = T.getBoundingClientRect(), bot = r0.bottom;
+    for (let n = T.nextElementSibling; n && tgD(n) > tgD(T); n = n.nextElementSibling) if (nbVis(n) && !nbDrag.unit.nodes.includes(n)) bot = Math.max(bot, n.getBoundingClientRect().bottom);
+    bot = Math.max(bot, t.y + 4);
+    nbZone.hidden = false; nbZone.className = 'nbzone';
+    Object.assign(nbZone.style, { left: (r0.left - 4) + 'px', top: (r0.top - 2) + 'px', width: (edr.right - r0.left + 8) + 'px', height: (bot - r0.top + 6) + 'px' });
+  } else nbZone.hidden = true;
+}
+function nbGhost(u) {
+  const g = document.createElement('div'); g.className = 'nbghost md';
+  const w = Math.min(u.ed.getBoundingClientRect().width, 520);
+  if (u.kind === 'li') { const l = document.createElement(u.nodes[0].parentElement.tagName); u.nodes.slice(0, 4).forEach((n) => l.appendChild(n.cloneNode(true))); g.appendChild(l); }
+  else u.nodes.filter((n) => !n.classList.contains('tgh')).slice(0, 4).forEach((n) => { const c = n.cloneNode(true); c.removeAttribute('data-tgd'); g.appendChild(c); });
+  g.style.width = w + 'px'; document.body.appendChild(g); return g;
+}
+function nbStart(e, u) {
+  const ed = u.ed, sc = nbScrollerOf(ed);
+  nbDrag = { ed, unit: u, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, on: false, sc, t: null, pid: e.pointerId };
+}
+function nbBegin() {
+  const d = nbDrag; d.on = true;
+  d.ghost = nbGhost(d.unit);
+  d.unit.nodes.forEach((n) => n.classList.add('nbsrc'));
+  document.body.classList.add('nbdragging');
+  getSelection().removeAllRanges();
+  const loop = () => {
+    if (!nbDrag || !nbDrag.on) return;
+    const r = nbDrag.sc === document.scrollingElement ? { top: 0, bottom: innerHeight } : nbDrag.sc.getBoundingClientRect();
+    const m = 44, y = nbDrag.y; let v = 0;
+    if (y < r.top + m) v = -Math.ceil((r.top + m - y) / 4); else if (y > r.bottom - m) v = Math.ceil((y - (r.bottom - m)) / 4);
+    if (v) { nbDrag.sc.scrollTop += Math.max(-24, Math.min(24, v)); nbMove(); }
+    nbDrag.raf = requestAnimationFrame(loop);
+  };
+  d.raf = requestAnimationFrame(loop);
+}
+function nbMove() {
+  const d = nbDrag; if (!d || !d.on) return;
+  d.ghost.style.left = (d.x + 14) + 'px'; d.ghost.style.top = (d.y + 10) + 'px';
+  d.t = d.unit.kind === 'li' ? nbLiTargets(d, d.x, d.y) : nbTargets(d, d.x, d.y);
+  nbPaint(d.t);
+}
+function nbEnd(drop) {
+  const d = nbDrag; if (!d) return; nbDrag = null;
+  cancelAnimationFrame(d.raf);
+  if (d.ghost) d.ghost.remove();
+  d.unit.nodes.forEach((n) => n.classList.remove('nbsrc'));
+  document.body.classList.remove('nbdragging');
+  nbPaint(null);
+  if (drop && d.on && d.t) nbDo(d.ed, d.unit, d.t);
+  nbHide(true);
+}
+function nbClean(ed) {   // leere Listen nach dem Herausnehmen von Punkten entfernen
+  let again = true;
+  while (again) { again = false; ed.querySelectorAll('ul, ol').forEach((l) => { if (![...l.children].some((c) => c.tagName === 'LI')) { l.remove(); again = true; } }); }
+  ed.querySelectorAll('li').forEach((li) => { if (!li.childNodes.length) li.innerHTML = '<br>'; });
+}
+function nbAfter(ed, nodes, msg) {
+  nbClean(ed); mergeLists(ed); ensureBlocks(ed); tgPaint(ed); commitRich(ed);
+  nodes.filter((n) => n.isConnected).forEach((n) => { n.classList.add('nbmoved'); setTimeout(() => { n.classList.remove('nbmoved'); if (!n.classList.length) n.removeAttribute('class'); }, 900); });
+  if (msg) flash(msg);
+}
+function nbDo(ed, u, t) {
+  recordUndo('notes:' + ed.dataset.id);
+  let nodes = u.nodes, msg = '';
+  if (t.li) {   // Listenpunkt in eine (Unter-)Liste
+    nodes.forEach((li) => (t.ref ? t.list.insertBefore(li, t.ref) : t.list.appendChild(li)));
+  } else {
+    if (u.kind === 'li') {   // Punkt(e) zwischen Blöcke: eigene Liste derselben Art
+      const l = document.createElement(nodes[0].parentElement.tagName); nodes.forEach((li) => l.appendChild(li)); nodes = [l];
+    }
+    let ref, depth;
+    if (t.into) { ref = tgEnd(t.into).nextElementSibling; depth = tgD(t.into) + 1; msg = `In „${(t.into.textContent || '').trim().slice(0, 40) || 'den Block'}“ gelegt`; }
+    else { ref = t.ref; depth = t.depth; }
+    while (ref && nodes.includes(ref)) ref = ref.nextElementSibling;
+    const delta = depth - (u.kind === 'li' ? 0 : tgD(nodes[0]));
+    nodes.forEach((n) => { if (u.kind === 'li') tgSetD(n, depth); else tgSetD(n, Math.max(0, tgD(n) + delta)); ed.insertBefore(n, ref || null); });
+    if (t.into && t.into.getAttribute('data-open') === '0') nodes.forEach((n) => n.classList.add('tgh'));
+  }
+  nbAfter(ed, u.kind === 'li' && !t.li ? [...nodes[0].children] : nodes, msg);
+}
+nbGrip.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || !nbCur) return;
+  e.preventDefault(); e.stopPropagation();
+  const u = nbFromSel(nbCur);
+  nbStart(e, u);
+  try { nbGrip.setPointerCapture(e.pointerId); } catch (err) {}
+});
+nbGrip.addEventListener('pointermove', (e) => {
+  const d = nbDrag; if (!d) return;
+  d.x = e.clientX; d.y = e.clientY;
+  if (!d.on && Math.hypot(d.x - d.sx, d.y - d.sy) > 4) nbBegin();
+  if (d.on) nbMove();
+});
+nbGrip.addEventListener('pointerup', (e) => {
+  const d = nbDrag; if (!d) return;
+  if (!d.on) { nbDrag = null; nbMenu(d.unit, e.clientX, e.clientY); return; }
+  nbEnd(true);
+});
+nbGrip.addEventListener('pointercancel', () => nbEnd(false));
+nbGrip.addEventListener('lostpointercapture', () => { if (nbDrag && nbDrag.on) nbEnd(true); });
+nbGrip.addEventListener('contextmenu', (e) => { e.preventDefault(); if (nbCur) nbMenu(nbFromSel(nbCur), e.clientX, e.clientY); });
+document.addEventListener('keydown', (e) => { if (nbDrag && nbDrag.on && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); nbEnd(false); } }, true);
+/* ---------- Menü am Anfasser ---------- */
+function nbName(u) {
+  if (u.kind === 'li') return u.nodes.length > 1 ? `${u.nodes.length} Listenpunkte` : 'Listenpunkt';
+  const own = u.nodes.filter((n) => !u.nodes.some((m) => m !== n && isTgT(m) && tgD(n) > tgD(m) && u.nodes.indexOf(m) < u.nodes.indexOf(n)));
+  if (own.length > 1) return `${own.length} Blöcke`;
+  const n = u.nodes[0];
+  return isTgT(n) ? 'Aufklappbarer Block' : n.tagName === 'TABLE' ? 'Tabelle' : n.tagName === 'HR' ? 'Trennlinie' : n.tagName === 'PRE' ? 'Codeblock' : n.tagName === 'BLOCKQUOTE' ? 'Zitat'
+    : /^H[1-3]$/.test(n.tagName) ? 'Überschrift' : nbIsList(n) ? 'Liste' : !n.textContent.replace(/\u200b/g, '').trim() && !n.querySelector('img, a') ? 'Leerzeile' : 'Absatz';
+}
+function nbSelect(u) {
+  const r = document.createRange(), a = u.nodes[0], z = u.nodes[u.nodes.length - 1];
+  r.setStartBefore(a); r.setEndAfter(z);
+  u.ed.focus({ preventScroll: true }); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+function nbCaretEnd(u) { const z = [...u.nodes].reverse().find((n) => n.isConnected && nbVis(n)) || u.nodes[0]; if (!z || !z.isConnected) return; const r = document.createRange(); r.selectNodeContents(z); r.collapse(false); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+function nbCopy(u) {
+  const hid = u.nodes.filter((n) => n.classList.contains('tgh')); hid.forEach((n) => n.classList.remove('tgh'));   // versteckter Inhalt zählt mit
+  nbSelect(u); const ok = document.execCommand('copy');
+  hid.forEach((n) => n.classList.add('tgh')); nbCaretEnd(u);
+  return ok;
+}
+function nbDelete(u, msg) {
+  const ed = u.ed; recordUndo('notes:' + ed.dataset.id);
+  const next = u.kind === 'li' ? null : u.nodes[u.nodes.length - 1].nextElementSibling;
+  u.nodes.forEach((n) => n.remove());
+  nbClean(ed); mergeLists(ed); ensureBlocks(ed); tgPaint(ed); commitRich(ed);
+  ed.focus({ preventScroll: true }); if (next && next.isConnected) setCaret(next, 0);
+  flash(msg || 'Gelöscht – Strg+Z holt es zurück');
+}
+function nbDup(u) {
+  const ed = u.ed; recordUndo('notes:' + ed.dataset.id);
+  const z = u.nodes[u.nodes.length - 1], cl = u.nodes.map((n) => n.cloneNode(true));
+  cl.forEach((n) => { n.querySelectorAll && n.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); });
+  z.after(...cl); nbAfter(ed, cl, 'Dupliziert');
+}
+async function nbPaste(u, below) {
+  const ed = u.ed; recordUndo('notes:' + ed.dataset.id);
+  const blank = document.createElement(u.kind === 'li' ? 'li' : 'p'); blank.innerHTML = '<br>';
+  if (u.kind !== 'li') tgSetD(blank, tgD(u.nodes[0]));
+  if (below) u.nodes[u.nodes.length - 1].after(blank); else u.nodes[0].before(blank);
+  ed.focus({ preventScroll: true }); setCaret(blank, 0);
+  let html = '', plain = '';
+  try {
+    if (navigator.clipboard && navigator.clipboard.read) {
+      for (const it of await navigator.clipboard.read()) {
+        if (it.types.includes('text/html')) html = await (await it.getType('text/html')).text();
+        if (it.types.includes('text/plain')) plain = await (await it.getType('text/plain')).text();
+      }
+    } else plain = await navigator.clipboard.readText();
+  } catch (err) { tgPaint(ed); commitRich(ed); flash('Zwischenablage nicht lesbar – mit Strg+V hier einfügen (Edge fragt sonst nach der Erlaubnis)', 4200); return; }
+  if (!html && !plain) { blank.remove(); commitRich(ed); flash('Die Zwischenablage ist leer'); return; }
+  if (!blank.isConnected) return;
+  setCaret(blank, 0);
+  const dt = new DataTransfer(); if (html) dt.setData('text/html', html); if (plain) dt.setData('text/plain', plain);
+  let dm = ''; try { const lc = JSON.parse(localStorage.getItem(LASTCLIP_KEY) || 'null'); if (lc && lc.md && lc.plain && lc.plain.replace(/\r/g, '') === plain.replace(/\r/g, '')) { dm = lc.md; dt.setData(DASC_MD, dm); } } catch (err) {}
+  const lm = (dm || (!html ? plain : '')).replace(/\r/g, '').replace(/^\n+|\n+$/g, '');
+  if (u.kind === 'li' && lm && lm.split('\n').every((l) => /^\s*([-*+]|\d+\.)\s/.test(l))) {   // Listenpunkte in eine Liste: als Punkte an dieser Stelle
+    const box = document.createElement('div'); box.innerHTML = md(lm); const src = box.querySelector('ul, ol');
+    if (src) { const lis = [...src.children].filter((x) => x.tagName === 'LI'); blank.after(...lis); blank.remove(); nbAfter(ed, lis, below ? 'Darunter eingefügt' : 'Darüber eingefügt'); return; }
+  }
+  blank.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+  if (blank.isConnected && tgEmpty(blank) && ed.children.length > 1) blank.remove();   // der Platzhalter, falls er leer übrig blieb
+  nbClean(ed); mergeLists(ed); ensureBlocks(ed); tgPaint(ed); commitRich(ed);
+  flash(below ? 'Darunter eingefügt' : 'Darüber eingefügt');
+}
+function nbMenu(u, x, y) {
+  const ic = (svg, text, key) => `<span class="micon">${svg}</span>${text}${key ? `<span class="mkey">${key.split('+').map((k) => `<kbd>${k}</kbd>`).join('+')}</span>` : ''}`;
+  const r = nbGrip.getBoundingClientRect();
+  nbGrip.classList.add('nbopen');
+  showMenu(r.right + 4, r.top, nbName(u), [
+    { label: ic(I.copy, 'Kopieren'), run: () => { flash(nbCopy(u) ? 'Kopiert' : 'Kopieren hat nicht geklappt'); } },
+    { label: ic(I.cut, 'Ausschneiden'), run: () => { if (nbCopy(u)) nbDelete(u, 'Ausgeschnitten – an anderer Stelle mit Strg+V einfügen'); } },
+    { label: ic(I.plus, 'Duplizieren'), run: () => nbDup(u) },
+    { sep: true },
+    { label: ic(I.paste, 'Darüber einfügen'), run: () => nbPaste(u, false) },
+    { label: ic(I.paste, 'Darunter einfügen'), run: () => nbPaste(u, true) },
+    { sep: true },
+    { label: ic(I.trash, 'Löschen'), run: () => nbDelete(u) }
+  ]);
+  const off = () => { if (menuEl.hidden) { nbGrip.classList.remove('nbopen'); nbHide(); } else setTimeout(off, 200); }; setTimeout(off, 200);
+}
 /* ---------- Rückgängig (Strg+Z) und Wiederholen (Strg+Y) ----------
    Vor jeder Änderung wird der Stand gemerkt. Tippen im selben Feld wird zu
    Schritten zusammengefasst, sobald man kurz innehält. */
@@ -7704,18 +8373,18 @@ function clToggleHtml(t) {
 function clHtml(t, c) {
   // Zwischenüberschrift: kein Haken, zählt nicht mit, gliedert nur
   if (c.head) return `<div class="clitem clhead dnd" data-cid="${c.id}">
-    <textarea class="cltitle" rows="1" data-tid="${t.id}" data-cid="${c.id}" placeholder="Überschrift" aria-label="Überschrift in der Checkliste" spellcheck="true">${esc(c.title)}</textarea>
     <button class="nhandle clhandle" title="Zum Sortieren ziehen" aria-label="Überschrift verschieben (ziehen oder Pfeiltasten)">${I.grip}</button>
+    <textarea class="cltitle" rows="1" data-tid="${t.id}" data-cid="${c.id}" placeholder="Überschrift" aria-label="Überschrift in der Checkliste" spellcheck="true">${esc(c.title)}</textarea>
   </div>`;
   const lx = clSub(c) ? getTask(c.ref) : null, cxl = !!(c.done && (lx ? lx.done && lx.canceled : c.canceled));   // abgebrochen (Punkt selbst oder verknüpfte Teilaufgabe): X statt Haken
   const lnk = clLinked(c), chip = lnk ? (c.ref ? taskChip(c.ref, 'Aufgabe').replace('<a class="tlink', `<a data-cref="${c.id}" class="tlink clref`) : extChip(c)) : '';
   // verknüpfter Punkt: zum Lesen als Fließtext (Pille im Text wie in den Notizen), zum Bearbeiten die Felder davor und dahinter
   return `<div class="clitem dnd${lnk && !c.title ? ' cl0' : ''}${lnk ? ' cllnk' : ''}${c.done ? ' done' : ''}${cxl ? ' cxl' : ''}${clHidden(t, c) ? ' hid' : ''}" data-cid="${c.id}">
+    <button class="nhandle clhandle" title="Zum Sortieren ziehen" aria-label="Punkt verschieben (ziehen oder Pfeiltasten)">${I.grip}</button>
     <button class="clcheck" data-act="clCheck" role="checkbox" aria-checked="${!!c.done}" aria-label="${cxl ? (lx ? 'Teilaufgabe abgebrochen' : 'Punkt abgebrochen – Klick öffnet ihn wieder') : clSub(c) ? 'Teilaufgabe erledigt – Haken folgt der verknüpften Aufgabe' : 'Punkt erledigt'}">${cxl ? XMARK_S : CHECK_S}</button>
     ${lnk ? `<div class="clflow" contenteditable="true" spellcheck="true" role="textbox" aria-label="Checklistenpunkt mit Verknüpfung" data-tid="${t.id}" data-cid="${c.id}"><span class="cfx" data-part="title">${esc(c.title || '')}</span><span class="cfs">${c.title ? ' ' : ''}</span>${chip.replace('<a class="xlink', '<a contenteditable="false" class="xlink')}<span class="cfs">${c.after ? ' ' : ''}</span><span class="cfx" data-part="after">${esc(c.after || '')}</span></div>` : ''}
     <textarea class="cltitle" rows="1" data-tid="${t.id}" data-cid="${c.id}" placeholder="${lnk ? '' : 'Checkliste'}" aria-label="Checklistenpunkt" spellcheck="true"${lnk ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(c.title)}</textarea>
     ${lnk ? `<textarea class="clafter" rows="1" tabindex="-1" aria-hidden="true" data-tid="${t.id}" data-cid="${c.id}" aria-label="Text hinter der verknüpften Aufgabe" spellcheck="true">${esc(c.after || '')}</textarea>` : ''}
-    <button class="nhandle clhandle" title="Zum Sortieren ziehen" aria-label="Punkt verschieben (ziehen oder Pfeiltasten)">${I.grip}</button>
   </div>`;
 }
 // Aufgaben bekommen keine Browser-Tooltips (title), nur die eigenen (data-tip) – die Browser-Tooltips von Windows
@@ -8230,7 +8899,7 @@ function renderTasks0() {
     if (nv === 'dash') {   // Dashboard: Heute, Angepinnt, Backlog und gewählte Listen als Karten, Reihenfolge wählbar
       shown = [];
       todaySecs().filter((g) => byG[g] && (g === 'today' || realN(g))).forEach((g) => { shown.push(g); if (g === 'pinned') navPinTop = true; else if (g === 'backlog') navDrawer = true; else navExtra.add(g); });
-      navHeadHtml = `<div class="tgroup navhead nvstatic nvdash" title="Rechtsklick oder ⋯: Abschnitte wählen">${I.dash}<span>Dashboard</span></div><button class="icon navmore" data-act="dashMenu" title="Abschnitte im Dashboard wählen" aria-label="Abschnitte im Dashboard wählen" aria-haspopup="dialog">${I.more}</button>`;
+      navHeadHtml = `<div class="tgroup navhead nvstatic nvdash" title="Rechtsklick oder ⋯: Abschnitte wählen">${I.dash}<span>Dashboard</span></div><button class="icon navmore" data-act="statusCopy" title="Aktueller Stand kopieren: zuletzt gearbeitet (Zeiterfassung), kürzlich erledigt, als Nächstes, Warten auf und Backlog – z. B. für Copilot" aria-label="Aktueller Stand kopieren">${I.status}</button><button class="icon navmore" data-act="dashMenu" title="Abschnitte im Dashboard wählen" aria-label="Abschnitte im Dashboard wählen" aria-haspopup="dialog">${I.more}</button>`;
     } else {
       shown = [nv]; navPrim = nv;
     }
@@ -12067,7 +12736,7 @@ let downInside = false;   // ob der Klick in einer geöffneten Aufgabe (oder ein
 // schon beim Drücken der Maustaste zuklappen – spürbar schneller als erst beim Loslassen;
 // die angeklickte Aktion (z. B. Listenüberschrift) folgt danach beim Loslassen
 document.addEventListener('pointerdown', (e) => {
-  downInside = !!(e.target.closest && e.target.closest('.task.open, #menu, .menu, .cal, .tbar, .tpick, #linkbox, .tfloat, .fmtbar, .tip, .lwpv, .precopy'));
+  downInside = !!(e.target.closest && e.target.closest('.task.open, #menu, .menu, .cal, .tbar, .tpick, #linkbox, .tfloat, .fmtbar, .tip, .lwpv, .precopy, .nbgrip'));
   if (cardBoard && !downInside) {
     if (e.button === 0 && e.target.closest && e.target.closest('.nmain') && !e.target.closest('.ntop, .qbar, #navtitle button, .pomo')) {
       const swallow = (ev) => { ev.stopImmediatePropagation(); ev.preventDefault(); };   // der Klick selbst trifft danach nichts in der Liste
@@ -13467,6 +14136,7 @@ app.addEventListener('click', (e) => {
     case 'navSort': { const r = b.getBoundingClientRect(); return listSortMenu(navCur(), r.left, r.bottom + 4); }
     case 'navGroup': { const r = b.getBoundingClientRect(); return listGroupMenu(navCur(), r.left, r.bottom + 4); }
     case 'dashMenu': return todayPop();
+    case 'statusCopy': return copyStatus();
     case 'logMenu': { const r = b.getBoundingClientRect(); return logMenu(r.left, r.bottom + 4); }
     case 'doneClear': return doneClearAll();
     case 'toggleTrash': data.collapsed.trash = !data.collapsed.trash; save(); return renderTrash();
@@ -14164,7 +14834,10 @@ const FEATURES = [
     'Bei ausgeblendeten Erledigten bleiben frisch abgehakte Punkte stehen (nichts verrutscht beim Abhaken mehrerer); unter der Checkliste blendet „2 ausblenden“ sie mit einem Klick aus, spätestens beim Schließen der Aufgabe verschwinden sie',
     'Markierte Aufgabe: Leertaste legt darunter an, Entf löscht, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>M</kbd> verschiebt in eine Liste, <kbd>Strg</kbd>+<kbd>P</kbd> pinnt an, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>F</kbd> öffnet im eigenen Fenster',
     'Markierte Aufgaben mit <kbd>Strg</kbd>+<kbd>K</kbd> erledigen, mit <kbd>Strg</kbd>+<kbd>T</kbd> für heute vormerken (und wieder herausnehmen)']],
-  ['Notizen', ['Vor und nach Blöcken weiterschreiben: Steht ein Codeblock, eine Tabelle, ein aufklappbarer Block oder eine Trennlinie ganz oben bzw. ganz unten (oder direkt an einem weiteren Codeblock, einer Tabelle oder Trennlinie), legt ↑ in der ersten bzw. ↓ in der letzten Zeile eine leere Textzeile davor bzw. danach an; Enter ganz vorn in einem Codeblock ebenso. Normaler Text oben: ↑ geht wie bisher in den Titel', 'Trennlinie anklicken (links oder rechts): Sie wird markiert, ein kleines Menü fügt darüber oder darunter eine Zeile ein oder löscht sie (auch Entf, solange das Menü offen ist; Strg+Z holt sie zurück)', 'Codeblock in der Formatleiste (Symbol mit < >): markierte Zeilen werden ein Codeblock in fester Schrift – z. B. für eine vorbereitete Nachricht. Beim Darüberfahren erscheint oben rechts ein Kopier-Knopf (nur in DASC), der den Inhalt als reinen Text kopiert, etwa für Teams. Noch einmal auf den Knopf in der Formatleiste macht wieder Text daraus. Beim Kopieren der Notizen kommt der Block in Loop und Co. als Code an', 'Aufklappbarer Block aus markiertem Text (Formatierungsleiste): Klick übernimmt den Titel so, wie er formatiert ist; beim Darüberfahren erscheinen darunter Text, Überschrift 1, 2 und 3 – damit lässt sich die Titel-Formatierung gleich mit festlegen oder bei einem bestehenden Block ändern (aktuelle Wahl markiert, dieselbe Wahl nochmal hebt den Block auf)', 'Kopieren und Ausschneiden sauber: im Text bleibt eine Leerzeile eine (früher doppelt), HTML für Loop, Outlook und Teams ohne Farben und Schriften, Verweise auf Aufgaben als Name; in DASC eingefügt kommt alles 1:1 an (Absätze, Formatierung, Blöcke, Verweise)',
+  ['Notizen', ['Blöcke verschieben wie in Notion: beim Darüberfahren links ein dezenter Anfasser (sechs Punkte) – an Absatz, Überschrift, Leerzeile, Trennlinie, Tabelle, Zitat und Codeblock; am aufklappbaren Block samt Inhalt; in Listen je Punkt samt Unterpunkten. Ziehen zeigt eine grüne Linie: eingerückt und mit getöntem Block, wenn er im aufklappbaren Block landet; ein zugeklappter Block leuchtet auf und nimmt ihn wie ein Ordner auf. Markierung über mehrere Blöcke: alle wandern mit. Esc bricht ab, Strg+Z nimmt es zurück; nur mit der Maus (auf Touch aus)',
+    'Klick auf den Anfasser: Menü mit Kopieren, Ausschneiden, Duplizieren, Darüber einfügen, Darunter einfügen (aus der Zwischenablage – ein kopierter Block aus DASC kommt 1:1 an, auch als aufklappbarer Block; Listenpunkte werden Punkte der Liste) und Löschen',
+    'Anfasser überall gleich: sechs Punkte, links und erst beim Darüberfahren – an geöffneten Aufgaben, Checklistenpunkten (jetzt links vor dem Kreis), in den Einstellungen und bei den Abschnitten des Dashboards',
+    'Vor und nach Blöcken weiterschreiben: Steht ein Codeblock, eine Tabelle, ein aufklappbarer Block oder eine Trennlinie ganz oben bzw. ganz unten (oder direkt an einem weiteren Codeblock, einer Tabelle oder Trennlinie), legt ↑ in der ersten bzw. ↓ in der letzten Zeile eine leere Textzeile davor bzw. danach an; Enter ganz vorn in einem Codeblock ebenso. Normaler Text oben: ↑ geht wie bisher in den Titel', 'Trennlinie anklicken (links oder rechts): Sie wird markiert, ein kleines Menü fügt darüber oder darunter eine Zeile ein oder löscht sie (auch Entf, solange das Menü offen ist; Strg+Z holt sie zurück)', 'Codeblock in der Formatleiste (Symbol mit < >): markierte Zeilen werden ein Codeblock in fester Schrift – z. B. für eine vorbereitete Nachricht. Beim Darüberfahren erscheint oben rechts ein Kopier-Knopf (nur in DASC), der den Inhalt als reinen Text kopiert, etwa für Teams. Noch einmal auf den Knopf in der Formatleiste macht wieder Text daraus. Beim Kopieren der Notizen kommt der Block in Loop und Co. als Code an', 'Aufklappbarer Block aus markiertem Text (Formatierungsleiste): Klick übernimmt den Titel so, wie er formatiert ist; beim Darüberfahren erscheinen darunter Text, Überschrift 1, 2 und 3 – damit lässt sich die Titel-Formatierung gleich mit festlegen oder bei einem bestehenden Block ändern (aktuelle Wahl markiert, dieselbe Wahl nochmal hebt den Block auf)', 'Kopieren und Ausschneiden sauber: im Text bleibt eine Leerzeile eine (früher doppelt), HTML für Loop, Outlook und Teams ohne Farben und Schriften, Verweise auf Aufgaben als Name; in DASC eingefügt kommt alles 1:1 an (Absätze, Formatierung, Blöcke, Verweise)',
     'Markierten Text auf „Leer – Enter schreibt hinein“ eines aufklappbaren Blocks ziehen: die Fläche leuchtet grün, der Text wird Inhalt des Blocks – aus derselben Notiz verschoben, von außen (andere Aufgabe, Outlook, Loop) kopiert; Strg+Z macht es rückgängig', 'Schönansicht mit Formatierung beim Tippen oder Markdown-Quelltext (über „⋯“ in der Fußleiste)',
     'Schrägstrich-Befehle im Notizfeld: <kbd>/</kbd> am Zeilenanfang oder nach einem Leerzeichen öffnet ein Menü – Text, Überschrift 1–3, aufklappbarer Block (auch als Überschrift), Aufzählung, nummerierte Liste, Zitat, Trennlinie, Tabelle, Link, fett, kursiv, unterstrichen, durchgestrichen, Code und Zeitstempel; weitertippen filtert (<code>/h2</code>, <code>/auf</code> oder <code>/redu</code>, <code>/zitat</code>), <kbd>Enter</kbd> übernimmt, <kbd>Esc</kbd> schließt. Mitten im Wort (und/oder, Adressen) passiert nichts',
     'Tabellen: über die Formatierungsleiste, „⋯“ oder <code>/tabelle</code> – Größe im Raster wählen (auch mit den Pfeiltasten), rechts daneben Kopfzeile und Kopfspalte an- oder ausschalten (<kbd>Tab</kbd> wechselt dorthin, <kbd>Leertaste</kbd> schaltet); das Raster zeigt die Kopfzellen gleich hervorgehoben, <kbd>Enter</kbd> fügt ein. Die Wahl bleibt für das nächste Mal gemerkt',
@@ -14183,7 +14856,11 @@ const FEATURES = [
     'Heute nur das Nötige: die laufende Tätigkeit (läuft nichts: die letzte als Anschluss) und die Eingabezeile – „n erfasste einblenden“ zeigt alle zum Übertragen, „Erfasste ausblenden“ wieder nur die aktuelle; andere Tage zeigen immer alles',
     'Tätigkeit schreiben: ein größeres Feld schwebt über der Zeile und bricht um – Enter speichert, Esc geht zurück, Klick daneben behält den Text (bzw. übernimmt die Bearbeitung)',
     'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %, feine Linie bei 100 %) und Stundenkonto ab einem eingetragenen Stand; Monate aufklappbar mit Kalenderwochen, Kacheln für KW, Monat, Quartal und Jahr, „Monat kopieren“ für die Excel-Liste',
-    'Urlaub, halber Tag Urlaub und Krank je Tag („Abwesend …“ oder Rechtsklick) – Urlaub und Krank zählen als voller Tag (100 %) – wer erst arbeitet und dann krank geschrieben wird, behält die gearbeitete Zeit, Krank deckt nur den Rest (Tag ausgeglichen, kein Plus); Konto: heute der Stand bis gestern, an einem früheren Tag (‹) der Stand am Ende genau dieses Tages („Konto am Tagesende“); Erfassungsquote je Monat von Hand eintragbar (etwa aus Power BI) – Quartal und Jahr gewichten mit dem Soll des Monats; Soll Montag bis Freitag, Wochenenden und Feiertage 0']],
+    'Urlaub, halber Tag Urlaub und Krank je Tag („Abwesend …“ oder Rechtsklick) – Urlaub und Krank zählen als voller Tag (100 %) – wer erst arbeitet und dann krank geschrieben wird, behält die gearbeitete Zeit, Krank deckt nur den Rest (Tag ausgeglichen, kein Plus); Konto: heute der Stand bis gestern, an einem früheren Tag (‹) der Stand am Ende genau dieses Tages („Konto am Tagesende“); Erfassungsquote je Monat von Hand eintragbar (etwa aus Power BI) – Quartal und Jahr gewichten mit dem Soll des Monats; Soll Montag bis Freitag, Wochenenden und Feiertage 0',
+    'Reiter „Nach Beitrag“ im eigenen Fenster: Stunden je Thema und Beitrag aus den IDs des Redaktionsplans in der Tätigkeit (26-005, 26-005-Blog, 26-005-YT-SF1, 26-013-LI-WYSA, NL-26-01, WEB-26-01 – an beliebiger Stelle, Groß/klein egal); Klick klappt die Beiträge mit ihren Einträgen auf, Kanalfilter (LI, Blog, YT, NL, WEB), Kopieren als Tabelle für Excel. Mehrere IDs in einem Eintrag teilen sich die Zeit',
+    '„Rückblick …“: Zeitraum wählen (Diese/Letzte KW, Monat, Quartal, Jahr, seit KW …, seit letztem Rückblick oder Von/Bis) – kopiert oder speichert als Datei (.md): Zeit nach Thema mit Beiträgen und Stichworten (von DASC berechnet), übrige Tätigkeiten je Tag (gleiche zusammengefasst), Abwesenheit und auf Wunsch die erledigten Aufgaben aus dem Logbuch. „Prompt voranstellen“ setzt den Prompt für Copilot davor',
+    '„Aktueller Stand“ (im Fenster der Zeiterfassung und im Dashboard oben rechts): zuletzt gearbeitet (letzte 10 Arbeitstage, nach Zeit sortiert – auch laufende Aufgaben, die nie abgehakt werden), kürzlich erledigt (2 Wochen), als Nächstes (Heute und 2 Wochen geplant), Warten auf und Backlog',
+    'Prompts für Rückblick und Stand unter Einstellungen › Zeit & Abwesenheit änderbar (Standard wiederherstellbar); Optionen je Gerät gemerkt, der letzte Rückblick und eigene Prompts stehen in der Sicherung']],
   ['Timer', ['Countdown per Klick: Stunden, Minuten, Sekunden mit Enter durchgehen, Enter im Sekundenfeld startet',
     'Bei 0 ein deutlich hörbarer Ton und rotes Blinken – die Zeit läuft ins Minus weiter, bis man klickt',
     'Fokus-Intervalle (Pomodoro) per Rechtsklick: Vorlagen 25/5, 15/3, 50/10 oder eigene Werte für Fokus, Pause, Runden und lange Pause – Fokus grün, Pause gelb, eigener Ton bei jedem Wechsel, ein versehentlicher Klick bricht nichts ab',
@@ -14295,6 +14972,7 @@ function keysData() {
       [K('`->', '+', 'Leertaste'), I.chev, 'Aufklappbarer Block – Enter im Titel führt hinein, Enter in der leeren letzten Zeile wieder heraus'],
       [K('Alt', '+', 'Enter'), I.chev, 'Aufklappbaren Block auf- oder zuklappen (im Titel oder im Inhalt)'],
       [K('Tab', '/', 'Umschalt', '+', 'Tab'), I.updown, 'Zeile in den aufklappbaren Block darüber hinein bzw. heraus'],
+      [K('~Ziehen'), I.grip, 'Am Anfasser links neben einem Block: Block verschieben (in einen zugeklappten Block wie in einen Ordner); Klick öffnet ein Menü'],
       [K('`**fett**', '`*kursiv*'), I.heading, 'Auch __unterstrichen__, ~~durch~~, `Code` und > Zitat']]],
     ['Checkliste', [
       [K('Enter'), I.plus, 'Neuer Punkt darunter – ganz vorne: darüber, in der Mitte: teilen'],
@@ -14706,6 +15384,8 @@ function renderSettings() {
       <label class="row toggle"><span><b>Sollzeit pro Tag</b><br><small>z. B. 6,4 (Stunden) oder 6:24 – daraus „noch“ und „Feierabend ca.“</small></span><span class="blwrap"><input class="tcfgin" data-timecfg="target" value="${hm(timeCfg().target)}" inputmode="decimal" aria-label="Sollzeit pro Tag"><span>h</span></span></label>
       <label class="row toggle"><span><b>Runden auf</b><br><small>Vorschläge und eingetippte Zeiten</small></span><select data-timecfg="round" aria-label="Runden auf">${[[15, '15 Minuten'], [30, '30 Minuten'], [10, '10 Minuten'], [5, '5 Minuten'], [0, 'nicht runden']].map(([v, l]) => `<option value="${v}"${timeCfg().round === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       <p class="hint">Stundenkonto, Mindestquote (Standard 96 %) und die Übersicht aller Tage: im eigenen Fenster der Zeiterfassung (Symbol oben rechts im Bereich). Soll: Montag bis Freitag, an Wochenenden und Feiertagen 0. Urlaub, ½ Urlaub und Krankheit kommen aus der Abwesenheit – ein Urlaubstag zählt als voller Tag (100 %).</p>`)
+        + card('Rückblick und aktueller Stand', `<p class="hint cardhint">Im Fenster der Zeiterfassung: „Rückblick …“ kopiert einen Zeitraum (Stunden je Thema und Beitrag aus den IDs des Redaktionsplans, übrige Tätigkeiten je Tag, erledigte Aufgaben), „Aktueller Stand“ zeigt, woran du gerade arbeitest – auch im Dashboard oben rechts. Ist „Prompt voranstellen“ an, steht der passende Prompt davor – einfach in Copilot einfügen.</p>
+      ${[['review', 'Prompt für den Rückblick'], ['status', 'Prompt für den aktuellen Stand']].map(([k, l]) => `<div class="row revprow"><span><b>${l}</b>${(data.revPrompts || {})[k] ? ' <small>· eigener Text</small>' : ''}</span><textarea class="revprompt" data-revprompt="${k}" rows="9" spellcheck="false" aria-label="${l}">${esc(revPrompt(k))}</textarea>${(data.revPrompts || {})[k] ? `<button class="btn small" data-act="revPromptReset" data-k="${k}">${I.undo} Standard wiederherstellen</button>` : ''}</div>`).join('')}`)
         + card('Freie Tage', `<label class="row toggle"><span><b>Abwesenheit anzeigen</b><br><small>Bereich in der Seitenleiste: Urlaubstage übrig, genommen, geplant, Krankheitstage – mit Übersicht, Jahresurlaub und Einträgen im eigenen Fenster</small></span><input type="checkbox" data-setting="absShow"${absShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label><p class="hint cardhint">Tage, an denen du nichts planen willst: im Kalender rötlich mit Bezeichnung, beim Planen auf so einen Tag kommt eine Rückfrage. Eintragen hier, im Planungsmodus unter dem Kalender oder per Rechtsklick auf einen Tag.</p>
       <label class="row toggle"><span><b>Feiertage</b></span><input type="checkbox" data-offopt="hol"${data.offHolidays !== false ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
       <label class="row toggle"><span><b>Bundesland</b><br><small>für regionale Feiertage wie Fronleichnam oder Reformationstag</small></span><select data-offstate aria-label="Bundesland">${Object.entries(OFF_STATES).map(([k, v]) => `<option value="${k}"${(data.offState || '') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -14990,6 +15670,11 @@ app.addEventListener('change', (e) => {
       c.target = min; e.target.value = hm(min); }
     data.time = c; save(); return;
   }
+  if (editing() && e.target.dataset.revprompt !== undefined) {   // Prompts für Rückblick und Stand: Standard = nicht gespeichert
+    const k = e.target.dataset.revprompt, v = String(e.target.value).replace(/\r\n/g, '\n'), p0 = k === 'status' ? STAT_PROMPT0 : REV_PROMPT0;
+    const ps = { ...(data.revPrompts || {}) }; if (!v.trim() || v.trim() === p0.trim()) delete ps[k]; else ps[k] = v; data.revPrompts = ps; save();
+    const sc = () => app.querySelector('.settings'), y = sc()?.scrollTop || 0; renderSettings(); if (sc()) sc().scrollTop = y; return;
+  }
   if (!editing() || !e.target.dataset.setting) return;
   data[e.target.dataset.setting] = e.target.checked; save();
   if (['timeShow', 'timerShow', 'absShow', 'palShow'].includes(e.target.dataset.setting)) { const sc = () => app.querySelector('.settings'), y = sc()?.scrollTop || 0; renderSettings(); if (sc()) sc().scrollTop = y; }
@@ -15071,6 +15756,7 @@ app.addEventListener('click', async (e) => {
   const act = b.dataset.act;
   if (act === 'done') { if (isSettingsWindow) window.close(); else { inlineSettings = false; render(); } return; }
   if (act === 'offSAdd') return offSettingsAdd();
+  if (act === 'revPromptReset') { const ps = { ...(data.revPrompts || {}) }; delete ps[b.dataset.k]; data.revPrompts = ps; save(); const sc = app.querySelector('.settings'), y = sc?.scrollTop || 0; render(); const sc2 = app.querySelector('.settings'); if (sc2) sc2.scrollTop = y; flash('Standard-Prompt wiederhergestellt'); return; }
   if (act === 'offPast') { if (data.offShowPast) delete data.offShowPast; else data.offShowPast = true; save(); const sc = app.querySelector('.settings'), y = sc?.scrollTop || 0; render(); const sc2 = app.querySelector('.settings'); if (sc2) sc2.scrollTop = y; return; }
   if (act === 'offDel') { const x = offList().find((y) => y.id === b.dataset.id); offDel(b.dataset.id); render(); if (x) flash(`Entfernt: ${x.label || 'Frei'}`); return; }
   if (act === 'demoLoad') { await demoLoad(); return; }
