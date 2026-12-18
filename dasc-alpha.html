@@ -60,6 +60,12 @@ button.sechead:hover{color:var(--ink)}
 .sechead[aria-expanded="false"] > svg{transform:rotate(-90deg)}
 
 .pal{display:flex;flex-direction:column;gap:8px;padding:2px 2px 12px}
+/* Palette: Reiter nach Art (Farben, Grafiken, Texte, Dateien) – immer nur eine Art sichtbar */
+.ptabs{display:flex;gap:2px;padding:2px;border-radius:7px;background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.ptab{flex:1;height:24px;border:none;background:transparent;border-radius:5px;color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer}
+.ptab:hover{color:var(--ink)}
+.ptab.on{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.ptab:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
 .prow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .swatch{width:26px;height:26px;border-radius:50%;border:none;padding:0;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35);transition:transform .08s}
 .swatch:hover{transform:scale(1.12)}
@@ -585,6 +591,20 @@ body.nresizing *{cursor:col-resize!important}
 .md .nbmoved{animation:nbflash .9s ease}
 @keyframes nbflash{from{background:color-mix(in srgb, var(--accent) 22%, transparent)}to{background:transparent}}
 body.nbdragging,body.nbdragging *{cursor:grabbing!important;user-select:none!important}
+.tdsec{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.tdsec>b{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.tdsec .tdact{flex:1;display:flex;justify-content:flex-end;gap:6px;max-width:440px}
+.tdsec .tdact .tlmore{flex:1;justify-content:center;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:12px;color:var(--ink)}
+.tdsec .tdact .tlmore:hover{background:color-mix(in srgb, var(--ink) 6%, transparent)}
+.td .did,.td .did:hover{color:var(--accent-strong, var(--accent));border-color:color-mix(in srgb, var(--accent) 60%, transparent);background:color-mix(in srgb, var(--accent) 14%, transparent);transition:background .2s}
+.td .did svg{color:var(--accent)}
+.tdsec .tdact .tlmore.on{border-color:color-mix(in srgb, var(--accent) 55%, var(--line))}
+.tdsec.tdsec0{margin-top:0;padding-top:0;border-top:0}
+.tdsec .tlmore svg{width:12px;height:12px}
+.tdsec .tlmore.on{color:var(--ink);background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.tdrevbox{padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:4px}
+.tdrevbox .tdrev{border:0;padding:0;margin:8px 0 0}
+.tdlegrow{display:flex;justify-content:flex-end;margin:0 0 6px}
 .tdtabs{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
 .tdseg{display:inline-flex;padding:2px;border-radius:8px;background:color-mix(in srgb, var(--ink) 6%, transparent)}
 .tdseg button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:3px 10px;border-radius:6px;cursor:pointer}
@@ -914,6 +934,10 @@ button.tdirow{cursor:pointer} button.tdirow:hover{background:color-mix(in srgb, 
 .navfly{position:fixed;z-index:70;min-width:210px;max-width:320px;max-height:calc(100vh - 16px);overflow-y:auto;padding:6px;
   background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
 .navfly[hidden]{display:none}
+.navfly .nflybar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px -2px 6px;padding:0 0 6px 2px;border-bottom:1px solid var(--line)}
+.navfly .nflyt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}.navfly .nflyt svg{width:14px;height:14px}
+.navfly .nflybar .secpop{width:24px;height:24px;display:grid;place-items:center}.navfly .nflybar .secpop:hover{opacity:1}
+
 .navfly .nav-it{height:28px}
 .navfly .nflyh{display:flex;align-items:center;gap:8px;font-weight:600}
 .navfly.wide{width:300px;padding:8px 10px}
@@ -1081,6 +1105,7 @@ body.presizing *{cursor:col-resize!important}
 .lnote .ned.rich.lned.leer::before{content:"Notizen zur Liste …";left:0;top:2px;right:0;color:var(--muted);opacity:0;transition:opacity .12s}
 .lnote.leer .ned.rich.lned{min-height:18px;padding:0}
 .lnote.leer{margin-top:-6px;margin-bottom:4px}
+.lnote:not(.leer):not([hidden]){padding-bottom:14px;margin-bottom:7px;border-bottom:1px solid var(--line)}   /* feine Linie: hier enden die Notizen zur Liste, darunter beginnen die Aufgaben */
 .lnote.leer:hover .ned.rich.lned.leer::before{opacity:.55}
 .lnote.leer.foc .ned.rich.lned.leer::before{opacity:.8}
 .lnote.leer.foc .ned.rich.lned{min-height:22px;padding:2px 0 4px}
@@ -1322,6 +1347,7 @@ body.presizing *{cursor:col-resize!important}
 .qplan .qpnone{font-size:12px;color:var(--muted);padding:8px}
 .qplan .micon.g-inbox{color:var(--c-inbox)}
 .qplan .micon.g-custom{color:var(--c-list)}
+.lhint{margin-left:8px;font-size:11px;color:var(--muted);font-weight:400}   /* Vorschlag aus dem Kürzel im Titel (MSFT/ …) */
 .keys h3{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
 .keys h3:first-child{margin-top:0}
 .keys dl{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:6px 12px;margin:0;padding:10px 12px;background:var(--surface);
@@ -1390,6 +1416,11 @@ body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
 
 .clitem.tfloat{background:var(--card);border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
                transform:rotate(.5deg) scale(1.02)}
+.clgfloat{background:var(--card);border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+           transform:rotate(.5deg) scale(1.02)}
+.clgfloat{position:relative}
+.clgfloat > .clitem .clhandle{display:none}
+.clgfloat > .clitem.sel{background:transparent}
 .clplace{border-radius:8px;margin:1px 0;background:color-mix(in srgb, var(--accent) 10%, transparent);
          border:1px dashed color-mix(in srgb, var(--accent) 55%, transparent)}
 .clitem .clhandle{cursor:grab}
@@ -1623,6 +1654,7 @@ textarea.tasktitle{display:block;resize:none;overflow:hidden;field-sizing:conten
 
 .sfrom{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);flex-shrink:0}
 .sfrom svg{width:12px;height:12px}
+.sh .shic{display:inline-grid;place-items:center;vertical-align:-2px;margin-right:6px}.sh .shic svg{width:14px;height:14px}.tasklist > .sh .shic.g-inbox,.tasklist > .sh .shic.g-inbox svg{color:var(--c-inbox)}.tasklist > .sh .shic.g-custom,.tasklist > .sh .shic.g-custom svg{color:var(--c-list)}
 .sfrom.g-pinned svg,.sfrom.g-today svg{color:var(--c-std)} .sfrom.g-inbox svg{color:var(--c-inbox)} .sfrom.g-custom svg{color:var(--c-list)}
 .smartrow{grid-template-rows:auto auto}
 .smartcfg{grid-column:3 / 5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding-top:4px}
@@ -1806,7 +1838,7 @@ body.pdragging,body.pdragging *{cursor:grabbing!important;user-select:none}
 .tlabel .twait .twn{max-width:120px}
 .gblock.g-wait:has(.wsep) .twait .twn{display:none}   /* nach Person gruppiert: der Name steht schon darüber */
 .dsep.wsep svg{width:11px;height:11px;margin-right:5px;vertical-align:-1px;color:var(--c-std)}
-.dsep.wsep{cursor:grab}
+.dsep.wsep,.dsep.lsep{cursor:grab}
 .wsghost{position:fixed;z-index:60;pointer-events:none;background:var(--card);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:.95}
 .wsline{position:fixed;z-index:59;height:2px;border-radius:1px;background:var(--accent);pointer-events:none}
 .wsfrom{opacity:.35}
@@ -1845,6 +1877,11 @@ body.wsdragging,body.wsdragging *{cursor:grabbing!important;user-select:none}
 .csug button.on,.csug button:hover{background:var(--hover)}
 .csug .cnone{font-size:12px;color:var(--muted);padding:4px 8px}
 .cday.prev{background:color-mix(in srgb, var(--accent) 28%, transparent);font-weight:600}
+.ctitle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:2px 2px 8px}.ctitle svg{width:13px;height:13px;flex-shrink:0}.ctitle b{color:var(--ink);font-weight:600}
+.cfoot2{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"bl clear" "wait rep";gap:2px 4px;margin-top:8px}
+.cfoot2 > span{display:flex;min-width:0}.cfoot2 .cclear{margin-top:0;justify-content:flex-start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-bl{grid-area:bl}.cf-clear{grid-area:clear}.cf-wait{grid-area:wait}.cf-rep{grid-area:rep}
+.cfoot2 .cnone2{grid-column:1 / -1}
 .cquick{display:flex;flex-direction:column;gap:2px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .cquick button{display:flex;align-items:center;gap:8px;height:30px;padding:0 8px;border:none;border-radius:7px;background:transparent;color:var(--ink);font-size:13px;text-align:left;cursor:pointer}
 .cquick button svg{width:14px;height:14px;color:var(--accent)}
@@ -1968,7 +2005,7 @@ body.wsdragging,body.wsdragging *{cursor:grabbing!important;user-select:none}
 .searchmore button[aria-expanded="false"] svg{transform:rotate(-90deg)}
 .task.tmulti{opacity:.4}
 .tdragging .task.tmulti{display:none}   /* mitgezogene Aufgaben: ihr Platz steckt in den gestrichelten Flächen */
-.tfloat .mcount{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent-strong);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+:is(.tfloat,.clgfloat) .mcount{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent-strong);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 /* Ansichten: kein doppelter Hinweis – in Angepinnt keine Stecknadel, in Heute kein Kalender, unter „Morgen“ kein Datum */
 [data-list="g:pinned"] > .task:not(.open) > .thead .nbtn.pin,[data-list="g:today"] > .task:not(.open) > .thead .nbtn.todaybtn,.ptomorrow > .task:not(.open) .twhen,.pdaylist > .task:not(.open) .twhen{display:none!important}   /* Datum steht schon in der Überschrift */
 .trepm.trepd{display:none}
@@ -2288,6 +2325,12 @@ function migrate(obj) {
   if (obj.reviewWeeks !== undefined && !Number.isFinite(+obj.reviewWeeks)) delete obj.reviewWeeks;   // Durchsehen-Rhythmus in Wochen (Standard 4)
   if (obj.blLimit !== undefined && !(Number.isFinite(+obj.blLimit) && +obj.blLimit >= 0)) delete obj.blLimit;   // Backlog-Grenze (Standard 15, 0 = aus)
   if (obj.listUse !== undefined && (!obj.listUse || typeof obj.listUse !== 'object' || Array.isArray(obj.listUse))) delete obj.listUse;   // Schnellplaner: häufig genutzte Listen
+  obj.customLists.forEach((c) => { if (c.priv !== undefined && c.priv !== true) delete c.priv; });
+  if (!obj.privInit) { obj.privInit = true; obj.customLists.forEach((c) => { if (/dasc/i.test(c.name || '')) c.priv = true; }); }   // Dezember 2026: DASC-Listen sind privat
+  if (obj.prefixList !== undefined) {   // Kürzel im Titel › Liste (Vorschlag beim Einordnen)
+    if (!obj.prefixList || typeof obj.prefixList !== 'object' || Array.isArray(obj.prefixList)) delete obj.prefixList;
+    else Object.keys(obj.prefixList).forEach((k) => { if (typeof obj.prefixList[k] !== 'string' || k.length > 16) delete obj.prefixList[k]; });
+  }
   if (!obj.dgDefault) {      // Dezember 2026: eigene Listen sind standardmäßig nach Datum und Backlog gruppiert
     obj.groupDate = obj.groupDate && typeof obj.groupDate === 'object' ? obj.groupDate : {};
     let heads = [];
@@ -2627,6 +2670,10 @@ const I = {
   save:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>',
   gear:   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   chev:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  pkColor: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8z"/></svg>',
+  pkGfx: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8.5"/></svg>',
+  pkText: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5.5h14V7M12 5.5v13M9.5 18.5h5"/></svg>',
+  pkDoc: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></svg>',
   paint:  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="9" r="3.5"/><circle cx="16" cy="9" r="3.5"/><circle cx="12" cy="16" r="3.5"/></svg>',
   inbox:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5l2.4-7.2A1.8 1.8 0 0 1 8.1 5h7.8a1.8 1.8 0 0 1 1.7 1.3l2.4 7.2V18a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18z"/><path d="M4 13.5h4.5l1.2 2.2h4.6l1.2-2.2H20"/></svg>',
   today:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v1.6M12 19.6v1.6M2.8 12h1.6M19.6 12h1.6M5.5 5.5l1.1 1.1M17.4 17.4l1.1 1.1M5.5 18.5l1.1-1.1M17.4 6.6l1.1-1.1"/></svg>',
@@ -2782,7 +2829,7 @@ function renderTimerWindow() {
   renderTimer();
 }
 function renderTimeWindow() {
-  app.innerHTML = `<div class="twin minwin"><div class="secbar"><span class="twtitle">Zeiterfassung</span></div><div class="tw2"><div class="timebody"><div id="timelog"></div></div><div><div id="timedash"></div></div></div></div>`;
+  app.innerHTML = `<div class="twin minwin twtime"><div class="tw2"><div class="timebody"><div id="timelog"></div></div><div><div id="timedash"></div></div></div></div>`;
   document.title = 'Zeiterfassung';
   renderTimeLog(true);
 }
@@ -3562,7 +3609,8 @@ function navFlyFill() {
       + (mem.map((m) => navItemHtml(m, { n: navCount(m, open) }).replace(' ab"', '"').replace(' ab ', ' ')).join('') || '<p class="hint" style="margin:4px 8px">Noch keine Listen</p>');
   } else {
     f.className = 'navfly wide';
-    f.innerHTML = navFlyFor.k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : navFlyFor.k === 'time' ? '<div id="timelog"></div>' : navFlyFor.k === 'abs' ? '<div id="abslog"></div>' : '<div id="pal"></div>';
+    const k = navFlyFor.k, lab = SEC_LABEL[k] || '';
+    f.innerHTML = `<div class="nflybar"><span class="nflyt">${SEC_ICON()[k] || ''}${lab}</span><button class="nbtn secpop" data-act="popSec" data-sec="${k}" title="${lab} in eigenem Fenster öffnen" aria-label="${lab} in eigenem Fenster öffnen">${I.pop}</button></div>` + (navFlyFor.k === 'timer' ? '<div class="timerbody"><div id="timerbox"></div></div>' : navFlyFor.k === 'time' ? '<div id="timelog"></div>' : navFlyFor.k === 'abs' ? '<div id="abslog"></div>' : '<div id="pal"></div>');
     if (navFlyFor.k === 'timer') renderTimer(); else if (navFlyFor.k === 'time') renderTimeLog(true); else if (navFlyFor.k === 'abs') renderAbs(); else renderPalette();
   }
 }
@@ -3572,10 +3620,20 @@ function navFlyShow(anchor, what) {
   if (navFlyFor && navFlyFor.anchor === anchor && !f.hidden) return;
   navFlyFor = Object.assign({ anchor }, what);
   navFlyFill(); f.hidden = false;
-  const r = anchor.getBoundingClientRect(), nav = document.getElementById('dnav').getBoundingClientRect();
-  const h = f.offsetHeight;
-  f.style.left = (nav.right + 4) + 'px';
-  f.style.top = Math.max(8, Math.min(r.top - 6, innerHeight - h - 8)) + 'px';
+  navFlyFor.top = anchor.getBoundingClientRect().top - 6;
+  navFlyPlace();
+  if (!navFlyRO) { navFlyRO = new ResizeObserver(() => navFlyPlace()); addEventListener('resize', () => navFlyPlace()); }
+  navFlyRO.disconnect(); navFlyRO.observe(f);
+}
+/* Lage des Menüs neben der schmalen Leiste: oben am Symbol, wächst der Inhalt (z. B. „erfasste einblenden“), rückt es nach oben –
+   reicht auch das nicht, scrollt es in sich (max-height) */
+let navFlyRO = null;
+function navFlyPlace() {
+  const f = document.getElementById('navfly'); if (!f || f.hidden || !navFlyFor) return;
+  const nav = document.getElementById('dnav'); if (!nav) return;
+  const h = f.offsetHeight, want = navFlyFor.top ?? 8;
+  f.style.left = (nav.getBoundingClientRect().right + 4) + 'px';
+  f.style.top = Math.max(8, Math.min(want, innerHeight - h - 8)) + 'px';
 }
 function navFlyHide() {
   clearTimeout(navFlyT);
@@ -4139,11 +4197,11 @@ function paintTimeSum0() {
     wk.title = w ? `Montag bis gestern: ${w.days} ${w.days === 1 ? 'Tag' : 'Tage'} mit Einträgen, gearbeitet ${hm(w.worked)} h, Soll ${hm(w.target)} h` : '';
   }
   const acc = box.querySelector('.tlacc');
-  // Konto: heute der Stand bis gestern; an einem früheren Tag der Stand am Ende genau dieses Tages
+  // Konto: heute der Stand bis gestern (inkl. heute, sobald das Soll erreicht ist); an einem früheren Tag der Stand am Ende genau dieses Tages
   if (acc) {
     const past = day < todayStr(), b = past ? timeBalanceAt(list, day) : timeBalance(list);
     acc.hidden = isTimeWin || b === null;
-    if (b !== null) { acc.innerHTML = `${past ? 'Konto am Tagesende' : 'Konto'} <b class="${b < 0 ? 'neg' : 'pos'}">${sgnD(b)}</b>`; acc.title = past ? `Stundenkonto nach ${(() => { const x = parseD(day); return `${WDS[x.getDay()]} ${pad(x.getDate())}.${pad(x.getMonth() + 1)}.`; })()} – mit diesem Stand endete der Tag` : 'Stundenkonto bis gestern – heute zählt erst morgen mit'; }
+    if (b !== null) { acc.innerHTML = `${past ? 'Konto am Tagesende' : 'Konto'} <b class="${b < 0 ? 'neg' : 'pos'}">${sgnD(b)}</b>`; acc.title = past ? `Stundenkonto nach ${(() => { const x = parseD(day); return `${WDS[x.getDay()]} ${pad(x.getDate())}.${pad(x.getMonth() + 1)}.`; })()} – mit diesem Stand endete der Tag` : (timeDays(list).some((d) => d.today && d.counts) ? 'Stundenkonto inklusive heute – das Soll ist erreicht, die Überstunden zählen schon' : 'Stundenkonto bis gestern – heute zählt mit, sobald das Soll erreicht ist (sonst ab morgen)'); }
   }
   box.querySelectorAll('.tlrow.run .tldur').forEach((d) => { const e = list.find((x) => x.id === d.closest('.tlrow').dataset.tl); if (e) d.textContent = hm(Math.max(0, nowMin() - tMin(e.from))); });
 }
@@ -4426,7 +4484,7 @@ function storageCardHtml() {
 
 /* ---------- Zeiterfassung: Übersicht im eigenen Fenster – Tage, Plus/Minus, Erfassungsquote, Stundenkonto ----------
    Gezählt werden nur Tage mit Einträgen. Soll an Wochenenden, Feiertagen und freien Tagen (Einstellungen › Freie Tage): 0.
-   Das Stundenkonto beginnt mit einem eingetragenen Stand und rechnet die Tage danach bis gestern dazu. */
+   Das Stundenkonto beginnt mit einem eingetragenen Stand und rechnet die Tage danach bis gestern dazu – heute, sobald das Soll erreicht ist. */
 function timeAcc() {
   const c = data.time || {};
   const q = Math.round(+c.minQuote); const minQuote = Number.isFinite(q) && q > 0 && q <= 200 ? q : 96;
@@ -4471,9 +4529,11 @@ function timeDays(list) {   // je erfasstem Tag: gearbeitet, Soll, Differenz, Qu
   let bal = a.startBal;
   return days.map((day) => {
     const target = dayTarget(day), vac = target ? dayVac(day) : 0, actual = Math.round(timeTotals(list, day)), worked = actual + absCredit(day, actual, target), diff = worked - target;
-    const counts = day < today && (!a.startDay || day > a.startDay);
+    // heute zählt mit, sobald das Soll erreicht ist (Überstunden sofort im Konto); ein noch offenes Minus erst ab morgen
+    const full = day < today || (day === today && diff >= 0 && (actual > 0 || vac > 0));
+    const counts = full && (!a.startDay || day > a.startDay);
     if (counts) bal += diff;
-    return { day, worked, actual, vac, abs: target ? dayAbs(day) : '', target, diff, quote: target ? Math.round(worked / target * 100) : null, today: day === today, counts, bal: counts ? bal : null, open: list.some((e) => e.day === day && !e.to) };
+    return { day, worked, actual, vac, abs: target ? dayAbs(day) : '', target, diff, quote: target ? Math.round(worked / target * 100) : null, today: day === today, full, counts, bal: counts ? bal : null, open: list.some((e) => e.day === day && !e.to) };
   });
 }
 /* Stand am Ende eines früheren Tages: letzter gezählter Tag bis einschließlich day; am Starttag der eingetragene Stand, davor keiner */
@@ -4499,7 +4559,7 @@ function periodSum(ds, from, to) {   // Zeitraum [from, to): je Monat entweder d
   ks.forEach((k) => {
     const mq = monthQuote(k);
     if (mq !== null) { const s = monthSoll(k); w += s * mq / 100; t += s; manual = true; n++; return; }
-    ds.filter((d) => d.day.slice(0, 7) === k && d.day >= from && d.day < to && d.day < today).forEach((d) => { w += d.worked; t += d.target; n++; });
+    ds.filter((d) => d.day.slice(0, 7) === k && d.day >= from && d.day < to && d.full).forEach((d) => { w += d.worked; t += d.target; n++; });
   });
   return { w, t, diff: w - t, quote: t ? w / t * 100 : null, n, manual };
 }
@@ -4514,7 +4574,7 @@ function renderTimeDash() {
   const box = document.getElementById('timedash'); if (!box) return;
   if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;   // beim Eintragen nicht dazwischenfunken
   const list = timeLoad(), ds = timeDays(list), a = timeAcc(), bal = timeBalance(list), today = todayStr(), now = new Date();
-  const done = ds.filter((d) => d.day < today), wk0 = dstr(addDays(now, -((now.getDay() + 6) % 7)));
+  const done = ds.filter((d) => d.full), wk0 = dstr(addDays(now, -((now.getDay() + 6) % 7)));
   const qStart = `${today.slice(0, 4)}-${pad(Math.floor(now.getMonth() / 3) * 3 + 1)}-01`;
   const nextM = dstr(new Date(now.getFullYear(), now.getMonth() + 1, 1)), qEnd = dstr(new Date(now.getFullYear(), Math.floor(now.getMonth() / 3) * 3 + 3, 1));
   const wk = tSum(done.filter((d) => d.day >= wk0)), mo = periodSum(ds, today.slice(0, 7) + '-01', nextM), qu = periodSum(ds, qStart, qEnd), yr = periodSum(ds, today.slice(0, 4) + '-01-01', (+today.slice(0, 4) + 1) + '-01-01');
@@ -4523,7 +4583,7 @@ function renderTimeDash() {
   const months = []; [...ds].reverse().forEach((d) => { const k = d.day.slice(0, 7); let m = months[months.length - 1]; if (!m || m.k !== k) months.push(m = { k, weeks: [] }); let w = m.weeks[m.weeks.length - 1]; if (!w || w.kw !== kw(d)) m.weeks.push(w = { kw: kw(d), days: [] }); w.days.push(d); });
   const row = (d) => `<button class="tdrow${d.today ? ' tdtoday' : ''}${d.day === tDayCur() ? ' on' : ''}" data-tdday="${d.day}" title="Klick: diesen Tag links anzeigen · Rechtsklick: Urlaub eintragen">
       <span class="tdd">${dLab(d.day)}${d.abs ? `<em class="tdvac ab-${d.abs}">${ABS_LAB[d.abs]}</em>` : ''}</span><span class="tdw">${hm(d.actual)}</span>
-      <span class="tdx ${d.target ? (d.diff >= 0 ? 'pos' : 'neg') : 'pos'}">${d.today ? (d.open ? 'läuft' : 'heute') : sgn(d.diff)}</span>
+      <span class="tdx ${d.target ? (d.diff >= 0 ? 'pos' : 'neg') : 'pos'}"${d.today ? ` title="${d.full ? 'Soll erreicht – heute zählt schon im Stundenkonto mit' : 'Heute zählt im Stundenkonto mit, sobald das Soll erreicht ist (sonst ab morgen)'}"` : ''}>${d.today && !d.full ? (d.open ? 'läuft' : 'heute') : sgn(d.diff)}</span>
       <span class="tdq ${qCls(d.quote)}">${d.quote === null ? `<em>${esc(offLabel(d.day) || 'frei')}</em>` : qBar(d.quote)}</span>
       <span class="tdb">${d.bal !== null ? sgn(d.bal) : ''}</span></button>`;
   const sumRow = (cls, lab, s, balEnd) => `<div class="${cls}"><span class="tdd">${lab}</span><span class="tdw">${s.manual ? '–' : hm(Math.round(s.w))}</span><span class="tdx ${s.diff >= 0 ? 'pos' : 'neg'}">${s.t && !s.manual ? sgn(Math.round(s.diff)) : ''}</span>
@@ -4532,11 +4592,11 @@ function renderTimeDash() {
   months.sort((x, y) => (x.k < y.k ? 1 : -1));
   const lastBal = (days) => { const x = days.find((d) => d.bal !== null); return x ? x.bal : null; };   // Tage sind absteigend: der erste mit Konto ist der letzte Stand
   box.innerHTML = `<div class="td">
+    <div class="tdsec tdsec0"><b>Kennzahlen</b><button class="tlmore${tdSetup ? ' on' : ''}" data-tdsetup aria-expanded="${tdSetup}" title="Stundenkonto, Mindestquote und Erfassungsquote je Monat eintragen">${I.gear}Stand und Mindestquote</button></div>
     <div class="tdkpis">
-      <div class="tdk${bal !== null && bal < 0 ? ' neg' : ''}"><span>Stundenkonto</span><b>${bal !== null ? sgnD(bal) : '–'}</b><small>${bal !== null ? `bis gestern${a.startDay ? ` · Stand ${dLab(a.startDay)} ${sgn(a.startBal)}` : ''}` : 'Stand eintragen ↓'}</small></div>
+      <div class="tdk${bal !== null && bal < 0 ? ' neg' : ''}"><span>Stundenkonto</span><b>${bal !== null ? sgnD(bal) : '–'}</b><small>${bal !== null ? `${(() => { const t = ds.find((d) => d.today && d.counts); return t ? `inkl. heute ${sgn(t.diff)}` : 'bis gestern'; })()}${a.startDay ? ` · Stand ${dLab(a.startDay)} ${sgn(a.startBal)}` : ''}` : 'Stand eintragen ↓'}</small></div>
       ${kpi('KW ' + isoWeek(now), wk)}${kpi(MONS[now.getMonth()], mo)}${kpi(`Q${Math.floor(now.getMonth() / 3) + 1} ${now.getFullYear()}`, qu)}${kpi(String(now.getFullYear()), yr)}
     </div>
-    <div class="tdbar"><button class="tlmore" data-tdsetup aria-expanded="${tdSetup}">${I.gear}Stand und Mindestquote</button><span class="tdlegend"><i class="qlow"></i>unter ${a.minQuote} % <i class="qok"></i>ab ${a.minQuote} % <i class="qtop"></i>ab 100 % <s></s>100 %</span></div>
     ${tdSetup ? `<div class="tdsetup">
       <label>Stand am <input type="date" data-tdcfg="startDay" value="${a.startDay || dstr(addDays(now, -1))}"></label>
       <label>Stundenkonto <input data-tdcfg="startBal" value="${a.startDay ? sgn(a.startBal) : ''}" placeholder="+3:15 oder −1,5" inputmode="decimal"> h</label>
@@ -4546,11 +4606,11 @@ function renderTimeDash() {
         <small>Von Hand eingetragen ersetzt sie den Monat – etwa aus Power BI für Monate vor DASC. Leer: aus den erfassten Tagen berechnet. Quartal und Jahr gewichten jeden Monat mit seinem Soll (Arbeitstage × ${hm(timeCfg().target)} h).</small>
         <div class="tdmqg">${MONS.map((n, i) => { const k = `${tdYear}-${pad(i + 1)}`, mq = monthQuote(k), cs = tSum(ds.filter((d) => d.day.slice(0, 7) === k && d.day < today)); return `<label><span>${n.slice(0, 3)}</span><input data-tdmq="${k}" value="${mq !== null ? String(mq).replace('.', ',') : ''}" placeholder="${cs.quote !== null ? qTxt(cs.quote, true).replace(' %', '') : ''}" inputmode="decimal"${k > today.slice(0, 7) ? ' disabled' : ''}></label>`; }).join('')}</div></div></div>` : ''}
     ${tdToolsHtml()}
-    ${tdTab() === 'ids' ? tdIdsHtml() : `<div class="tdhead"><span>Tag</span><span>Gearbeitet</span><span>Plus/Minus</span><span>Quote</span><span>Konto</span></div>
+    ${tdTab() === 'ids' ? tdIdsHtml() : `<div class="tdlegrow"><span class="tdlegend"><i class="qlow"></i>unter ${a.minQuote} % <i class="qok"></i>ab ${a.minQuote} % <i class="qtop"></i>ab 100 % <s></s>100 %</span></div><div class="tdhead"><span>Tag</span><span>Gearbeitet</span><span>Plus/Minus</span><span>Quote</span><span>Konto</span></div>
     ${months.map((m) => { const all = m.weeks.flatMap((w) => w.days), [y, mm] = m.k.split('-'), open = tdIsOpen(m.k), mq = monthQuote(m.k);
-      const s = periodSum(ds, m.k + '-01', dstr(new Date(+y, +mm, 1))), nd = all.filter((d) => d.day < today).length;
+      const s = periodSum(ds, m.k + '-01', dstr(new Date(+y, +mm, 1))), nd = all.filter((d) => d.full).length;
       return `<div class="tdmon${open ? '' : ' shut'}${mq !== null ? ' man' : ''}"><div class="tdmh"><button class="tdmt" data-tdmon="${m.k}" aria-expanded="${open}"${all.length ? '' : ' disabled'}>${all.length ? I.chev : '<span class="tdnochev"></span>'}<b>${MONS[+mm - 1]} ${y}</b><span>${mq !== null ? `Quote von Hand${nd ? ` · ${nd} ${nd === 1 ? 'Tag' : 'Tage'} erfasst` : ''}` : `${nd} ${nd === 1 ? 'Tag' : 'Tage'}`}</span></button><button class="tlmore tlcopy" data-tdcopy="${m.k}" title="Monat kopieren – für die Excel-Liste: Wochentag, Datum, Stunden, Dezimal, Plus/Minus, Quote" aria-label="Monat kopieren">${I.copy}</button></div>${sumRow('tdms', 'Monat', s, lastBal(all))}`
-        + (open && all.length ? m.weeks.map((w) => sumRow('tdwk', 'KW ' + w.kw, tSum(w.days.filter((d) => d.day < today)), lastBal(w.days)) + w.days.map(row).join('')).join('') : '') + '</div>'; }).join('') || '<p class="tlempty">Noch keine Tage erfasst.</p>'}`}
+        + (open && all.length ? m.weeks.map((w) => sumRow('tdwk', 'KW ' + w.kw, tSum(w.days.filter((d) => d.full)), lastBal(w.days)) + w.days.map(row).join('')).join('') : '') + '</div>'; }).join('') || '<p class="tlempty">Noch keine Tage erfasst.</p>'}`}
   </div>`;
 }
 app.addEventListener('click', async (e) => {
@@ -4619,9 +4679,12 @@ function absBetween(from, to) {   // Abwesenheit an Arbeitstagen im Zeitraum (bi
   for (let d = parseD(from); dstr(d) <= end; d = addDays(d, 1)) { const k = dstr(d); if (isWorkday(k) && dayAbs(k)) out.set(k, dayAbs(k)); }
   return out;
 }
+/* Private Listen (Rechtsklick › „Privat – nicht für Copilot“): ihre Aufgaben fehlen in Rückblick und aktuellem Stand; ebenso alles mit „DASC“ im Titel */
+const isPrivList = (g) => !!(data.customLists || []).find((c) => c.id === g && c.priv);
+const privTask = (t) => !!t && (isPrivList(t.list) || /\bdasc\b/i.test(String(t.title || '')));
 function doneBetween(from, to) {   // im Zeitraum erledigte Aufgaben (ohne Abgebrochene), älteste zuerst
   const a = +parseD(from), b = +addDays(parseD(to), 1), seen = new Map();
-  [...tasks.filter((t) => t.done && !t.head), ...archive].forEach((t) => { if (t && !t.head && !t.canceled && t.doneAt >= a && t.doneAt < b && !seen.has(t.id)) seen.set(t.id, t); });
+  [...tasks.filter((t) => t.done && !t.head), ...archive].forEach((t) => { if (t && !t.head && !t.canceled && !privTask(t) && t.doneAt >= a && t.doneAt < b && !seen.has(t.id)) seen.set(t.id, t); });
   return [...seen.values()].sort((x, y) => x.doneAt - y.doneAt);
 }
 const taskListOf = (t) => listName(GR().includes(t.list) ? t.list : 'inbox');
@@ -4629,45 +4692,77 @@ const taskLine = (t, d) => `- ${d ? d + ' ' : ''}${labelOf(t) || 'Ohne Titel'} (
 const kenTexts = (k, n = 6) => { const xs = [...k.texts].sort((a, b) => b[1] - a[1]); return xs.slice(0, n).map((x) => x[0]).join('; ') + (xs.length > n ? ' …' : ''); };
 const daySpan = (days) => { const s = [...days].sort(); return !s.length ? '' : s.length === 1 ? dLab(s[0]) : `${shortD(s[0])}–${shortD(s[s.length - 1])}`; };
 /* Prompts für Copilot – in den Einstellungen änderbar (leer = Standard) */
-const REV_PROMPT0 = `Du bekommst unten meine Zeiterfassung und meine erledigten Aufgaben für einen Zeitraum. Ich arbeite im Marketing der WYSA GmbH (Microsoft-Beratung).
+const REV_PROMPT0 = `Du bekommst unten meine erfasste Arbeitszeit und meine erledigten Aufgaben für einen Zeitraum. Ich arbeite im Marketing der WYSA GmbH (Microsoft-Beratung), mein Kürzel ist DSC.
 
-Aufgabe: Erstelle einen Rückblick, was ich in diesem Zeitraum erledigt habe, z. B. als Antwort an die Geschäftsführung.
+Aufgabe: Erstelle einen Aufgaben-Rückblick, was in diesem Zeitraum erledigt wurde.
 
 Regeln:
 - Nutze ausschließlich die Daten unten. Erfinde nichts und schmücke nichts aus.
-- „Zeit nach Thema“ ist bereits berechnet. Übernimm Stunden und Tage so und rechne nicht selbst. Für Bereiche ohne ID keine Stunden ausrechnen.
+- Nenne nirgends, woher die Daten stammen: keine Programme oder Werkzeuge, kein „Zeiterfassung“, „erfasst“ oder „Logbuch“ und keine Angaben dazu, wie viel erfasst wurde (Zahl der Tage, Gesamtstunden, Anteil mit ID).
+- „Zeit nach Thema“ ist bereits berechnet. Übernimm die Stunden je Thema so und rechne nicht selbst.
+- Für Bereiche ohne ID keine Stunden ausrechnen und auch keinen Hinweis wie „ohne ID“ oder „keine Stunden-Zuordnung“ – einfach weglassen.
+- Steht unten „Einträge erst ab …“, gibt es für die Tage davor keine Daten. Erwähne das nicht und ziehe keine Schlüsse daraus.
 - IDs aus dem Redaktionsplan: 26-005 ist ein Thema; 26-005-Blog (Blogbeitrag), 26-005-YT-LF (Video), 26-005-YT-SF1 (Short) und 26-005-LI-PST (LinkedIn-Post, Profil) sind Beiträge dazu. NL-26-01 ist eine Newsletter-Ausgabe, WEB-26-01 ein Webinar. Nenne die IDs mit, damit man sie im Redaktionsplan findet.
 - Ordne die Tätigkeiten ohne ID passenden Bereichen zu (z. B. LinkedIn, Website, SEO, SEA, Blog, YouTube, Newsletter, CI und Vorlagen), Unklares unter „Sonstiges“.
-- Fasse zusammengehörige Einträge zu Ergebnissen zusammen und formuliere ergebnisorientiert im Präteritum, nicht als Tätigkeitsprotokoll.
+- Schreibe in Stichworten, was erledigt wurde – ohne „ich“ und ohne ganze Sätze, z. B. „Entwurf Newsletter-Konzept inkl. Verteilung“ statt „Ich erstellte einen Entwurf …“. Fasse zusammengehörige Einträge zu Ergebnissen zusammen, kein Tätigkeitsprotokoll.
 
 Ausgabe:
-1. Drei bis fünf Highlights (je ein Satz)
-2. Je Thema bzw. Bereich: Stunden laut Daten (nur mit ID), darunter 2–6 Stichpunkte
+Überschrift: „Aufgaben-Rückblick DSC ({ZEITRAUM})“ – genau so, der Zeitraum steht in der Überschrift.
+1. Drei bis fünf Highlights (Stichworte)
+2. Je Thema bzw. Bereich: 2–6 Stichpunkte; Stunden nur bei Themen mit ID
 3. Laufende Themen, die noch nicht abgeschlossen sind
-4. Auffälligkeiten (z. B. viel Zeit, wenig Ergebnis), sachlich und kurz`;
-const STAT_PROMPT0 = `Du bekommst unten den aktuellen Stand meiner Arbeit (Marketing, WYSA GmbH): woran ich zuletzt gearbeitet habe (aus der Zeiterfassung), was kürzlich erledigt wurde, was als Nächstes ansteht und was im Backlog liegt.
+4. Auffälligkeiten (z. B. viel Zeit, wenig Ergebnis), sachlich und kurz
 
-Schreibe daraus einen kurzen Stand in 5–10 Zeilen, z. B. als Antwort auf „Woran arbeitest du gerade?“:
-- Aktuell: die 2–4 Themen mit der meisten Zeit zuletzt
-- Kürzlich abgeschlossen: das Wichtigste
-- Als Nächstes: was geplant ist
+Stelle den Rückblick zum Schluss zusätzlich als Markdown-Datei zum Herunterladen bereit. Name der Datei und Text des Links: genau {DATEINAME} – nichts davor oder dahinter, kein „herunterladen“, keine Klammern, nur diese eine Endung .md (heißt die Datei ohne Endung, dann genau: {DATEISTAMM}).`;
+const STAT_PROMPT0 = `Du bekommst unten den aktuellen Stand meiner Arbeit (Marketing, WYSA GmbH, Kürzel DSC): woran ich zuletzt gearbeitet habe (mit Zeit je Thema), welche offenen Aufgaben gerade in Arbeit sind (mit Stand der Checkliste und den nächsten offenen Punkten), was kürzlich erledigt wurde, was als Nächstes ansteht, worauf ich warte und was im Backlog liegt.
 
-Nutze ausschließlich die Daten unten und erfinde nichts. IDs (z. B. 26-005-Blog) mit nennen, keine Stunden ausrechnen.`;
+Aufgabe: Schreibe daraus einen ausführlichen Arbeitsstand – als Antwort auf „Woran arbeitest du gerade?“ und so, dass eine Vertretung damit weiterarbeiten könnte.
+
+Regeln:
+- Nutze ausschließlich die Daten unten und erfinde nichts.
+- Vollständig, aber kompakt: Lass kein Thema mit Zeit und keine Aufgabe in Arbeit weg, fasse Doppeltes und Ähnliches zusammen und halte jeden Stichpunkt kurz.
+- Schreibe in Stichworten – ohne „ich“ und ohne ganze Sätze.
+- IDs aus dem Redaktionsplan (z. B. 26-005-Blog, NL-26-01) mit nennen; keine Stunden ausrechnen, Stunden nur so übernehmen, wie sie unten stehen.
+- Nenne nirgends, woher die Daten stammen – keine Programme oder Werkzeuge, kein „Zeiterfassung“, „erfasst“ oder „Logbuch“.
+
+Ausgabe:
+Überschrift: „Aktueller Stand DSC ({DATUM})“
+1. Aktuell in Arbeit – je Thema bzw. Bereich ein Abschnitt (nach Zeit zuletzt sortiert) mit 1–3 Stichpunkten: was konkret läuft, Stand (z. B. Checkliste 3/7), nächster offener Schritt
+2. Kürzlich abgeschlossen – die wichtigsten Ergebnisse, höchstens 8 Stichpunkte
+3. Als Nächstes – heute und die geplanten Termine mit Datum
+4. Wartet auf – wer, wofür, seit wann
+5. Backlog – die nächsten 5 Punkte in ihrer Reihenfolge
+
+Stelle den Stand zum Schluss zusätzlich als Markdown-Datei zum Herunterladen bereit. Name der Datei und Text des Links: genau {DATEINAME} – nichts davor oder dahinter, kein „herunterladen“, keine Klammern, nur diese eine Endung .md (heißt die Datei ohne Endung, dann genau: {DATEISTAMM}).`;
 const revPrompt = (k) => { const v = (data.revPrompts || {})[k]; return typeof v === 'string' && v.trim() ? v : k === 'status' ? STAT_PROMPT0 : REV_PROMPT0; };
 const REV_OPT_KEY = 'dasc.rev.opts';
 function revOpts() { let o = {}; try { o = JSON.parse(localStorage.getItem(REV_OPT_KEY) || '{}') || {}; } catch (e) {} return { log: o.log !== false, prompt: o.prompt !== false }; }
 function revOptSet(k, v) { const o = { ...revOpts(), [k]: !!v }; try { localStorage.setItem(REV_OPT_KEY, JSON.stringify(o)); } catch (e) {} }
-const withPrompt = (txt, k) => (revOpts().prompt ? `${revPrompt(k).trim()}\n\n---\n\n${txt}` : txt);
+// Platzhalter im Prompt: {DATEINAME} (Markdown-Datei, die Copilot anlegen soll) und {ZEITRAUM}
+const withPrompt = (txt, k, vars = {}) => (revOpts().prompt ? `${revPrompt(k).trim().replace(/\{(DATEINAME|DATEISTAMM|ZEITRAUM|DATUM)\}/g, (m, n) => (n === 'DATEISTAMM' ? String(vars.DATEINAME || '').replace(/\.md$/, '') : vars[n]) || m)}\n\n---\n\n${txt}` : txt);
+function isoWY(ds) { const d = parseD(ds); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); return d.getFullYear(); }   // Jahr der Kalenderwoche
+function kwTag(from, to) {   // 2026-KW40-51 · 2026-KW51 · 2025-KW52-2026-KW02
+  const y1 = isoWY(from), y2 = isoWY(to), k1 = pad(isoWeek(parseD(from))), k2 = pad(isoWeek(parseD(to)));
+  return y1 !== y2 ? `${y1}-KW${k1}-${y2}-KW${k2}` : k1 === k2 ? `${y1}-KW${k1}` : `${y1}-KW${k1}-${k2}`;
+}
+const revFileName = (from, to) => `${todayStr()}_Aufgaben-Rückblick ${kwTag(from, to)}.md`;
+function revSpan(from, to) {   // „KW 50–51, 07.12.–18.12.2026“ · über den Jahreswechsel mit Jahr
+  const k1 = isoWeek(parseD(from)), k2 = isoWeek(parseD(to)), y = from.slice(0, 4) === to.slice(0, 4);
+  return `${k1 === k2 ? 'KW ' + k1 : `KW ${k1}–${k2}`}, ${y ? fullD(from).slice(0, 6) : fullD(from)}–${fullD(to)}`;
+}
+const revVars = (from, to) => ({ DATEINAME: revFileName(from, to), ZEITRAUM: revSpan(from, to) });
 /* Rückblick als Text (Markdown) */
 function reviewText(from, to, withLog = revOpts().log) {
   const A = tdAgg(from, to), span = from.slice(0, 4) !== to.slice(0, 4), dl = (d) => dLab(d) + (span ? d.slice(0, 4) : '');
   const kw1 = isoWeek(parseD(from)), kw2 = isoWeek(parseD(to)), abs = absBetween(from, to);
   const out = [`# Rückblick ${fullD(from)} – ${fullD(to)} (${kw1 === kw2 ? 'KW ' + kw1 : `KW ${kw1}–${kw2}`})`];
   out.push(`Erfasst: ${nTage(A.dayMin.size)} · ${hm(Math.round(A.all))} h${A.withId ? ` · davon ${hm(Math.round(A.withId))} h mit ID (${Math.round(A.withId / A.all * 100)} %)` : ''}`);
+  const first = timeLoad().reduce((m, e) => (tEntMin(e) && (!m || e.day < m) ? e.day : m), '');
+  if (first && first > from) out.push(`Einträge erst ab ${fullD(first)} – für die Tage davor liegen keine Daten vor`);
   if (abs.size) { const c = { vac: 0, half: 0, sick: 0 }; abs.forEach((k) => { c[k]++; }); const v = c.vac + c.half / 2;
     out.push('Abwesend: ' + [v ? `${String(v).replace('.', ',')} ${v === 1 ? 'Tag' : 'Tage'} Urlaub` : '', c.sick ? `${nTage(c.sick)} krank` : ''].filter(Boolean).join(', ')); }
   if (A.topics.length) {
-    out.push('', '## Zeit nach Thema (von DASC aus der Zeiterfassung berechnet)');
+    out.push('', '## Zeit nach Thema (bereits berechnet)');
     A.topics.forEach((tp) => {
       out.push(`- ${tp.id} · ${hm(Math.round(tp.min))} h · ${nTage(tp.days.size)} (${daySpan(tp.days)})`);
       const kens = [...tp.kens.values()].sort((a, b) => b.min - a.min), only = kens.length === 1 && kens[0].id === tp.id;
@@ -4682,7 +4777,7 @@ function reviewText(from, to, withLog = revOpts().log) {
       (A.plain.has(d) ? [...A.plain.get(d)] : []).forEach(([t, m]) => out.push(`- ${hm(Math.round(m))} ${t}`));
     });
   }
-  if (withLog) { const dn = doneBetween(from, to); if (dn.length) out.push('', `## Erledigte Aufgaben (Logbuch, ${dn.length})`, ...dn.map((t) => taskLine(t, dl(dstr(new Date(t.doneAt)))))); }
+  if (withLog) { const dn = doneBetween(from, to); if (dn.length) out.push('', `## Erledigte Aufgaben (${dn.length})`, ...dn.map((t) => taskLine(t, dl(dstr(new Date(t.doneAt)))))); }
   if (!A.all && !(withLog && doneBetween(from, to).length)) out.push('', 'Im Zeitraum ist nichts erfasst.');
   return out.join('\n');
 }
@@ -4696,13 +4791,28 @@ function statusText() {
   const pl = new Map(); A.plain.forEach((m, d) => m.forEach((min, t) => { const x = pl.get(t) || { lab: t, min: 0, last: d }; x.min += min; if (d > x.last) x.last = d; pl.set(t, x); }));
   items.push(...pl.values()); items.sort((a, b) => b.min - a.min);
   const top = items.slice(0, 20), rest = items.slice(20), restMin = rest.reduce((s, x) => s + x.min, 0);
-  const out = [`# Aktueller Stand – ${dLab(t0)}${t0.slice(0, 4)}`, '', `## Zuletzt gearbeitet (Zeiterfassung, ${shortD(from)}–${shortD(t0)}, nach Zeit sortiert)`];
+  const out = [`# Aktueller Stand – ${dLab(t0)}${t0.slice(0, 4)}`, '', `## Zuletzt gearbeitet (${shortD(from)}–${shortD(t0)}, nach Zeit sortiert)`];
   if (top.length) out.push(...top.map((x) => `- ${x.lab} · ${hm(Math.round(x.min))} h · zuletzt ${dLab(x.last)}${x.tx ? ' – ' + x.tx : ''}`));
   else out.push('- In diesem Zeitraum nichts erfasst');
   if (rest.length) out.push(`- … und ${rest.length} weitere (${hm(Math.round(restMin))} h)`);
+  // offene Aufgaben in Arbeit: im Zeitraum bearbeitet oder angelegt, angepinnt oder für heute – mit Stand der Checkliste und den nächsten offenen Punkten
+  const since = +parseD(from), wk = tasks.filter((t) => !t.head && !t.hv && !t.done && !privTask(t) && ((t.updated || 0) >= since || (t.created || 0) >= since || flagOf(t, 'pinned') || flagOf(t, 'today')))
+    .sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 30);
+  if (wk.length) {
+    out.push('', `## Offene Aufgaben in Arbeit (zuletzt bearbeitet zuerst)`);
+    wk.forEach((t) => {
+      const cl = (t.checklist || []).filter((c) => !c.head && !clBlank(c)), nd = cl.filter((c) => c.done).length, nx = cl.filter((c) => !c.done).slice(0, 3).map((c) => clText(c).replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const marks = [flagOf(t, 'pinned') ? 'angepinnt' : '', flagOf(t, 'today') ? 'heute' : '', t.when && !flagOf(t, 'today') ? 'geplant ' + dLab(t.when) : '', t.waitSince ? 'wartet' + (t.waitFor ? ' auf ' + t.waitFor : '') : ''].filter(Boolean);
+      out.push(`- ${labelOf(t) || 'Ohne Titel'} (${taskListOf(t)}${marks.length ? ' · ' + marks.join(', ') : ''}) · zuletzt bearbeitet ${dLab(dstr(new Date(t.updated || t.created || Date.now())))}`
+        + (cl.length ? ` · Checkliste ${nd}/${cl.length}` : ''));
+      if (nx.length) out.push(`  - als Nächstes: ${nx.join('; ')}`);
+      const nt = String(t.notes || '').replace(/<[^>]+>|[#*_`>|]|\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+      if (nt) out.push(`  - Notiz: ${nt.length > 220 ? nt.slice(0, 220).replace(/\s\S*$/, '') + ' …' : nt}`);
+    });
+  }
   const dn = doneBetween(dstr(addDays(parseD(t0), -(STAT_DONE - 1))), t0).reverse();
   out.push('', `## Kürzlich erledigt (seit ${shortD(dstr(addDays(parseD(t0), -(STAT_DONE - 1))))})`, ...(dn.length ? dn.map((t) => taskLine(t, dLab(dstr(new Date(t.doneAt))))) : ['- nichts abgehakt']));
-  const open = tasks.filter((t) => !t.head && !t.hv && !t.done), lim = dstr(addDays(parseD(t0), STAT_NEXT));
+  const open = tasks.filter((t) => !t.head && !t.hv && !t.done && !privTask(t)), lim = dstr(addDays(parseD(t0), STAT_NEXT));
   const today = open.filter((t) => flagOf(t, 'today')).sort((a, b) => rankOf(a, 'today') - rankOf(b, 'today'));
   const plan = open.filter((t) => isPlanned(t) && t.when <= lim).sort((a, b) => (a.when < b.when ? -1 : a.when > b.when ? 1 : 0));
   const wait = open.filter((t) => t.waitSince).sort((a, b) => (a.waitSince || 0) - (b.waitSince || 0));
@@ -4711,13 +4821,14 @@ function statusText() {
   if (!today.length && !plan.length) out.push('- nichts geplant');
   if (today.length) out.push('### Heute', ...today.map((t) => taskLine(t)));
   if (plan.length) out.push(`### Geplant bis ${shortD(lim)}`, ...plan.map((t) => taskLine(t, dLab(t.when))));
-  if (wait.length) out.push('', '## Warten auf', ...wait.map((t) => taskLine(t)));
+  if (wait.length) out.push('', '## Warten auf', ...wait.map((t) => `${taskLine(t)} · ${t.waitFor ? 'auf ' + t.waitFor + ' · ' : ''}seit ${dLab(dstr(new Date(t.waitSince)))}`));
   if (bl.length) out.push('', `## Backlog (${bl.length})`, ...bl.map((t) => taskLine(t)));
   return out.join('\n');
 }
 async function copyStatus() {
-  const ok = await copyText(withPrompt(statusText(), 'status'));
+  const t0 = todayStr(), ok = await copyText(withPrompt(statusText(), 'status', { DATUM: fullD(t0), DATEINAME: `${t0}_Aktueller Stand ${kwTag(t0, t0)}.md` }));
   flash(ok ? `Aktueller Stand kopiert${revOpts().prompt ? ' – mit Prompt für Copilot' : ''}` : 'Kopieren hat nicht geklappt', 2600);
+  return ok;
 }
 /* Zeitraum in der Übersicht (Rückblick und „Nach Beitrag“): je Gerät gemerkt */
 const TD_RANGE_KEY = 'dasc.time.range', TD_TAB_KEY = 'dasc.time.tab';
@@ -4754,18 +4865,25 @@ function tdRngHtml() {
     + (lr ? `<button class="tdchip${on('since')}" data-tdrng="since" aria-pressed="${r.k === 'since'}" title="Ab dem Tag, an dem du zuletzt einen Rückblick kopiert oder gespeichert hast (einschließlich)">seit letztem Rückblick · ${lr === todayStr() ? 'heute' : dLab(lr)}</button>` : '')
     + `<span class="tdft${on('custom')}"><input type="date" data-tdft="from" value="${a}" aria-label="Von"><span>–</span><input type="date" data-tdft="to" value="${b}" aria-label="Bis"></span></div>`;
 }
+let tdDid = null, tdDidT = 0;   // eben ausgelöster Knopf (Kopieren, Speichern, Aktueller Stand): kurz grün mit Haken
+function tdDidSet(k) { tdDid = k; renderTimeDash(); clearTimeout(tdDidT); tdDidT = setTimeout(() => { tdDid = null; renderTimeDash(); }, 1800); }
+const tdDidLab = (k, icon, lab, done) => (tdDid === k ? `${I.check}${done}` : `${icon}${lab}`);
 function tdToolsHtml() {
   const tab = tdTab();
-  return `<div class="tdtabs"><span class="tdseg" role="tablist" aria-label="Ansicht"><button role="tab" data-tdtab="days" aria-selected="${tab === 'days'}">Tage</button><button role="tab" data-tdtab="ids" aria-selected="${tab === 'ids'}" title="Stunden je Thema und Beitrag – aus den IDs des Redaktionsplans in den Tätigkeiten (26-005-Blog, 26-013-LI-WYSA, NL-26-01 …)">Nach Beitrag</button></span>`
-    + `<span class="tdact"><button class="tlmore${tdRev ? ' on' : ''}" data-tdrev aria-expanded="${tdRev}" title="Rückblick für einen Zeitraum kopieren oder als Datei speichern – z. B. für Copilot">${I.copy}Rückblick …</button>`
-    + `<button class="tlmore" data-tdstatus title="Aktueller Stand kopieren: zuletzt gearbeitet (Zeiterfassung), kürzlich erledigt, als Nächstes, Warten auf und Backlog – z. B. für Copilot">${I.status}Aktueller Stand</button></span></div>`
-    + (tab === 'ids' || tdRev ? tdRngHtml() : '') + (tdRev ? tdRevHtml() : '');
+  // Abschnitt „Für Copilot“: Rückblick und aktueller Stand (kopieren oder speichern) – mit eigenem Zeitraum
+  const exp = `<div class="tdsec"><b>Für Copilot</b><span class="tdact"><button class="tlmore${tdRev ? ' on' : ''}" data-tdrev aria-expanded="${tdRev}" title="Rückblick für einen Zeitraum kopieren oder als Datei speichern – z. B. für Copilot">${I.copy}Rückblick …</button>`
+    + `<button class="tlmore${tdDid === 'status' ? ' did' : ''}" data-tdstatus title="Aktueller Stand kopieren: zuletzt gearbeitet (Zeiterfassung), Aufgaben in Arbeit, kürzlich erledigt, als Nächstes, Warten auf und Backlog – z. B. für Copilot">${tdDidLab('status', I.status, 'Aktueller Stand', 'Aktueller Stand kopiert')}</button></span></div>`
+    + (tdRev ? `<div class="tdrevbox">${tdRngHtml()}${tdRevHtml()}</div>` : '');
+  // Abschnitt „Erfasste Zeit“: Tage oder nach Beitrag
+  const view = `<div class="tdsec"><b>Erfasste Zeit</b><span class="tdseg" role="tablist" aria-label="Ansicht"><button role="tab" data-tdtab="days" aria-selected="${tab === 'days'}" title="Tage nach Monat und Kalenderwoche – Stunden, Plus/Minus, Quote und Konto">Tage</button><button role="tab" data-tdtab="ids" aria-selected="${tab === 'ids'}" title="Stunden je Thema und Beitrag – aus den IDs des Redaktionsplans in den Tätigkeiten (26-005-Blog, 26-013-LI-WYSA, NL-26-01 …)">Nach Beitrag</button></span></div>`
+    + (tab === 'ids' ? tdRngHtml() : '');
+  return exp + view;
 }
 function tdRevHtml() {
   const [a, b] = tdRangeOf(tdRngGet()), A = tdAgg(a, b), o = revOpts(), nLog = doneBetween(a, b).length;
   return `<div class="tdrev"><p class="tdrevsum"><b>${fullD(a)} – ${fullD(b)}</b> · ${nTage(A.dayMin.size)} · ${hm(Math.round(A.all))} h · ${A.topics.length} ${A.topics.length === 1 ? 'Thema' : 'Themen'} mit ID · ${nLog} erledigt</p>`
     + `<div class="tdrevrow"><label><input type="checkbox" data-revopt="log"${o.log ? ' checked' : ''}> Erledigte Aufgaben aus dem Logbuch</label><label><input type="checkbox" data-revopt="prompt"${o.prompt ? ' checked' : ''}> Prompt voranstellen</label></div>`
-    + `<div class="tdrevrow"><button class="btn small primary" data-revgo="copy">${I.copy} Kopieren</button><button class="btn small" data-revgo="file">${I.save} Als Datei speichern</button></div>`
+    + `<div class="tdrevrow"><button class="btn small primary${tdDid === 'copy' ? ' did' : ''}" data-revgo="copy">${tdDidLab('copy', I.copy, ' Kopieren', ' Kopiert')}</button><button class="btn small${tdDid === 'file' ? ' did' : ''}" data-revgo="file">${tdDidLab('file', I.save, ' Als Datei speichern', ' Gespeichert')}</button></div>`
     + `<p class="hint">IDs aus dem Redaktionsplan rechnet DASC selbst zu Stunden je Thema und Beitrag zusammen, die übrigen Tätigkeiten stehen je Tag darunter. Lange Zeiträume besser als Datei an Copilot anhängen. Den Prompt änderst du unter Einstellungen › Zeit &amp; Abwesenheit.</p></div>`;
 }
 function tdIdRows(A) {
@@ -4809,16 +4927,17 @@ app.addEventListener('click', async (e) => {
   let b;
   if ((b = q('[data-tdtab]'))) { try { localStorage.setItem(TD_TAB_KEY, b.dataset.tdtab); } catch (err) {} renderTimeDash(); return; }
   if (q('[data-tdrev]')) { tdRev = !tdRev; renderTimeDash(); return; }
-  if (q('[data-tdstatus]')) { copyStatus(); return; }
+  if (q('[data-tdstatus]')) { if (await copyStatus()) tdDidSet('status'); return; }
   if ((b = q('[data-tdrng]'))) { tdRngSet({ k: b.dataset.tdrng }); renderTimeDash(); return; }
   if ((b = q('[data-tdch]'))) { tdIdCh = b.dataset.tdch; renderTimeDash(); return; }
   if ((b = q('[data-tdidt]'))) { const k = b.dataset.tdidt; if (tdIdOpen.has(k)) tdIdOpen.delete(k); else tdIdOpen.add(k); renderTimeDash(); return; }
   if (q('[data-tdidcopy]')) { const t = tdIdTable(); flash((await copyText(t.txt)) ? `${t.n} ${t.n === 1 ? 'Beitrag' : 'Beiträge'} kopiert – Tabelle für Excel` : 'Kopieren hat nicht geklappt', 2400); return; }
   if ((b = q('[data-revgo]'))) {
-    const [a, z] = tdRangeOf(tdRngGet()), txt = withPrompt(reviewText(a, z), 'review');
+    const [a, z] = tdRangeOf(tdRngGet()), txt = withPrompt(reviewText(a, z), 'review', revVars(a, z));
+    let ok = true;
     if (b.dataset.revgo === 'file') { downloadText(txt, `${todayStr()}_DASC Rückblick ${a} bis ${z}.md`); flash('Rückblick als Datei gespeichert – in Copilot anhängen', 2600); }
-    else flash((await copyText(txt)) ? `Rückblick ${shortD(a)}–${shortD(z)} kopiert${revOpts().prompt ? ' – mit Prompt für Copilot' : ''}` : 'Kopieren hat nicht geklappt', 2600);
-    markReview(); renderTimeDash(); return;
+    else { ok = await copyText(txt); flash(ok ? `Rückblick ${shortD(a)}–${shortD(z)} kopiert${revOpts().prompt ? ' – mit Prompt für Copilot' : ''}` : 'Kopieren hat nicht geklappt', 2600); }
+    markReview(); if (ok) tdDidSet(b.dataset.revgo); else renderTimeDash(); return;
   }
   if (q('.tdkw') && !q('input')) { const inp = q('.tdkw').querySelector('input'); inp.focus(); inp.select(); }
 });
@@ -5108,6 +5227,13 @@ window.addEventListener('focus', () => {
 });
 
 /* ---------- Palette ---------- */
+const PALTAB_KEY = 'palette.tab';   // gewählter Reiter der Palette – je Gerät
+function palTab() { try { return localStorage.getItem(PALTAB_KEY) || 'color'; } catch (e) { return 'color'; } }
+function palTabSet(k, focus) {
+  try { localStorage.setItem(PALTAB_KEY, k); } catch (e) {}
+  renderPalette();
+  if (focus) document.querySelector(`.pal .ptab[data-ptab="${k}"]`)?.focus();
+}
 function renderPalette() {
   renderTimeLog();   // die Zeiterfassung wird überall dort mitgezeichnet, wo die Bereiche neu entstehen
   const pal = document.getElementById('pal'); if (!pal) return;
@@ -5137,7 +5263,14 @@ function renderPalette() {
   }).join('');
   const docs = data.docs.map((d, i) => !ok(d.name) ? '' :
     `<button class="chip multi fdoc" data-kind="doc" data-i="${i}" draggable="true" title="${esc(d.name)} · ${fmtSize(d.size)}\n${docIsText(d) ? 'Klick: Inhalt als Text kopieren' : docIsImg(d) ? 'Klick: als Bild kopieren' : 'Klick: Menü'} · Ziehen: als Datei nach Outlook, Teams oder in den Explorer · Rechtsklick: herunterladen" aria-label="Datei ${esc(d.name)}">${DOC_IC}<span>${esc(d.name)}</span></button>`).join('');
-  const rows = [colors, gfx, texts, docs].filter(Boolean).map((r) => `<div class="prow">${r}</div>`).join('');
+  const kinds = [['color', colors, 'Farben', I.pkColor, data.colors.length], ['gfx', gfx, 'Grafiken', I.pkGfx, data.graphics.length], ['text', texts, 'Texte', I.pkText, data.texts.length], ['doc', docs, 'Dateien', I.pkDoc, data.docs.length]].filter((k) => k[1]);
+  // Reiter nach Art: in der Seitenleiste und im Menü daneben immer nur eine Art; bei der Suche und im eigenen Fenster alles untereinander
+  if (kinds.length > 1 && !query && !isPalWin) {
+    const cur = kinds.find((k) => k[0] === palTab()) ? palTab() : kinds[0][0], act = kinds.find((k) => k[0] === cur);
+    pal.innerHTML = `<div class="ptabs" role="tablist" aria-label="Palette">${kinds.map((k) => `<button class="ptab${k[0] === cur ? ' on' : ''}" role="tab" aria-selected="${k[0] === cur}" data-ptab="${k[0]}" title="${k[2]} (${k[4]})" aria-label="${k[2]}">${k[3]}</button>`).join('')}</div><div class="prow" data-pkind="${cur}">${act[1]}</div>`;
+    return;
+  }
+  const rows = kinds.map((k) => `<div class="prow" data-pkind="${k[0]}">${k[1]}</div>`).join('');
   pal.innerHTML = rows || '<span class="empty">Noch leer. Über das Zahnrad Farben, Grafiken, Texte und Dateien hinzufügen.</span>';
 }
 
@@ -5147,8 +5280,9 @@ function renderPalette() {
 const LINK_URL_RE = /^(?:https?:\/\/|mailto:)\S+$/i;
 function pastedLink(dt) {
   const plain = (dt.getData('text/plain') || '').trim(), html = dt.getData('text/html') || '';
-  let m = plain.match(/^\[([^\]]*)\]\(((?:https?:\/\/|mailto:)(?:[^\s()]|\([^\s()]*\))+)\)$/i);
-  if (m) return { url: m[2], label: m[1].trim() };
+  const www = (u) => (/^www\./i.test(u) ? 'https://' + u : u);   // www.… ohne Protokoll: https://
+  let m = plain.match(/^\[([^\]]*)\]\(((?:https?:\/\/|mailto:|www\.)(?:[^\s()]|\([^\s()]*\))+)\)$/i);
+  if (m) return { url: www(m[2]), label: m[1].trim() };
   if (html) {
     try {
       const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -5161,6 +5295,7 @@ function pastedLink(dt) {
     } catch (err) {}
   }
   if (LINK_URL_RE.test(plain)) return { url: plain, label: '' };
+  if (/^www\.[^\s.]+\.\S+$/i.test(plain)) return { url: 'https://' + plain, label: '' };
   return null;
 }
 function extChip(c) {
@@ -5845,6 +5980,11 @@ function richSelMd(ed) {
   const r = sel.getRangeAt(0); if (!ed.contains(r.commonAncestorContainer)) return null;
   const box = document.createElement('div'); box.appendChild(r.cloneContents());
   const ca = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement;
+  // Markierung ganz innerhalb eines Links oder einer Formatierung (z. B. nur der Linktext): Link bzw. Format drumherum mitnehmen
+  for (let el = ca; el && el !== ed && !el.matches('p, div, li, h1, h2, h3, h4, h5, h6, td, th, blockquote, pre, summary, details, ul, ol, table'); el = el.parentElement) {
+    if (!/^(A|B|STRONG|I|EM|U|S|DEL|STRIKE|CODE)$/.test(el.tagName) || el.dataset.task !== undefined) continue;
+    const w = el.cloneNode(false); [...box.childNodes].forEach((c) => w.appendChild(c)); box.appendChild(w);
+  }
   const lst = ca && ca !== ed && ca.closest('ul, ol');   // mehrere Punkte einer Liste: die Liste drumherum ergänzen
   if (lst && ed.contains(lst) && [...box.children].some((c) => c.tagName === 'LI')) { const w = document.createElement(lst.tagName); [...box.childNodes].forEach((c) => w.appendChild(c)); box.appendChild(w); }
   const m = toMd(box).replace(/^\n+|\n+$/g, '');
@@ -6371,10 +6511,10 @@ function qEff() {
   const list = qProps.list && GR().includes(qProps.list) ? qProps.list : GR().includes(v) && v !== 'inbox' ? v : 'inbox';
   let when = { k: 'none' };
   if (qProps.rep) when = { k: 'rep', d: qProps.rep.start, r: repBuild(qProps.rep.r, parseD(qProps.rep.start)) };
+  else if ('wait' in qProps) when = { k: 'wait', who: qProps.wait, d: qProps.when || null };
   else if (qProps.when) when = { k: 'date', d: qProps.when };
   else if (qToday) when = { k: 'today' };
   else if (qProps.bl) when = { k: 'bl' };
-  else if ('wait' in qProps) when = { k: 'wait', who: qProps.wait };
   else if (!qProps.none && v === 'today') when = { k: 'today', def: true };
   else if (!qProps.none && v === 'backlog') when = { k: 'bl', def: true };
   else if (!qProps.none && v === 'wait') when = { k: 'wait', who: '', def: true };
@@ -6383,7 +6523,7 @@ function qEff() {
 function qSegHtml() {
   const e = qEff(), w = e.when;
   const wIcon = w.k === 'rep' ? I.repeat : w.k === 'today' ? I.today : w.k === 'bl' ? I.backlog : w.k === 'wait' ? I.wait : I.planned;
-  const wTip = w.k === 'rep' ? `Wiederholt ${repLabel(w.r)} · Start ${w.d <= todayStr() ? 'heute' : fmtWhen(w.d)}` : w.k === 'today' ? 'Heute' : w.k === 'date' ? fmtWhen(w.d) : w.k === 'bl' ? 'Backlog' : w.k === 'wait' ? (w.who ? 'Warten auf ' + w.who : 'Warten auf') : 'Kein Datum';
+  const wTip = w.k === 'rep' ? `Wiederholt ${repLabel(w.r)} · Start ${w.d <= todayStr() ? 'heute' : fmtWhen(w.d)}` : w.k === 'today' ? 'Heute' : w.k === 'date' ? fmtWhen(w.d) : w.k === 'bl' ? 'Backlog' : w.k === 'wait' ? (w.who ? 'Warten auf ' + w.who : 'Warten auf') + (w.d ? ' · nachhaken ' + fmtWhen(w.d) : '') : 'Kein Datum';
   const on = (k) => (qseg && qseg.seg === k ? ' open' : '');
   return `<button type="button" class="qsg qsg-list${on(0)}${e.list !== 'inbox' ? ' set' : ''} ${e.list === 'inbox' ? 'g-inbox' : 'g-custom'}" data-qsg="0" tabindex="-1" title="Liste: ${esc(listName(e.list))} (Tab)" aria-label="Liste: ${esc(listName(e.list))}">${listIcon(e.list)}</button>`
     + `<span class="qsgsep">›</span><button type="button" class="qsg qsg-prio${on(1)}${e.prio ? ' set' : ''}" data-qsg="1" tabindex="-1" title="${e.prio ? 'Priorität ' + e.prio : 'Keine Priorität'}" aria-label="${e.prio ? 'Priorität ' + e.prio : 'Keine Priorität'}"><span class="pdig${e.prio ? '' : ' none'}">${e.prio || ''}</span></button>`
@@ -6399,18 +6539,20 @@ function qsegItems() {
   const inp = qsegEl.querySelector('.qsin'), text = inp ? inp.value : '', n = sNorm(text), e = qEff(), kb = (k) => `<kbd>${k}</kbd>`;
   if (qseg.seg === 0) {
     const counts = {}; visibleOpen().forEach((x) => { if (!x.head) { const g = groupOf(x); counts[g] = (counts[g] || 0) + 1; } });
-    const order = GR(), score = (g) => (g === e.list ? 1e6 : g === 'inbox' ? -1 : listScore(g, counts));
+    const qt = document.getElementById('qadd')?.value || '', hint = !qProps.list ? listHint(qt) : null, hintOn = hint && hint !== e.list;
+    const order = GR(), score = (g) => (hintOn && g === hint ? 2e6 : g === e.list ? 1e6 : g === 'inbox' ? -1 : listScore(g, counts));
     const match = (g) => { if (!n) return 5; const k = sNorm(listName(g)), words = k.split(/[\s&\-–\/]+/);
       if (k === n) return 0; if (k.startsWith(n)) return 1; if (words.some((w) => w.startsWith(n))) return 2; if (k.includes(n)) return 3;
       if (n.length >= 2) { let j = 0; for (const ch of k) if (ch === n[j]) j++; if (j === n.length) return 4; } return 99; };
     return order.map((g) => ({ g, m: match(g), s: score(g), o: order.indexOf(g) })).filter((x) => x.m < 99).sort((a, b) => a.m - b.m || b.s - a.s || a.o - b.o)
-      .map(({ g }) => ({ icon: listIcon(g), cls: g === 'inbox' ? 'g-inbox' : 'g-custom', label: esc(listName(g)), hint: g === e.list ? '✓' : '', set: { list: g } }))
+      .map(({ g }) => ({ icon: listIcon(g), cls: g === 'inbox' ? 'g-inbox' : 'g-custom', label: esc(listName(g)) + (hintOn && g === hint ? hintTag(qt) : ''), hint: g === e.list ? '✓' : '', hint0: hintOn && g === hint, set: { list: g } }))
       .concat(n && !listExact(n) ? [newListItem(text)] : []);   // getippter Name ohne Liste: gleich anlegen
   }
   if (qseg.seg === 1) {
     const dig = (p) => `<span class="pdig${p ? '' : ' none'}">${p || ''}</span>`;
     return [1, 2, 3, 0].map((p) => ({ icon: dig(p), label: p ? 'Priorität ' + p : 'Keine Priorität', hint: kb(p), set: { prio: p } }));
   }
+  if (qseg.nudgeMode) return nudgeRows(text, (d) => ({ k: 'waitNudge', who: qseg.pendWho, d }));
   if (qseg.waitMode) {
     const names = waitNames(), out = [];
     if (!n) { out.push({ icon: I.wait, label: 'Ohne Namen', hint: '', set: { k: 'wait', who: '' } }); names.slice(0, 8).forEach((x) => out.push({ icon: I.wait, label: `Warten auf <b>${esc(x)}</b>`, hint: '', set: { k: 'wait', who: x } })); return out; }
@@ -6451,7 +6593,7 @@ function qsegOpen(seg, fresh = true) {
 function qsegRows(fresh) {
   if (!qseg) return;
   qseg.items = qsegItems();
-  if (fresh) { const e = qEff(); qseg.i = qseg.seg === 1 ? [1, 2, 3, 0].indexOf(e.prio) : qseg.seg === 0 ? Math.max(0, qseg.items.findIndex((o) => o.set.list === e.list)) : Math.max(0, qseg.items.findIndex((o) => o.set.k === (e.when.k === 'rep' ? 'repAsk' : e.when.k) && (e.when.k !== 'date' || o.set.d === e.when.d))); }
+  if (fresh) { const e = qEff(); qseg.i = qseg.seg === 1 ? [1, 2, 3, 0].indexOf(e.prio) : qseg.seg === 0 ? (qseg.items.some((o) => o.hint0) ? qseg.items.findIndex((o) => o.hint0) : Math.max(0, qseg.items.findIndex((o) => o.set.list === e.list))) : Math.max(0, qseg.items.findIndex((o) => o.set.k === (e.when.k === 'rep' ? 'repAsk' : e.when.k) && (e.when.k !== 'date' || o.set.d === e.when.d))); }
   qseg.i = Math.max(0, Math.min(qseg.i, qseg.items.length - 1));
   const box = qsegEl.querySelector('.qprows');
   box.innerHTML = qseg.items.length ? qseg.items.map((o, i) => `<button type="button" tabindex="-1" class="sopt${i === qseg.i ? ' on' : ''}" role="option" aria-selected="${i === qseg.i}" data-qsi="${i}"><span class="micon ${o.cls || ''}">${o.icon}</span><span class="slab">${o.label}</span><span class="shint">${o.hint || ''}</span></button>`).join('')
@@ -6478,6 +6620,7 @@ function qsegSet(o) {   // Auswahl übernehmen – gilt für die nächste neue A
     delete qProps.when; delete qProps.bl; delete qProps.wait; delete qProps.none; delete qProps.rep; qToday = false;
     if (s.k === 'today') qToday = true; else if (s.k === 'date') qProps.when = s.d; else if (s.k === 'bl') qProps.bl = true;
     else if (s.k === 'wait') qProps.wait = s.who; else if (s.k === 'none') qProps.none = true;
+    else if (s.k === 'waitNudge') { qProps.wait = s.who; if (s.d) qProps.when = s.d; }
   }
   return true;
 }
@@ -6499,6 +6642,7 @@ function qsegChoose(i, how) {   // how: 'next' (Enter/Tab), 'stay' (Umschalt+Ent
     });
     return;
   }
+  if (qseg.waitMode && !qseg.nudgeMode && o.set.k === 'wait' && how !== 'stay') { qseg.pendWho = o.set.who; qseg.nudgeMode = true; const inp = qsegEl.querySelector('.qsin'); inp.value = ''; inp.placeholder = 'Nachhaken am: fr, 12.12. … (Enter: kein)'; qsegRows(true); return; }
   if (o.set.k === 'waitAsk') { qseg.waitMode = true; const inp = qsegEl.querySelector('.qsin'); inp.value = ''; inp.placeholder = 'Name … (Enter: ohne Namen)'; qsegRows(true); return; }
   if (!qsegSet(o)) { qsegEl.querySelector('.qsin')?.focus(); return; }
   if (how === 'stay') return qsegCreate(false);
@@ -6510,12 +6654,12 @@ qsegEl.addEventListener('keydown', (e) => {
   if (!qseg) return;
   const inp = qsegEl.querySelector('.qsin'), empty = !inp.value;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = qseg.items.length; if (n) { qseg.i = (qseg.i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; qsegRows(false); } return; }
-  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (qseg.waitMode) { qseg.waitMode = false; inp.value = ''; qsegRows(true); return; } qsegClose(); return; }
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (qseg.nudgeMode) { qseg.nudgeMode = false; inp.value = ''; inp.placeholder = 'Name … (Enter: ohne Namen)'; qsegRows(true); return; } if (qseg.waitMode) { qseg.waitMode = false; inp.value = ''; qsegRows(true); return; } qsegClose(); return; }
   if (e.key === 'Tab' && e.shiftKey) { e.preventDefault(); if (qseg.seg > 0) qsegOpen(qseg.seg - 1); else qsegClose(); return; }
   if (e.key === 'Tab') { e.preventDefault(); qsegChoose(qseg.i, 'next'); return; }
   if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); qsegChoose(qseg.i, e.shiftKey ? 'stay' : qseg.seg === 2 ? 'open' : 'next'); return; }
   if (qseg.seg === 1 && /^[0-3]$/.test(e.key)) { e.preventDefault(); qsegChoose([1, 2, 3, 0].indexOf(+e.key), 'next'); return; }
-  if (qseg.seg === 2 && empty && !qseg.waitMode && !e.ctrlKey && !e.altKey && !e.metaKey) {
+  if (qseg.seg === 2 && empty && !qseg.waitMode && !qseg.nudgeMode && !e.ctrlKey && !e.altKey && !e.metaKey) {
     const k = e.key.toLowerCase(), m = { t: 'today', b: 'bl', w: 'waitAsk', r: 'repAsk' }[k];
     if (m) { e.preventDefault(); const i = qseg.items.findIndex((o) => o.set.k === m); if (i >= 0) qsegChoose(i, e.shiftKey ? 'stay' : 'open'); return; }   // T, B wie Enter: anlegen und öffnen (mit Umschalt: in der Zeile bleiben)
   }
@@ -6611,6 +6755,7 @@ function quickAdd(lines, openIt) {
   const created = titles.map((title, i) => ({ id: uid(), title, notes: '', checklist: [], done: false, open: false, mode, created: now - i, updated: now,
     list: props.list && GR().includes(props.list) ? props.list : today ? 'today' : 'inbox', ...(props.prio ? { prio: props.prio } : {}) }));
   const inList = created[0].list !== 'today' && created[0].list !== 'inbox' ? created[0].list : null;
+  if (inList && props.list) created.forEach((t) => notePrefixList(t.title, inList));
   qProps = {};
   if (today) { qToday = false; if (data.collapsed.g_today) { data.collapsed.g_today = false; save(); } }
   else if (data.collapsed.g_inbox) { data.collapsed.g_inbox = false; save(); }
@@ -6984,6 +7129,37 @@ function listScore(g, counts) {
   const use = o ? (+o.n || 0) * Math.pow(0.5, Math.max(0, now - (+o.t || now)) / 864e5 / 30) : 0;
   return use * 3 + Math.min(counts[g] || 0, 30) * 0.1;
 }
+/* Kürzel vorn im Titel („MSFT/ …“, „LI/ …“): die passende Liste wird beim Einordnen oben vorgeschlagen (nicht gesetzt).
+   Woher: 1. zuletzt für dieses Kürzel vergebene Liste (data.prefixList), 2. Liste der meisten offenen Aufgaben mit diesem Kürzel,
+   3. Listenname (MSFT › „MSFT Marketplace“, LI › „LinkedIn“, YT › „YouTube“, NL › „Newsletter“, Website › „Website / Blog / …“) */
+function titlePrefix(title) {
+  const m = /^\s*([A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9.&+_-]{0,15})\s*\/(?!\/)/.exec(String(title || ''));
+  return m ? sNorm(m[1]) : '';
+}
+const prefixOk = (g) => !!g && g !== 'inbox' && g !== 'backlog' && GR().includes(g);
+function prefixNameMatch(p, g) {   // 0 gleich · 1 beginnt so · 2 ein Wort beginnt so · 3 Abkürzung (Buchstaben der Reihe nach, erster passt) · 99 nein
+  const k = sNorm(listName(g)), words = k.split(/[\s&\-–\/()]+/).filter(Boolean);
+  if (k === p || words.includes(p)) return 0; if (k.startsWith(p)) return 1; if (words.some((w) => w.startsWith(p))) return 2;
+  if (p.length >= 2 && k[0] === p[0]) { let j = 0; for (const ch of k) if (ch === p[j]) j++; if (j === p.length) return 3; }
+  return 99;
+}
+function listHint(title) {
+  const p = titlePrefix(title); if (!p) return null;
+  const known = data.prefixList && data.prefixList[p];
+  if (prefixOk(known)) return known;
+  const cnt = {}; visibleOpen().forEach((x) => { if (x.head) return; const g = groupOf(x); if (prefixOk(g) && titlePrefix(x.title) === p) cnt[g] = (cnt[g] || 0) + 1; });
+  const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; if (best) return best;
+  const order = GR().filter(prefixOk), hit = order.map((g) => ({ g, m: prefixNameMatch(p, g) })).filter((x) => x.m < 99).sort((a, b) => a.m - b.m || order.indexOf(a.g) - order.indexOf(b.g))[0];
+  return hit ? hit.g : null;
+}
+function notePrefixList(title, g) {   // Liste für ein Kürzel merken – beim Verschieben, im Schnellplaner und beim Anlegen
+  const p = titlePrefix(title); if (!p || !prefixOk(g)) return;
+  if (!data.prefixList || typeof data.prefixList !== 'object' || Array.isArray(data.prefixList)) data.prefixList = {};
+  if (data.prefixList[p] === g) return;
+  data.prefixList[p] = g; Object.keys(data.prefixList).forEach((k) => { if (!GR().includes(data.prefixList[k])) delete data.prefixList[k]; });
+  save();
+}
+const hintTag = (title) => `<span class="lhint">passt zu ${esc((/^\s*([^\/]+?)\s*\//.exec(title || '') || [, ''])[1])}/</span>`;
 const qpTask = () => (qp ? getTask(qp.queue[qp.pos]) : null);
 function qpStart(ids, opts = {}) {
   let list = ids.map(getTask).filter((t) => t && !t.done && !t.head && !inArchive(t.id));
@@ -7009,7 +7185,7 @@ function qpBegin() {
   while (qp.pos < qp.queue.length) { const t = qpTask(); if (t && !t.done && !t.head) break; qp.pos++; }
   if (qp.pos >= qp.queue.length) return qpEnd(true);
   const t = qpTask();
-  qp.step = 0; qp.sel = {}; qp.waitMode = false; qp.i = 0;
+  qp.step = 0; qp.sel = {}; qp.waitMode = false; qp.nudgeMode = false; qp.i = 0;
   if (!taskWinId && !t.open) { clearTaskSel(); selectedTasks.add(t.id); lastSel = t.id; paintSel(); }
   qpEl.hidden = false; qpPaint(true);
 }
@@ -7026,6 +7202,22 @@ function qpEnd(finished) {
   if (t && t.open && el) { const ti = el.querySelector('.tasktitle'); if (ti) { ti.focus(); try { ti.setSelectionRange(ti.value.length, ti.value.length); } catch (e) {} } return; }
   if (el && !t.done) { clearTaskSel(); selectedTasks.add(id); lastSel = id; paintSel(); el.querySelector('.tlabel')?.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); }
 }
+/* Nach der Person: nachhaken am … (Enter: kein Nachhaken) – Zeilen für Schnellplaner und Pille der Schnelleingabe */
+function nudgeRows(text, mk) {
+  const n = sNorm(text), t0 = new Date(), tm = addDays(t0, 1), t2 = addDays(t0, 2), nm = nextMonday(), d2 = addDays(nm, 7);
+  const dh = (d) => `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear() !== t0.getFullYear() ? d.getFullYear() : ''}`;
+  const fixed = [{ icon: I.close, label: 'Kein Nachhaken', hint: '<kbd>Enter</kbd>', set: mk(null), keys: ['kein', 'ohne', 'nicht'] },
+    { icon: I.planned, label: 'Morgen', hint: dh(tm), set: mk(dstr(tm)), keys: ['morgen'] },
+    { icon: I.planned, label: 'Nächste Woche', hint: dh(nm), set: mk(dstr(nm)), keys: ['nachste woche', 'woche', 'nw'] },
+    { icon: I.planned, label: 'In zwei Wochen', hint: dh(d2), set: mk(dstr(d2)), keys: ['in zwei wochen', 'zwei wochen', '2 wochen'] }];
+  if (!n) return fixed;
+  const out = [], seen = new Set();
+  fixed.forEach((o) => { if (o.keys.some((k) => k.startsWith(n) || (n.length >= 2 && k.split(' ').some((w) => w.startsWith(n))))) { out.push(o); seen.add(o.hint); } });
+  dateSuggest(text).forEach((o) => { if (o.when <= todayStr()) return; const d = parseD(o.when); if (seen.has(dh(d))) return; seen.add(dh(d));
+    out.push({ icon: I.planned, label: 'Nachhaken ' + esc(o.label || d.toLocaleDateString('de-DE', { weekday: 'long' })), hint: dh(d), set: mk(o.when) }); });
+  if (/^[+\d]/.test(n)) out.sort((a, b) => ('keys' in a) - ('keys' in b));
+  return out;
+}
 // Zeilen des aktuellen Schritts
 function qpItems() {
   const t = qpTask(), inp = qpEl.querySelector('.qpin'), text = inp ? inp.value : '', n = sNorm(text);
@@ -7033,7 +7225,8 @@ function qpItems() {
   if (qp.step === 0) {
     const cur = groupOf(t), counts = {};
     visibleOpen().forEach((x) => { if (!x.head) { const g = groupOf(x); counts[g] = (counts[g] || 0) + 1; } });
-    const order = GR(), score = (g) => (g === cur ? 1e6 : g === 'inbox' ? -1 : listScore(g, counts));
+    const hint = listHint(t.title), hintOn = hint && hint !== cur;
+    const order = GR(), score = (g) => (hintOn && g === hint ? (cur === 'inbox' ? 2e6 : 5e5) : g === cur ? 1e6 : g === 'inbox' ? -1 : listScore(g, counts));
     const match = (g) => {
       if (!n) return 5;
       const k = sNorm(listName(g)), words = k.split(/[\s&\-–\/]+/);
@@ -7043,13 +7236,14 @@ function qpItems() {
     };
     return order.map((g) => ({ g, m: match(g), s: score(g), o: order.indexOf(g) })).filter((x) => x.m < 99)
       .sort((a, b) => a.m - b.m || b.s - a.s || a.o - b.o)
-      .map(({ g }) => ({ icon: listIcon(g), cls: g === 'inbox' ? 'g-inbox' : 'g-custom', label: esc(listName(g)), hint: g === cur ? (g === 'inbox' ? 'bleibt' : 'bleibt hier') : '', set: { list: g } }))
+      .map(({ g }) => ({ icon: listIcon(g), cls: g === 'inbox' ? 'g-inbox' : 'g-custom', label: esc(listName(g)) + (hintOn && g === hint ? hintTag(t.title) : ''), hint: g === cur ? (g === 'inbox' ? 'bleibt' : 'bleibt hier') : '', set: { list: g } }))
       .concat(n && !listExact(n) ? [newListItem(text)] : []);   // getippter Name ohne Liste: gleich anlegen
   }
   if (qp.step === 1) {
     const dig = (p) => `<span class="pdig${p ? '' : ' none'}">${p || ''}</span>`;
     return [1, 2, 3, 0].map((p) => ({ icon: dig(p), label: p ? 'Priorität ' + p : 'Keine Priorität', hint: kb(p), set: { prio: p } }));
   }
+  if (qp.nudgeMode) return nudgeRows(text, (d) => ({ wait: qp.pendWait, nudge: d }));
   if (qp.waitMode) {
     const names = waitNames(), out = [];
     if (!n) { out.push({ icon: I.wait, label: 'Ohne Namen', hint: '', set: { wait: '' } }); names.slice(0, 8).forEach((x) => out.push({ icon: I.wait, label: `Warten auf <b>${esc(x)}</b>`, hint: '', set: { wait: x } })); return out; }
@@ -7089,7 +7283,7 @@ function qpSummary(i) {
 function qpPaint(fresh) {
   const t = qpTask(); if (!t) return qpEnd(false);
   const old = qpEl.querySelector('.qpin'), text = fresh ? '' : old ? old.value : '';
-  const ph = qp.step === 0 ? 'Liste tippen …' : qp.step === 1 ? 'Taste 1, 2, 3 – 0 für keine' : qp.waitMode ? 'Name … (Enter: ohne Namen)' : 'Datum tippen: fr, 12.12., +2w …';
+  const ph = qp.step === 0 ? 'Liste tippen …' : qp.step === 1 ? 'Taste 1, 2, 3 – 0 für keine' : qp.nudgeMode ? 'Nachhaken am: fr, 12.12. … (Enter: kein)' : qp.waitMode ? 'Name … (Enter: ohne Namen)' : 'Datum tippen: fr, 12.12., +2w …';
   const n = qp.queue.length;
   qpEl.innerHTML = `<div class="qph"><span class="qpt" title="${esc(labelOf(t) || 'Ohne Titel')}">${esc(labelOf(t) || 'Ohne Titel')}</span>${n > 1 ? `<span class="qpn">${qp.pos + 1}/${n}</span>` : ''}</div>`
     + `<div class="qpsteps">${QP_STEPS.map((s, i) => `<button type="button" tabindex="-1" data-qs="${i}" class="${i === qp.step ? 'on' : i < qp.step ? 'did' : ''}"${i < qp.step ? ' title="Zurück zu diesem Schritt"' : ''}>${i < qp.step ? qpSummary(i) : (i === 2 && qp.waitMode ? 'Warten auf' : s)}</button>`).join('<span class="qpsep">›</span>')}</div>`
@@ -7128,6 +7322,7 @@ function qpPlace() {
 }
 function qpBack() {
   if (!qp) return;
+  if (qp.nudgeMode) { qp.nudgeMode = false; qpPaint(true); return; }
   if (qp.waitMode) { qp.waitMode = false; qpPaint(true); return; }
   if (qp.step === 0) return;
   qp.step--; if (qp.step === 2) qp.waitMode = false;
@@ -7140,6 +7335,7 @@ function qpChoose(i) {
   if (qp.step === 0) { const id = s.newList ? quickNewList(s.newList) : s.list; if (!id) return; qp.sel.list = id; qp.step = 1; qpPaint(true); return; }
   if (qp.step === 1) { qp.sel.prio = s.prio; qp.step = 2; qpPaint(true); return; }
   if (s.waitAsk) { qp.waitMode = true; qpPaint(true); return; }
+  if (qp.waitMode && !qp.nudgeMode && 'wait' in s && !('nudge' in s)) { qp.pendWait = s.wait; qp.nudgeMode = true; qpPaint(true); return; }   // nach der Person: nachhaken?
   if (s.repAsk) {
     const t = qpTask();
     if (isLocked(t)) { alert(`„${labelOf(t) || 'Ohne Titel'}“ ist geschützt und kann deshalb nicht wiederholt werden.\n\nWiederkehrende Aufgaben leben vom Abhaken, geschützte lassen sich nicht abhaken. Wer sie wiederholen will, hebt zuerst den Schutz auf (Rechtsklick › Schutz aufheben).`); qpEl.querySelector('.qpin')?.focus(); return; }
@@ -7167,7 +7363,7 @@ function qpApply() {
   const t = qpTask(); if (!t || t.done) { qp.pos++; return qpBegin(); }
   const s = qp.sel, parts = [];
   recordUndo('op');
-  if (s.list && s.list !== groupOf(t)) { qpMove(t, s.list); noteListUse(s.list); parts.push('→ ' + listName(s.list)); }
+  if (s.list && s.list !== groupOf(t)) { qpMove(t, s.list); noteListUse(s.list); notePrefixList(t.title, s.list); parts.push('→ ' + listName(s.list)); }
   if ('prio' in s && s.prio !== prioOf(t)) { if (s.prio) t.prio = s.prio; else delete t.prio; parts.push(s.prio ? 'Priorität ' + s.prio : 'ohne Priorität'); }
   if (s.rep) {   // „Wiederholen …“: Regel und Start (wird das Datum)
     t.repeat = repBuild(s.rep.r, parseD(s.rep.start));
@@ -7178,7 +7374,11 @@ function qpApply() {
     setWhen(t, s.when);
     parts.push(!s.when ? 'Datum entfernt' : s.when <= todayStr() ? 'Heute' : fmtWhen(s.when));
   } else if (s.bl) { if (isWaiting(t)) { waitFlag(t, false); delete t.when; parts.push('Warten beendet'); } backlogFlag(t, true); parts.push(`Backlog, Platz ${blPos(t)}`); }
-  else if ('wait' in s) { waitFlag(t, s.wait); if (s.wait) rememberWaitName(s.wait); parts.push(s.wait ? 'wartet auf ' + s.wait : 'wartet'); }
+  else if ('wait' in s) {
+    waitFlag(t, s.wait); if (s.wait) rememberWaitName(s.wait); parts.push(s.wait ? 'wartet auf ' + s.wait : 'wartet');
+    if (s.nudge) { t.when = s.nudge; delete t.today; delete t.todayRank; parts.push('nachhaken ' + fmtWhen(s.nudge)); }
+    else if ('nudge' in s && t.when) delete t.when;
+  }
   touch(t); dirtyTasks.add(t.id); tasksRestructured();
   taskWinId ? renderTaskWindow() : renderTasks();
   qp.done++;
@@ -7191,7 +7391,7 @@ qpEl.addEventListener('mousedown', (e) => {
   if (e.target.classList.contains('qpin')) return;
   e.preventDefault();
   const b = e.target.closest('[data-qi]'); if (b) { qpChoose(+b.dataset.qi); return; }
-  const st = e.target.closest('[data-qs]'); if (st && +st.dataset.qs < qp.step) { qp.step = +st.dataset.qs; qp.waitMode = false; qpPaint(true); }
+  const st = e.target.closest('[data-qs]'); if (st && +st.dataset.qs < qp.step) { qp.step = +st.dataset.qs; qp.waitMode = false; qp.nudgeMode = false; qpPaint(true); }
 });
 qpEl.addEventListener('mousemove', (e) => { const b = e.target.closest('[data-qi]'); if (b && qp && +b.dataset.qi !== qp.i) { qp.i = +b.dataset.qi; qpEl.querySelectorAll('.qprows .sopt').forEach((x, j) => x.classList.toggle('on', j === qp.i)); } });
 qpEl.addEventListener('input', (e) => { if (qp && e.target.classList.contains('qpin')) { qp.i = 0; qpRows(false); qpPlace(); } });
@@ -7201,7 +7401,7 @@ document.addEventListener('keydown', (e) => {
   e.stopImmediatePropagation();
   const inp = e.target, k = e.key, mod = e.ctrlKey || e.metaKey || e.altKey;
   const empty = !inp.value, atEnd = inp.selectionStart === inp.value.length && inp.selectionEnd === inp.value.length;
-  if (k === 'Escape') { e.preventDefault(); if (qp.waitMode) qpBack(); else qpEnd(false); return; }
+  if (k === 'Escape') { e.preventDefault(); if (qp.waitMode || qp.nudgeMode) qpBack(); else qpEnd(false); return; }
   if (k === 'ArrowDown' || k === 'ArrowUp') {
     e.preventDefault(); const n = qp.items.length; if (!n) return;
     qp.i = (qp.i + (k === 'ArrowDown' ? 1 : n - 1)) % n; qpRows(false); return;
@@ -7210,7 +7410,7 @@ document.addEventListener('keydown', (e) => {
   if ((k === 'ArrowLeft' && !mod && (qp.step === 1 || empty)) || (k === 'Backspace' && !mod && empty) || (k === 'Tab' && e.shiftKey)) { e.preventDefault(); qpBack(); return; }
   if (mod) { if (!((e.ctrlKey || e.metaKey) && ['a', 'c', 'v', 'x', 'z', 'y'].includes(k.toLowerCase()))) e.preventDefault(); return; }
   if (qp.step === 1) { e.preventDefault(); const p = ['1', '2', '3', '0'].indexOf(k); if (p >= 0) qpChoose(p); return; }
-  if (qp.step === 2 && !qp.waitMode && empty && k.length === 1) {   // T, B, W sofort – andere Buchstaben filtern bzw. sind ein Datum
+  if (qp.step === 2 && !qp.waitMode && !qp.nudgeMode && empty && k.length === 1) {   // T, B, W sofort – andere Buchstaben filtern bzw. sind ein Datum
     const idx = { t: 'when', b: 'bl', w: 'waitAsk', r: 'repAsk' }[k.toLowerCase()];
     if (idx) { e.preventDefault(); const j = qp.items.findIndex((o) => idx === 'when' ? o.set.when === todayStr() : o.set[idx]); if (j >= 0) qpChoose(j); }
   }
@@ -7802,7 +8002,8 @@ function planTasks(list, when) {
   list = list.filter((t) => t && !t.done); if (!list.length) return;
   if (when && !list.every((t) => t.when === when) && !offOk(when, list.length)) return;   // freier Tag: erst nachfragen
   recordUndo('op'); list.forEach((t) => setWhen(t, when)); tasksRestructured(); renderTasks();
-  flash(!when ? 'Datum entfernt' : when <= todayStr() ? 'Für heute vorgemerkt' : `Geplant für ${fmtWhen(when)}`);
+  const w = list.every(isWaiting);
+  flash(w ? (!when ? 'Kein Nachhaken' : when <= todayStr() ? 'Heute nachhaken' : `Nachhaken ${fmtWhen(when)}`) : !when ? 'Datum entfernt' : when <= todayStr() ? 'Für heute vorgemerkt' : `Geplant für ${fmtWhen(when)}`);
 }
 const GR = () => G().filter((g) => !isSmart(g) && !isView(g) && g !== 'planned');   // Ablage-Listen (Inbox und eigene)
 const GD = () => G().filter((g) => !isSmart(g) && g !== 'planned');                 // alles, wohin man ziehen kann
@@ -8032,7 +8233,30 @@ function waitTitle(list) {
   const t = list[0];
   return isWaiting(t) ? `Wartet${t.waitFor ? ' auf ' + t.waitFor : ''} · ${waitAge(t)}` : 'Warten auf';
 }
-function waitItems(list, x, y) {
+/* Nach der Person gleich nachhaken planen (oder nicht) – aus Menüs als kleines Menü, aus dem Kalender wieder als Kalender */
+function nudgeItems(list) {
+  const ic = (svg, text, key) => `<span class="micon">${svg}</span>${text}${key ? `<span class="mkey">${key.split('+').map((k) => `<kbd>${k}</kbd>`).join('+')}</span>` : ''}`;
+  const tm = addDays(new Date(), 1), t2 = addDays(new Date(), 2), nm = nextMonday(), d2 = addDays(nm, 7), dh = (d) => `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
+  const cur = list.length === 1 ? list[0].when || null : null, ck = (d) => (cur === d ? '<span class="mcheck">✓</span>' : '');
+  const go = (d) => () => planTasks(list, d);
+  return [
+    { label: ic(I.close, 'Kein Nachhaken' + (!cur && list.every((t) => !t.when) ? '<span class="mcheck">✓</span>' : '')), run: () => { if (list.some((t) => t.when)) planTasks(list, null); } },
+    { sep: true },
+    { label: ic(I.planned, `Morgen<span class="mhint">${dh(tm)}</span>${ck(dstr(tm))}`), run: go(dstr(tm)) },
+    { label: ic(I.planned, `Nächste Woche<span class="mhint">Mo ${nm.getDate()}.${nm.getMonth() + 1}. · KW ${isoWeek(nm)}</span>${ck(dstr(nm))}`), run: go(dstr(nm)) },
+    { label: ic(I.planned, `In zwei Wochen<span class="mhint">Mo ${d2.getDate()}.${d2.getMonth() + 1}. · KW ${isoWeek(d2)}</span>${ck(dstr(d2))}`), run: go(dstr(d2)) },
+    { label: ic(I.calendar, 'Datum wählen …', 'Strg+D'), run: () => openCalendar(list, nudgeXY.x, nudgeXY.y, { nudge: true }) }
+  ];
+}
+let nudgeXY = { x: 40, y: 120 };
+function waitNudge(list, x, y, via) {
+  list = list.filter((t) => t && isWaiting(t)); if (!list.length) return;
+  nudgeXY = { x, y };
+  if (via === 'cal') return openCalendar(list, x, y, { nudge: true });
+  const who = list.length === 1 ? list[0].waitFor : '';
+  showMenu(x, y, (list.length > 1 ? `${list.length} Aufgaben warten` : who ? `Wartet auf ${who}` : 'Wartet') + ' – nachhaken?', nudgeItems(list));
+}
+function waitItems(list, x, y, via) {
   const kb = (k) => `<span class="mkey">${k.split('+').map((z) => `<kbd>${z}</kbd>`).join('+')}</span>`;
   const ic = (svg, text, key) => `<span class="micon">${svg}</span>${text}${key ? kb(key) : ''}`;
   const any = list.some(isWaiting), one = list.length === 1 ? list[0] : null;
@@ -8040,20 +8264,21 @@ function waitItems(list, x, y) {
   const items = [];
   if (any) {
     items.push({ label: ic(I.check, list.filter(isWaiting).every(waitDue) ? 'Antwort da – Warten beenden' : 'Antwort da – zurück nach „Heute“'), run: () => waitSet(list, false) });
-    items.push({ label: ic(I.planned, one && isPlanned(one) ? `Nachhaken<span class="mhint">${fmtWhen(one.when)}</span>` : 'Nachhaken am …'), sub: planItems(list, x, y) });
+    items.push({ label: ic(I.planned, one && isPlanned(one) ? `Nachhaken<span class="mhint">${fmtWhen(one.when)}</span>` : 'Nachhaken am …'), sub: (nudgeXY = { x, y }, nudgeItems(list.filter(isWaiting))) });
     items.push({ sep: true });
   }
-  waitNames().slice(0, 10).forEach((nm) => items.push({ label: ic(I.wait, esc(nm) + ck(nm)), run: () => waitSet(list, nm) }));
-  items.push({ label: ic(I.wait, 'Ohne Namen' + ck('')), run: () => waitSet(list, '') });
-  items.push({ label: ic(I.edit, 'Anderer Name …'), run: () => (one ? waitAskName(one) : waitAskMulti(list, x, y)) });
+  const pick = (nm) => () => { waitSet(list, nm); waitNudge(list, x, y, via); };
+  waitNames().slice(0, 10).forEach((nm) => items.push({ label: ic(I.wait, esc(nm) + ck(nm)), run: pick(nm) }));
+  items.push({ label: ic(I.wait, 'Ohne Namen' + ck('')), run: pick('') });
+  items.push({ label: ic(I.edit, 'Anderer Name …'), run: () => waitAskMulti(list, x, y, via) });
   return items;
 }
 /* Mehrere markierte Aufgaben: kleines Feld für einen neuen Namen (Enter übernimmt für alle, Esc oder Klick daneben bricht ab) */
-function waitAskMulti(list, x, y) {
+function waitAskMulti(list, x, y, via, onName) {
   document.querySelector('.wask')?.remove();
   const back = document.activeElement;
   const el = document.createElement('div'); el.className = 'menu wask';
-  el.innerHTML = `<div class="mtitle">${list.length} Aufgaben warten auf …</div><input class="waskin" type="text" maxlength="40" placeholder="Name eintippen, Enter" aria-label="Name der Person" autocomplete="off" spellcheck="false">`;
+  el.innerHTML = `<div class="mtitle">${list.length > 1 ? `${list.length} Aufgaben warten auf …` : 'Warten auf …'}</div><input class="waskin" type="text" maxlength="40" placeholder="Name eintippen, Enter" aria-label="Name der Person" autocomplete="off" spellcheck="false">`;
   document.body.append(el);
   const r = el.getBoundingClientRect();
   el.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
@@ -8065,7 +8290,7 @@ function waitAskMulti(list, x, y) {
     if (e.target !== inp) return;
     e.stopImmediatePropagation();
     if (e.key === 'Escape') { e.preventDefault(); close(true); }
-    else if (e.key === 'Enter') { e.preventDefault(); const v = inp.value.trim(); close(true); if (v) { waitSet(list, v); list.forEach((t) => selectedTasks.add(t.id)); paintSel(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); const v = inp.value.trim(); close(true); if (v && onName) return onName(v); if (v) { waitSet(list, v); if (!taskWinId && list.length > 1) { list.forEach((t) => selectedTasks.add(t.id)); paintSel(); } waitNudge(list, x, y, via); } }
   };
   window.addEventListener('keydown', onKey, true);
   inp.addEventListener('blur', () => setTimeout(() => close(false), 0));
@@ -8116,14 +8341,14 @@ function waitGrouped(g, items, row) {
    Neue Namen erscheinen dahinter alphabetisch; Esc bricht ab */
 let wsDragEnd = 0, wsDrag = null;
 app.addEventListener('mousedown', (e) => {
-  const h = e.button === 0 && !e.ctrlKey && !e.shiftKey && !e.metaKey && e.target.closest && e.target.closest('.wsep'); if (!h) return;
-  wsDrag = { h, x: e.clientX, y: e.clientY, on: false };
+  const h = e.button === 0 && !e.ctrlKey && !e.shiftKey && !e.metaKey && e.target.closest && e.target.closest('.wsep, .lsep'); if (!h) return;
+  wsDrag = { h, x: e.clientX, y: e.clientY, on: false, kind: h.classList.contains('lsep') ? 'list' : 'who' };
 });
 document.addEventListener('mousemove', (e) => {
   const d = wsDrag; if (!d) return;
   if (!d.on) {
     if (Math.abs(e.clientY - d.y) < 5 && Math.abs(e.clientX - d.x) < 5) return;
-    d.on = true; d.list = d.h.parentElement; d.heads = [...d.list.querySelectorAll(':scope > .wsep')];
+    d.on = true; d.list = d.h.parentElement; d.heads = [...d.list.querySelectorAll(d.kind === 'list' ? ':scope > .lsep' : ':scope > .wsep')];
     if (d.heads.length < 2) { wsDrag = null; return; }
     const r = d.h.getBoundingClientRect();
     d.ghost = d.h.cloneNode(true); d.ghost.classList.add('wsghost'); d.ghost.style.width = r.width + 'px'; d.off = e.clientY - r.top; document.body.appendChild(d.ghost);
@@ -8144,6 +8369,14 @@ function wsStop(apply) {
   const d = wsDrag; wsDrag = null; if (!d || !d.on) return;
   d.ghost.remove(); d.line.remove(); d.h.classList.remove('wsfrom'); document.body.classList.remove('wsdragging'); wsDragEnd = performance.now();
   if (!apply || d.at === undefined) return;
+  if (d.kind === 'list') {   // Listengruppen in „Heute“: alle sichtbaren Listen in neuer Reihenfolge, übrige gemerkte dahinter
+    const ks = d.heads.map((x) => x.dataset.glist), me = d.h.dataset.glist, from = ks.indexOf(me);
+    const next = ks.filter((k) => k !== me); next.splice(d.at > from ? d.at - 1 : d.at, 0, me);
+    if (next.every((k, i) => k === ks[i])) return;
+    const old = Array.isArray(data.todayListOrder) ? data.todayListOrder.filter((k) => !next.includes(k)) : [];
+    data.todayListOrder = [...next, ...old].slice(0, 300); save(); renderTasks();
+    flash(`„${listName(me)}“ verschoben`); return;
+  }
   const names = d.heads.map((x) => sNorm(x.dataset.who || '')), me = sNorm(d.h.dataset.who || ''), from = names.indexOf(me);
   const next = names.filter((n) => n !== me); next.splice(d.at > from ? d.at - 1 : d.at, 0, me);
   if (next.every((n, i) => n === names[i])) return;
@@ -8268,6 +8501,7 @@ function moveToGroup(id, g) {
   const lists = Object.fromEntries(GR().map((x) => [x, groupOpen(x).filter((y) => y.id !== id)]));
   if (t.list === 'pinned' || t.list === 'today') { t[t.list] = true; }
   t.list = g; dirtyTasks.add(id);                     // Markierungen (angepinnt, heute) bleiben erhalten
+  notePrefixList(t.title, g);
   lists[g].unshift(t);
   tasks = [...GR().flatMap((x) => lists[x]), ...tasks.filter((x) => !visibleOpen().includes(x))];
   revealList(t, g);
@@ -8308,8 +8542,11 @@ function moveItems(list) {
       paintSel(); taskEl(move[0].id)?.querySelector('.tlabel')?.focus();
     }
   });
+  // Vorschlag aus dem Kürzel im Titel (alle markierten gleich) ganz oben – Enter übernimmt
+  const hints = list.map((t) => listHint(t.title)), hint = hints[0] && hints.every((h) => h === hints[0]) && hints[0] !== cur ? hints[0] : null;
+  const top = hint ? (() => { const it = item({ g: hint }); it.label = `<span class="micon">${listIcon(hint)}</span>${esc(listName(hint))}${hintTag(list[0].title)}`; return [it, { sep: true }]; })() : [];
   // Listengruppen als eigener Eintrag mit Untermenü (Baum statt eingerückter Liste); ein Klick darauf schließt nichts
-  return ord.map((o) => o.head ? { grp: true, label: `<span class="micon">${I.folder}</span>${esc(o.head)}${o.mem.includes(cur) ? '<span class="mhint">hier</span>' : ''}`, sub: o.mem.map((m) => item({ g: m })) } : item(o));
+  return top.concat(ord.map((o) => o.head ? { grp: true, label: `<span class="micon">${I.folder}</span>${esc(o.head)}${o.mem.includes(cur) ? '<span class="mhint">hier</span>' : ''}`, sub: o.mem.map((m) => item({ g: m })) } : item(o)));
 }
 function moveMenu(ids, r) {
   const list = ids.map(getTask).filter((t) => t && !t.done); if (!list.length) return;
@@ -8746,15 +8983,20 @@ const blPrioGroup = () => !!data.blGroupPrio;
 /* Gruppieren je Liste: ohne, nach Datum und Backlog, nach Priorität (wie im Backlog) – z. B. um in einer Liste Prioritäten neu zu vergeben */
 const listPrioOn = (g) => (g === 'backlog' ? blPrioGroup() : !!(data.listPrio && data.listPrio[g]));
 const listGroupable = (g) => !['planned', 'wait'].includes(g);   // „Heute“: nach Priorität (den Tag grob ordnen – erst alles mit 1)
-const listGroupMode = (g) => (listPrioOn(g) ? 'prio' : dateGroupOn(g) ? 'date' : 'none');
+// „Heute“ nach Liste gruppieren: je Liste eine Zwischenüberschrift (Reihenfolge der Seitenleiste), die Liste unter dem Titel entfällt
+const listListOn = (g) => g === 'today' && !!(data.listByList && data.listByList[g]);
+const listGroupMode = (g) => (listListOn(g) ? 'list' : listPrioOn(g) ? 'prio' : dateGroupOn(g) ? 'date' : 'none');
 function setListGroup(g, mode) {
   if (g === 'backlog') { if (mode === 'prio') data.blGroupPrio = true; else delete data.blGroupPrio; save(); return; }
+  data.listByList = data.listByList || {};
+  if (mode === 'list') data.listByList[g] = true; else delete data.listByList[g];
+  if (!Object.keys(data.listByList).length) delete data.listByList;
   data.listPrio = data.listPrio || {};
   if (mode === 'prio') data.listPrio[g] = true; else delete data.listPrio[g];
   if (!Object.keys(data.listPrio).length) delete data.listPrio;
   setDateGroup(g, mode === 'date');
 }
-const GROUP_MODES = { none: 'Ohne', date: 'Nach Datum und Backlog', prio: 'Nach Priorität' };
+const GROUP_MODES = { none: 'Ohne', date: 'Nach Datum und Backlog', list: 'Nach Liste', prio: 'Nach Priorität' };
 /* Ungeplant: Gruppieren (Liste, Priorität, keine) und Sortieren getrennt wählbar – gespeichert in data.unplGroup / data.unplSort */
 const UNPL_GROUPS = { list: 'Nach Liste', prio: 'Nach Priorität', none: 'Keine' };
 const UNPL_SORTS = { prio: 'Nach Priorität', inbox: 'Inbox zuerst', alpha: 'Alphabetisch (A–Z)', updated: 'Zuletzt geändert', created: 'Zuletzt erstellt' };
@@ -8782,9 +9024,9 @@ function listGroupMenu(g, x, y) {
   if (g === 'unpl') return showMenu(x, y, 'Gruppieren: „Ungeplant“', unplGroupItems());
   if (g === 'wait') return showMenu(x, y, 'Gruppieren: „Warten auf“', waitGroupItems());
   const mi = (svg, text, on) => `<span class="micon">${svg}</span>${text}${on ? '<span class="mcheck">✓</span>' : ''}`, cur = listGroupMode(g);
-  const modes = g === 'backlog' || g === 'today' ? ['none', 'prio'] : ['none', 'date', 'prio'];
-  showMenu(x, y, `Gruppieren: „${listName(g)}“`, modes.map((m) => ({ label: mi(m === 'prio' ? '<span class="pdig">1</span>' : m === 'date' ? I.planned : I.close, GROUP_MODES[m], m === cur),
-    run: () => { if (m === cur) return; setListGroup(g, m); renderTasks(); flash(m === 'prio' ? 'Nach Priorität gruppiert – Ziehen unter eine Priorität ändert sie' : m === 'date' ? 'Gruppiert: mit Datum, Backlog, ohne Datum' : 'Gruppierung aufgehoben'); } })));
+  const modes = g === 'today' ? ['none', 'list', 'prio'] : g === 'backlog' ? ['none', 'prio'] : ['none', 'date', 'prio'];
+  showMenu(x, y, `Gruppieren: „${listName(g)}“`, modes.map((m) => ({ label: mi(m === 'prio' ? '<span class="pdig">1</span>' : m === 'date' ? I.planned : m === 'list' ? I.list : I.close, GROUP_MODES[m], m === cur),
+    run: () => { if (m === cur) return; setListGroup(g, m); renderTasks(); flash(m === 'prio' ? 'Nach Priorität gruppiert – Ziehen unter eine Priorität ändert sie' : m === 'list' ? 'Nach Liste gruppiert – Ziehen unter eine Liste verschiebt dorthin' : m === 'date' ? 'Gruppiert: mit Datum, Backlog, ohne Datum' : 'Gruppierung aufgehoben'); } })));
 }
 function listSortMenu(g, x, y) {
   if (g === 'unpl') return showMenu(x, y, 'Sortieren: „Ungeplant“', unplSortItems());
@@ -8792,6 +9034,16 @@ function listSortMenu(g, x, y) {
   const cur = sortMode(g), SICON = { manual: I.grip, alpha: I.sortAlpha, updated: I.clock, created: I.plus, prio: '<span class="pdig">1</span>', when: I.planned };
   showMenu(x, y, `Sortieren: „${listName(g)}“`, Object.entries(SORTS).map(([k, label]) => ({ label: `<span class="micon">${SICON[k]}</span>${label}${k === cur ? '<span class="mcheck">✓</span>' : ''}`,
     run: () => { if (k === cur) return; data.sort[g] = k; save(); renderTasks(); flash(k === 'manual' ? 'Benutzerdefinierte Reihenfolge wiederhergestellt' : `Sortiert: ${label}`); } })));
+}
+function listGrouped(g, items, row) {
+  const order = GR(), by = new Map();
+  items.forEach((t) => { if (t.head) return; const k = groupOf(t); if (!by.has(k)) by.set(k, []); by.get(k).push(t); });
+  // eigene Reihenfolge der Gruppen (an der Überschrift ziehen, data.todayListOrder), sonst die Reihenfolge der Seitenleiste
+  const own = Array.isArray(data.todayListOrder) ? data.todayListOrder : [], pos = (k) => (own.includes(k) ? own.indexOf(k) : 1e4 + (order.indexOf(k) < 0 ? 1e6 : order.indexOf(k)));
+  const keys = [...by.keys()].sort((a, b) => pos(a) - pos(b));
+  return keys.map((k) => { const list = by.get(k), sk = `l|${g}|${k}`;
+    return shHead(sk, `<span class="shic g-${k === 'inbox' ? 'inbox' : 'custom'}">${listIcon(k)}</span>${esc(listName(k))}`, list.length, list, { cls: 'dsep lsep', attrs: ` data-glist="${esc(k)}" title="Klick: auf- und zuklappen · an der Überschrift ziehen: Reihenfolge ändern · Aufgabe hierher ziehen: nach „${esc(listName(k))}“ verschieben"` })
+      + (shShut(sk, list) ? '' : list.map(row).join('')); }).join('');
 }
 function prioGrouped(g, items, row) {
   const by = [1, 2, 3, 0].map((p) => ({ p, list: items.filter((t) => !t.head && prioOf(t) === p) })).filter((x) => x.list.length);
@@ -8967,7 +9219,7 @@ function renderTasks0() {
         + (more > 0 ? `<button class="moredone" data-act="smartMore" data-g="${g}">Alle ${smartTotal[g]} anzeigen</button>` : smartExpand.has(g) && smartRule(rule).limit && smartTotal[g] > smartRule(rule).limit ? `<button class="moredone" data-act="smartLess" data-g="${g}">Wieder nur ${smartRule(rule).limit} anzeigen</button>` : '')
         + (!items.length ? `<p class="gempty">${smartRule(rule).conds.some(condActive) ? 'Keine passenden Aufgaben.' : `Noch keine Regel. <button class="linkbtn" data-act="smartPop" data-g="${g}">Regeln festlegen …</button>`}</p>` : '')) + '</div>';
     }
-    return `<div class="gblock g-${isCustom(g) ? 'custom' : g}${NAV && navDrawer && g === 'backlog' ? ' g-drawer' : ''}${NAV && navPinTop && g === 'pinned' ? ' g-pintop' : ''}">` + head + (closed ? '' : `<div class="tasklist list" data-list="g:${g}">${(g === 'wait' ? waitGrouped : listPrioOn(g) ? prioGrouped : dateGrouped)(g, g === 'today' && !query ? items.filter((t) => !inNewToday(t)) : items, (t) => (t.head ? secHtml(t) : taskHtml(t, { smart: isView(g), inBl: g === 'backlog', open: !!t.open && openKey[t.id] === 'g:' + g })))}${
+    return `<div class="gblock g-${isCustom(g) ? 'custom' : g}${NAV && navDrawer && g === 'backlog' ? ' g-drawer' : ''}${NAV && navPinTop && g === 'pinned' ? ' g-pintop' : ''}">` + head + (closed ? '' : `<div class="tasklist list" data-list="g:${g}">${(g === 'wait' ? waitGrouped : listListOn(g) ? listGrouped : listPrioOn(g) ? prioGrouped : dateGrouped)(g, g === 'today' && !query ? items.filter((t) => !inNewToday(t)) : items, (t) => (t.head ? secHtml(t) : taskHtml(t, { smart: isView(g) && !listListOn(g), inBl: g === 'backlog', open: !!t.open && openKey[t.id] === 'g:' + g })))}${
         g === 'today' && !query ? (() => { const nl = items.filter(inNewToday); if (!nl.length) return ''; const shut = shShut('tn|today', nl);
           return shHead('tn|today', 'Neu', nl.length, nl, { cls: 'dsep tdsep tnewsep' }).replace(/<\/div>$/, `<span class="tntake" role="button" tabindex="0" title="Alle in den normalen Teil von „Heute“ übernehmen – einzelne einfach nach oben ziehen">Alle übernehmen</span></div>`)
             + (shut ? '' : nl.map((t) => taskHtml(t, { smart: true, open: !!t.open && openKey[t.id] === 'g:today' })).join('')); })() : ''}</div>`
@@ -10980,6 +11232,7 @@ app.addEventListener('contextmenu', (e) => {
   if (g === 'inbox' && groupOpen('inbox').some((x) => !x.head && !x.done)) opts.push({ label: mi(I.quick, 'Inbox durchgehen (Schnellplaner)'), run: () => qpStart(['_'], { inbox: true }) });
   if (isPlanWin && g !== 'planned' && g !== 'backlog') opts.push({ label: mi(I.eye, 'Im Planungsmodus ausblenden'), run: () => { const h = Object.assign({ pinned: true, today: true }, planCfg().hidden || {}); h[g] = true; planCfg().hidden = h; save(); renderTasks(); } });
   if (c) opts.push({ label: mi(I.edit, 'Liste umbenennen'), run: () => renameList(g) });
+  if (c && !c.smart) opts.push({ label: mi(I.lock || I.eyeOff, 'Privat – nicht für Copilot', c.priv ? '<span class="mcheck">✓</span>' : ''), run: () => { if (c.priv) delete c.priv; else c.priv = true; save(); flash(c.priv ? `„${c.name}“ ist privat – fehlt in Rückblick und aktuellem Stand` : `„${c.name}“ kommt wieder in Rückblick und aktuellen Stand`, 2600); } });
   if (g === 'planned') opts.push({ label: mi(I.planned, 'Gruppierung'), sub: [
     ...Object.entries(PLAN_GROUPS).map(([k, label]) => ({ label: mi(k === 'week' ? I.calendar : k === 'month' ? I.planned : I.updown, label, k === plannedGroup() ? '<span class="mcheck">✓</span>' : ''), run: () => { data.plannedGroup = k; save(); renderTasks(); } })),
     { sep: true },
@@ -10988,6 +11241,7 @@ app.addEventListener('contextmenu', (e) => {
   if (g === 'backlog') opts.push({ label: mi('<span class="pdig">1</span>', 'Nach Priorität gruppieren', blPrioGroup() ? '<span class="mcheck">✓</span>' : ''), run: () => { if (blPrioGroup()) delete data.blGroupPrio; else data.blGroupPrio = true; save(); renderTasks(); flash(blPrioGroup() ? 'Nach Priorität gruppiert – Ziehen unter eine Priorität ändert sie' : 'Gruppierung aufgehoben'); } });
   if (!isSmart(g) && g !== 'planned' && g !== 'wait' && !listPrioOn(g)) opts.push({ label: mi(I.heading, 'Überschrift hinzufügen'), run: () => addHead(g, null) });
   if (g !== 'today' && g !== 'planned' && g !== 'backlog' && g !== 'wait') opts.push({ label: mi(I.planned, dateGroupOn(g) ? 'Gruppierung aufheben' : 'Nach Datum und Backlog gruppieren'), run: () => { setListGroup(g, dateGroupOn(g) ? 'none' : 'date'); renderTasks(); flash(dateGroupOn(g) ? 'Gruppiert: mit Datum, Backlog, ohne Datum' : 'Gruppierung aufgehoben'); } });
+  if (g === 'today') opts.push({ label: mi(I.list, 'Nach Liste gruppieren', listListOn(g) ? '<span class="mcheck">✓</span>' : ''), run: () => { setListGroup(g, listListOn(g) ? 'none' : 'list'); renderTasks(); flash(listListOn(g) ? 'Nach Liste gruppiert – Ziehen unter eine Liste verschiebt dorthin' : 'Gruppierung aufgehoben'); } });
   if (listGroupable(g) && g !== 'backlog') opts.push({ label: mi('<span class="pdig">1</span>', 'Nach Priorität gruppieren', listPrioOn(g) ? '<span class="mcheck">✓</span>' : ''), run: () => { setListGroup(g, listPrioOn(g) ? 'none' : 'prio'); renderTasks(); flash(listPrioOn(g) ? 'Nach Priorität gruppiert – Ziehen unter eine Priorität ändert sie' : 'Gruppierung aufgehoben'); } });
   opts.push({ label: mi(I.copy, 'Alle Aufgaben der Liste kopieren'), run: () => {
     const rows = [...app.querySelectorAll(`[data-list="${isSmart(g) ? 's:' : g === 'planned' ? 'v:' : 'g:'}${g}"] > :is(.task, .tsec)`)].map((r) => getTask(r.dataset.id)).filter(Boolean);
@@ -11020,8 +11274,56 @@ app.addEventListener('contextmenu', (e) => {
     ] });
     opts.push({ sep: true }, listDeleteItem(g, c));
   }
+  if (newInOk(g) && !isPlanWin && !taskWinId) opts.unshift({ label: mi(I.plus, `Neue Aufgabe in „${esc(listName(g))}“${g === 'planned' || g === 'wait' ? ' …' : ''}`), run: () => newTaskAsk(g, e.clientX, e.clientY) }, { sep: true });
   showMenu(e.clientX, e.clientY, `„${listName(g)}“`, opts);
 });
+/* „Neue Aufgabe in …“ (Rechtsklick auf Liste oder Ansicht, auch in der Seitenleiste): leere Aufgabe oben, geöffnet, Cursor im Titel.
+   Geplant fragt zuerst nach dem Datum, Warten auf nach Person und Nachhaken – Esc beim Fragen legt nichts an */
+const newInOk = (g) => ['inbox', 'pinned', 'today', 'backlog', 'planned', 'wait'].includes(g) || GR().includes(g);
+function newTaskAsk(g, x, y) {
+  if (g === 'planned') return openCalendar([{ id: '__new', title: '' }], x, y, { pick: (when) => { if (when && offOk(when, 1)) newTaskIn('planned', { when }); } });
+  if (g === 'wait') return newWaitAsk(x, y);
+  newTaskIn(g);
+}
+function newWaitAsk(x, y) {
+  const ic = (svg, text) => `<span class="micon">${svg}</span>${text}`, then = (who) => () => newNudgeAsk(who, x, y);
+  showMenu(x, y, 'Neue Aufgabe – warten auf', [
+    ...waitNames().slice(0, 10).map((nm) => ({ label: ic(I.wait, esc(nm)), run: then(nm) })),
+    { label: ic(I.wait, 'Ohne Namen'), run: then('') },
+    { label: ic(I.edit, 'Anderer Name …'), run: () => waitAskMulti([], x, y, null, (nm) => newNudgeAsk(nm, x, y)) }
+  ]);
+}
+function newNudgeAsk(who, x, y) {
+  const ic = (svg, text) => `<span class="micon">${svg}</span>${text}`, go = (when) => () => newTaskIn('wait', { who, when });
+  const tm = addDays(new Date(), 1), nm = nextMonday(), d2 = addDays(nm, 7), dh = (d) => `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
+  showMenu(x, y, (who ? `Wartet auf ${who}` : 'Wartet') + ' – nachhaken?', [
+    { label: ic(I.close, 'Kein Nachhaken'), run: go(null) },
+    { sep: true },
+    { label: ic(I.planned, `Morgen<span class="mhint">${dh(tm)}</span>`), run: go(dstr(tm)) },
+    { label: ic(I.planned, `Nächste Woche<span class="mhint">Mo ${nm.getDate()}.${nm.getMonth() + 1}. · KW ${isoWeek(nm)}</span>`), run: go(dstr(nm)) },
+    { label: ic(I.planned, `In zwei Wochen<span class="mhint">Mo ${d2.getDate()}.${d2.getMonth() + 1}. · KW ${isoWeek(d2)}</span>`), run: go(dstr(d2)) },
+    { label: ic(I.calendar, 'Datum wählen …'), run: () => openCalendar([{ id: '__new', title: '', waitSince: Date.now(), waitFor: who }], x, y, { nudge: true, pick: (when) => newTaskIn('wait', { who, when }) }) }
+  ]);
+}
+function newTaskIn(g, o = {}) {
+  if (!newInOk(g)) return;
+  recordUndo('op');
+  const ref = tasks.find((x) => !x.head), now = Date.now();
+  const t = { id: uid(), title: '', notes: '', checklist: [], done: false, open: true, mode: ref ? modeOf(ref) : 'rich', created: now, updated: now, list: GR().includes(g) ? g : 'inbox' };
+  closeOthers(t.id).forEach((x) => dirtyTasks.add(x.id));
+  tasks.unshift(t); dirtyTasks.add(t.id);
+  if (g === 'pinned' || g === 'today') { setFlag(t, g, true); setGroupOrder(g, [t, ...groupOpen(g).filter((x) => x !== t)]); }
+  else if (g === 'backlog') backlogFlag(t, true, 'top');
+  else if (g === 'planned') setWhen(t, o.when);
+  else if (g === 'wait') { waitFlag(t, o.who || ''); rememberWaitName(o.who); if (o.when) setWhen(t, o.when); }
+  const view = g === 'planned' && o.when <= todayStr() ? 'today' : g;
+  openAt[t.id] = (view === 'planned' ? 'v:' : 'g:') + view;
+  if (data.collapsed['g_' + view]) { data.collapsed['g_' + view] = false; save(); }
+  tasksRestructured();
+  if (navOn()) navTo(view); else renderTasks();
+  if (!taskEl(t.id)) renderTasks();
+  const el = taskEl(t.id); el?.scrollIntoView({ block: 'nearest' }); el?.querySelector('.tasktitle')?.focus();
+}
 /* „+ Liste hinzufügen“ am Ende einer Listengruppe: Liste oder smarte Liste direkt in dieser Gruppe */
 app.addEventListener('click', (e) => {
   const b = e.target.closest && e.target.closest('[data-act="lgAdd"]'); if (!b) return;
@@ -11906,6 +12208,15 @@ function tdragEnd() {
       else if (!sep) { sep = d.ph.nextElementSibling; while (sep && sep.dataset.prio === undefined) sep = sep.nextElementSibling; }
       if (sep) { newPrio = +sep.dataset.prio; group.forEach((x) => { if (!x.head && prioOf(x) !== newPrio) { if (newPrio) x.prio = newPrio; else delete x.prio; } }); }
     }
+    let newList = null;
+    if (g === 'today' && listListOn('today') && !d.header && d.ph.parentNode) {   // nach Liste gruppiert: unter einer Liste abgelegt = in diese Liste
+      let sep = d.ph.previousElementSibling; while (sep && sep.dataset.glist === undefined && !sep.classList.contains('tnewsep')) sep = sep.previousElementSibling;
+      if (sep && sep.classList.contains('tnewsep')) sep = null;   // in „Neu“ abgelegt: Liste bleibt
+      else if (!sep) { sep = d.ph.nextElementSibling; while (sep && sep.dataset.glist === undefined) sep = sep.nextElementSibling; }
+      if (sep && GR().includes(sep.dataset.glist)) { newList = sep.dataset.glist;
+        let nm = 0; group.forEach((x) => { if (x.head || groupOf(x) === newList) return; if (x.list === 'pinned' || x.list === 'today') x[x.list] = true; x.list = newList; dirtyTasks.add(x.id); nm++; });
+        if (!nm) newList = null; }
+    }
     const target = groupOpen(g).filter((x) => !gIds.has(x.id));
     let at = d.header ? (g === 'today' ? 0 : target.length) : (anchor && !gIds.has(anchor.id) ? target.indexOf(anchor) : target.length);
     if (at < 0) at = target.length;
@@ -11913,6 +12224,7 @@ function tdragEnd() {
     setGroupOrder(g, target); group.forEach((x) => touch(x)); tasksRestructured();
     if (added) flash(g === 'pinned' ? 'Angepinnt' : g === 'backlog' ? 'In den Backlog gelegt' : g === 'wait' ? 'Wartet – Alt+W für den Namen' : 'Für heute vorgemerkt');
     else if (newPrio !== null && group.some((x) => !x.head)) flash(newPrio ? `Priorität ${newPrio}` : 'Ohne Priorität');
+    else if (newList) flash('Verschoben nach „' + listName(newList) + '“');
   } else if (t && g) {
     const moved = group.some((x) => groupOf(x) !== g);
     recordUndo('op');
@@ -11965,10 +12277,24 @@ app.addEventListener('pointerdown', (e) => {
   const r = item.getBoundingClientRect();
   const ph = document.createElement('div'); ph.className = 'clplace'; ph.style.height = r.height + 'px';
   item.before(ph);
-  item.classList.add('tfloat');
-  Object.assign(item.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: '0', zIndex: '60', pointerEvents: 'none' });
+  // mehrere markierte Punkte (auch Überschriften): gemeinsam als Block ziehen, in der Reihenfolge der Checkliste
+  const grp = clSel.tid === t.id && clSel.ids.size > 1 && clSel.ids.has(item.dataset.cid)
+    ? [...list.children].filter((c) => c.classList.contains('clitem') && clSel.ids.has(c.dataset.cid)) : null;
+  let fl = item;
+  if (grp && grp.length > 1) {
+    fl = document.createElement('div'); fl.className = 'clgfloat';
+    Object.assign(fl.style, { position: 'fixed', left: r.left + 'px', top: '0px', width: r.width + 'px', margin: '0', zIndex: '60', pointerEvents: 'none' });
+    list.appendChild(fl); grp.forEach((c) => fl.appendChild(c));
+    const bdg = document.createElement('span'); bdg.className = 'mcount'; bdg.textContent = grp.filter((c) => !c.classList.contains('hid')).length || grp.length; fl.appendChild(bdg);
+    fl.style.top = (r.top - (item.getBoundingClientRect().top - fl.getBoundingClientRect().top)) + 'px';
+    ph.style.height = fl.getBoundingClientRect().height + 'px';
+  } else {
+    item.classList.add('tfloat');
+    Object.assign(item.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: '0', zIndex: '60', pointerEvents: 'none' });
+  }
+  const fr = fl.getBoundingClientRect();
   document.body.classList.add('tdragging');
-  cdrag = { t, item, ph, list, gx: e.clientX - r.left, gy: e.clientY - r.top, cid: item.dataset.cid, scroller: list.closest('.secbody, .twinwrap') };
+  cdrag = { t, item: fl, ph, list, gx: e.clientX - fr.left, gy: e.clientY - fr.top, cid: item.dataset.cid, ids: fl === item ? null : grp.map((c) => c.dataset.cid), scroller: list.closest('.secbody, .twinwrap') };
   window.addEventListener('pointermove', cdragMove);
   window.addEventListener('pointerup', cdragEnd);
   window.addEventListener('pointercancel', cdragCancel);
@@ -11976,7 +12302,7 @@ app.addEventListener('pointerdown', (e) => {
 function cdragMove(e) {
   const d = cdrag; if (!d) return;
   d.item.style.left = (e.clientX - d.gx) + 'px'; d.item.style.top = (e.clientY - d.gy) + 'px';
-  const kids = [...d.list.children].filter((c) => c.classList.contains('clitem') && c !== d.item);
+  const kids = [...d.list.children].filter((c) => c.classList.contains('clitem') && c !== d.item && !c.classList.contains('hid'));
   const ref = kids.find((c) => { const r = c.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; }) || null;
   let next = d.ph.nextElementSibling; if (next === d.item) next = d.item.nextElementSibling;
   if (next !== ref) glideEls([...kids], () => d.list.insertBefore(d.ph, ref));
@@ -11994,6 +12320,25 @@ function cdragEnd() {
   const d = cdrag; if (!d) return;
   cdragStop(); cdrag = null;
   const fromRect = d.item.getBoundingClientRect();
+  if (d.ids) {   // Block aus mehreren markierten Punkten: an der Stelle des Platzhalters einsetzen, Markierung bleibt
+    const ids = new Set(d.ids), cl = d.t.checklist;
+    const k = [...d.list.children].filter((c) => c === d.ph || (c.classList.contains('clitem') && !ids.has(c.dataset.cid))).indexOf(d.ph);
+    const grp = cl.filter((c) => ids.has(c.id)), rest = cl.filter((c) => !ids.has(c.id));
+    const next = [...rest.slice(0, k), ...grp, ...rest.slice(k)];
+    if (k >= 0 && next.some((c, i) => c !== cl[i])) { recordUndo('op'); d.t.checklist = next; touch(d.t); }
+    clSel = { tid: d.t.id, ids, anchor: clSel.tid === d.t.id && ids.has(clSel.anchor) ? clSel.anchor : d.ids[0], head: clSel.tid === d.t.id && ids.has(clSel.head) ? clSel.head : d.ids[d.ids.length - 1] };
+    redrawChecklist(d.t);
+    const box = taskEl(d.t.id)?.querySelector('.cl'), els = box ? d.ids.map((id) => box.querySelector(`.clitem[data-cid="${id}"]`)).filter((x) => x && !x.classList.contains('hid')) : [];
+    if (els.length) {
+      const top0 = els[0].getBoundingClientRect().top;
+      els.forEach((ne) => {
+        const r = ne.getBoundingClientRect();
+        ne.style.transition = 'none'; ne.style.transform = `translate(${fromRect.left - r.left}px, ${fromRect.top - top0}px)`;
+        requestAnimationFrame(() => { ne.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1)'; ne.style.transform = ''; setTimeout(() => { ne.style.transition = ''; }, 260); });
+      });
+    }
+    return;
+  }
   const from = d.t.checklist.findIndex((c) => c.id === d.cid);
   const to = [...d.list.children].filter((c) => c === d.ph || (c.classList.contains('clitem') && c !== d.item)).indexOf(d.ph);
   if (from >= 0 && to >= 0 && from !== to) reorder('cl:' + d.t.id, from, to);
@@ -12005,7 +12350,7 @@ function cdragEnd() {
     requestAnimationFrame(() => { ne.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1)'; ne.style.transform = ''; setTimeout(() => { ne.style.transition = ''; }, 260); });
   }
 }
-document.addEventListener('keydown', (e) => { if (cdrag && e.key === 'Escape') { e.preventDefault(); cdragCancel(); } }, true);
+document.addEventListener('keydown', (e) => { if (cdrag && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cdragCancel(); } }, true);
 
 /* Abbrechen: beendet wie erledigt, aber mit rotem X und durchgestrichen; sind alle schon abgebrochen, öffnet es sie wieder */
 function cancelTasks(list) {
@@ -12389,6 +12734,15 @@ document.addEventListener('keydown', (e) => {
   const before = (x) => x !== a && !x.contains(a) && !!(a.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_PRECEDING);
   tabFocus(e.shiftKey ? (S.filter(before).pop() || S[S.length - 1]) : (S.find(after) || S[0]));
 }, true);
+// Palette: Reiter wählen (Klick, ←/→, ↓ springt zum ersten Element)
+app.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('.pal .ptab'); if (!t) return; e.preventDefault(); palTabSet(t.dataset.ptab, false); });
+app.addEventListener('keydown', (e) => {
+  const t = e.target.closest && e.target.closest('.pal .ptab'); if (!t || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+  const tabs = [...t.parentNode.querySelectorAll('.ptab')], i = tabs.indexOf(t);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; palTabSet(n.dataset.ptab, true); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); t.closest('.pal').querySelector('button[data-kind]')?.focus(); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); palTabSet(t.dataset.ptab, true); }
+});
 // Palette mit der Tastatur
 app.addEventListener('keydown', (e) => {
   const b = e.target.closest && e.target.closest('.pal button[data-kind]'); if (!b || editing() || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -12404,7 +12758,8 @@ app.addEventListener('keydown', (e) => {
   if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); all[i + (k === 'ArrowRight' ? 1 : -1)]?.focus(); return; }
   if (k === 'ArrowDown' || k === 'ArrowUp') {
     e.preventDefault();
-    const rows = [...app.querySelectorAll('.pal .prow')], nr = rows[rows.indexOf(b.closest('.prow')) + (k === 'ArrowDown' ? 1 : -1)]; if (!nr) return;
+    const rows = [...app.querySelectorAll('.pal .prow')], nr = rows[rows.indexOf(b.closest('.prow')) + (k === 'ArrowDown' ? 1 : -1)];
+    if (!nr) { if (k === 'ArrowUp') b.closest('.pal').querySelector('.ptab.on')?.focus(); return; }
     const x = b.getBoundingClientRect().left; let best = null, bd = Infinity;
     nr.querySelectorAll('button[data-kind]').forEach((c) => { const d = Math.abs(c.getBoundingClientRect().left - x); if (d < bd) { bd = d; best = c; } });
     best?.focus();
@@ -12958,15 +13313,18 @@ window.addEventListener('keydown', (e) => { if (blHover && !menuEl.hidden && !['
 /* Kleiner Kalender (Mo–So, mit Kalenderwochen) zum Planen */
 const calEl = document.createElement('div'); calEl.className = 'cal'; calEl.hidden = true; calEl.setAttribute('role', 'dialog'); calEl.setAttribute('aria-label', 'Datum wählen'); document.body.appendChild(calEl);
 let calState = null;
-function openCalendar(list, x, y) {
+function openCalendar(list, x, y, opt = {}) {
   list = list.filter((t) => t && !t.done); if (!list.length) return;
   hideMenu();
+  const nudge = !!opt.nudge && list.every(isWaiting);   // nach „Warten auf“: Nachhaken am …
   const cur = list.length === 1 && list[0].when ? parseD(list[0].when) : null;
-  const sel = cur || new Date();
+  const sel = cur || (nudge ? addDays(new Date(), 1) : new Date());
   const backRow = document.activeElement?.closest?.('.task') || (list.length ? app.querySelector(`.task.sel[data-id="${list[0].id}"]`) : null);
-  calState = { list, month: new Date(sel.getFullYear(), sel.getMonth(), 1), focus: dstr(cur || new Date()), sel: cur ? dstr(cur) : null, x, y, back: document.activeElement,
+  calState = { pick: opt.pick || null, list, nudge, month: new Date(sel.getFullYear(), sel.getMonth(), 1), focus: dstr(cur || sel), sel: cur ? dstr(cur) : null, x, y, back: document.activeElement,
     backId: backRow?.dataset.id || null, backKey: backRow ? instKey(backRow) : null, backOpen: !!backRow?.classList.contains('open') };
-  calEl.innerHTML = `<input class="cin" type="text" autocomplete="off" spellcheck="false" placeholder="Datum tippen: 12.12., Di, morgen …" aria-label="Datum eingeben, zum Beispiel 12.12., Dienstag oder morgen. Enter übernimmt, Pfeiltasten wechseln in den Kalender."><div class="csug" hidden></div><div class="cbody"></div>`;
+  const who = list.length === 1 ? list[0].waitFor : '';
+  calEl.innerHTML = (opt.pick && !nudge ? `<div class="ctitle">${I.planned}<span>Neue Aufgabe – geplant für?</span></div>` : '') + (nudge ? `<div class="ctitle">${I.wait}<span>${list.length > 1 ? `${list.length} Aufgaben warten` : who ? `Wartet auf <b>${esc(who)}</b>` : 'Wartet'} – nachhaken am?</span></div>` : '')
+    + `<input class="cin" type="text" autocomplete="off" spellcheck="false" placeholder="${nudge ? 'Nachhaken am: 12.12., Di, morgen …' : 'Datum tippen: 12.12., Di, morgen …'}" aria-label="Datum eingeben, zum Beispiel 12.12., Dienstag oder morgen. Enter übernimmt, Pfeiltasten wechseln in den Kalender."><div class="csug" hidden></div><div class="cbody"></div>`;
   drawCalendar(); calEl.hidden = false; placeCalendar();
   calEl.querySelector('.cin').focus();
 }
@@ -13038,19 +13396,27 @@ function drawCalendar() {
   }
   const tm = addDays(new Date(), 1), nm = nextMonday();
   const body = calEl.querySelector('.cbody'); if (!body) return;
+  const d2 = addDays(nm, 7);
   body.innerHTML = `<div class="cquick"${st.typing ? ' hidden' : ''}>
-      <button type="button" data-q="${dstr(new Date())}">${I.today}Heute</button>
+      ${st.nudge ? '' : `<button type="button" data-q="${dstr(new Date())}">${I.today}Heute</button>`}
       <button type="button" data-q="${dstr(tm)}">${I.planned}Morgen<span>${WD[tm.getDay()]} ${tm.getDate()}.${tm.getMonth() + 1}.</span></button>
       <button type="button" data-q="${dstr(nm)}">${I.planned}Nächste Woche<span>Mo ${nm.getDate()}.${nm.getMonth() + 1}. · KW ${isoWeek(nm)}</span></button>
+      ${st.nudge ? `<button type="button" data-q="${dstr(d2)}">${I.planned}In zwei Wochen<span>Mo ${d2.getDate()}.${d2.getMonth() + 1}. · KW ${isoWeek(d2)}</span></button>` : ''}
     </div>
     <div class="chead"><button type="button" data-nav="-1" aria-label="Vorheriger Monat">${I.chevLeft}</button><b>${m.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}</b><button type="button" data-nav="1" aria-label="Nächster Monat">${I.chevRight}</button></div>
     <div class="cgrid"><div class="cwkh">KW</div>${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d, i) => `<div class="cdh${i > 4 ? ' we' : ''}">${d}</div>`).join('')}${rows}</div>
-    <div class="cfoot">${st.list.every((t) => flagOf(t, 'backlog')) ? '' : `<button type="button" class="cclear cbl" data-bl="1" title="Statt eines Datums in den Backlog legen (nach Priorität einsortiert)">${I.backlog}In den Backlog</button>`}${st.list.some((t) => t.when || flagOf(t, 'today')) ? `<button type="button" class="cclear" data-clear="1">${I.close}Datum entfernen</button>` : ''}</div>
-    <div class="crep"><button type="button" class="cclear" data-rep="1" title="Wiederkehrend: die nächste Aufgabe entsteht beim Abhaken">${I.repeat}${st.list.length === 1 && repOk(st.list[0].repeat) ? 'Wiederholt ' + repLabel(st.list[0].repeat) : 'Wiederholen …'}</button></div>`;
+    ${st.pick && !st.nudge ? '' : st.nudge ? `<div class="cfoot2"><button type="button" class="cclear cnone2" data-nonudge="1" title="Ohne Datum warten – kein Nachhaken (Esc lässt es, wie es ist)">${I.close}Kein Nachhaken</button></div>`
+    : (() => { const one = st.list.length === 1 ? st.list[0] : null, wt = one && isWaiting(one);
+      return `<div class="cfoot2">`
+        + `<span class="cf-bl">${st.list.every((t) => flagOf(t, 'backlog')) ? '' : `<button type="button" class="cclear cbl" data-bl="1" title="Statt eines Datums in den Backlog legen (nach Priorität einsortiert)">${I.backlog}In den Backlog</button>`}</span>`
+        + `<span class="cf-clear">${st.list.some((t) => t.when || flagOf(t, 'today')) ? `<button type="button" class="cclear" data-clear="1">${I.close}${wt ? 'Kein Nachhaken' : 'Datum entfernen'}</button>` : ''}</span>`
+        + `<span class="cf-wait"><button type="button" class="cclear" data-wait="1" title="Warten auf jemanden – Person wählen, danach gleich das Nachhaken (Alt+W)">${I.wait}${wt ? `Wartet auf ${esc(one.waitFor || '…')}` : 'Warten auf …'}</button></span>`
+        + `<span class="cf-rep"><button type="button" class="cclear" data-rep="1" title="Wiederkehrend: die nächste Aufgabe entsteht beim Abhaken">${I.repeat}${one && repOk(one.repeat) ? 'Wiederholt ' + repLabel(one.repeat) : 'Wiederholen …'}</button></span></div>`; })()}`;
 }
 function closeCalendar(apply) {
   if (!calState) return;
   const st = calState; calState = null; calEl.hidden = true;
+  if (st.pick) { if (apply === undefined && !st.nudge) { st.back?.focus?.(); return; } st.pick(apply || null); return; }   // neue Aufgabe: Esc bricht ab, beim Nachhaken heißt Esc „ohne“
   if (apply === undefined) { st.back?.focus?.(); return; }
   planTasks(st.list, apply);
   // danach mit der Tastatur weitermachen: dieselbe Aufgabe bleibt markiert und hat den Fokus (↑/↓ wechselt zur nächsten)
@@ -13069,6 +13435,8 @@ calEl.addEventListener('click', (e) => {
   if (b.dataset.clear) return closeCalendar(null);
   if (b.dataset.bl) { const list = calState.list; closeCalendar(); return backlogSet(list); }
   if (b.dataset.rep) { const { list, x, y } = calState, r = b.getBoundingClientRect(); closeCalendar(); return showMenu(r.left, r.bottom + 4, 'Wiederholen', repeatItems(list, x, y)); }
+  if (b.dataset.wait) { const { list, x, y } = calState, r = b.getBoundingClientRect(); closeCalendar(); return showMenu(r.left, r.bottom + 4, waitTitle(list), waitItems(list, x, y, 'cal')); }
+  if (b.dataset.nonudge) return closeCalendar(null);
   if (b.dataset.day) return closeCalendar(b.dataset.day < todayStr() ? todayStr() : b.dataset.day);
 });
 calEl.addEventListener('keydown', (e) => {
@@ -13078,7 +13446,7 @@ calEl.addEventListener('keydown', (e) => {
     const inp = e.target, st = calState, has = inp.value.trim() !== '';
     if (e.key === 'Enter') {
       e.preventDefault();
-      if (!has) return closeCalendar(st.focus < todayStr() ? todayStr() : st.focus);
+      if (!has) return st.nudge && !calEl.querySelector('.cday:focus') ? closeCalendar() : closeCalendar(st.focus < todayStr() ? todayStr() : st.focus);
       const o = st.sug && st.sug[st.si]; if (o) closeCalendar(o.when); else flash('Kein Datum erkannt');
       return;
     }
@@ -13239,10 +13607,23 @@ async function exportTaskMd(t) {
 function taskToHtml(t) {
   const notes = String(t.notes || '').trim();
   const cl = (t.checklist || []).filter((c) => !clBlank(c));
-  return `<h2>${esc((t.title || '').trim() || 'Aufgabe')}</h2>`
-    + (notes ? tgExport(md(notes).replace(/<p[^>]*><br><\/p>/g, '')) : '')
+  // für Loop, Outlook und Word: Titel als H1, darunter „Notizen“ und „Checkliste“ als H2 – Überschriften aus den Notizen rücken zwei Stufen tiefer,
+  // Punkte als schlichte Aufzählung (erledigte mit ✓, abgebrochene durchgestrichen), Zwischenüberschriften fett ohne Aufzählungszeichen
+  const nh = (h) => h.replace(/<(\/?)h([1-6])\b/gi, (m, sl, n) => `<${sl}h${Math.min(6, +n + 2)}`);
+  return `<h1>${esc((t.title || '').trim() || 'Aufgabe')}</h1>`
+    + (notes ? '<h2>Notizen</h2>' + nh(clipPlainRefs(tgExport(md(notes).replace(/<p[^>]*><br><\/p>/g, '')))) : '')
     + (notes && cl.length ? '<hr>' : '')
-    + (cl.length ? ('<ul>' + cl.map((c) => (c.head ? `</ul><p><b>${esc(clText(c))}</b></p><ul>` : `<li>${c.done ? '☑' : '☐'} ${clHtmlText(c)}</li>`)).join('') + '</ul>').replace(/<ul><\/ul>/g, '') : '');
+    + (cl.length ? '<h2>Checkliste</h2>' + clipPlainRefs(cl.map((c) => (c.head ? `</ul><p><b>${esc(clText(c))}</b></p><ul>`
+      : c.done ? `</ul><p>${c.canceled ? `<s>${clHtmlText(c)}</s>` : '✓ ' + clHtmlText(c)}</p><ul>`   // erledigt: nur der Haken, kein Aufzählungszeichen
+      : `<li>${clHtmlText(c)}</li>`)).reduce((h, x) => h + x, '<ul>').concat('</ul>').replace(/<ul><\/ul>/g, '')) : '');
+}
+// Verweise auf Aufgaben beim Kopieren nach Loop/Outlook/Word: nur der Name – ohne Symbol (das kam dort als große Grafik an)
+function clipPlainRefs(html) {
+  if (!/data-task|<svg/i.test(html)) return html;
+  const tp = document.createElement('template'); tp.innerHTML = html;
+  tp.content.querySelectorAll('a[data-task], .tlink').forEach((a) => a.replaceWith(document.createTextNode(a.textContent.trim())));
+  tp.content.querySelectorAll('svg').forEach((v) => v.remove());
+  return tp.innerHTML;
 }
 function tasksToClip(list) {
   const items = list.filter((t) => t.title.trim() || String(t.notes || '').trim() || (t.checklist || []).length);
@@ -13878,7 +14259,7 @@ app.addEventListener('mousedown', (e) => {
 app.addEventListener('click', (e) => {
   const h = e.target.closest && e.target.closest('.sh'); if (!h || e.button || e.ctrlKey || e.shiftKey || e.metaKey || e.target.closest('.tntake')) return;
   e.preventDefault(); e.stopImmediatePropagation();
-  if (performance.now() - wsDragEnd < 300) return;   // gerade eine Personengruppe gezogen: kein Auf-/Zuklappen
+  if (performance.now() - wsDragEnd < 300) return;   // gerade eine Personen- oder Listengruppe gezogen: kein Auf-/Zuklappen
   shToggle(h);
 }, true);
 function shToggle(h) {
@@ -14020,7 +14401,7 @@ app.addEventListener('click', (e) => {
     case 'taskList': return listMenu(tid, b);
     case 'taskBacklinks': return backlinksMenu(tid, b);
     case 'revHide': { const n = [...revKeep].filter((id) => { const t = getTask(id); return t && !t.done && !reviewDue(t); }).length; revKeep.clear(); renderTasks(); return flash(`${n} gesichtete ${n === 1 ? 'Aufgabe' : 'Aufgaben'} ausgeblendet`); }
-    case 'popSec': return popSection(b.dataset.sec);
+    case 'popSec': if (b.closest('#navfly')) navFlyHide(); return popSection(b.dataset.sec);
     case 'clToggleDone': { const t = getTask(tid); if (!t) return; recordUndo('op'); t.hideDone = !t.hideDone; clKeepClear(tid); touch(t); redrawChecklist(t); return; }
     case 'clHideNow': {   // die gerade abgehakten Punkte ausblenden – sanft
       const t = getTask(tid); if (!t) return;
@@ -14082,6 +14463,7 @@ app.addEventListener('click', (e) => {
         { label: mi(I.stamp, 'Zeitstempel einfügen'), run: () => insertStamp(tid) },
         ...(modeOf(t) !== 'source' ? [{ label: mi(I.table, 'Tabelle einfügen …'), run: () => { const ed = taskEl(tid)?.querySelector('.ned.rich'); if (!ed) return; if (!ed.contains(getSelection().anchorNode)) { ed.focus(); const r0 = document.createRange(); r0.selectNodeContents(ed); r0.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r0); } openTablePicker(ed, r.right - 230, r.bottom + 6); } }] : []),
         { label: mi(I.notes, 'Markdown-Quelltext', src ? '<span class="mcheck">✓</span>' : ''), run: () => toggleModeOf(tid) },
+        { label: mi(I.copy, 'Aufgabe kopieren', '<span class="mhint">für Loop, Outlook</span>'), run: () => { flushTasks(); copyTasks([getTask(tid) || t]); } },
         { label: mi(I.taskref, 'Link zur Aufgabe kopieren'), run: () => copyTaskLink(t) },
         { label: mi(I.mdexp, 'Als Markdown exportieren …'), run: () => exportTaskMd(t) },
         ...(!t.done ? [{ label: mi(`<span class="pdig">${prioOf(t) || ''}</span>`, 'Priorität'), sub: prioItems([t]) }] : []),
@@ -14239,7 +14621,7 @@ app.addEventListener('paste', (e) => {
       const v = inp.value, a = inp.selectionStart, b = inp.selectionEnd, picked = v.slice(a, b).trim();
       c.title = v.slice(0, a).replace(/\s+$/, '');
       const rest = (picked && !lk.label ? v.slice(b) : v.slice(b)).replace(/^\s+/, ''); if (rest) c.after = rest; else delete c.after;
-      c.url = lk.url; const lab = lk.label || picked; if (lab) c.label = lab; else delete c.label;
+      c.url = lk.url; const lab = picked || lk.label; if (lab) c.label = lab; else delete c.label;
       touch(t); redrawChecklist(t);
       const n = taskEl(t.id)?.querySelector(`.clitem[data-cid="${c.id}"] .clafter`); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
       flash('Link eingefügt');
@@ -14323,6 +14705,11 @@ app.addEventListener('paste', (e) => {
     return;
   }
   const html = e.clipboardData.getData('text/html');
+  // Text markiert und ein Link eingefügt: der Text bleibt und wird zum Link (wie in Notion) – Quelltext-Ansicht als [Text](Adresse)
+  if (e.target.tagName === 'TEXTAREA' && e.target.classList.contains('ned') && e.target.selectionEnd > e.target.selectionStart) {
+    const inp = e.target, picked = inp.value.slice(inp.selectionStart, inp.selectionEnd), lk = pastedLink(e.clipboardData);
+    if (lk && picked.trim() && !/\n/.test(picked)) { e.preventDefault(); document.execCommand('insertText', false, `[${picked}](${mdUrl(lk.url)})`); flash('Link gesetzt'); return; }
+  }
   // Quelltext-Ansicht: Links und Formatierung als Markdown übernehmen
   if (e.target.tagName === 'TEXTAREA' && e.target.classList.contains('ned') && e.clipboardData.getData(DASC_MD)) { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData(DASC_MD)); return; }
   if (e.target.tagName === 'TEXTAREA' && e.target.classList.contains('ned')) {
@@ -14345,6 +14732,21 @@ app.addEventListener('paste', (e) => {
       if (!sel.isCollapsed) sel.getRangeAt(0).deleteContents();
       const ins = (e.clipboardData.getData('text/plain') || '').replace(/\r/g, '').replace(/\u00a0/g, ' '), t = pre.textContent.replace(/\u200b/g, ''), off = textBefore(pre).length;
       preSet(pre, t.slice(0, off) + ins + t.slice(off) + (off >= t.length && ins.endsWith('\n') ? '\n' : ''), off + ins.length); commitRich(ed); return;
+    } }
+  { const sel = getSelection(), lk = sel.rangeCount && !sel.isCollapsed ? pastedLink(e.clipboardData) : null;   // Text markiert + Link einfügen: der Text wird zum Link
+    if (lk && sel.toString().trim()) {
+      const r = sel.getRangeAt(0), BLK = 'p, h1, h2, h3, h4, h5, h6, li, td, th, summary, blockquote, pre, div';
+      const blk = (n) => (n.nodeType === 1 ? n : n.parentElement)?.closest(BLK);
+      const frag = r.cloneContents();
+      if (ed.contains(r.commonAncestorContainer) && blk(r.startContainer) === blk(r.endContainer) && !frag.querySelector('a, .tlink, ' + BLK) && !blk(r.startContainer)?.closest('pre')) {
+        recordUndo('op');
+        const inA = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest('a');
+        let a;
+        if (inA && ed.contains(inA) && inA.contains(r.endContainer)) { a = inA; a.setAttribute('href', lk.url); }   // schon ein Link: nur die Adresse ändern
+        else { a = document.createElement('a'); a.href = lk.url; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(r.extractContents()); r.insertNode(a); }
+        const z = document.createRange(); z.setStartAfter(a); z.collapse(true); sel.removeAllRanges(); sel.addRange(z);
+        ensureBlocks(ed); commitRich(ed); flash('Link gesetzt'); return;
+      }
     } }
   { const sel = getSelection(), cell = sel.rangeCount ? cellOf(sel.anchorNode) : null;
     if (cell) { const rows = clipRows(e.clipboardData); if (rows && rows.length) { pasteIntoTable(cell, rows); return; } document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s*\n\s*/g, ' ')); return; } }
@@ -14684,7 +15086,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['Checkliste: Umschalt+Klick im selben Punkt markiert nur Text (wie in jedem Textfeld); Umschalt+Klick in einen anderen Punkt markiert die ganzen Punkte von … bis', 'Die Schnelleingabe steht oben direkt unter der Suche, gleich breit und bündig – der Uhr-Knopf (Notiz mit Zeitstempel) daneben unter den Knöpfen; darunter Titel der Ansicht und Aufgaben. Mit Tab kommt weiterhin zuerst der Kopf der Ansicht, dann die Schnelleingabe', 'Aufgaben aus Claude übernehmen: Der Skill „dasc-aufgabe“ liefert einen Codeblock, der mit „DASC-AUFGABE“ beginnt (Titel, Notizen, Checkliste). In Claude kopieren, in DASC Strg+V in der Schnelleingabe oder einfach ohne Textfeld im Fokus – die Aufgaben landen vollständig in der Inbox, egal welche Ansicht offen ist; mehrere auf einmal gehen auch. Überschriften (# …), erledigte Punkte (- [x]) und Links ([Text](Adresse)) in der Checkliste werden übernommen; eine schon offene gleiche Aufgabe wird nicht doppelt angelegt, Strg+Z nimmt den Import zurück', '„Heute“: per Datum angekommene Aufgaben stehen unten in der Gruppe „Neu“ (gelber Punkt) – auch nach dem Ansehen, bis du sie nach oben ziehst oder „Alle übernehmen“ klickst; ist „Neu“ leer, verschwindet die Gruppe', '„Heute“ (auch im Dashboard) nach Priorität gruppieren: Gruppieren-Knopf rechts im Titel – erst alles mit 1 erledigen; Ziehen unter eine Priorität setzt sie', '„Warten auf“ nach Person gruppiert: die Personengruppen an der Überschrift ziehen – eigene Reihenfolge, gespeichert (neue Namen dahinter alphabetisch); Esc bricht ab', 'Schnelleingabe mit Pille rechts im Feld: Liste › Priorität › Wann als Symbole, vorbelegt aus der gezeigten Ansicht. Titel tippen, Tab – die Auswahl der Liste klappt darunter auf (tippen filtert, ↑↓), Enter oder Tab weiter zur Priorität (1 2 3 0) und zu „Wann“ (T heute, B Backlog, W warten, Datum tippen, Kein Datum). Enter in „Wann“ legt an und öffnet, Umschalt+Enter legt an und bleibt in der leeren Zeile; Umschalt+Tab zurück, Esc schließt ohne anzulegen; Klick auf ein Symbol öffnet seine Auswahl. Enter direkt im Titel legt wie bisher an. Schrägstrich-Befehle füllen dieselben Felder. Der frühere „Heute“-Knopf im Feld entfällt', 'Liste fehlt noch? In der Listenauswahl der Pille und im Schnellplaner den Namen tippen – passt keine Liste genau, steht unten „Neue Liste „…“ anlegen“; Enter legt sie an (ohne Gruppe, sofort in der Seitenleiste) und wählt sie gleich aus', '/heute, /jetzt und /uhrzeit fügen Datum und Uhrzeit als Text ein (15.12.26 · 15.12.26, 17:15 · 17:15, mit Leerzeichen dahinter) – in Notizen und Checklistenpunkten; im Titel und in der Schnelleingabe steht bei /heute „für heute planen“ vorn, das Datum an zweiter Stelle', 'Rechtsklick auf eine Aufgabe aufgeräumt: kein „Öffnen“ mehr (Doppelklick oder Enter), „Überschrift darüber einfügen“ steht über „Im eigenen Fenster öffnen“', 'Menüs: der aktive Eintrag ist überall leicht grün – mit der Maus wie per Tastatur, immer nur einer', 'Aufklappbarer Block: Enter ganz vorne im Titel schiebt eine leere Zeile darüber ein, der Block bleibt', 'Checklisten-Zwischenüberschriften im Grün der Icons', 'Wartende Aufgabe in den Backlog (Rechtsklick › In den Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['Kürzel vorn im Titel (MSFT/ …, LI/ …, YT/ …): Beim Einordnen steht die passende Liste ganz oben und ist vorausgewählt – in der Pille der Schnelleingabe (Tab), im Schnellplaner (Q) und bei „In Liste verschieben“ (Strg+Umschalt+M); Enter übernimmt. Gesetzt wird nichts von selbst. DASC erkennt die Liste am Namen (MSFT › „MSFT Marketplace“, LI › „LinkedIn“, NL › „Newsletter“, SEO › „Website / Blog / SEO / SEA“) und merkt sich, in welche Liste du ein Kürzel zuletzt einsortiert hast – das geht vor', 'Palette mit Reitern: oben vier Symbole für Farben, Grafiken, Texte und Dateien – darunter immer nur eine Art, so bleibt die Palette flach. Der gewählte Reiter bleibt je Gerät gemerkt; ←/→ wechseln, ↓ springt zum ersten Element, ↑ zurück. Bei der Suche und im eigenen Palette-Fenster steht alles untereinander; gibt es nur eine Art, entfallen die Reiter', 'Notizen: Text mit Link ausschneiden oder kopieren – auch nur den Linktext oder einen Teil davon – nimmt den Link mit (in DASC, Loop und Outlook); Formatierung wie fett bleibt ebenso', 'Notizen zur Liste: feine Trennlinie zwischen den Notizen und den Aufgaben darunter (nur wenn Notizen da sind)', '„Heute“ nach Liste gruppiert: die Listengruppen an ihrer Überschrift ziehen – eigene Reihenfolge, gespeichert und überall gleich (Dashboard, eigenes Fenster); Listen ohne Platz darin folgen in der Reihenfolge der Seitenleiste; Esc bricht ab', '⋯ in der geöffneten Aufgabe (auch im eigenen Fenster): „Aufgabe kopieren“ – die ganze Aufgabe für Loop, Outlook und Word (Titel, Notizen, Checkliste)', 'Aufgabe kopieren für Loop, Outlook und Word: Titel als Überschrift 1, darunter „Notizen“ (Überschrift 2) mit dem Inhalt – Überschriften aus den Notizen zwei Stufen tiefer –, Trennstrich, „Checkliste“ (Überschrift 2) mit den offenen Punkten als Aufzählung – erledigte nur mit ✓ ohne Aufzählungszeichen, abgebrochene durchgestrichen –, Zwischenüberschriften fett ohne Aufzählungszeichen. Verweise auf Aufgaben kommen als Name an, ohne Symbol. Die Text-/Markdown-Fassung bleibt wie bisher', 'Rechtsklick auf eine Liste oder Ansicht (Seitenleiste oder Titel): ganz oben „Neue Aufgabe in …“ – Inbox, Angepinnt, Heute, Backlog und eigene Listen legen sofort eine leere Aufgabe oben an (geöffnet, Cursor im Titel; leer verlassen verschwindet sie). „Geplant …“ fragt zuerst nach dem Datum, „Warten auf …“ nach der Person und danach „nachhaken?“; Esc beim Fragen legt nichts an', 'Link über markierten Text: Text in den Notizen markieren und eine Adresse (auch www.… oder [Text](Adresse)) oder einen Link aus Loop, Outlook oder Teams einfügen – der Text bleibt stehen und wird zum Link (Formatierung bleibt, auch in der Markdown-Ansicht als [Text](Adresse)); Strg+Z nimmt es zurück. In der Checkliste wird der markierte Text ebenso zum Linktext, auch wenn der Link einen eigenen Namen mitbringt', '„Heute“ (auch im Dashboard) nach Liste gruppieren: Gruppieren-Knopf rechts im Titel › Nach Liste oder Rechtsklick auf „Heute“ – je Liste eine Zwischenüberschrift in der Reihenfolge der Seitenleiste, die Liste unter dem Titel entfällt; eine Aufgabe unter eine andere Liste ziehen verschiebt sie dorthin (sie bleibt in „Heute“, Strg+Z nimmt es zurück)', 'Checkliste: mehrere markierte Punkte gemeinsam am Anfasser ziehen – auch Überschriften, wenn sie mitmarkiert sind. Der Block hängt an der Maus (mit Anzahl), landet zusammen an der Ablagestelle und bleibt markiert; Esc bricht ab, Strg+Z nimmt es zurück. Der Anfasser eines nicht markierten Punkts zieht wie bisher nur diesen', 'Checkliste: Umschalt+Klick im selben Punkt markiert nur Text (wie in jedem Textfeld); Umschalt+Klick in einen anderen Punkt markiert die ganzen Punkte von … bis', 'Die Schnelleingabe steht oben direkt unter der Suche, gleich breit und bündig – der Uhr-Knopf (Notiz mit Zeitstempel) daneben unter den Knöpfen; darunter Titel der Ansicht und Aufgaben. Mit Tab kommt weiterhin zuerst der Kopf der Ansicht, dann die Schnelleingabe', 'Aufgaben aus Claude übernehmen: Der Skill „dasc-aufgabe“ liefert einen Codeblock, der mit „DASC-AUFGABE“ beginnt (Titel, Notizen, Checkliste). In Claude kopieren, in DASC Strg+V in der Schnelleingabe oder einfach ohne Textfeld im Fokus – die Aufgaben landen vollständig in der Inbox, egal welche Ansicht offen ist; mehrere auf einmal gehen auch. Überschriften (# …), erledigte Punkte (- [x]) und Links ([Text](Adresse)) in der Checkliste werden übernommen; eine schon offene gleiche Aufgabe wird nicht doppelt angelegt, Strg+Z nimmt den Import zurück', '„Heute“: per Datum angekommene Aufgaben stehen unten in der Gruppe „Neu“ (gelber Punkt) – auch nach dem Ansehen, bis du sie nach oben ziehst oder „Alle übernehmen“ klickst; ist „Neu“ leer, verschwindet die Gruppe', '„Heute“ (auch im Dashboard) nach Priorität gruppieren: Gruppieren-Knopf rechts im Titel – erst alles mit 1 erledigen; Ziehen unter eine Priorität setzt sie', '„Warten auf“ nach Person gruppiert: die Personengruppen an der Überschrift ziehen – eigene Reihenfolge, gespeichert (neue Namen dahinter alphabetisch); Esc bricht ab', 'Schnelleingabe mit Pille rechts im Feld: Liste › Priorität › Wann als Symbole, vorbelegt aus der gezeigten Ansicht. Titel tippen, Tab – die Auswahl der Liste klappt darunter auf (tippen filtert, ↑↓), Enter oder Tab weiter zur Priorität (1 2 3 0) und zu „Wann“ (T heute, B Backlog, W warten, Datum tippen, Kein Datum). Enter in „Wann“ legt an und öffnet, Umschalt+Enter legt an und bleibt in der leeren Zeile; Umschalt+Tab zurück, Esc schließt ohne anzulegen; Klick auf ein Symbol öffnet seine Auswahl. Enter direkt im Titel legt wie bisher an. Schrägstrich-Befehle füllen dieselben Felder. Der frühere „Heute“-Knopf im Feld entfällt', 'Liste fehlt noch? In der Listenauswahl der Pille und im Schnellplaner den Namen tippen – passt keine Liste genau, steht unten „Neue Liste „…“ anlegen“; Enter legt sie an (ohne Gruppe, sofort in der Seitenleiste) und wählt sie gleich aus', '/heute, /jetzt und /uhrzeit fügen Datum und Uhrzeit als Text ein (15.12.26 · 15.12.26, 17:15 · 17:15, mit Leerzeichen dahinter) – in Notizen und Checklistenpunkten; im Titel und in der Schnelleingabe steht bei /heute „für heute planen“ vorn, das Datum an zweiter Stelle', 'Rechtsklick auf eine Aufgabe aufgeräumt: kein „Öffnen“ mehr (Doppelklick oder Enter), „Überschrift darüber einfügen“ steht über „Im eigenen Fenster öffnen“', 'Menüs: der aktive Eintrag ist überall leicht grün – mit der Maus wie per Tastatur, immer nur einer', 'Aufklappbarer Block: Enter ganz vorne im Titel schiebt eine leere Zeile darüber ein, der Block bleibt', 'Checklisten-Zwischenüberschriften im Grün der Icons', 'Wartende Aufgabe in den Backlog (Rechtsklick › In den Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Notiz mit Datum und Uhrzeit als Titel, gleich im eigenen Fenster – z. B. für Meetings: Uhr-Knopf rechts neben der Schnelleingabe oder <kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
@@ -14706,7 +15108,7 @@ const FEATURES = [
     'Einführung beim ersten Start: Ist DASC noch leer, stehen Beispiele aus dem Alltag drin (Haushalt, Einkaufen, Papierkram, Urlaub …) – mit Erklärungen in den Notizen und „Willkommen bei DASC“ in der Inbox. Gezeigt werden auch Wiederholungen an festen Wochentagen („Blumen gießen“ Mo und Do, smarte Liste „Wiederkehrend“), Notizen zur Liste („Freizeit & Urlaub“) und ein Codeblock mit Kopier-Knopf; bei vorhandenen Daten nie',
     'Einstellungen › Daten &amp; Sicherung › Einführung: entfernen löscht nur die Beispiele (Listen mit eigenen Aufgaben bleiben), hinzufügen ergänzt sie wieder, ohne etwas zu ersetzen',
     'Beispiele unter Einstellungen › Daten &amp; Sicherung › „Beispiele“: zu den eigenen Aufgaben dazulegen (und später wieder entfernen) oder als Vorführmodus nur Beispiele zeigen – die eigenen Daten werden dabei gesichert und beiseitegelegt, „Vorführmodus beenden“ holt sie exakt zurück']],
-  ['Seitenleiste (wie in Things)', ['Am Mac zeigt DASC überall ⌘, ⌥ und ⇧ statt Strg, Alt und Umschalt; ⌘ wirkt wie Strg, ⌥-Kürzel außerhalb von Textfeldern, ⌫ löscht markierte Aufgaben',
+  ['Seitenleiste (wie in Things)', ['Schmale Seitenleiste: Zeiterfassung, Timer, Abwesenheit und Palette öffnen sich per Klick daneben – mit Kopfzeile (Name und rechts oben „in eigenem Fenster öffnen“); wächst der Inhalt, rückt das Menü nach oben und bleibt ganz im Fenster', 'Am Mac zeigt DASC überall ⌘, ⌥ und ⇧ statt Strg, Alt und Umschalt; ⌘ wirkt wie Strg, ⌥-Kürzel außerhalb von Textfeldern, ⌫ löscht markierte Aufgaben',
     'Multitasking-Ansicht: mehrere Aufgaben markieren und Enter (oder Rechtsklick „In der Multitasking-Ansicht öffnen“) – Karten oben bündig nebeneinander wie ein Kanban-Board, so viele Spalten wie das Fenster breit ist; zweites Esc führt zurück',
     'Multitasking-Ansicht: Karten am Anfasser (oder an der freien Fläche im Kopf) frei ordnen, z. B. von ganz rechts nach ganz links – gilt nur für diese Ansicht, Esc bricht ab; das X oben rechts nimmt eine Karte heraus, ohne die Aufgabe zu ändern',
     'Menüs und kleine Fenster (Rechtsklick, Kalender, Vorschläge) sind leicht durchscheinend, dahinter weich unscharf',
@@ -14798,6 +15200,8 @@ const FEATURES = [
     'An der Zeile – in allen Listen – stehen Name und Wartezeit; in der geöffneten Aufgabe zeigt ein Statusfeld unter dem Titel Person, Wartezeit und Nachhak-Termin – Klick darauf öffnet das Warten-Menü, „Antwort da“ beendet das Warten',
     'Eigene Ansicht in der Seitenleiste; Gruppieren (ohne, nach Person, Priorität oder Wartezeit) und Sortieren (nach Wartezeit – Standard –, Priorität, Datum, A–Z, zuletzt geändert oder erstellt) unabhängig voneinander – über die Symbole an der Überschrift oder per Rechtsklick',
     'Nach Person gruppiert: eine Aufgabe unter einen Namen ziehen weist ihr diese Person zu (z. B. eine Aufgabe ohne Namen); nach Priorität gruppiert setzt Ziehen die Priorität',
+    'Gleich mit Nachhaken: Nach der Person fragt DASC „nachhaken?“ – Kein Nachhaken (Enter), Morgen, Nächste Woche, In zwei Wochen oder Datum wählen. Gilt im Rechtsklick-Menü, bei <kbd>Alt</kbd>+<kbd>W</kbd>, am Hinweis und Statusfeld, bei „Anderer Name …“ (kleines Feld, jetzt auch für eine Aufgabe), im Schnellplaner (W › Name › Nachhaken, auch ein Datum tippen) und in der Pille der Schnelleingabe',
+    'Im kleinen Kalender (<kbd>Strg</kbd>+<kbd>D</kbd> oder Klick aufs Datum) unten zwei Reihen: „In den Backlog“ und „Datum entfernen“, darunter „Warten auf …“ und „Wiederholen …“. „Warten auf …“ zeigt die Personen, danach erscheint der Kalender als „Wartet auf … – nachhaken am?“ mit Morgen, Nächste Woche, In zwei Wochen, Datum tippen oder „Kein Nachhaken“ (Esc lässt es ohne Datum)',
     'Nachhaken: ein Datum (z. B. <code>/morgen</code>, <kbd>Strg</kbd>+<kbd>D</kbd> oder „Nachhaken am …“) – ist es erreicht, steht die Aufgabe wieder in „Heute“, markiert mit „nachhaken“',
     '„Antwort da“ (Klick auf den Hinweis an der Zeile, <kbd>Alt</kbd>+<kbd>W</kbd> oder <code>/antwort</code>) beendet das Warten und holt die Aufgabe nach „Heute“',
     'Smarte Listen kennen die Bedingung „Warten auf“ (wartet, wartet auf Person, wartet nicht); die Suche findet auch den Namen',
@@ -14856,8 +15260,14 @@ const FEATURES = [
     'Heute nur das Nötige: die laufende Tätigkeit (läuft nichts: die letzte als Anschluss) und die Eingabezeile – „n erfasste einblenden“ zeigt alle zum Übertragen, „Erfasste ausblenden“ wieder nur die aktuelle; andere Tage zeigen immer alles',
     'Tätigkeit schreiben: ein größeres Feld schwebt über der Zeile und bricht um – Enter speichert, Esc geht zurück, Klick daneben behält den Text (bzw. übernimmt die Bearbeitung)',
     'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %, feine Linie bei 100 %) und Stundenkonto ab einem eingetragenen Stand; Monate aufklappbar mit Kalenderwochen, Kacheln für KW, Monat, Quartal und Jahr, „Monat kopieren“ für die Excel-Liste',
-    'Urlaub, halber Tag Urlaub und Krank je Tag („Abwesend …“ oder Rechtsklick) – Urlaub und Krank zählen als voller Tag (100 %) – wer erst arbeitet und dann krank geschrieben wird, behält die gearbeitete Zeit, Krank deckt nur den Rest (Tag ausgeglichen, kein Plus); Konto: heute der Stand bis gestern, an einem früheren Tag (‹) der Stand am Ende genau dieses Tages („Konto am Tagesende“); Erfassungsquote je Monat von Hand eintragbar (etwa aus Power BI) – Quartal und Jahr gewichten mit dem Soll des Monats; Soll Montag bis Freitag, Wochenenden und Feiertage 0',
+    'Urlaub, halber Tag Urlaub und Krank je Tag („Abwesend …“ oder Rechtsklick) – Urlaub und Krank zählen als voller Tag (100 %) – wer erst arbeitet und dann krank geschrieben wird, behält die gearbeitete Zeit, Krank deckt nur den Rest (Tag ausgeglichen, kein Plus); Konto: heute der Stand bis gestern – ist das Soll erreicht, inklusive heute (Überstunden zählen sofort, ein offenes Minus erst ab morgen), an einem früheren Tag (‹) der Stand am Ende genau dieses Tages („Konto am Tagesende“); Erfassungsquote je Monat von Hand eintragbar (etwa aus Power BI) – Quartal und Jahr gewichten mit dem Soll des Monats; Soll Montag bis Freitag, Wochenenden und Feiertage 0',
     'Reiter „Nach Beitrag“ im eigenen Fenster: Stunden je Thema und Beitrag aus den IDs des Redaktionsplans in der Tätigkeit (26-005, 26-005-Blog, 26-005-YT-SF1, 26-013-LI-WYSA, NL-26-01, WEB-26-01 – an beliebiger Stelle, Groß/klein egal); Klick klappt die Beiträge mit ihren Einträgen auf, Kanalfilter (LI, Blog, YT, NL, WEB), Kopieren als Tabelle für Excel. Mehrere IDs in einem Eintrag teilen sich die Zeit',
+    'Fenster der Zeiterfassung gegliedert: Kennzahlen (mit „Stand und Mindestquote“) › Für Copilot (Rückblick …, Aktueller Stand als breite Knöpfe) › Erfasste Zeit (Tage | Nach Beitrag, die Quoten-Legende steht über den Tagen); Abschnittstitel grün, ohne doppelte Überschrift „Zeiterfassung“',
+    'Private Listen: Rechtsklick auf eine eigene Liste › „Privat – nicht für Copilot“ – ihre Aufgaben fehlen in „Aktueller Stand“ und im Rückblick, ebenso alles mit „DASC“ im Titel. Listen mit „DASC“ im Namen sind von Anfang an privat',
+    '„Aktueller Stand“ kompakter (1–3 Stichpunkte je Thema, höchstens 8 abgeschlossene, die nächsten 5 im Backlog) und zusätzlich als Markdown-Datei „2026-12-18_Aktueller Stand 2026-KW51.md“',
+    '„Aktueller Stand“ ausführlicher: dazu die offenen Aufgaben in Arbeit (zuletzt bearbeitet, angepinnt oder heute) mit Stand der Checkliste, nächsten offenen Punkten und Notiz; „Warten auf“ mit Person und Datum. Der Prompt verlangt einen vollständigen Stand je Thema als „Aktueller Stand DSC (Datum)“ – auch als Übergabe an eine Vertretung',
+    'Knöpfe „Aktueller Stand“, „Kopieren“ und „Als Datei speichern“ im Fenster der Zeiterfassung zeigen nach dem Klick kurz grün mit Haken, dass es geklappt hat',
+    'Prompt für den Rückblick: Überschrift „Aufgaben-Rückblick DSC (KW 50–51, 07.12.–18.12.2026)“, Stichworte statt Ich-Sätzen, zum Schluss eine Markdown-Datei zum Herunterladen („2026-12-18_Aufgaben-Rückblick 2026-KW50-51.md“ – Datum = Erstellungstag). Kopie und Prompt nennen weder DASC noch die Herkunft der Daten; Bereiche ohne ID stehen ohne Hinweis darauf. Beginnt der Zeitraum vor dem ersten Eintrag, steht „Einträge erst ab …“ in den Daten – Copilot soll das nicht erwähnen',
     '„Rückblick …“: Zeitraum wählen (Diese/Letzte KW, Monat, Quartal, Jahr, seit KW …, seit letztem Rückblick oder Von/Bis) – kopiert oder speichert als Datei (.md): Zeit nach Thema mit Beiträgen und Stichworten (von DASC berechnet), übrige Tätigkeiten je Tag (gleiche zusammengefasst), Abwesenheit und auf Wunsch die erledigten Aufgaben aus dem Logbuch. „Prompt voranstellen“ setzt den Prompt für Copilot davor',
     '„Aktueller Stand“ (im Fenster der Zeiterfassung und im Dashboard oben rechts): zuletzt gearbeitet (letzte 10 Arbeitstage, nach Zeit sortiert – auch laufende Aufgaben, die nie abgehakt werden), kürzlich erledigt (2 Wochen), als Nächstes (Heute und 2 Wochen geplant), Warten auf und Backlog',
     'Prompts für Rückblick und Stand unter Einstellungen › Zeit & Abwesenheit änderbar (Standard wiederherstellbar); Optionen je Gerät gemerkt, der letzte Rückblick und eigene Prompts stehen in der Sicherung']],
@@ -15384,7 +15794,7 @@ function renderSettings() {
       <label class="row toggle"><span><b>Sollzeit pro Tag</b><br><small>z. B. 6,4 (Stunden) oder 6:24 – daraus „noch“ und „Feierabend ca.“</small></span><span class="blwrap"><input class="tcfgin" data-timecfg="target" value="${hm(timeCfg().target)}" inputmode="decimal" aria-label="Sollzeit pro Tag"><span>h</span></span></label>
       <label class="row toggle"><span><b>Runden auf</b><br><small>Vorschläge und eingetippte Zeiten</small></span><select data-timecfg="round" aria-label="Runden auf">${[[15, '15 Minuten'], [30, '30 Minuten'], [10, '10 Minuten'], [5, '5 Minuten'], [0, 'nicht runden']].map(([v, l]) => `<option value="${v}"${timeCfg().round === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       <p class="hint">Stundenkonto, Mindestquote (Standard 96 %) und die Übersicht aller Tage: im eigenen Fenster der Zeiterfassung (Symbol oben rechts im Bereich). Soll: Montag bis Freitag, an Wochenenden und Feiertagen 0. Urlaub, ½ Urlaub und Krankheit kommen aus der Abwesenheit – ein Urlaubstag zählt als voller Tag (100 %).</p>`)
-        + card('Rückblick und aktueller Stand', `<p class="hint cardhint">Im Fenster der Zeiterfassung: „Rückblick …“ kopiert einen Zeitraum (Stunden je Thema und Beitrag aus den IDs des Redaktionsplans, übrige Tätigkeiten je Tag, erledigte Aufgaben), „Aktueller Stand“ zeigt, woran du gerade arbeitest – auch im Dashboard oben rechts. Ist „Prompt voranstellen“ an, steht der passende Prompt davor – einfach in Copilot einfügen.</p>
+        + card('Rückblick und aktueller Stand', `<p class="hint cardhint">Im Fenster der Zeiterfassung: „Rückblick …“ kopiert einen Zeitraum (Stunden je Thema und Beitrag aus den IDs des Redaktionsplans, übrige Tätigkeiten je Tag, erledigte Aufgaben), „Aktueller Stand“ zeigt, woran du gerade arbeitest – auch im Dashboard oben rechts. Ist „Prompt voranstellen“ an, steht der passende Prompt davor – einfach in Copilot einfügen. Im Prompt setzt DASC {DATEINAME} (z. B. „2026-12-18_Aufgaben-Rückblick 2026-KW40-51.md“), {ZEITRAUM} und {DATUM} ein.</p>
       ${[['review', 'Prompt für den Rückblick'], ['status', 'Prompt für den aktuellen Stand']].map(([k, l]) => `<div class="row revprow"><span><b>${l}</b>${(data.revPrompts || {})[k] ? ' <small>· eigener Text</small>' : ''}</span><textarea class="revprompt" data-revprompt="${k}" rows="9" spellcheck="false" aria-label="${l}">${esc(revPrompt(k))}</textarea>${(data.revPrompts || {})[k] ? `<button class="btn small" data-act="revPromptReset" data-k="${k}">${I.undo} Standard wiederherstellen</button>` : ''}</div>`).join('')}`)
         + card('Freie Tage', `<label class="row toggle"><span><b>Abwesenheit anzeigen</b><br><small>Bereich in der Seitenleiste: Urlaubstage übrig, genommen, geplant, Krankheitstage – mit Übersicht, Jahresurlaub und Einträgen im eigenen Fenster</small></span><input type="checkbox" data-setting="absShow"${absShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label><p class="hint cardhint">Tage, an denen du nichts planen willst: im Kalender rötlich mit Bezeichnung, beim Planen auf so einen Tag kommt eine Rückfrage. Eintragen hier, im Planungsmodus unter dem Kalender oder per Rechtsklick auf einen Tag.</p>
       <label class="row toggle"><span><b>Feiertage</b></span><input type="checkbox" data-offopt="hol"${data.offHolidays !== false ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
