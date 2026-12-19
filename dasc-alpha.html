@@ -602,6 +602,15 @@ body.nbdragging,body.nbdragging *{cursor:grabbing!important;user-select:none!imp
 .tdsec.tdsec0{margin-top:0;padding-top:0;border-top:0}
 .tdsec .tlmore svg{width:12px;height:12px}
 .tdsec .tlmore.on{color:var(--ink);background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.tdprompts{display:flex;flex-direction:column;gap:10px}
+.tdprow{display:flex;flex-direction:column;gap:5px}
+.tdprh{display:flex;align-items:center;gap:8px}
+.tdprh b{font-size:12.5px}
+.tdprh small{color:var(--muted);font-size:11.5px}
+.tdprh .tlmore{margin-left:auto}
+.tdprompts .tdterms{width:100%;max-width:none;box-sizing:border-box;text-align:left}
+.tdprompts .hint{margin:0}
+.tdsec .tdact .tdpbtn{flex:0 0 auto}
 .tdrevbox{padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:4px}
 .tdrevbox .tdrev{border:0;padding:0;margin:8px 0 0}
 .tdlegrow{display:flex;justify-content:flex-end;margin:0 0 6px}
@@ -1347,7 +1356,7 @@ body.presizing *{cursor:col-resize!important}
 .qplan .qpnone{font-size:12px;color:var(--muted);padding:8px}
 .qplan .micon.g-inbox{color:var(--c-inbox)}
 .qplan .micon.g-custom{color:var(--c-list)}
-.lhint{margin-left:8px;font-size:11px;color:var(--muted);font-weight:400}   /* Vorschlag aus dem Kürzel im Titel (MSFT/ …) */
+.lhint{margin-left:8px;font-size:11px;color:var(--muted);font-weight:400}   /* Vorschlag aus dem Kürzel im Titel (AUTO/ …) */
 .keys h3{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
 .keys h3:first-child{margin-top:0}
 .keys dl{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:6px 12px;margin:0;padding:10px 12px;background:var(--surface);
@@ -2286,6 +2295,11 @@ function migrate(obj) {
   if (!obj.layout.includes('time')) obj.layout.splice(obj.layout.indexOf('timer') + 1, 0, 'time');
   if (!obj.layout.includes('abs')) obj.layout.splice(obj.layout.indexOf('time') + 1, 0, 'abs');
   if (obj.time && typeof obj.time !== 'object') delete obj.time;
+  if (!obj.timeDef2) {   // Dezember 2026: Vorgaben jetzt 8:00 h und 90 % – wer schon erfasst hat, behält die bisherigen (6:24 h, 96 %)
+    obj.timeDef2 = true;
+    const had = (obj.time && Object.keys(obj.time).length) || (Array.isArray(readJson('dasc.time.v1')) && readJson('dasc.time.v1').length) || obj.timeShow;
+    if (had) { obj.time = { ...(obj.time || {}) }; if (obj.time.target === undefined) obj.time.target = 384; if (obj.time.minQuote === undefined) obj.time.minQuote = 96; }
+  }
   obj.collapsed = Object.assign({ palette: false, done: true, trash: true }, obj.collapsed || {});
   if (obj.collapsed.g_normal !== undefined && obj.collapsed.g_inbox === undefined) obj.collapsed.g_inbox = obj.collapsed.g_normal;
   obj.customLists = Array.isArray(obj.customLists) ? obj.customLists.filter((c) => c && c.id) : [];
@@ -2326,7 +2340,9 @@ function migrate(obj) {
   if (obj.blLimit !== undefined && !(Number.isFinite(+obj.blLimit) && +obj.blLimit >= 0)) delete obj.blLimit;   // Backlog-Grenze (Standard 15, 0 = aus)
   if (obj.listUse !== undefined && (!obj.listUse || typeof obj.listUse !== 'object' || Array.isArray(obj.listUse))) delete obj.listUse;   // Schnellplaner: häufig genutzte Listen
   obj.customLists.forEach((c) => { if (c.priv !== undefined && c.priv !== true) delete c.priv; });
-  if (!obj.privInit) { obj.privInit = true; obj.customLists.forEach((c) => { if (/dasc/i.test(c.name || '')) c.priv = true; }); }   // Dezember 2026: DASC-Listen sind privat
+  if (obj.privTerms !== undefined && typeof obj.privTerms !== 'string') delete obj.privTerms;
+  if (obj.privInit && obj.privTerms === undefined) obj.privTerms = 'DASC';   // wer die Version mit festem Begriff hatte, behält ihn – jetzt als Einstellung
+  delete obj.privInit;
   if (obj.prefixList !== undefined) {   // Kürzel im Titel › Liste (Vorschlag beim Einordnen)
     if (!obj.prefixList || typeof obj.prefixList !== 'object' || Array.isArray(obj.prefixList)) delete obj.prefixList;
     else Object.keys(obj.prefixList).forEach((k) => { if (typeof obj.prefixList[k] !== 'string' || k.length > 16) delete obj.prefixList[k]; });
@@ -4051,7 +4067,7 @@ function timerTitle(t) {
 const TIME_KEY = 'dasc.time.v1';
 function timeCfg() {
   const c = data.time || {};
-  return { target: Number.isFinite(+c.target) && +c.target > 0 ? Math.round(+c.target) : 384, round: [0, 5, 10, 15, 30].includes(+c.round) ? +c.round : 15 };
+  return { target: Number.isFinite(+c.target) && +c.target > 0 ? Math.round(+c.target) : 480, round: [0, 5, 10, 15, 30].includes(+c.round) ? +c.round : 15 };
 }
 function timeLoad() { const v = readJson(TIME_KEY); return Array.isArray(v) ? v.filter((e) => e && e.id && /^\d{4}-\d\d-\d\d$/.test(e.day || '')) : []; }
 function timeSave(list) { try { localStorage.setItem(TIME_KEY, JSON.stringify(list)); return true; } catch (e) { flash('Zeiterfassung: Speichern nicht möglich – ist der Speicher voll?', 5000); return false; } }
@@ -4169,7 +4185,7 @@ function paintTimeSum0() {
   const list = timeLoad(), day = tDayCur(), today = day === todayStr(), c = timeCfg(), wd = isWorkday(day), vac = wd ? dayVac(day) : 0;
   const tgt = dayTarget(day), act0 = timeTotals(list, day), tot = act0 + (wd ? absCredit(day, act0, tgt) : 0), rest = tgt - tot;
   const run = today && dayEntries(list, day).some((e) => !e.to);
-  // Kopfzeile: Stunden als Dezimalzahl, dazu die Erfassungsquote des Tages mit kleinem Balken (statt „von 6:24 h“)
+  // Kopfzeile: Stunden als Dezimalzahl, dazu die Erfassungsquote des Tages mit kleinem Balken (statt „von 8:00 h“)
   const q = tgt ? Math.floor(tot / tgt * 100) : null;
   const t = box.querySelector('.tltotv'); if (t) t.innerHTML = `<b>${decHs(tot)} h</b>`;
   // daneben: wie lange noch und bis wann (heute) – darunter die Quote als Balken über die ganze Breite
@@ -4487,7 +4503,7 @@ function storageCardHtml() {
    Das Stundenkonto beginnt mit einem eingetragenen Stand und rechnet die Tage danach bis gestern dazu – heute, sobald das Soll erreicht ist. */
 function timeAcc() {
   const c = data.time || {};
-  const q = Math.round(+c.minQuote); const minQuote = Number.isFinite(q) && q > 0 && q <= 200 ? q : 96;
+  const q = Math.round(+c.minQuote); const minQuote = Number.isFinite(q) && q > 0 && q <= 200 ? q : 90;
   const startDay = /^\d{4}-\d\d-\d\d$/.test(c.startDay || '') ? c.startDay : null, startBal = Number.isFinite(+c.startBal) ? Math.round(+c.startBal) : 0;
   const bq = parseFloat(String(c.baseQuote ?? '').replace(',', '.')), baseQuote = Number.isFinite(bq) && bq > 0 && bq < 300 ? bq : null;
   const bd = Math.round(+c.baseDays), baseDays = Number.isFinite(bd) && bd > 0 && bd < 400 ? bd : null;
@@ -4627,9 +4643,8 @@ app.addEventListener('click', async (e) => {
   }
 });
 /* ---------- Rückblick, Auswertung nach Beitrag und aktueller Stand ----------
-   IDs aus dem Redaktionsplan in der Tätigkeit: Thema 26-005, Beitrag 26-005-Blog, 26-005-YT-LF, 26-005-YT-SF1, 26-005-LI-PST2,
-   Newsletter NL-26-01 und Webinar WEB-26-01 (eigene Zählung, kein Thema). DASC rechnet Stunden je Thema und Beitrag selbst –
-   die Kopie für Copilot enthält sie fertig, Copilot formuliert nur noch. Mehrere IDs in einem Eintrag teilen sich die Zeit. */
+   IDs in der Tätigkeit: Thema 26-005, Beitrag 26-005-A oder 26-005-A-B, dazu NL-26-01 und WEB-26-01 mit eigener Zählung (kein Thema).
+   DASC rechnet Stunden je Thema und Beitrag selbst – die Kopie für die KI enthält sie fertig, die KI formuliert nur noch. Mehrere IDs in einem Eintrag teilen sich die Zeit. */
 const RID_RE = /(?<![\w-])(?:(NL|WEB)-(\d{2})-(\d{2})(?!\d)|(\d{2})-(\d{3})(?!\d)((?:-[A-Za-z][A-Za-z0-9]*){0,2}))(?!\w)/gi;
 function ridParse(text) {
   const out = [], seen = new Set(), s = String(text || ''); let m;
@@ -4638,7 +4653,7 @@ function ridParse(text) {
     let r;
     if (m[1]) { const k = `${m[1].toUpperCase()}-${m[2]}-${m[3]}`; r = { topic: k, ken: k, ch: m[1].toUpperCase() }; }
     else {
-      const topic = `${m[4]}-${m[5]}`, segs = (m[6] || '').split('-').filter(Boolean).map((x, i) => (i === 0 && /^blog$/i.test(x) ? 'Blog' : x.toUpperCase()));
+      const topic = `${m[4]}-${m[5]}`, segs = (m[6] || '').split('-').filter(Boolean).map((x, i) => (i === 0 && x.length >= 4 && /^[a-zäöü]+$/i.test(x) ? x[0].toUpperCase() + x.slice(1).toLowerCase() : x.toUpperCase()));   // Wörter wie „Text“ bleiben lesbar, Kürzel groß
       r = { topic, ken: [topic, ...segs].join('-'), ch: segs[0] || '' };
     }
     if (!seen.has(r.ken)) { seen.add(r.ken); out.push(r); }
@@ -4653,8 +4668,8 @@ const shortD = (d) => `${d.slice(8)}.${d.slice(5, 7)}.`;
 const nTage = (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`;
 const lastReview = () => (/^\d{4}-\d\d-\d\d$/.test((data.time || {}).lastReview || '') ? data.time.lastReview : '');
 /* Einträge eines Zeitraums [from, to] (beide einschließlich) zusammenrechnen */
-function tdAgg(from, to) {
-  const list = timeLoad().filter((e) => e.day >= from && e.day <= to).sort((a, b) => (a.day + (a.from || '') < b.day + (b.from || '') ? -1 : 1));
+function tdAgg(from, to, priv) {   // priv: Einträge mit ausgeklammerten Begriffen weglassen (Kopie für die KI)
+  const list = timeLoad().filter((e) => e.day >= from && e.day <= to && !(priv && privHit(e.text))).sort((a, b) => (a.day + (a.from || '') < b.day + (b.from || '') ? -1 : 1));
   const topics = new Map(), plain = new Map(), dayMin = new Map(); let all = 0, withId = 0, nPlain = 0;
   list.forEach((e) => {
     const m = tEntMin(e); if (!m) return;
@@ -4679,9 +4694,11 @@ function absBetween(from, to) {   // Abwesenheit an Arbeitstagen im Zeitraum (bi
   for (let d = parseD(from); dstr(d) <= end; d = addDays(d, 1)) { const k = dstr(d); if (isWorkday(k) && dayAbs(k)) out.set(k, dayAbs(k)); }
   return out;
 }
-/* Private Listen (Rechtsklick › „Privat – nicht für Copilot“): ihre Aufgaben fehlen in Rückblick und aktuellem Stand; ebenso alles mit „DASC“ im Titel */
+/* Private Listen (Rechtsklick › „Privat – nicht für KI“) und „Begriffe ausklammern“ (Für KI › Prompts …): fehlen in Rückblick und aktuellem Stand */
 const isPrivList = (g) => !!(data.customLists || []).find((c) => c.id === g && c.priv);
-const privTask = (t) => !!t && (isPrivList(t.list) || /\bdasc\b/i.test(String(t.title || '')));
+const privTerms = () => String(data.privTerms || '').split(/[,;\n]/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+const privHit = (txt) => { const s = String(txt || '').toLowerCase(), ts = privTerms(); return !!s && ts.some((x) => s.includes(x)); };
+const privTask = (t) => !!t && (isPrivList(t.list) || privHit(t.title) || privHit(listName(t.list)));
 function doneBetween(from, to) {   // im Zeitraum erledigte Aufgaben (ohne Abgebrochene), älteste zuerst
   const a = +parseD(from), b = +addDays(parseD(to), 1), seen = new Map();
   [...tasks.filter((t) => t.done && !t.head), ...archive].forEach((t) => { if (t && !t.head && !t.canceled && !privTask(t) && t.doneAt >= a && t.doneAt < b && !seen.has(t.id)) seen.set(t.id, t); });
@@ -4691,43 +4708,38 @@ const taskListOf = (t) => listName(GR().includes(t.list) ? t.list : 'inbox');
 const taskLine = (t, d) => `- ${d ? d + ' ' : ''}${labelOf(t) || 'Ohne Titel'} (${taskListOf(t)})`;
 const kenTexts = (k, n = 6) => { const xs = [...k.texts].sort((a, b) => b[1] - a[1]); return xs.slice(0, n).map((x) => x[0]).join('; ') + (xs.length > n ? ' …' : ''); };
 const daySpan = (days) => { const s = [...days].sort(); return !s.length ? '' : s.length === 1 ? dLab(s[0]) : `${shortD(s[0])}–${shortD(s[s.length - 1])}`; };
-/* Prompts für Copilot – in den Einstellungen änderbar (leer = Standard) */
-const REV_PROMPT0 = `Du bekommst unten meine erfasste Arbeitszeit und meine erledigten Aufgaben für einen Zeitraum. Ich arbeite im Marketing der WYSA GmbH (Microsoft-Beratung), mein Kürzel ist DSC.
+/* Prompts für die KI – im Fenster der Zeiterfassung (Für KI › Prompts …) und in den Einstellungen änderbar (leer = Standard) */
+const REV_PROMPT0 = `Du bekommst unten meine erfasste Arbeitszeit und meine erledigten Aufgaben für einen Zeitraum.
 
-Aufgabe: Erstelle einen Aufgaben-Rückblick, was in diesem Zeitraum erledigt wurde.
+Aufgabe: Erstelle einen Rückblick, was in diesem Zeitraum erledigt wurde.
 
 Regeln:
 - Nutze ausschließlich die Daten unten. Erfinde nichts und schmücke nichts aus.
-- Nenne nirgends, woher die Daten stammen: keine Programme oder Werkzeuge, kein „Zeiterfassung“, „erfasst“ oder „Logbuch“ und keine Angaben dazu, wie viel erfasst wurde (Zahl der Tage, Gesamtstunden, Anteil mit ID).
-- „Zeit nach Thema“ ist bereits berechnet. Übernimm die Stunden je Thema so und rechne nicht selbst.
-- Für Bereiche ohne ID keine Stunden ausrechnen und auch keinen Hinweis wie „ohne ID“ oder „keine Stunden-Zuordnung“ – einfach weglassen.
-- Steht unten „Einträge erst ab …“, gibt es für die Tage davor keine Daten. Erwähne das nicht und ziehe keine Schlüsse daraus.
-- IDs aus dem Redaktionsplan: 26-005 ist ein Thema; 26-005-Blog (Blogbeitrag), 26-005-YT-LF (Video), 26-005-YT-SF1 (Short) und 26-005-LI-PST (LinkedIn-Post, Profil) sind Beiträge dazu. NL-26-01 ist eine Newsletter-Ausgabe, WEB-26-01 ein Webinar. Nenne die IDs mit, damit man sie im Redaktionsplan findet.
-- Ordne die Tätigkeiten ohne ID passenden Bereichen zu (z. B. LinkedIn, Website, SEO, SEA, Blog, YouTube, Newsletter, CI und Vorlagen), Unklares unter „Sonstiges“.
-- Schreibe in Stichworten, was erledigt wurde – ohne „ich“ und ohne ganze Sätze, z. B. „Entwurf Newsletter-Konzept inkl. Verteilung“ statt „Ich erstellte einen Entwurf …“. Fasse zusammengehörige Einträge zu Ergebnissen zusammen, kein Tätigkeitsprotokoll.
+- Steht unten „Zeit nach Thema“, ist sie bereits berechnet. Übernimm die Stunden so und rechne nicht selbst.
+- Steht unten „Einträge erst ab …“, gibt es für die Tage davor keine Daten. Ziehe keine Schlüsse daraus.
+- Ordne die übrigen Tätigkeiten und Aufgaben sinnvollen Themen zu, Unklares unter „Sonstiges“.
+- Schreibe in Stichworten, was erledigt wurde – ohne „ich“ und ohne ganze Sätze. Fasse zusammengehörige Einträge zu Ergebnissen zusammen, kein Tätigkeitsprotokoll.
 
 Ausgabe:
-Überschrift: „Aufgaben-Rückblick DSC ({ZEITRAUM})“ – genau so, der Zeitraum steht in der Überschrift.
-1. Drei bis fünf Highlights (Stichworte)
-2. Je Thema bzw. Bereich: 2–6 Stichpunkte; Stunden nur bei Themen mit ID
+Überschrift: „Rückblick ({ZEITRAUM})“
+1. Drei bis fünf Highlights
+2. Je Thema 2–6 Stichpunkte
 3. Laufende Themen, die noch nicht abgeschlossen sind
-4. Auffälligkeiten (z. B. viel Zeit, wenig Ergebnis), sachlich und kurz
+4. Auffälligkeiten, sachlich und kurz
 
 Stelle den Rückblick zum Schluss zusätzlich als Markdown-Datei zum Herunterladen bereit. Name der Datei und Text des Links: genau {DATEINAME} – nichts davor oder dahinter, kein „herunterladen“, keine Klammern, nur diese eine Endung .md (heißt die Datei ohne Endung, dann genau: {DATEISTAMM}).`;
-const STAT_PROMPT0 = `Du bekommst unten den aktuellen Stand meiner Arbeit (Marketing, WYSA GmbH, Kürzel DSC): woran ich zuletzt gearbeitet habe (mit Zeit je Thema), welche offenen Aufgaben gerade in Arbeit sind (mit Stand der Checkliste und den nächsten offenen Punkten), was kürzlich erledigt wurde, was als Nächstes ansteht, worauf ich warte und was im Backlog liegt.
+const STAT_PROMPT0 = `Du bekommst unten den aktuellen Stand meiner Arbeit: woran ich zuletzt gearbeitet habe, welche offenen Aufgaben gerade in Arbeit sind (mit Stand der Checkliste und den nächsten offenen Punkten), was kürzlich erledigt wurde, was als Nächstes ansteht, worauf ich warte und was im Backlog liegt.
 
-Aufgabe: Schreibe daraus einen ausführlichen Arbeitsstand – als Antwort auf „Woran arbeitest du gerade?“ und so, dass eine Vertretung damit weiterarbeiten könnte.
+Aufgabe: Schreibe daraus einen Arbeitsstand – als Antwort auf „Woran arbeitest du gerade?“ und so, dass eine Vertretung damit weiterarbeiten könnte.
 
 Regeln:
 - Nutze ausschließlich die Daten unten und erfinde nichts.
-- Vollständig, aber kompakt: Lass kein Thema mit Zeit und keine Aufgabe in Arbeit weg, fasse Doppeltes und Ähnliches zusammen und halte jeden Stichpunkt kurz.
-- Schreibe in Stichworten – ohne „ich“ und ohne ganze Sätze.
-- IDs aus dem Redaktionsplan (z. B. 26-005-Blog, NL-26-01) mit nennen; keine Stunden ausrechnen, Stunden nur so übernehmen, wie sie unten stehen.
-- Nenne nirgends, woher die Daten stammen – keine Programme oder Werkzeuge, kein „Zeiterfassung“, „erfasst“ oder „Logbuch“.
+- Vollständig, aber kompakt: Lass kein Thema und keine Aufgabe in Arbeit weg, fasse Doppeltes und Ähnliches zusammen und halte jeden Stichpunkt kurz.
+- Schreibe in Stichworten – ohne „ich“ und ohne ganze Sätze. Stunden nur so übernehmen, wie sie unten stehen.
 
 Ausgabe:
-Überschrift: „Aktueller Stand DSC ({DATUM})“
-1. Aktuell in Arbeit – je Thema bzw. Bereich ein Abschnitt (nach Zeit zuletzt sortiert) mit 1–3 Stichpunkten: was konkret läuft, Stand (z. B. Checkliste 3/7), nächster offener Schritt
+Überschrift: „Aktueller Stand ({DATUM})“
+1. Aktuell in Arbeit – je Thema ein Abschnitt mit 1–3 Stichpunkten: was läuft, Stand (z. B. Checkliste 3/7), nächster Schritt
 2. Kürzlich abgeschlossen – die wichtigsten Ergebnisse, höchstens 8 Stichpunkte
 3. Als Nächstes – heute und die geplanten Termine mit Datum
 4. Wartet auf – wer, wofür, seit wann
@@ -4738,7 +4750,7 @@ const revPrompt = (k) => { const v = (data.revPrompts || {})[k]; return typeof v
 const REV_OPT_KEY = 'dasc.rev.opts';
 function revOpts() { let o = {}; try { o = JSON.parse(localStorage.getItem(REV_OPT_KEY) || '{}') || {}; } catch (e) {} return { log: o.log !== false, prompt: o.prompt !== false }; }
 function revOptSet(k, v) { const o = { ...revOpts(), [k]: !!v }; try { localStorage.setItem(REV_OPT_KEY, JSON.stringify(o)); } catch (e) {} }
-// Platzhalter im Prompt: {DATEINAME} (Markdown-Datei, die Copilot anlegen soll) und {ZEITRAUM}
+// Platzhalter im Prompt: {DATEINAME} (Markdown-Datei, die die KI anlegen soll), {DATEISTAMM}, {ZEITRAUM} und {DATUM}
 const withPrompt = (txt, k, vars = {}) => (revOpts().prompt ? `${revPrompt(k).trim().replace(/\{(DATEINAME|DATEISTAMM|ZEITRAUM|DATUM)\}/g, (m, n) => (n === 'DATEISTAMM' ? String(vars.DATEINAME || '').replace(/\.md$/, '') : vars[n]) || m)}\n\n---\n\n${txt}` : txt);
 function isoWY(ds) { const d = parseD(ds); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); return d.getFullYear(); }   // Jahr der Kalenderwoche
 function kwTag(from, to) {   // 2026-KW40-51 · 2026-KW51 · 2025-KW52-2026-KW02
@@ -4753,7 +4765,7 @@ function revSpan(from, to) {   // „KW 50–51, 07.12.–18.12.2026“ · über
 const revVars = (from, to) => ({ DATEINAME: revFileName(from, to), ZEITRAUM: revSpan(from, to) });
 /* Rückblick als Text (Markdown) */
 function reviewText(from, to, withLog = revOpts().log) {
-  const A = tdAgg(from, to), span = from.slice(0, 4) !== to.slice(0, 4), dl = (d) => dLab(d) + (span ? d.slice(0, 4) : '');
+  const A = tdAgg(from, to, true), span = from.slice(0, 4) !== to.slice(0, 4), dl = (d) => dLab(d) + (span ? d.slice(0, 4) : '');
   const kw1 = isoWeek(parseD(from)), kw2 = isoWeek(parseD(to)), abs = absBetween(from, to);
   const out = [`# Rückblick ${fullD(from)} – ${fullD(to)} (${kw1 === kw2 ? 'KW ' + kw1 : `KW ${kw1}–${kw2}`})`];
   out.push(`Erfasst: ${nTage(A.dayMin.size)} · ${hm(Math.round(A.all))} h${A.withId ? ` · davon ${hm(Math.round(A.withId))} h mit ID (${Math.round(A.withId / A.all * 100)} %)` : ''}`);
@@ -4786,7 +4798,7 @@ const STAT_DAYS = 10, STAT_DONE = 14, STAT_NEXT = 14;
 function statusText() {
   const t0 = todayStr(), has = new Set(timeLoad().map((e) => e.day)); let n = 0, from = t0;
   for (let d = parseD(t0), i = 0; i < 90 && n < STAT_DAYS; i++, d = addDays(d, -1)) { const k = dstr(d); if (isWorkday(k) || has.has(k)) { n++; from = k; } }
-  const A = tdAgg(from, t0), items = [];
+  const A = tdAgg(from, t0, true), items = [];
   A.topics.forEach((tp) => tp.kens.forEach((k) => items.push({ lab: k.id, min: k.min, last: [...k.days].sort().pop(), tx: kenTexts(k, 4) })));
   const pl = new Map(); A.plain.forEach((m, d) => m.forEach((min, t) => { const x = pl.get(t) || { lab: t, min: 0, last: d }; x.min += min; if (d > x.last) x.last = d; pl.set(t, x); }));
   items.push(...pl.values()); items.sort((a, b) => b.min - a.min);
@@ -4827,9 +4839,22 @@ function statusText() {
 }
 async function copyStatus() {
   const t0 = todayStr(), ok = await copyText(withPrompt(statusText(), 'status', { DATUM: fullD(t0), DATEINAME: `${t0}_Aktueller Stand ${kwTag(t0, t0)}.md` }));
-  flash(ok ? `Aktueller Stand kopiert${revOpts().prompt ? ' – mit Prompt für Copilot' : ''}` : 'Kopieren hat nicht geklappt', 2600);
+  flash(ok ? `Aktueller Stand kopiert${revOpts().prompt ? ' – mit Prompt für die KI' : ''}` : 'Kopieren hat nicht geklappt', 2600);
   return ok;
 }
+// „Prompts …“ im Fenster der Zeiterfassung: Prompts und auszuklammernde Begriffe speichern
+app.addEventListener('change', (e) => {
+  const t = e.target; if (!t.dataset) return;
+  if (t.dataset.tdprompt !== undefined) {
+    const k = t.dataset.tdprompt, v = String(t.value).replace(/\r\n/g, '\n'), p0 = k === 'status' ? STAT_PROMPT0 : REV_PROMPT0;
+    const ps = { ...(data.revPrompts || {}) }; if (!v.trim() || v.trim() === p0.trim()) delete ps[k]; else ps[k] = v; data.revPrompts = ps; save();
+    // ohne Neuzeichnen (sonst ginge ein Klick, der das Feld verlässt, verloren): nur Kennzeichnung und Knopf anpassen
+    const h = t.closest('.tdprow')?.querySelector('.tdprh'); if (h) { const own = !!ps[k]; h.querySelector('small').textContent = own ? 'eigener Text' : 'Standard'; let r = h.querySelector('[data-tdpreset]'); if (own && !r) h.insertAdjacentHTML('beforeend', `<button class="tlmore" data-tdpreset="${k}">${I.undo}Standard wiederherstellen</button>`); if (!own && r) r.remove(); if (!own) t.value = revPrompt(k); }
+  } else if (t.dataset.tdterms !== undefined) {
+    const v = String(t.value).split(/[,;]/).map((x) => x.trim()).filter(Boolean).join(', ');
+    if (v) data.privTerms = v; else delete data.privTerms; save(); t.value = v;
+  }
+});
 /* Zeitraum in der Übersicht (Rückblick und „Nach Beitrag“): je Gerät gemerkt */
 const TD_RANGE_KEY = 'dasc.time.range', TD_TAB_KEY = 'dasc.time.tab';
 let tdRev = false, tdIdCh = '';
@@ -4865,17 +4890,26 @@ function tdRngHtml() {
     + (lr ? `<button class="tdchip${on('since')}" data-tdrng="since" aria-pressed="${r.k === 'since'}" title="Ab dem Tag, an dem du zuletzt einen Rückblick kopiert oder gespeichert hast (einschließlich)">seit letztem Rückblick · ${lr === todayStr() ? 'heute' : dLab(lr)}</button>` : '')
     + `<span class="tdft${on('custom')}"><input type="date" data-tdft="from" value="${a}" aria-label="Von"><span>–</span><input type="date" data-tdft="to" value="${b}" aria-label="Bis"></span></div>`;
 }
+let tdPr = false;   // „Prompts …“ aufgeklappt
+function tdPromptsHtml() {
+  const row = (k, l) => { const own = (data.revPrompts || {})[k]; return `<div class="tdprow"><div class="tdprh"><b>${l}</b>${own ? '<small>eigener Text</small>' : '<small>Standard</small>'}${own ? `<button class="tlmore" data-tdpreset="${k}">${I.undo}Standard wiederherstellen</button>` : ''}</div><textarea class="revprompt" data-tdprompt="${k}" rows="8" spellcheck="false" aria-label="${l}">${esc(revPrompt(k))}</textarea></div>`; };
+  return `<div class="tdrevbox tdprompts">${row('review', 'Prompt für den Rückblick')}${row('status', 'Prompt für den aktuellen Stand')}
+    <p class="hint">Platzhalter: {ZEITRAUM} (KW 50–51, 07.12.–18.12.2026) · {DATUM} · {DATEINAME} (2026-12-18_Aufgaben-Rückblick 2026-KW50-51.md) · {DATEISTAMM} (derselbe Name ohne .md). Leer oder unverändert gilt der Standard.</p>
+    <div class="tdprow"><div class="tdprh"><b>Begriffe ausklammern</b></div><input class="tcfgin tdterms" data-tdterms value="${esc(data.privTerms || '')}" placeholder="z. B. Privat, Geburtstag – mit Komma getrennt" aria-label="Begriffe ausklammern"></div>
+    <p class="hint">Aufgaben, Listen und Tätigkeiten mit einem dieser Begriffe fehlen in Rückblick und aktuellem Stand. Ganze Listen: Rechtsklick auf die Liste › „Privat – nicht für KI“.</p></div>`;
+}
 let tdDid = null, tdDidT = 0;   // eben ausgelöster Knopf (Kopieren, Speichern, Aktueller Stand): kurz grün mit Haken
 function tdDidSet(k) { tdDid = k; renderTimeDash(); clearTimeout(tdDidT); tdDidT = setTimeout(() => { tdDid = null; renderTimeDash(); }, 1800); }
 const tdDidLab = (k, icon, lab, done) => (tdDid === k ? `${I.check}${done}` : `${icon}${lab}`);
 function tdToolsHtml() {
   const tab = tdTab();
-  // Abschnitt „Für Copilot“: Rückblick und aktueller Stand (kopieren oder speichern) – mit eigenem Zeitraum
-  const exp = `<div class="tdsec"><b>Für Copilot</b><span class="tdact"><button class="tlmore${tdRev ? ' on' : ''}" data-tdrev aria-expanded="${tdRev}" title="Rückblick für einen Zeitraum kopieren oder als Datei speichern – z. B. für Copilot">${I.copy}Rückblick …</button>`
+  // Abschnitt „Für KI“: Prompts, Rückblick und aktueller Stand (kopieren oder speichern) – mit eigenem Zeitraum
+  const exp = `<div class="tdsec"><b>Für KI</b><span class="tdact"><button class="tlmore tdpbtn${tdPr ? ' on' : ''}" data-tdpr aria-expanded="${tdPr}" title="Prompts für Rückblick und Stand ändern, Begriffe ausklammern">${I.gear}Prompts …</button><button class="tlmore${tdRev ? ' on' : ''}" data-tdrev aria-expanded="${tdRev}" title="Rückblick für einen Zeitraum kopieren oder als Datei speichern – z. B. für Copilot">${I.copy}Rückblick …</button>`
     + `<button class="tlmore${tdDid === 'status' ? ' did' : ''}" data-tdstatus title="Aktueller Stand kopieren: zuletzt gearbeitet (Zeiterfassung), Aufgaben in Arbeit, kürzlich erledigt, als Nächstes, Warten auf und Backlog – z. B. für Copilot">${tdDidLab('status', I.status, 'Aktueller Stand', 'Aktueller Stand kopiert')}</button></span></div>`
+    + (tdPr ? tdPromptsHtml() : '')
     + (tdRev ? `<div class="tdrevbox">${tdRngHtml()}${tdRevHtml()}</div>` : '');
   // Abschnitt „Erfasste Zeit“: Tage oder nach Beitrag
-  const view = `<div class="tdsec"><b>Erfasste Zeit</b><span class="tdseg" role="tablist" aria-label="Ansicht"><button role="tab" data-tdtab="days" aria-selected="${tab === 'days'}" title="Tage nach Monat und Kalenderwoche – Stunden, Plus/Minus, Quote und Konto">Tage</button><button role="tab" data-tdtab="ids" aria-selected="${tab === 'ids'}" title="Stunden je Thema und Beitrag – aus den IDs des Redaktionsplans in den Tätigkeiten (26-005-Blog, 26-013-LI-WYSA, NL-26-01 …)">Nach Beitrag</button></span></div>`
+  const view = `<div class="tdsec"><b>Erfasste Zeit</b><span class="tdseg" role="tablist" aria-label="Ansicht"><button role="tab" data-tdtab="days" aria-selected="${tab === 'days'}" title="Tage nach Monat und Kalenderwoche – Stunden, Plus/Minus, Quote und Konto">Tage</button><button role="tab" data-tdtab="ids" aria-selected="${tab === 'ids'}" title="Stunden je Thema und Beitrag – aus IDs in den Tätigkeiten (z. B. 26-005, 26-005-A, NL-26-01)">Nach Beitrag</button></span></div>`
     + (tab === 'ids' ? tdRngHtml() : '');
   return exp + view;
 }
@@ -4884,7 +4918,7 @@ function tdRevHtml() {
   return `<div class="tdrev"><p class="tdrevsum"><b>${fullD(a)} – ${fullD(b)}</b> · ${nTage(A.dayMin.size)} · ${hm(Math.round(A.all))} h · ${A.topics.length} ${A.topics.length === 1 ? 'Thema' : 'Themen'} mit ID · ${nLog} erledigt</p>`
     + `<div class="tdrevrow"><label><input type="checkbox" data-revopt="log"${o.log ? ' checked' : ''}> Erledigte Aufgaben aus dem Logbuch</label><label><input type="checkbox" data-revopt="prompt"${o.prompt ? ' checked' : ''}> Prompt voranstellen</label></div>`
     + `<div class="tdrevrow"><button class="btn small primary${tdDid === 'copy' ? ' did' : ''}" data-revgo="copy">${tdDidLab('copy', I.copy, ' Kopieren', ' Kopiert')}</button><button class="btn small${tdDid === 'file' ? ' did' : ''}" data-revgo="file">${tdDidLab('file', I.save, ' Als Datei speichern', ' Gespeichert')}</button></div>`
-    + `<p class="hint">IDs aus dem Redaktionsplan rechnet DASC selbst zu Stunden je Thema und Beitrag zusammen, die übrigen Tätigkeiten stehen je Tag darunter. Lange Zeiträume besser als Datei an Copilot anhängen. Den Prompt änderst du unter Einstellungen › Zeit &amp; Abwesenheit.</p></div>`;
+    + `<p class="hint">IDs in den Tätigkeiten (z. B. 26-005) rechnet DASC selbst zu Stunden je Thema zusammen, die übrigen Tätigkeiten stehen je Tag darunter. Lange Zeiträume besser als Datei an die KI anhängen. Den Prompt änderst du unter „Prompts …“.</p></div>`;
 }
 function tdIdRows(A) {
   const fil = (k) => !tdIdCh || (k.ch || '–') === tdIdCh;
@@ -4907,7 +4941,7 @@ function tdIdsHtml() {
   return `<div class="tdids">${chs.length > 1 ? `<div class="tdichs" role="group" aria-label="Kanal"><button class="tdchip${tdIdCh ? '' : ' on'}" data-tdch="">Alle</button>${chs.map((c) => `<button class="tdchip${tdIdCh === c ? ' on' : ''}" data-tdch="${esc(c)}" title="${c === '–' ? 'Nur Thema, ohne Kanal (z. B. 26-005)' : 'Kanal ' + esc(c)}">${c === '–' ? 'ohne Kanal' : esc(c)}</button>`).join('')}</div>` : ''}`
     + (rows.length ? `<div class="tdirow tdihead"><span></span><span>Thema · Beitrag</span><span>Stunden</span><span>Tage</span><span>Zeitraum</span><span><button class="tlmore tlcopy" data-tdidcopy title="Auswertung kopieren – Tabelle für Excel: Thema, Kennung, Kanal, Stunden, Dezimal, Tage, erster und letzter Tag" aria-label="Auswertung kopieren">${I.copy}</button></span></div>${body}`
       + `<p class="tdisum">${tdIdCh ? `Kanal ${esc(tdIdCh === '–' ? 'ohne Kanal' : tdIdCh)}: ${hm(Math.round(tot))} h · ` : ''}Mit ID ${hm(Math.round(A.withId))} h von ${hm(Math.round(A.all))} h im Zeitraum${A.all ? ` (${Math.round(A.withId / A.all * 100)} %)` : ''}</p>`
-      : `<p class="tlempty">Im Zeitraum keine Einträge mit ID. Schreib die ID aus dem Redaktionsplan in die Tätigkeit, z. B. „26-005-Blog Entwurf überarbeiten“, „26-013-LI-WYSA“ oder „NL-26-01“ – dann rechnet DASC hier die Stunden je Thema und Beitrag.</p>`) + '</div>';
+      : `<p class="tlempty">Im Zeitraum keine Einträge mit ID. Schreib eine ID in die Tätigkeit, z. B. „26-005 Entwurf überarbeiten“, „26-005-A“ oder „NL-26-01“ – dann rechnet DASC hier die Stunden je Thema und Beitrag.</p>`) + '</div>';
 }
 function tdIdTable() {
   const [a, b] = tdRangeOf(tdRngGet()), rows = tdIdRows(tdAgg(a, b)), d = (x) => fullD(x);
@@ -4928,6 +4962,8 @@ app.addEventListener('click', async (e) => {
   if ((b = q('[data-tdtab]'))) { try { localStorage.setItem(TD_TAB_KEY, b.dataset.tdtab); } catch (err) {} renderTimeDash(); return; }
   if (q('[data-tdrev]')) { tdRev = !tdRev; renderTimeDash(); return; }
   if (q('[data-tdstatus]')) { if (await copyStatus()) tdDidSet('status'); return; }
+  if (q('[data-tdpr]')) { tdPr = !tdPr; renderTimeDash(); return; }
+  { const b = q('[data-tdpreset]'); if (b) { const ps = { ...(data.revPrompts || {}) }; delete ps[b.dataset.tdpreset]; data.revPrompts = ps; save(); renderTimeDash(); flash('Standard-Prompt wiederhergestellt'); return; } }
   if ((b = q('[data-tdrng]'))) { tdRngSet({ k: b.dataset.tdrng }); renderTimeDash(); return; }
   if ((b = q('[data-tdch]'))) { tdIdCh = b.dataset.tdch; renderTimeDash(); return; }
   if ((b = q('[data-tdidt]'))) { const k = b.dataset.tdidt; if (tdIdOpen.has(k)) tdIdOpen.delete(k); else tdIdOpen.add(k); renderTimeDash(); return; }
@@ -4935,8 +4971,8 @@ app.addEventListener('click', async (e) => {
   if ((b = q('[data-revgo]'))) {
     const [a, z] = tdRangeOf(tdRngGet()), txt = withPrompt(reviewText(a, z), 'review', revVars(a, z));
     let ok = true;
-    if (b.dataset.revgo === 'file') { downloadText(txt, `${todayStr()}_DASC Rückblick ${a} bis ${z}.md`); flash('Rückblick als Datei gespeichert – in Copilot anhängen', 2600); }
-    else { ok = await copyText(txt); flash(ok ? `Rückblick ${shortD(a)}–${shortD(z)} kopiert${revOpts().prompt ? ' – mit Prompt für Copilot' : ''}` : 'Kopieren hat nicht geklappt', 2600); }
+    if (b.dataset.revgo === 'file') { downloadText(txt, `${todayStr()}_DASC Rückblick ${a} bis ${z}.md`); flash('Rückblick als Datei gespeichert – bei der KI anhängen', 2600); }
+    else { ok = await copyText(txt); flash(ok ? `Rückblick ${shortD(a)}–${shortD(z)} kopiert${revOpts().prompt ? ' – mit Prompt für die KI' : ''}` : 'Kopieren hat nicht geklappt', 2600); }
     markReview(); if (ok) tdDidSet(b.dataset.revgo); else renderTimeDash(); return;
   }
   if (q('.tdkw') && !q('input')) { const inp = q('.tdkw').querySelector('input'); inp.focus(); inp.select(); }
@@ -4964,7 +5000,7 @@ app.addEventListener('change', (e) => {
   if (k === 'startBal') { const m = parseSigned(v); if (m === null) { flash('Stand bitte z. B. als +3:15, −1:30 oder 2,5'); return; } c.startBal = m; if (!c.startDay) c.startDay = document.querySelector('#timedash [data-tdcfg="startDay"]')?.value || dstr(addDays(new Date(), -1)); }
   if (k === 'baseQuote') { if (!String(v).trim()) delete c.baseQuote; else { const q = parseFloat(String(v).replace(',', '.').replace('%', '')); if (!(q > 0 && q < 300)) { flash('Quote bitte als Prozentzahl, z. B. 97,5'); return; } c.baseQuote = q; if (!c.startDay) c.startDay = document.querySelector('#timedash [data-tdcfg="startDay"]')?.value || dstr(addDays(new Date(), -1)); } }
   if (k === 'baseDays') { if (!String(v).trim()) delete c.baseDays; else { const n = Math.round(+v); if (!(n > 0 && n < 400)) { flash('Arbeitstage bitte als Zahl, z. B. 205'); return; } c.baseDays = n; } }
-  if (k === 'minQuote') { const q = Math.round(+v); if (!(q > 0 && q <= 200)) { flash('Mindestquote bitte als Prozentzahl, z. B. 96'); return; } c.minQuote = q; }
+  if (k === 'minQuote') { const q = Math.round(+v); if (!(q > 0 && q <= 200)) { flash('Mindestquote bitte als Prozentzahl, z. B. 90'); return; } c.minQuote = q; }
   data.time = c; save(); f.blur(); renderTimeDash(); paintTimeSum();
 });
 app.addEventListener('keydown', (e) => { const f = e.target.closest && e.target.closest('#timedash [data-tdcfg]'); if (f && e.key === 'Enter') { e.preventDefault(); f.dispatchEvent(new Event('change', { bubbles: true })); } });
@@ -6684,7 +6720,7 @@ const qaddHtml = () => `<div class="qbar"><div class="qadd"><span class="qplus">
    Der Skill „dasc-aufgabe“ liefert einen Codeblock zum Kopieren; Strg+V in der Schnelleingabe (oder ohne Textfeld im Fokus)
    legt daraus vollständige Aufgaben in der Inbox an – Titel, Notizen (Markdown) und Checkliste.
      DASC-AUFGABE
-     Titel: MSFT/Beispiel
+     Titel: AUTO/Beispiel
      Notizen:
      Kurzer Kontext …
      Checkliste:
@@ -6784,7 +6820,7 @@ function quickAdd(lines, openIt) {
 }
 /* ---------- Schrägstrich-Befehle (wie in Notion): „/“ tippen, Vorschlag wählen ----------
    In der Schnelleingabe gelten sie für die neue Aufgabe, im Titel einer geöffneten Aufgabe sofort für diese.
-   Ein „/“ mitten im Wort (z. B. „YT/ Thumbnail“, Internetadressen) löst nichts aus. */
+   Ein „/“ mitten im Wort (z. B. „AUTO/ Reifen“, Internetadressen) löst nichts aus. */
 const slashEl = document.createElement('div'); slashEl.className = 'slash'; slashEl.id = 'slash'; slashEl.hidden = true; slashEl.setAttribute('role', 'listbox');
 document.body.appendChild(slashEl);
 let slash = null;        // { inp, start, items, i }
@@ -6852,7 +6888,7 @@ function slashCmds(q, forTask, onlyIns) {
   GR().forEach((g) => { if (forTask ? groupOf(forTask) === g : g === 'inbox' && !qProps.list) return; add(hit([listName(g)], true), { icon: listIcon(g), label: esc(listName(g)), hint: 'Liste', cls: g === 'inbox' ? 'g-inbox' : 'g-custom', set: { list: g } }); });
   add(hit(['anpinnen', 'pin']), { icon: I.pin, label: 'Anpinnen', hint: '', set: { pin: true } });
   if (n && !(forTask ? false : qProps.qp)) add(hit(['q', 'qp', 'quick', 'schnell planen', 'schnellplaner']), { icon: I.quick, label: 'Schnell planen …', hint: 'Liste › Prio › Wann', set: { qp: true } });
-  // Warten auf: „/w84 Philipp“ – bekannte Namen werden vorgeschlagen, ein neuer Name lässt sich einfach dahinter tippen
+  // Warten auf: „/w84 Kim“ – bekannte Namen werden vorgeschlagen, ein neuer Name lässt sich einfach dahinter tippen
   const wm = String(q).match(/^(w84|w4|wait|warte|warten|wartet)(?:\s+(?:auf\s+)?(.*))?$/i), names = waitNames();
   const wl = (x) => `Warten auf <b>${esc(x)}</b>`;
   if (forTask && forTask.waitSince) add(n ? Math.min(hit(['antwort da', 'warten beenden', 'erledigt warten']), wm && !(wm[2] || '').trim() ? 2 : 99) : 8, { icon: I.check, label: 'Antwort da', hint: waitDue(forTask) ? 'Warten beenden' : 'zurück nach Heute', set: { wait: false } });
@@ -7129,9 +7165,9 @@ function listScore(g, counts) {
   const use = o ? (+o.n || 0) * Math.pow(0.5, Math.max(0, now - (+o.t || now)) / 864e5 / 30) : 0;
   return use * 3 + Math.min(counts[g] || 0, 30) * 0.1;
 }
-/* Kürzel vorn im Titel („MSFT/ …“, „LI/ …“): die passende Liste wird beim Einordnen oben vorgeschlagen (nicht gesetzt).
+/* Kürzel vorn im Titel („AUTO/ …“, „EINK/ …“): die passende Liste wird beim Einordnen oben vorgeschlagen (nicht gesetzt).
    Woher: 1. zuletzt für dieses Kürzel vergebene Liste (data.prefixList), 2. Liste der meisten offenen Aufgaben mit diesem Kürzel,
-   3. Listenname (MSFT › „MSFT Marketplace“, LI › „LinkedIn“, YT › „YouTube“, NL › „Newsletter“, Website › „Website / Blog / …“) */
+   3. Listenname (AUTO › „Auto & Fahrrad“, EINK › „Einkaufen“, HH › „Haushalt“) */
 function titlePrefix(title) {
   const m = /^\s*([A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9.&+_-]{0,15})\s*\/(?!\/)/.exec(String(title || ''));
   return m ? sNorm(m[1]) : '';
@@ -11232,7 +11268,7 @@ app.addEventListener('contextmenu', (e) => {
   if (g === 'inbox' && groupOpen('inbox').some((x) => !x.head && !x.done)) opts.push({ label: mi(I.quick, 'Inbox durchgehen (Schnellplaner)'), run: () => qpStart(['_'], { inbox: true }) });
   if (isPlanWin && g !== 'planned' && g !== 'backlog') opts.push({ label: mi(I.eye, 'Im Planungsmodus ausblenden'), run: () => { const h = Object.assign({ pinned: true, today: true }, planCfg().hidden || {}); h[g] = true; planCfg().hidden = h; save(); renderTasks(); } });
   if (c) opts.push({ label: mi(I.edit, 'Liste umbenennen'), run: () => renameList(g) });
-  if (c && !c.smart) opts.push({ label: mi(I.lock || I.eyeOff, 'Privat – nicht für Copilot', c.priv ? '<span class="mcheck">✓</span>' : ''), run: () => { if (c.priv) delete c.priv; else c.priv = true; save(); flash(c.priv ? `„${c.name}“ ist privat – fehlt in Rückblick und aktuellem Stand` : `„${c.name}“ kommt wieder in Rückblick und aktuellen Stand`, 2600); } });
+  if (c && !c.smart) opts.push({ label: mi(I.lock || I.eyeOff, 'Privat – nicht für KI', c.priv ? '<span class="mcheck">✓</span>' : ''), run: () => { if (c.priv) delete c.priv; else c.priv = true; save(); flash(c.priv ? `„${c.name}“ ist privat – fehlt in Rückblick und aktuellem Stand` : `„${c.name}“ kommt wieder in Rückblick und aktuellen Stand`, 2600); } });
   if (g === 'planned') opts.push({ label: mi(I.planned, 'Gruppierung'), sub: [
     ...Object.entries(PLAN_GROUPS).map(([k, label]) => ({ label: mi(k === 'week' ? I.calendar : k === 'month' ? I.planned : I.updown, label, k === plannedGroup() ? '<span class="mcheck">✓</span>' : ''), run: () => { data.plannedGroup = k; save(); renderTasks(); } })),
     { sep: true },
@@ -13780,7 +13816,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.activeElement === q) { if (query) clearSearch(); else q.blur(); }
 });
 window.addEventListener('blur', hideMenu);
-/* Tippen im offenen Menü: springt zum ersten passenden Eintrag (z. B. „y“ → YouTube); mehrere Buchstaben hintereinander verfeinern */
+/* Tippen im offenen Menü: springt zum ersten passenden Eintrag (z. B. „e“ → Einkaufen); mehrere Buchstaben hintereinander verfeinern */
 let typeBuf = '', typeT = 0;
 document.addEventListener('keydown', (e) => {
   if (menuEl.hidden || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
@@ -15086,7 +15122,7 @@ const FEATURES = [
     'Gelb markiert wie die Suche im Browser: im Titel, in der Fundstelle, in den aufgeklappten Notizen und in der Checklisten-Vorschau; Titel- und Checklistenfelder mit Treffer bekommen links einen gelben Rand. Beim Aufklappen scrollt der Notizbereich zur ersten Fundstelle',
     'Datum suchen (3.12., 03.12.2026, 3.12.26, 2026-12-03, heute, gestern, vorgestern): nach den Aufgaben, in denen das Datum als Text steht, folgen „Zuletzt bearbeitet am“, „Erstellt am“ und „Erledigt am“ – ideal, um Meeting-Notizen eines bestimmten Tages wiederzufinden. Ohne Jahr gilt der letzte solche Tag bis heute',
     'Jede Aufgabe erscheint nur einmal; Treffer lassen sich wie gewohnt aufklappen, nach der Suche ist alles wieder wie vorher']],
-  ['Aufgaben', ['Kürzel vorn im Titel (MSFT/ …, LI/ …, YT/ …): Beim Einordnen steht die passende Liste ganz oben und ist vorausgewählt – in der Pille der Schnelleingabe (Tab), im Schnellplaner (Q) und bei „In Liste verschieben“ (Strg+Umschalt+M); Enter übernimmt. Gesetzt wird nichts von selbst. DASC erkennt die Liste am Namen (MSFT › „MSFT Marketplace“, LI › „LinkedIn“, NL › „Newsletter“, SEO › „Website / Blog / SEO / SEA“) und merkt sich, in welche Liste du ein Kürzel zuletzt einsortiert hast – das geht vor', 'Palette mit Reitern: oben vier Symbole für Farben, Grafiken, Texte und Dateien – darunter immer nur eine Art, so bleibt die Palette flach. Der gewählte Reiter bleibt je Gerät gemerkt; ←/→ wechseln, ↓ springt zum ersten Element, ↑ zurück. Bei der Suche und im eigenen Palette-Fenster steht alles untereinander; gibt es nur eine Art, entfallen die Reiter', 'Notizen: Text mit Link ausschneiden oder kopieren – auch nur den Linktext oder einen Teil davon – nimmt den Link mit (in DASC, Loop und Outlook); Formatierung wie fett bleibt ebenso', 'Notizen zur Liste: feine Trennlinie zwischen den Notizen und den Aufgaben darunter (nur wenn Notizen da sind)', '„Heute“ nach Liste gruppiert: die Listengruppen an ihrer Überschrift ziehen – eigene Reihenfolge, gespeichert und überall gleich (Dashboard, eigenes Fenster); Listen ohne Platz darin folgen in der Reihenfolge der Seitenleiste; Esc bricht ab', '⋯ in der geöffneten Aufgabe (auch im eigenen Fenster): „Aufgabe kopieren“ – die ganze Aufgabe für Loop, Outlook und Word (Titel, Notizen, Checkliste)', 'Aufgabe kopieren für Loop, Outlook und Word: Titel als Überschrift 1, darunter „Notizen“ (Überschrift 2) mit dem Inhalt – Überschriften aus den Notizen zwei Stufen tiefer –, Trennstrich, „Checkliste“ (Überschrift 2) mit den offenen Punkten als Aufzählung – erledigte nur mit ✓ ohne Aufzählungszeichen, abgebrochene durchgestrichen –, Zwischenüberschriften fett ohne Aufzählungszeichen. Verweise auf Aufgaben kommen als Name an, ohne Symbol. Die Text-/Markdown-Fassung bleibt wie bisher', 'Rechtsklick auf eine Liste oder Ansicht (Seitenleiste oder Titel): ganz oben „Neue Aufgabe in …“ – Inbox, Angepinnt, Heute, Backlog und eigene Listen legen sofort eine leere Aufgabe oben an (geöffnet, Cursor im Titel; leer verlassen verschwindet sie). „Geplant …“ fragt zuerst nach dem Datum, „Warten auf …“ nach der Person und danach „nachhaken?“; Esc beim Fragen legt nichts an', 'Link über markierten Text: Text in den Notizen markieren und eine Adresse (auch www.… oder [Text](Adresse)) oder einen Link aus Loop, Outlook oder Teams einfügen – der Text bleibt stehen und wird zum Link (Formatierung bleibt, auch in der Markdown-Ansicht als [Text](Adresse)); Strg+Z nimmt es zurück. In der Checkliste wird der markierte Text ebenso zum Linktext, auch wenn der Link einen eigenen Namen mitbringt', '„Heute“ (auch im Dashboard) nach Liste gruppieren: Gruppieren-Knopf rechts im Titel › Nach Liste oder Rechtsklick auf „Heute“ – je Liste eine Zwischenüberschrift in der Reihenfolge der Seitenleiste, die Liste unter dem Titel entfällt; eine Aufgabe unter eine andere Liste ziehen verschiebt sie dorthin (sie bleibt in „Heute“, Strg+Z nimmt es zurück)', 'Checkliste: mehrere markierte Punkte gemeinsam am Anfasser ziehen – auch Überschriften, wenn sie mitmarkiert sind. Der Block hängt an der Maus (mit Anzahl), landet zusammen an der Ablagestelle und bleibt markiert; Esc bricht ab, Strg+Z nimmt es zurück. Der Anfasser eines nicht markierten Punkts zieht wie bisher nur diesen', 'Checkliste: Umschalt+Klick im selben Punkt markiert nur Text (wie in jedem Textfeld); Umschalt+Klick in einen anderen Punkt markiert die ganzen Punkte von … bis', 'Die Schnelleingabe steht oben direkt unter der Suche, gleich breit und bündig – der Uhr-Knopf (Notiz mit Zeitstempel) daneben unter den Knöpfen; darunter Titel der Ansicht und Aufgaben. Mit Tab kommt weiterhin zuerst der Kopf der Ansicht, dann die Schnelleingabe', 'Aufgaben aus Claude übernehmen: Der Skill „dasc-aufgabe“ liefert einen Codeblock, der mit „DASC-AUFGABE“ beginnt (Titel, Notizen, Checkliste). In Claude kopieren, in DASC Strg+V in der Schnelleingabe oder einfach ohne Textfeld im Fokus – die Aufgaben landen vollständig in der Inbox, egal welche Ansicht offen ist; mehrere auf einmal gehen auch. Überschriften (# …), erledigte Punkte (- [x]) und Links ([Text](Adresse)) in der Checkliste werden übernommen; eine schon offene gleiche Aufgabe wird nicht doppelt angelegt, Strg+Z nimmt den Import zurück', '„Heute“: per Datum angekommene Aufgaben stehen unten in der Gruppe „Neu“ (gelber Punkt) – auch nach dem Ansehen, bis du sie nach oben ziehst oder „Alle übernehmen“ klickst; ist „Neu“ leer, verschwindet die Gruppe', '„Heute“ (auch im Dashboard) nach Priorität gruppieren: Gruppieren-Knopf rechts im Titel – erst alles mit 1 erledigen; Ziehen unter eine Priorität setzt sie', '„Warten auf“ nach Person gruppiert: die Personengruppen an der Überschrift ziehen – eigene Reihenfolge, gespeichert (neue Namen dahinter alphabetisch); Esc bricht ab', 'Schnelleingabe mit Pille rechts im Feld: Liste › Priorität › Wann als Symbole, vorbelegt aus der gezeigten Ansicht. Titel tippen, Tab – die Auswahl der Liste klappt darunter auf (tippen filtert, ↑↓), Enter oder Tab weiter zur Priorität (1 2 3 0) und zu „Wann“ (T heute, B Backlog, W warten, Datum tippen, Kein Datum). Enter in „Wann“ legt an und öffnet, Umschalt+Enter legt an und bleibt in der leeren Zeile; Umschalt+Tab zurück, Esc schließt ohne anzulegen; Klick auf ein Symbol öffnet seine Auswahl. Enter direkt im Titel legt wie bisher an. Schrägstrich-Befehle füllen dieselben Felder. Der frühere „Heute“-Knopf im Feld entfällt', 'Liste fehlt noch? In der Listenauswahl der Pille und im Schnellplaner den Namen tippen – passt keine Liste genau, steht unten „Neue Liste „…“ anlegen“; Enter legt sie an (ohne Gruppe, sofort in der Seitenleiste) und wählt sie gleich aus', '/heute, /jetzt und /uhrzeit fügen Datum und Uhrzeit als Text ein (15.12.26 · 15.12.26, 17:15 · 17:15, mit Leerzeichen dahinter) – in Notizen und Checklistenpunkten; im Titel und in der Schnelleingabe steht bei /heute „für heute planen“ vorn, das Datum an zweiter Stelle', 'Rechtsklick auf eine Aufgabe aufgeräumt: kein „Öffnen“ mehr (Doppelklick oder Enter), „Überschrift darüber einfügen“ steht über „Im eigenen Fenster öffnen“', 'Menüs: der aktive Eintrag ist überall leicht grün – mit der Maus wie per Tastatur, immer nur einer', 'Aufklappbarer Block: Enter ganz vorne im Titel schiebt eine leere Zeile darüber ein, der Block bleibt', 'Checklisten-Zwischenüberschriften im Grün der Icons', 'Wartende Aufgabe in den Backlog (Rechtsklick › In den Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
+  ['Aufgaben', ['Kürzel vorn im Titel (z. B. AUTO/ …, EINK/ …): Beim Einordnen steht die passende Liste ganz oben und ist vorausgewählt – in der Pille der Schnelleingabe (Tab), im Schnellplaner (Q) und bei „In Liste verschieben“ (Strg+Umschalt+M); Enter übernimmt. Gesetzt wird nichts von selbst. DASC erkennt die Liste am Namen (AUTO › „Auto & Fahrrad“, EINK › „Einkaufen“) und merkt sich, in welche Liste du ein Kürzel zuletzt einsortiert hast – das geht vor', 'Palette mit Reitern: oben vier Symbole für Farben, Grafiken, Texte und Dateien – darunter immer nur eine Art, so bleibt die Palette flach. Der gewählte Reiter bleibt je Gerät gemerkt; ←/→ wechseln, ↓ springt zum ersten Element, ↑ zurück. Bei der Suche und im eigenen Palette-Fenster steht alles untereinander; gibt es nur eine Art, entfallen die Reiter', 'Notizen: Text mit Link ausschneiden oder kopieren – auch nur den Linktext oder einen Teil davon – nimmt den Link mit (in DASC, Loop und Outlook); Formatierung wie fett bleibt ebenso', 'Notizen zur Liste: feine Trennlinie zwischen den Notizen und den Aufgaben darunter (nur wenn Notizen da sind)', '„Heute“ nach Liste gruppiert: die Listengruppen an ihrer Überschrift ziehen – eigene Reihenfolge, gespeichert und überall gleich (Dashboard, eigenes Fenster); Listen ohne Platz darin folgen in der Reihenfolge der Seitenleiste; Esc bricht ab', '⋯ in der geöffneten Aufgabe (auch im eigenen Fenster): „Aufgabe kopieren“ – die ganze Aufgabe für Loop, Outlook und Word (Titel, Notizen, Checkliste)', 'Aufgabe kopieren für Loop, Outlook und Word: Titel als Überschrift 1, darunter „Notizen“ (Überschrift 2) mit dem Inhalt – Überschriften aus den Notizen zwei Stufen tiefer –, Trennstrich, „Checkliste“ (Überschrift 2) mit den offenen Punkten als Aufzählung – erledigte nur mit ✓ ohne Aufzählungszeichen, abgebrochene durchgestrichen –, Zwischenüberschriften fett ohne Aufzählungszeichen. Verweise auf Aufgaben kommen als Name an, ohne Symbol. Die Text-/Markdown-Fassung bleibt wie bisher', 'Rechtsklick auf eine Liste oder Ansicht (Seitenleiste oder Titel): ganz oben „Neue Aufgabe in …“ – Inbox, Angepinnt, Heute, Backlog und eigene Listen legen sofort eine leere Aufgabe oben an (geöffnet, Cursor im Titel; leer verlassen verschwindet sie). „Geplant …“ fragt zuerst nach dem Datum, „Warten auf …“ nach der Person und danach „nachhaken?“; Esc beim Fragen legt nichts an', 'Link über markierten Text: Text in den Notizen markieren und eine Adresse (auch www.… oder [Text](Adresse)) oder einen Link aus Loop, Outlook oder Teams einfügen – der Text bleibt stehen und wird zum Link (Formatierung bleibt, auch in der Markdown-Ansicht als [Text](Adresse)); Strg+Z nimmt es zurück. In der Checkliste wird der markierte Text ebenso zum Linktext, auch wenn der Link einen eigenen Namen mitbringt', '„Heute“ (auch im Dashboard) nach Liste gruppieren: Gruppieren-Knopf rechts im Titel › Nach Liste oder Rechtsklick auf „Heute“ – je Liste eine Zwischenüberschrift in der Reihenfolge der Seitenleiste, die Liste unter dem Titel entfällt; eine Aufgabe unter eine andere Liste ziehen verschiebt sie dorthin (sie bleibt in „Heute“, Strg+Z nimmt es zurück)', 'Checkliste: mehrere markierte Punkte gemeinsam am Anfasser ziehen – auch Überschriften, wenn sie mitmarkiert sind. Der Block hängt an der Maus (mit Anzahl), landet zusammen an der Ablagestelle und bleibt markiert; Esc bricht ab, Strg+Z nimmt es zurück. Der Anfasser eines nicht markierten Punkts zieht wie bisher nur diesen', 'Checkliste: Umschalt+Klick im selben Punkt markiert nur Text (wie in jedem Textfeld); Umschalt+Klick in einen anderen Punkt markiert die ganzen Punkte von … bis', 'Die Schnelleingabe steht oben direkt unter der Suche, gleich breit und bündig – der Uhr-Knopf (Notiz mit Zeitstempel) daneben unter den Knöpfen; darunter Titel der Ansicht und Aufgaben. Mit Tab kommt weiterhin zuerst der Kopf der Ansicht, dann die Schnelleingabe', 'Aufgaben aus Claude übernehmen: Der Skill „dasc-aufgabe“ liefert einen Codeblock, der mit „DASC-AUFGABE“ beginnt (Titel, Notizen, Checkliste). In Claude kopieren, in DASC Strg+V in der Schnelleingabe oder einfach ohne Textfeld im Fokus – die Aufgaben landen vollständig in der Inbox, egal welche Ansicht offen ist; mehrere auf einmal gehen auch. Überschriften (# …), erledigte Punkte (- [x]) und Links ([Text](Adresse)) in der Checkliste werden übernommen; eine schon offene gleiche Aufgabe wird nicht doppelt angelegt, Strg+Z nimmt den Import zurück', '„Heute“: per Datum angekommene Aufgaben stehen unten in der Gruppe „Neu“ (gelber Punkt) – auch nach dem Ansehen, bis du sie nach oben ziehst oder „Alle übernehmen“ klickst; ist „Neu“ leer, verschwindet die Gruppe', '„Heute“ (auch im Dashboard) nach Priorität gruppieren: Gruppieren-Knopf rechts im Titel – erst alles mit 1 erledigen; Ziehen unter eine Priorität setzt sie', '„Warten auf“ nach Person gruppiert: die Personengruppen an der Überschrift ziehen – eigene Reihenfolge, gespeichert (neue Namen dahinter alphabetisch); Esc bricht ab', 'Schnelleingabe mit Pille rechts im Feld: Liste › Priorität › Wann als Symbole, vorbelegt aus der gezeigten Ansicht. Titel tippen, Tab – die Auswahl der Liste klappt darunter auf (tippen filtert, ↑↓), Enter oder Tab weiter zur Priorität (1 2 3 0) und zu „Wann“ (T heute, B Backlog, W warten, Datum tippen, Kein Datum). Enter in „Wann“ legt an und öffnet, Umschalt+Enter legt an und bleibt in der leeren Zeile; Umschalt+Tab zurück, Esc schließt ohne anzulegen; Klick auf ein Symbol öffnet seine Auswahl. Enter direkt im Titel legt wie bisher an. Schrägstrich-Befehle füllen dieselben Felder. Der frühere „Heute“-Knopf im Feld entfällt', 'Liste fehlt noch? In der Listenauswahl der Pille und im Schnellplaner den Namen tippen – passt keine Liste genau, steht unten „Neue Liste „…“ anlegen“; Enter legt sie an (ohne Gruppe, sofort in der Seitenleiste) und wählt sie gleich aus', '/heute, /jetzt und /uhrzeit fügen Datum und Uhrzeit als Text ein (15.12.26 · 15.12.26, 17:15 · 17:15, mit Leerzeichen dahinter) – in Notizen und Checklistenpunkten; im Titel und in der Schnelleingabe steht bei /heute „für heute planen“ vorn, das Datum an zweiter Stelle', 'Rechtsklick auf eine Aufgabe aufgeräumt: kein „Öffnen“ mehr (Doppelklick oder Enter), „Überschrift darüber einfügen“ steht über „Im eigenen Fenster öffnen“', 'Menüs: der aktive Eintrag ist überall leicht grün – mit der Maus wie per Tastatur, immer nur einer', 'Aufklappbarer Block: Enter ganz vorne im Titel schiebt eine leere Zeile darüber ein, der Block bleibt', 'Checklisten-Zwischenüberschriften im Grün der Icons', 'Wartende Aufgabe in den Backlog (Rechtsklick › In den Backlog, Alt+B, Ziehen, Kalender, /backlog): eine Rückfrage weist darauf hin, dass das Warten endet – bestätigt verlässt sie „Warten auf“ und steht im Backlog, Strg+Z holt das Warten zurück', 'Codeblöcke in den Notizen: ```sprache + Enter oder /codeblock legt einen an; Enter = neue Zeile, Enter in der leeren letzten Zeile verlässt ihn, ↓ am Ende legt darunter einen Absatz an, Rücktaste im leeren Block macht wieder Text daraus; Inhalt bleibt Wort für Wort (Festbreitenschrift, Sprache klein oben rechts); Einfügen darin immer als reiner Text. Code aus Copilot, ChatGPT, Claude und Webseiten kommt als Codeblock an (ohne Zeilennummern, Sprach-Überschrift und „Kopieren“); gespeichert als ```-Block (Markdown-Standard). Strg+Alt+Umschalt+V fügt den Inhalt der Zwischenablage als Quelltext ein – zum Prüfen, was eine App wirklich kopiert', 'Lange Titel werden in der Zeile gekürzt, damit Hinweise rechts (Warten auf, Datum, Checkliste) in der Titelzeile bleiben – keine Lücke zur Liste darunter', '„Ungeplant“ gruppieren (nach Liste, nach Priorität, keine) und sortieren (nach Priorität, Inbox zuerst, A–Z, zuletzt geändert, zuletzt erstellt): Knöpfe rechts im Titel oder Rechtsklick auf „Ungeplant“ in der Seitenleiste; die Wahl bleibt gespeichert', 'Mehrere markierte Aufgaben (auch verstreute) gemeinsam ziehen: sie landen gebündelt an der Ablagestelle, in ihrer sichtbaren Reihenfolge; beim Ziehen zeigt je Aufgabe eine gestrichelte Fläche den Platz – in jeder Liste und Ansicht, auch in „Geplant“ (alle bekommen den Tag der Ablagestelle). Alt+↑/↓ verschiebt sie dort als Block innerhalb eines Tages', 'Geschützte Aufgaben für laufende Aufgaben, die du nie abschließt, sondern immer weiter vorschiebst: Rechtsklick › Schützen – das Kästchen wird zum roten Vorhängeschloss (Priorität bleibt sichtbar), Abhaken und Abbrechen sind gesperrt (Klick, Strg+K, Strg+Alt+K, Ziehen aufs Logbuch, verknüpfter Checklistenpunkt); bearbeiten, planen und verschieben geht weiter. Rechtsklick › Schutz aufheben', 'Checklistenpunkte mit verknüpfter Aufgabe oder Link verhalten sich wie normale: --> und <-- werden zu Pfeilen, Strg+K hakt den Punkt ab (nicht die Aufgabe), Umschalt+Klick markiert von … bis, Strg+C und Entf wirken auf die Markierung, der Zeitstempel landet an der Cursorstelle, Strg+Z lässt den Cursor im Punkt', 'Zeilenumbruch in einem Checklistenpunkt: Alt+Enter – auch in Punkten mit verknüpfter Aufgabe oder Link, vor und hinter der Pille (Enter legt weiter einen neuen Punkt an); kopiert stehen Folgezeilen eingerückt unter dem Punkt und kommen beim Einfügen wieder als ein Punkt an – mehrere Zeilen einfügen teilt sonst wie bisher in Punkte', 'Checklistenpunkt abbrechen: Umschalt+Klick auf den Kreis (oder Strg+Alt+K im Punkt) – X statt Haken, durchgestrichen; nochmal bzw. normaler Klick öffnet ihn wieder, gilt für alle markierten Punkte, verknüpfte Teilaufgaben werden mit abgebrochen', '⋯ in der geöffneten Aufgabe: oben stehen Erstellt (Datum und Uhrzeit) und Zuletzt geändert', 'Externe Links in Checklisten: eine Adresse, einen Link aus Loop, Outlook oder Teams oder [Text](Adresse) in einen Punkt einfügen – der Punkt bekommt einen Link (markierter Text wird zum Linktext). Externe Links sind unterstrichen mit kleinem Pfeil nach außen, verknüpfte Aufgaben grüne Kapseln. Klick öffnet im Browser, Rechtsklick: öffnen, bearbeiten, Adresse kopieren, Link entfernen (der Text bleibt)', 'Markierten Text zur Aufgabe machen: Text in den Notizen markieren – in der Formatleiste darüber ganz rechts „+“; in der Checkliste erscheint beim Markieren eine kleine Leiste nur mit „+“ (Rechtsklick geht auch). Der Text wird eine neue Aufgabe in der Inbox (ohne weitere Eigenschaften) und steht an seiner Stelle als Aufgaben-Pille, beide sind verknüpft', 'Aufgaben-Pille ziehen: aus den Notizen in die Checkliste – zwischen die Punkte (neuer Punkt bzw. Teilaufgabe) oder mitten in den Text eines Punkts (an der Wortgrenze, eine senkrechte Marke zeigt die Stelle) – und aus der Checkliste in die Notizen; verschoben, nicht kopiert; auch innerhalb der Notizen an eine andere Stelle. Esc bricht ab, Strg+Z nimmt es zurück', 'Checklistenpunkt mit Pille: Fließtext, die Pille steht im Text wie in den Notizen (keine zweite Spalte) – auch beim Schreiben verschiebt sich nichts. Text vor und hinter der Pille wird gespeichert; Enter legt einen Punkt darunter an, ↑/↓ wechseln in der ersten bzw. letzten Zeile zum Nachbarn, Tab weiter, Esc klappt zu; die Pille löschen macht daraus einen normalen Punkt', 'Teilaufgaben: Besteht ein Checklistenpunkt nur aus dem Link zu einer anderen Aufgabe (kein Text davor oder dahinter), folgt sein Haken dieser Aufgabe – erledigst du sie, ist der Punkt abgehakt; hakst du den Punkt ab, ist sie erledigt (zurückholen ebenso, Strg+Z nimmt beides zurück). Mit Text daneben bleibt es ein Verweis mit eigenem Haken', 'Titel, Notizen (Markdown) und Checkliste pro Aufgabe', 'Schnelleingabe: <kbd>N</kbd> drücken, tippen, <kbd>Enter</kbd> – mehrere Zeilen einfügen legt mehrere Aufgaben an', 'Lange Titel brechen in der geöffneten Aufgabe an Wortgrenzen um, zugeklappt bleiben sie einzeilig',
     'Pfeile beim Tippen: <code>--&gt;</code> wird zu →, <code>&lt;--</code> zu ← (Titel, Schnelleingabe, Notizen, Checkliste)', 'Datumsknopf bzw. <kbd>Strg</kbd>+<kbd>D</kbd>: Datum gleich eintippen – 12.12., 2026-12-12, Di, morgen, übermorgen, nächste Woche, in 3 Tagen; Enter übernimmt, ↑/↓ wählt bei mehreren Vorschlägen',
     'Zeitstempel-Knopf unten in jeder geöffneten Aufgabe: Klick fügt an der Cursorstelle die Uhrzeit ein (Standard in den Einstellungen wählbar), Rechtsklick bietet Datum, Uhrzeit und Kombinationen – dahinter immer ein Leerzeichen', 'Notiz mit Datum und Uhrzeit als Titel, gleich im eigenen Fenster – z. B. für Meetings: Uhr-Knopf rechts neben der Schnelleingabe oder <kbd>Umschalt</kbd>+<kbd>N</kbd>', 'Klick markiert, Doppelklick klappt auf – immer nur eine Aufgabe offen (mehrere optional), Klick daneben klappt zu',
     'Checkliste per Maus aufklappen: Klick auf das Checklisten-Symbol an der Zeile (z. B. „0/3“) zeigt die Punkte darunter, ein zweiter Klick klappt sie wieder zu',
@@ -15096,14 +15132,14 @@ const FEATURES = [
     'In der Checklisten-Ansicht nach dem letzten Punkt noch einmal <kbd>↓</kbd>: ein leeres Feld für einen neuen Punkt erscheint – <kbd>Enter</kbd> fügt hinzu (das Feld bleibt für den nächsten), <kbd>↓</kbd> oder <kbd>Esc</kbd> auf dem leeren Feld lässt es wieder verschwinden; bei einer Aufgabe ohne Checkliste erscheint das Feld schon mit <kbd>→</kbd>',
     'Rechtsklick auf eine zugeklappte Aufgabe benennt sie um', 'Abhaken verschiebt nach „Erledigt“ – dort aufklappbar und zurückholbar',
     'Jede Aufgabe und die ganze Liste lassen sich als eigenes Fenster öffnen, z. B. für Meeting-Notizen']],
-  ['Thema, Priorität und Schnellbefehle', ['Empfohlener Aufbau: Listen stehen für das Thema (z. B. SEA, LinkedIn, YouTube), die Priorität ist eine Eigenschaft der Aufgabe',
+  ['Thema, Priorität und Schnellbefehle', ['Empfohlener Aufbau: Listen stehen für das Thema (z. B. Haushalt, Einkaufen, Urlaub), die Priorität ist eine Eigenschaft der Aufgabe',
     'Priorität 1, 2 oder 3: erscheint als kleine Ziffer im Kästchen der Aufgabe – ohne zusätzliches Element in der Zeile',
     'Setzen mit <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> auf markierten Aufgaben (<kbd>0</kbd> entfernt), per Rechtsklick → „Priorität“ oder in der geöffneten Aufgabe über „⋯“',
     'Listen nach Priorität sortieren (Rechtsklick auf die Listenüberschrift); smarte Listen können nach Priorität filtern',
-    'Schrägstrich-Befehle in der Schnelleingabe: <kbd>/</kbd> tippen und weiter schreiben – vorgeschlagen werden Listen (<code>/yt</code> → YouTube), Priorität (<code>/1</code>, <code>/prio</code>) Datum (<code>/heute</code>, <code>/morgen</code>, <code>/freitag</code>, <code>/3.12.</code>) und der Backlog (<code>/backlog</code>); <kbd>Enter</kbd> übernimmt, die Auswahl steht als kleine Marke an der Eingabezeile',
+    'Schrägstrich-Befehle in der Schnelleingabe: <kbd>/</kbd> tippen und weiter schreiben – vorgeschlagen werden Listen (<code>/ein</code> → Einkaufen), Priorität (<code>/1</code>, <code>/prio</code>) Datum (<code>/heute</code>, <code>/morgen</code>, <code>/freitag</code>, <code>/3.12.</code>) und der Backlog (<code>/backlog</code>); <kbd>Enter</kbd> übernimmt, die Auswahl steht als kleine Marke an der Eingabezeile',
     'Dieselben Befehle im Titel einer geöffneten Aufgabe wirken sofort auf diese Aufgabe',
     '<kbd>Strg</kbd>+<kbd>L</kbd> springt – wie die Adresszeile im Browser – ans Ende des Aufgabentitels: in der geöffneten Aufgabe, im eigenen Fenster oder (markierte Aufgabe) öffnet sie dafür; danach direkt <kbd>/</kbd> tippen',
-    'Ein Schrägstrich mitten im Wort (z. B. „YT/ Thumbnail“ oder eine Internetadresse) löst nichts aus',
+    'Ein Schrägstrich mitten im Wort (z. B. „AUTO/ Reifen“ oder eine Internetadresse) löst nichts aus',
     'Smarte Liste „Ungeplant“ (alles ohne Datum, nach Priorität): im Planungsmodus über das Augen-Symbol mit einem Klick anlegen',
     'Einführung beim ersten Start: Ist DASC noch leer, stehen Beispiele aus dem Alltag drin (Haushalt, Einkaufen, Papierkram, Urlaub …) – mit Erklärungen in den Notizen und „Willkommen bei DASC“ in der Inbox. Gezeigt werden auch Wiederholungen an festen Wochentagen („Blumen gießen“ Mo und Do, smarte Liste „Wiederkehrend“), Notizen zur Liste („Freizeit & Urlaub“) und ein Codeblock mit Kopier-Knopf; bei vorhandenen Daten nie',
     'Einstellungen › Daten &amp; Sicherung › Einführung: entfernen löscht nur die Beispiele (Listen mit eigenen Aufgaben bleiben), hinzufügen ergänzt sie wieder, ohne etwas zu ersetzen',
@@ -15144,7 +15180,7 @@ const FEATURES = [
     '<kbd>Strg</kbd>+<kbd>A</kbd> (ohne markierte Aufgaben, z. B. in einer Listengruppe): alle Listen markieren – <kbd>←</kbd> klappt alle zu, <kbd>→</kbd> alle auf; noch einmal <kbd>Strg</kbd>+<kbd>A</kbd> markiert alle Aufgaben']],
   ['Schnellplaner', ['Einzelne Aufgaben schnell einordnen – Schritt für Schritt wie im Planungsmodus: Liste › Priorität › Wann, jeweils mit einem Tastendruck weiter',
     'Öffnen: <kbd>Q</kbd> auf einer markierten Aufgabe, <kbd>Alt</kbd>+<kbd>Q</kbd> in einer geöffneten Aufgabe oder im eigenen Fenster, <kbd>Alt</kbd>+<kbd>Enter</kbd> in der Schnelleingabe (anlegen und gleich einordnen), <code>/q</code> in Schnelleingabe oder Titel, Rechtsklick → „Schnell planen …“',
-    'Liste: gleich lostippen filtert (<code>yt</code> → YouTube); die aktuelle Liste steht oben und ist vorgewählt, darunter die zuletzt und am häufigsten genutzten',
+    'Liste: gleich lostippen filtert (<code>ein</code> → Einkaufen); die aktuelle Liste steht oben und ist vorgewählt, darunter die zuletzt und am häufigsten genutzten',
     'Priorität: <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> springt sofort weiter, <kbd>0</kbd> heißt keine, <kbd>Enter</kbd> behält die aktuelle',
     'Wann: <kbd>T</kbd> heute, <kbd>B</kbd> Backlog, <kbd>W</kbd> Warten auf (Name tippen oder wählen), Morgen und nächste Woche per Pfeil – oder ein Datum tippen (fr, 12.12., +2w); <kbd>Enter</kbd> ohne Eingabe lässt das Datum, wie es ist',
     '<kbd>Enter</kbd>, <kbd>Tab</kbd> oder <kbd>→</kbd> übernimmt, <kbd>←</kbd> oder <kbd>Rücktaste</kbd> im leeren Feld geht einen Schritt zurück, Klick auf einen Eintrag wählt ihn',
@@ -15196,7 +15232,7 @@ const FEATURES = [
     'Welche Listen links stehen, über das Augen-Symbol oder Rechtsklick auf eine Überschrift wählen',
     'Zwischenüberschriften der Listen sind auch hier sichtbar und lassen sich einfügen; planen lassen sie sich nicht']],
   ['Warten auf', ['Für Aufgaben, bei denen du auf jemanden wartest (Kollegin, Kunde, Freigabe): Die Aufgabe bleibt in ihrer Themenliste, verlässt „Heute“ und steht in der eigenen Ansicht „Warten auf“',
-    'Setzen: <code>/w84 Philipp</code> in der Schnelleingabe oder im Titel (bekannte Namen werden vorgeschlagen, ein neuer Name wird einfach dahinter getippt), <kbd>Alt</kbd>+<kbd>W</kbd> oder Rechtsklick → „Warten auf …“ (dort „Anderer Name …“ für eine neue Person – bei mehreren markierten Aufgaben als kleines Eingabefeld für alle), Ziehen auf „Warten auf“ in der Seitenleiste (im Planungsmodus und im Listenfenster in der Ablageleiste)',
+    'Setzen: <code>/w84 Kim</code> in der Schnelleingabe oder im Titel (bekannte Namen werden vorgeschlagen, ein neuer Name wird einfach dahinter getippt), <kbd>Alt</kbd>+<kbd>W</kbd> oder Rechtsklick → „Warten auf …“ (dort „Anderer Name …“ für eine neue Person – bei mehreren markierten Aufgaben als kleines Eingabefeld für alle), Ziehen auf „Warten auf“ in der Seitenleiste (im Planungsmodus und im Listenfenster in der Ablageleiste)',
     'An der Zeile – in allen Listen – stehen Name und Wartezeit; in der geöffneten Aufgabe zeigt ein Statusfeld unter dem Titel Person, Wartezeit und Nachhak-Termin – Klick darauf öffnet das Warten-Menü, „Antwort da“ beendet das Warten',
     'Eigene Ansicht in der Seitenleiste; Gruppieren (ohne, nach Person, Priorität oder Wartezeit) und Sortieren (nach Wartezeit – Standard –, Priorität, Datum, A–Z, zuletzt geändert oder erstellt) unabhängig voneinander – über die Symbole an der Überschrift oder per Rechtsklick',
     'Nach Person gruppiert: eine Aufgabe unter einen Namen ziehen weist ihr diese Person zu (z. B. eine Aufgabe ohne Namen); nach Priorität gruppiert setzt Ziehen die Priorität',
@@ -15228,7 +15264,7 @@ const FEATURES = [
     'Zugeklappte Listen bleiben zu, wenn eine Aufgabe dorthin wandert (z. B. per <code>/yt</code>), aber oben in einer aufgeklappten Ansicht steht (Angepinnt, Heute, Geplant, Backlog, Warten auf) – die Karte öffnet sich dann oben. Ist sie nur in der Liste zu sehen, geht die Liste vorübergehend auf und klappt von selbst wieder zu, sobald die Aufgabe oben steht oder die Karte geschlossen wird',
     'Eigene Listen sind standardmäßig gruppiert: oben „Backlog“, darunter „Mit Datum“, dann „Warten auf“, dann „Ohne Datum“ (jeweils in der eigenen Reihenfolge der Liste); Rechtsklick auf die Überschrift → „Gruppierung aufheben“ bzw. „Nach Datum und Backlog gruppieren“ – auch für neue Listen',
     'Beim Löschen einer Liste bleiben ihre Aufgaben erhalten und landen in der Inbox',
-    'In offenen Menüs springt Tippen zum passenden Eintrag, z. B. „y“ im Untermenü „In Liste verschieben“ zu YouTube; derselbe Buchstabe noch einmal springt zur nächsten Liste mit diesem Anfang',
+    'In offenen Menüs springt Tippen zum passenden Eintrag, z. B. „e“ im Untermenü „In Liste verschieben“ zu Einkaufen; derselbe Buchstabe noch einmal springt zur nächsten Liste mit diesem Anfang',
     'Smarte Listen: zeigen Aufgaben aus allen Listen, deren Titel oder Inhalt bestimmte Begriffe enthält, damit beginnt oder sie nicht enthält (mehrere Begriffe mit Komma) – oder die in den letzten Tagen erstellt bzw. geändert wurden oder seit Tagen liegen bleiben']],
   ['Sortieren', ['Zugeklappte Aufgaben einfach greifen und flüssig ziehen – auch zwischen Listen; Checklistenpunkte am Anfasser rechts',
     '<kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> verschiebt, <kbd>Umschalt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> markiert mehrere für Gruppenverschiebungen',
@@ -15261,14 +15297,14 @@ const FEATURES = [
     'Tätigkeit schreiben: ein größeres Feld schwebt über der Zeile und bricht um – Enter speichert, Esc geht zurück, Klick daneben behält den Text (bzw. übernimmt die Bearbeitung)',
     'Im eigenen Fenster die Übersicht: je erfasstem Tag Wochentag, gearbeitet, Plus/Minus, Erfassungsquote (rot unter der Mindestquote, grün ab ihr, kräftig ab 100 %, feine Linie bei 100 %) und Stundenkonto ab einem eingetragenen Stand; Monate aufklappbar mit Kalenderwochen, Kacheln für KW, Monat, Quartal und Jahr, „Monat kopieren“ für die Excel-Liste',
     'Urlaub, halber Tag Urlaub und Krank je Tag („Abwesend …“ oder Rechtsklick) – Urlaub und Krank zählen als voller Tag (100 %) – wer erst arbeitet und dann krank geschrieben wird, behält die gearbeitete Zeit, Krank deckt nur den Rest (Tag ausgeglichen, kein Plus); Konto: heute der Stand bis gestern – ist das Soll erreicht, inklusive heute (Überstunden zählen sofort, ein offenes Minus erst ab morgen), an einem früheren Tag (‹) der Stand am Ende genau dieses Tages („Konto am Tagesende“); Erfassungsquote je Monat von Hand eintragbar (etwa aus Power BI) – Quartal und Jahr gewichten mit dem Soll des Monats; Soll Montag bis Freitag, Wochenenden und Feiertage 0',
-    'Reiter „Nach Beitrag“ im eigenen Fenster: Stunden je Thema und Beitrag aus den IDs des Redaktionsplans in der Tätigkeit (26-005, 26-005-Blog, 26-005-YT-SF1, 26-013-LI-WYSA, NL-26-01, WEB-26-01 – an beliebiger Stelle, Groß/klein egal); Klick klappt die Beiträge mit ihren Einträgen auf, Kanalfilter (LI, Blog, YT, NL, WEB), Kopieren als Tabelle für Excel. Mehrere IDs in einem Eintrag teilen sich die Zeit',
-    'Fenster der Zeiterfassung gegliedert: Kennzahlen (mit „Stand und Mindestquote“) › Für Copilot (Rückblick …, Aktueller Stand als breite Knöpfe) › Erfasste Zeit (Tage | Nach Beitrag, die Quoten-Legende steht über den Tagen); Abschnittstitel grün, ohne doppelte Überschrift „Zeiterfassung“',
-    'Private Listen: Rechtsklick auf eine eigene Liste › „Privat – nicht für Copilot“ – ihre Aufgaben fehlen in „Aktueller Stand“ und im Rückblick, ebenso alles mit „DASC“ im Titel. Listen mit „DASC“ im Namen sind von Anfang an privat',
-    '„Aktueller Stand“ kompakter (1–3 Stichpunkte je Thema, höchstens 8 abgeschlossene, die nächsten 5 im Backlog) und zusätzlich als Markdown-Datei „2026-12-18_Aktueller Stand 2026-KW51.md“',
-    '„Aktueller Stand“ ausführlicher: dazu die offenen Aufgaben in Arbeit (zuletzt bearbeitet, angepinnt oder heute) mit Stand der Checkliste, nächsten offenen Punkten und Notiz; „Warten auf“ mit Person und Datum. Der Prompt verlangt einen vollständigen Stand je Thema als „Aktueller Stand DSC (Datum)“ – auch als Übergabe an eine Vertretung',
+    'Reiter „Nach Beitrag“ im eigenen Fenster: Stunden je Thema und Beitrag aus IDs in der Tätigkeit (Thema 26-005, Beitrag 26-005-A, eigene Zählung NL-26-01 oder WEB-26-01 – an beliebiger Stelle, Groß/klein egal); Klick klappt die Beiträge mit ihren Einträgen auf, Filter nach Kanal',
+    'Fenster der Zeiterfassung gegliedert: Kennzahlen (mit „Stand und Mindestquote“) › Für KI (Prompts …, Rückblick …, Aktueller Stand) › Erfasste Zeit (Tage | Nach Beitrag, die Quoten-Legende steht über den Tagen)',
+    'Private Listen: Rechtsklick auf eine eigene Liste › „Privat – nicht für KI“ – ihre Aufgaben fehlen in „Aktueller Stand“ und im Rückblick. Unter „Für KI“ › „Prompts …“ lassen sich außerdem Begriffe ausklammern: Aufgaben, Listen und Tätigkeiten, die einen davon enthalten, fehlen ebenso',
+    '„Aktueller Stand“ kompakt (1–3 Stichpunkte je Thema, höchstens 8 abgeschlossene, die nächsten 5 im Backlog) und zusätzlich als Markdown-Datei „2026-12-18_Aktueller Stand 2026-KW51.md“',
+    '„Aktueller Stand“ mit den offenen Aufgaben in Arbeit (zuletzt bearbeitet, angepinnt oder heute) mit Stand der Checkliste, nächsten offenen Punkten und Notiz; „Warten auf“ mit Person und Datum – auch als Übergabe an eine Vertretung',
     'Knöpfe „Aktueller Stand“, „Kopieren“ und „Als Datei speichern“ im Fenster der Zeiterfassung zeigen nach dem Klick kurz grün mit Haken, dass es geklappt hat',
-    'Prompt für den Rückblick: Überschrift „Aufgaben-Rückblick DSC (KW 50–51, 07.12.–18.12.2026)“, Stichworte statt Ich-Sätzen, zum Schluss eine Markdown-Datei zum Herunterladen („2026-12-18_Aufgaben-Rückblick 2026-KW50-51.md“ – Datum = Erstellungstag). Kopie und Prompt nennen weder DASC noch die Herkunft der Daten; Bereiche ohne ID stehen ohne Hinweis darauf. Beginnt der Zeitraum vor dem ersten Eintrag, steht „Einträge erst ab …“ in den Daten – Copilot soll das nicht erwähnen',
-    '„Rückblick …“: Zeitraum wählen (Diese/Letzte KW, Monat, Quartal, Jahr, seit KW …, seit letztem Rückblick oder Von/Bis) – kopiert oder speichert als Datei (.md): Zeit nach Thema mit Beiträgen und Stichworten (von DASC berechnet), übrige Tätigkeiten je Tag (gleiche zusammengefasst), Abwesenheit und auf Wunsch die erledigten Aufgaben aus dem Logbuch. „Prompt voranstellen“ setzt den Prompt für Copilot davor',
+    'Prompts für die KI: allgemeine Standard-Prompts für Rückblick und aktuellen Stand – Stichworte statt Ich-Sätzen, Zeitraum bzw. Datum in der Überschrift, zum Schluss eine Markdown-Datei zum Herunterladen („2026-12-18_Aufgaben-Rückblick 2026-KW50-51.md“, Datum = Erstellungstag). Eigene Prompts direkt im Fenster unter „Für KI“ › „Prompts …“ (oder in den Einstellungen), mit den Platzhaltern {ZEITRAUM}, {DATUM}, {DATEINAME} und {DATEISTAMM}',
+    '„Rückblick …“: Zeitraum wählen (Diese/Letzte KW, Monat, Quartal, Jahr, seit KW …, seit letztem Rückblick oder Von/Bis) – kopiert oder speichert als Datei (.md): Zeit nach Thema mit Beiträgen und Stichworten (von DASC berechnet), übrige Tätigkeiten je Tag (gleiche zusammengefasst), Abwesenheit und auf Wunsch die erledigten Aufgaben aus dem Logbuch. „Prompt voranstellen“ setzt den Prompt für die KI davor',
     '„Aktueller Stand“ (im Fenster der Zeiterfassung und im Dashboard oben rechts): zuletzt gearbeitet (letzte 10 Arbeitstage, nach Zeit sortiert – auch laufende Aufgaben, die nie abgehakt werden), kürzlich erledigt (2 Wochen), als Nächstes (Heute und 2 Wochen geplant), Warten auf und Backlog',
     'Prompts für Rückblick und Stand unter Einstellungen › Zeit & Abwesenheit änderbar (Standard wiederherstellbar); Optionen je Gerät gemerkt, der letzte Rückblick und eigene Prompts stehen in der Sicherung']],
   ['Timer', ['Countdown per Klick: Stunden, Minuten, Sekunden mit Enter durchgehen, Enter im Sekundenfeld startet',
@@ -15520,7 +15556,7 @@ function smartCfgHtml(g, c) {
       ? `<span class="sval"><input type="number" min="0" class="smartval days" data-smart="${g}" data-ci="${i}" data-sf="value" value="${esc(k.value || '7')}" aria-label="Anzahl Tage"><span>Tage</span></span>`
       : DATE_VAL_OPS.includes(k.op) ? `<input type="date" class="smartval" data-smart="${g}" data-ci="${i}" data-sf="value" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(k.value || '') ? k.value : '')}" aria-label="Datum">`
       : NOVAL_OPS.includes(k.op) || SF_FLAG.includes(k.field) ? '<span></span>'
-      : k.field === 'wait' ? `<input type="text" class="smartval" data-smart="${g}" data-ci="${i}" data-sf="value" value="${esc(k.value || '')}" placeholder="z. B. Philipp" aria-label="Person">`
+      : k.field === 'wait' ? `<input type="text" class="smartval" data-smart="${g}" data-ci="${i}" data-sf="value" value="${esc(k.value || '')}" placeholder="z. B. Kim" aria-label="Person">`
       : `<input type="text" class="smartval" data-smart="${g}" data-ci="${i}" data-sf="value" value="${esc(k.value || '')}" placeholder="z. B. Kunde, #marketing" aria-label="Suchbegriffe">`;
     return `<div class="scond">
       ${i ? `<span class="sjoin">${r.mode === 'or' ? 'oder' : 'und'}</span>` : '<span class="sjoin"></span>'}
@@ -15791,10 +15827,10 @@ function renderSettings() {
     time: { label: 'Zeit & Abwesenheit', icon: I.timelog, desc: 'Zeiterfassung, Urlaub, Feiertage und freie Tage.',
       body: card('Zeiterfassung', `<label class="row toggle"><span><b>Zeiterfassung anzeigen</b><br><small>Tätigkeiten mit Uhrzeit notieren und später ins Zeiterfassungssystem der Firma übertragen: Beginn, Tab, Ende (darf leer bleiben), Tab, Tätigkeit, Enter. Klick auf eine Tätigkeit kopiert sie, Rechtsklick bearbeitet, der Haken blendet Übertragenes aus.</small></span>
       <input type="checkbox" data-setting="timeShow"${data.timeShow === true ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
-      <label class="row toggle"><span><b>Sollzeit pro Tag</b><br><small>z. B. 6,4 (Stunden) oder 6:24 – daraus „noch“ und „Feierabend ca.“</small></span><span class="blwrap"><input class="tcfgin" data-timecfg="target" value="${hm(timeCfg().target)}" inputmode="decimal" aria-label="Sollzeit pro Tag"><span>h</span></span></label>
+      <label class="row toggle"><span><b>Sollzeit pro Tag</b><br><small>z. B. 8 (Stunden) oder 7:30 – daraus „noch“ und „Feierabend ca.“</small></span><span class="blwrap"><input class="tcfgin" data-timecfg="target" value="${hm(timeCfg().target)}" inputmode="decimal" aria-label="Sollzeit pro Tag"><span>h</span></span></label>
       <label class="row toggle"><span><b>Runden auf</b><br><small>Vorschläge und eingetippte Zeiten</small></span><select data-timecfg="round" aria-label="Runden auf">${[[15, '15 Minuten'], [30, '30 Minuten'], [10, '10 Minuten'], [5, '5 Minuten'], [0, 'nicht runden']].map(([v, l]) => `<option value="${v}"${timeCfg().round === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       <p class="hint">Stundenkonto, Mindestquote (Standard 96 %) und die Übersicht aller Tage: im eigenen Fenster der Zeiterfassung (Symbol oben rechts im Bereich). Soll: Montag bis Freitag, an Wochenenden und Feiertagen 0. Urlaub, ½ Urlaub und Krankheit kommen aus der Abwesenheit – ein Urlaubstag zählt als voller Tag (100 %).</p>`)
-        + card('Rückblick und aktueller Stand', `<p class="hint cardhint">Im Fenster der Zeiterfassung: „Rückblick …“ kopiert einen Zeitraum (Stunden je Thema und Beitrag aus den IDs des Redaktionsplans, übrige Tätigkeiten je Tag, erledigte Aufgaben), „Aktueller Stand“ zeigt, woran du gerade arbeitest – auch im Dashboard oben rechts. Ist „Prompt voranstellen“ an, steht der passende Prompt davor – einfach in Copilot einfügen. Im Prompt setzt DASC {DATEINAME} (z. B. „2026-12-18_Aufgaben-Rückblick 2026-KW40-51.md“), {ZEITRAUM} und {DATUM} ein.</p>
+        + card('Rückblick und aktueller Stand', `<p class="hint cardhint">Im Fenster der Zeiterfassung: „Rückblick …“ kopiert einen Zeitraum (Stunden je Thema und Beitrag aus IDs in den Tätigkeiten, übrige Tätigkeiten je Tag, erledigte Aufgaben), „Aktueller Stand“ zeigt, woran du gerade arbeitest – auch im Dashboard oben rechts. Ist „Prompt voranstellen“ an, steht der passende Prompt davor – einfach in die KI einfügen (Copilot, ChatGPT, Claude …). Im Prompt setzt DASC {DATEINAME} (z. B. „2026-12-18_Aufgaben-Rückblick 2026-KW40-51.md“), {DATEISTAMM}, {ZEITRAUM} und {DATUM} ein. Bearbeiten geht auch direkt im Fenster der Zeiterfassung unter „Für KI“ › „Prompts …“.</p>
       ${[['review', 'Prompt für den Rückblick'], ['status', 'Prompt für den aktuellen Stand']].map(([k, l]) => `<div class="row revprow"><span><b>${l}</b>${(data.revPrompts || {})[k] ? ' <small>· eigener Text</small>' : ''}</span><textarea class="revprompt" data-revprompt="${k}" rows="9" spellcheck="false" aria-label="${l}">${esc(revPrompt(k))}</textarea>${(data.revPrompts || {})[k] ? `<button class="btn small" data-act="revPromptReset" data-k="${k}">${I.undo} Standard wiederherstellen</button>` : ''}</div>`).join('')}`)
         + card('Freie Tage', `<label class="row toggle"><span><b>Abwesenheit anzeigen</b><br><small>Bereich in der Seitenleiste: Urlaubstage übrig, genommen, geplant, Krankheitstage – mit Übersicht, Jahresurlaub und Einträgen im eigenen Fenster</small></span><input type="checkbox" data-setting="absShow"${absShown() ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label><p class="hint cardhint">Tage, an denen du nichts planen willst: im Kalender rötlich mit Bezeichnung, beim Planen auf so einen Tag kommt eine Rückfrage. Eintragen hier, im Planungsmodus unter dem Kalender oder per Rechtsklick auf einen Tag.</p>
       <label class="row toggle"><span><b>Feiertage</b></span><input type="checkbox" data-offopt="hol"${data.offHolidays !== false ? ' checked' : ''}><span class="switch" aria-hidden="true"></span></label>
@@ -16072,11 +16108,11 @@ app.addEventListener('change', (e) => {
   if (editing() && e.target.dataset.offopt !== undefined) { offOpt(e.target.dataset.offopt, e.target.checked); return; }
   if (editing() && e.target.dataset.offkind !== undefined) { offSetKind(e.target.dataset.offkind, e.target.value); flash(`Art: ${OFF_KINDS[e.target.value]}`); return; }
   if (editing() && e.target.dataset.offstate !== undefined) { data.offState = e.target.value; save(); return renderSettings(); }
-  if (editing() && e.target.dataset.timecfg !== undefined) {   // Zeiterfassung: Sollzeit (6,4 oder 6:24) und Rundung
+  if (editing() && e.target.dataset.timecfg !== undefined) {   // Zeiterfassung: Sollzeit (8 oder 7:30) und Rundung
     const c = { ...(data.time || {}) }, v = String(e.target.value).trim();
     if (e.target.dataset.timecfg === 'round') c.round = +v;
     else { const m = /^(\d{1,2}):(\d{2})$/.exec(v), h = parseFloat(v.replace(',', '.')); const min = m ? +m[1] * 60 + +m[2] : Number.isFinite(h) ? Math.round(h * 60) : NaN;
-      if (!(min > 0 && min <= 24 * 60)) { flash('Sollzeit bitte z. B. als 6,4 oder 6:24'); e.target.value = hm(timeCfg().target); return; }
+      if (!(min > 0 && min <= 24 * 60)) { flash('Sollzeit bitte z. B. als 8 oder 7:30'); e.target.value = hm(timeCfg().target); return; }
       c.target = min; e.target.value = hm(min); }
     data.time = c; save(); return;
   }
